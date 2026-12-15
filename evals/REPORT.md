@@ -1,6 +1,6 @@
 # Brief engine eval report
 
-Generated 2026-12-15T12:35:05.910Z · 6 products · model nvidia/nemotron-3.5-super-vl-120b-a12b
+Generated 2026-12-15T23:57:38.198Z · 6 products · model nvidia/nemotron-3.5-super-vl-120b-a12b
 **48/49 checks passed.** Automated checks can't judge whether a script sounds like a person; read each brief aloud.
 
 
