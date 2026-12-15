@@ -1,0 +1,65 @@
+[
+  {
+    "id": "serum",
+    "input": {
+      "product_name": "Lumen Daily Hydrating Serum",
+      "brand": "Lumen Skin",
+      "category": "Skincare",
+      "product_info": "30ml glass dropper bottle. Water-gel texture. Contains hyaluronic acid and niacinamide (4%). Fragrance-free. Use morning and night after cleansing, before moisturiser. Suitable for all skin types. Price $28.",
+      "platform": "TikTok",
+      "duration_s": 40
+    }
+  },
+  {
+    "id": "travel-mug",
+    "input": {
+      "product_name": "Commuter Steel Travel Mug",
+      "category": "Drinkware",
+      "product_info": "16oz / 470ml double-wall vacuum insulated stainless steel. Brand says it keeps drinks hot for 6 hours and cold for 12 hours. Leak-proof flip lid with lock. Fits most car cup holders. Dishwasher-safe lid; hand wash the body. Colours: sage, black, sand.",
+      "audience": "Commuters who make coffee at home",
+      "platform": "Instagram Reels",
+      "duration_s": 35
+    }
+  },
+  {
+    "id": "tote",
+    "input": {
+      "product_name": "Everyday Canvas Tote",
+      "category": "Bags",
+      "product_info": "Yellow canvas tote bag. Open top. Two shoulder straps.",
+      "audience": "Students and commuters carrying everyday essentials",
+      "platform": "TikTok",
+      "duration_s": 40
+    }
+  },
+  {
+    "id": "headphones",
+    "input": {
+      "product_name": "Aero ANC Wireless Headphones",
+      "category": "Audio",
+      "product_info": "Over-ear wireless headphones with active noise cancelling and a transparency mode. Brand-stated battery life up to 40 hours with ANC off, 30 hours with ANC on. USB-C charging; 10-minute charge gives about 4 hours. Foldable with a hard case. Multipoint Bluetooth connects two devices at once. Colours: cream, black, sage. $149.",
+      "platform": "TikTok",
+      "duration_s": 45
+    }
+  },
+  {
+    "id": "saas",
+    "input": {
+      "product_name": "Tallyo",
+      "category": "Software: invoicing for freelancers",
+      "product_info": "Web app for freelancers to create and send invoices. Saves client details. Recurring invoices. Automatic payment reminder emails. Accepts card payments through Stripe. Free plan for up to 3 clients; Pro plan $12/month for unlimited clients.",
+      "audience": "Freelance designers and photographers",
+      "objective": "Free sign-ups",
+      "platform": "Instagram Reels",
+      "duration_s": 30
+    }
+  },
+  {
+    "id": "minimal",
+    "input": {
+      "product_name": "Bamboo cutting board",
+      "product_info": "Bamboo cutting board.",
+      "duration_s": 30
+    }
+  }
+]

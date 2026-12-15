@@ -1,0 +1,30 @@
+{
+  "name": "briefcraft",
+  "version": "1.0.0",
+  "description": "Briefcraft: AI UGC creator brief engine",
+  "scripts": {
+    "generate": "NODE_USE_ENV_PROXY=1 tsx src/cli.ts",
+    "evals": "NODE_USE_ENV_PROXY=1 tsx evals/run.ts",
+    "check": "tsx evals/check.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dashleonard123-ops/briefcraft.git"
+  },
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/dashleonard123-ops/briefcraft/issues"
+  },
+  "homepage": "https://github.com/dashleonard123-ops/briefcraft#readme",
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "type": "module"
+}
