@@ -2,6 +2,7 @@ import type { ZodTypeAny, z } from "zod";
 import { extractJson, ProviderError, type ChatMessage, type Provider } from "./llm.js";
 import { fetchProductPage } from "./fetchProduct.js";
 import * as P from "./prompts.js";
+import { groundClaims, groundFacts } from "./evidence.js";
 import {
   BriefInput, HooksOut, ResearchOut, ReviewOut, ScriptOut, StrategyOut,
   SCHEMA_VERSION, defaultUsageRights, type Brief,
@@ -113,14 +114,16 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     }
     if (brief.meta.sources_mode !== "url")
       brief.meta.warnings.push("Web research is not enabled. This draft is built from the information supplied only.");
-    const ctx = P.describeInput(input, page);
+    // The extraction stage alone needs the full page. Later calls receive the
+    // brief settings, supplied description and labelled evidence instead.
+    const ctx = P.describeInput(input);
 
-    const research = await runStage(brief, provider, "research", P.researchPrompt(ctx), ResearchOut, {
+    const research = await runStage(brief, provider, "research", P.researchPrompt(P.describeInput(input, page)), ResearchOut, {
       temperature: 0.2,
       thinking: false,
-      quality: (r) =>
-        page ? [] : r.evidence.filter((e) => e.label === "verified").map((e) => ({ code: "label", message: `Fact ${e.id} is labelled "verified" but there is no official page source; label it customer_supplied instead.` })),
+      quality: r => groundFacts(r.evidence, input, page).issues,
     });
+    research.evidence = groundFacts(research.evidence, input, page).evidence;
     Object.assign(brief, research);
 
     onProgress("Researching the audience");
@@ -138,27 +141,57 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     onProgress("Building the script");
     onProgress("Planning the shots");
     const lead = hooks.hooks[brief.lead_hook_index];
-    const script = await runStage(brief, provider, "script", P.scriptPrompt(ctx, research, strategy, lead, input.duration_s), ScriptOut, {
+    const script = await runStage(brief, provider, "script", P.scriptPrompt(ctx, research, strategy, lead, input.duration_s, hooks.hooks.slice(1).map(h => h.says)), ScriptOut, {
       temperature: 0.7,
       quality: (s) => [
         ...(s.beats[0]?.says.trim() !== lead.says.trim() ? [{ code: "hook_mismatch", message: `Beat 1 "says" must be exactly the chosen hook: "${lead.says}".` }] : []),
+        ...(s.beats[0]?.end !== 3 || s.beats[0]?.delivery === "silence" || !/^0\s*s?\s*[-–—]\s*3s?$/.test(s.shots[0].timestamp)
+          ? [{ code: "opening", message: "Both beat 1 and shot 1 must run 0-3s with a spoken hook." }] : []),
         ...checkScript(s.beats, input.duration_s),
         ...checkShots(s.shots, s.beats),
       ],
     });
-    script.beats[0].says = lead.says; // the lead hook always opens the script
+    // Keep the selected opening consistent across all views, even after repairs.
+    if (script.beats[0].delivery === "silence") script.beats[0].delivery = "voiceover";
+    Object.assign(script.beats[0], { says: lead.says, camera: lead.camera, on_screen_text: lead.on_screen_text });
+    script.shots[0].action = lead.camera;
     brief.script = { target_seconds: input.duration_s, beats: script.beats };
     brief.shots = script.shots;
     brief.filming_checklist = script.filming_checklist;
 
     onProgress("Checking the claims");
-    const review = await runStage(brief, provider, "review", P.reviewPrompt(ctx, research, script.beats, input.market), ReviewOut, { temperature: 0.2, thinking: false });
-    const applied = review.script_fixes.filter((f) => f.beat_index > 0 && f.beat_index < script.beats.length); // never rewrite the chosen hook silently
+    const visuals = {
+      hooks: hooks.hooks.map(({ says, camera, on_screen_text }) => ({ says, camera, on_screen_text })),
+      shots: script.shots.map(({ n, action, edit_note, audio }) => ({ n, action, edit_note, audio })),
+    };
+    const review = await runStage(brief, provider, "review",
+      P.reviewPrompt(ctx, research, script.beats, input.market, visuals), ReviewOut, {
+        temperature: 0.2, thinking: false,
+        quality: r => {
+          const issues = groundClaims(r.claims, research.evidence).issues;
+          const updated = script.beats.map(x => ({ ...x }));
+          const seen = new Set<number>();
+          for (const f of r.script_fixes) {
+            if (!updated[f.beat_index] || seen.has(f.beat_index)) {
+              issues.push({ code: "fix_index", message: "Use a real zero-based beat index and at most one fix per beat." });
+              continue;
+            }
+            seen.add(f.beat_index);
+            if (f.beat_index > 0) updated[f.beat_index].says = f.replacement_says;
+          }
+          // Ask for another review only when the review itself introduces a problem.
+          const before = new Set(checkScript(script.beats, input.duration_s).map(i => i.code));
+          return issues.concat(checkScript(updated, input.duration_s).filter(i => !before.has(i.code)));
+        },
+      });
+    const applied = review.script_fixes.filter((f, i, fixes) =>
+      f.beat_index > 0 && f.beat_index < script.beats.length &&
+      fixes.findIndex(other => other.beat_index === f.beat_index) === i);
     for (const f of applied) brief.script.beats[f.beat_index].says = f.replacement_says;
     for (const f of review.script_fixes.filter((f) => f.beat_index === 0))
       brief.meta.warnings.push(`Review flagged the opening hook: ${f.problem} Consider choosing a different lead hook.`);
     brief.applied_fixes = applied;
-    brief.claims = review.claims;
+    brief.claims = groundClaims(review.claims, research.evidence).claims;
     brief.creator_guidance = review.creator_guidance;
     brief.compliance = review.compliance;
     if (applied.length) brief.meta.warnings.push(...checkScript(brief.script.beats, input.duration_s).map((i) => `after review: ${i.message}`));

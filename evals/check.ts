@@ -1,5 +1,7 @@
 /** Score saved eval briefs and write evals/REPORT.md. Run after evals/run.ts, or on its own. */
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { groundClaims } from "../src/engine/evidence.js";
 import type { Brief } from "../src/engine/schema.js";
 import { BANNED_PHRASES, checkHooks, checkScript, checkShots, jaccard, scriptWords, type Issue } from "../src/engine/checks.js";
 
@@ -19,10 +21,13 @@ export function scoreBrief(b: Brief): { checks: [string, boolean, string][] } {
     add("Script timing and length", checkScript(b.script.beats, b.script.target_seconds));
     add("Opening beat = lead hook", b.script.beats[0].says === b.hooks?.[b.lead_hook_index].says);
   }
-  if (b.script && b.shots) add("Every beat has a shot", checkShots(b.shots, b.script.beats));
+  if (b.script && b.shots) add("Continuous shot coverage and matching durations", checkShots(b.shots, b.script.beats));
+  else add("Continuous shot coverage and matching durations", false, "Missing shots or script");
   if (b.claims) {
-    const bad = b.claims.filter((c) => c.status !== "needs_confirmation" && !c.evidence_ids.length);
-    add("Claims cite evidence", bad.length === 0, bad.map((c) => c.wording).join("; "));
+    const audited = groundClaims(b.claims, b.evidence ?? []);
+    const bad = b.claims.filter((c, i) => c.status !== audited.claims[i].status ||
+      (c.status === "verified" && b.meta.sources_mode !== "url"));
+    add("Claims cite supported evidence with accurate labels", bad.length === 0, bad.map((c) => c.wording).join("; "));
   }
   if (b.evidence && b.meta.sources_mode !== "url") {
     const v = b.evidence.filter((e) => e.label === "verified");
@@ -75,7 +80,7 @@ export function writeReport() {
   return { pass, total };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const { pass, total } = writeReport();
   console.log(`${pass}/${total} checks passed. See evals/REPORT.md`);
 }

@@ -51,8 +51,12 @@ export function checkScript(beats: z.infer<typeof Beat>[], targetSeconds: number
   if (beats[0].start !== 0) issues.push({ code: "timing", message: "The first beat must start at 0 seconds." });
   beats.forEach((b, i) => {
     if (b.end <= b.start) issues.push({ code: "timing", message: `Beat ${i + 1} ends before it starts.` });
-    if (i > 0 && Math.abs(b.start - beats[i - 1].end) > 0.5)
+    if (i > 0 && Math.abs(b.start - beats[i - 1].end) > 0.01)
       issues.push({ code: "timing", message: `Beat ${i + 1} starts at ${b.start}s but beat ${i} ends at ${beats[i - 1].end}s; beats must be continuous.` });
+    if (b.delivery === "silence" && b.says.trim()) issues.push({ code: "silent_line", message: `Clear the dialogue for silent beat ${i + 1}.` });
+    const plain = (line: string) => lc(line).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    if (i > 0 && plain(b.says) && plain(b.says) === plain(beats[i - 1].says))
+      issues.push({ code: "repeated_line", message: `Beat ${i + 1} repeats the previous line. Restore the intended payoff or next action.` });
     if (b.delivery !== "silence" && !b.says.trim()) issues.push({ code: "empty_line", message: `Beat ${i + 1} has no dialogue but isn't marked as silence.` });
     if (STAGE_DIRECTION.test(b.says)) issues.push({ code: "dialogue_direction", message: `Beat ${i + 1} dialogue contains a stage direction, citation or link: "${b.says}". Dialogue must be spoken words only.` });
     const banned = bannedIn(b.says);
@@ -62,28 +66,39 @@ export function checkScript(beats: z.infer<typeof Beat>[], targetSeconds: number
     if (wps > 3.4) issues.push({ code: "beat_rushed", message: `Beat ${i + 1} has ${wordCount(b.says)} words in ${secs}s, which is too fast to say naturally.` });
   });
   const total = beats[beats.length - 1].end;
-  if (Math.abs(total - targetSeconds) > Math.max(5, targetSeconds * 0.15))
+  if (Math.abs(total - targetSeconds) > 0.01)
     issues.push({ code: "duration", message: `Script runs ${total}s; target is ${targetSeconds}s.` });
   const words = scriptWords(beats);
   const target = Math.round(targetSeconds * WORDS_PER_SECOND);
   if (words > target * 1.15) issues.push({ code: "too_long", message: `Script has ${words} spoken words; for ${targetSeconds}s aim for about ${target} (max ${Math.round(target * 1.15)}).` });
-  if (words < target * 0.7) issues.push({ code: "too_short", message: `Script has only ${words} spoken words; for ${targetSeconds}s aim for about ${target}.` });
+  if (words < target * 0.85) issues.push({ code: "too_short", message: `Script has only ${words} spoken words; for ${targetSeconds}s aim for about ${target}.` });
   return issues;
 }
 
 function parseRange(ts: string): [number, number] | null {
-  const m = ts.match(/(\d+(?:\.\d+)?)\s*[-–to]+\s*(\d+(?:\.\d+)?)/);
+  const m = ts.trim().match(/^(\d+(?:\.\d+)?)\s*s?\s*(?:[-–—]|to)\s*(\d+(?:\.\d+)?)\s*s?$/i);
   return m ? [Number(m[1]), Number(m[2])] : null;
 }
 
 export function checkShots(shots: z.infer<typeof Shot>[], beats: z.infer<typeof Beat>[]): Issue[] {
   const issues: Issue[] = [];
-  const ranges = shots.map((s) => parseRange(s.timestamp));
-  ranges.forEach((r, i) => { if (!r) issues.push({ code: "shot_timestamp", message: `Shot ${i + 1} timestamp "${shots[i].timestamp}" isn't a start-end range like "3-8s".` }); });
-  beats.forEach((b, i) => {
-    const covered = ranges.some((r) => r && r[0] < b.end && r[1] > b.start);
-    if (!covered) issues.push({ code: "beat_uncovered", message: `No shot covers beat ${i + 1} (${b.start}-${b.end}s).` });
+  let cursor = 0;
+  shots.forEach((s, i) => {
+    const r = parseRange(s.timestamp);
+    if (!r || r[1] <= r[0]) {
+      issues.push({ code: "shot_timestamp", message: `Give shot ${i + 1} an increasing time range like "3-8s".` });
+      return;
+    }
+    if (s.n !== i + 1) issues.push({ code: "shot_number", message: `Number shot ${i + 1} in sequence.` });
+    if (Math.abs(r[0] - cursor) > 0.01)
+      issues.push({ code: "shot_coverage", message: `Shot ${i + 1} must start at ${cursor}s. No gaps or overlaps.` });
+    if (Math.abs(r[1] - r[0] - s.duration_s) > 0.01)
+      issues.push({ code: "shot_duration", message: `Shot ${i + 1} duration_s must equal its range length.` });
+    cursor = r[1];
   });
+  const end = beats.at(-1)?.end ?? 0;
+  if (Math.abs(cursor - end) > 0.01)
+    issues.push({ code: "shot_end", message: `Finish the shot list at the script's end, ${end}s.` });
   return issues;
 }
 

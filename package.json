@@ -6,6 +6,7 @@
     "generate": "NODE_USE_ENV_PROXY=1 tsx src/cli.ts",
     "evals": "NODE_USE_ENV_PROXY=1 tsx evals/run.ts",
     "check": "tsx evals/check.ts",
+    "test:brief": "tsx --test evals/brief.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "repository": {
