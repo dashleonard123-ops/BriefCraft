@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-15T12:28:12.026Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 214,
+    "usage": {
+      "prompt_tokens": 11518,
+      "completion_tokens": 23153
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true
+      },
+      "script": {
+        "attempts": 2,
+        "ok": true
+      },
+      "review": {
+        "attempts": 1,
+        "ok": true
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only."
+    ]
+  },
+  "input": {
+    "product_info": "30ml glass dropper bottle. Water-gel texture. Contains hyaluronic acid and niacinamide (4%). Fragrance-free. Use morning and night after cleansing, before moisturiser. Suitable for all skin types. Price $28.",
+    "product_name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "platform": "TikTok",
+    "duration_s": 40,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "summary": "Lumen Daily Hydrating Serum is a 30ml water-gel serum in a glass dropper bottle. It contains hyaluronic acid and 4% niacinamide, is fragrance-free, and is used morning and night after cleansing before moisturiser."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Product is a 30ml glass dropper bottle",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "30ml glass dropper bottle"
+    },
+    {
+      "id": "e2",
+      "fact": "Texture is water-gel",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Water-gel texture"
+    },
+    {
+      "id": "e3",
+      "fact": "Contains hyaluronic acid and niacinamide (4%)",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Contains hyaluronic acid and niacinamide (4%)"
+    },
+    {
+      "id": "e4",
+      "fact": "Fragrance-free",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Fragrance-free"
+    },
+    {
+      "id": "e5",
+      "fact": "Use morning and night after cleansing, before moisturiser",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Use morning and night after cleansing, before moisturiser"
+    },
+    {
+      "id": "e6",
+      "fact": "Suitable for all skin types",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Suitable for all skin types"
+    },
+    {
+      "id": "e7",
+      "fact": "Price is $28",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Price $28"
+    }
+  ],
+  "assumptions": [
+    "Target audience is US TikTok users interested in affordable, simple skincare routines",
+    "Primary use case is daily hydration for all skin types",
+    "No clinical results or specific skin benefits beyond hydration are claimed in the source"
+  ],
+  "audience": {
+    "primary_viewer": "A person washing their face in their bathroom at 7:30am on a weekday, getting ready for work",
+    "situation": "Just finished cleansing and needs a lightweight serum step before moisturizer and sunscreen",
+    "pain_point": "Serums often feel sticky, take too long to absorb, or contain fragrance that irritates their skin",
+    "desired_outcome": "Hydrated skin with a product that disappears quickly and doesn't complicate their routine",
+    "main_objection": "$28 for 30ml is a hard sell if the serum just sits on top of the skin or feels greasy"
+  },
+  "strategy": {
+    "concept": "Weekday morning routine: creator cleanses, applies one dropper of serum to the back of their hand, pats it in until it absorbs, then layers moisturizer over it without pilling",
+    "supporting_feature": "Water-gel texture (e2), fragrance-free (e4), glass dropper bottle (e1), use after cleansing before moisturizer (e5), suitable for all skin types (e6)",
+    "visual_proof": "A single droplet spreads like water on skin and fully absorbs within seconds when patted, leaving no tacky residue before moisturizer is applied",
+    "emotional_motivation": "Relief that a hydration step won't slow down their morning or irritate their skin",
+    "angle": "product demonstration",
+    "rationale": "The water-gel texture and fragrance-free claim (e2, e4) can be shown and verified on camera, while long-term skin results cannot be supported by the source (assumption: no clinical results are claimed). Demonstrating fast absorption directly addresses the price objection (e7) by proving the product feels lightweight and usable daily (assumption: viewers are price-sensitive about a $28 serum). This is a hypothesis to test, not a performance guarantee.",
+    "cta": "Tap the link in bio to try Lumen Daily Hydrating Serum for $28",
+    "test_variation": "Honest review angle: creator says they were skeptical about spending $28 on a serum with niacinamide, then shows the dropper and texture, and concludes it fits their simple morning and night routine (e3, e5, e7)"
+  },
+  "testing_recommendations": [
+    "Hook A: 'After cleansing, before moisturizer' versus Hook B: 'Does your serum actually absorb?'",
+    "CTA wording: 'Tap the link in bio' versus 'Try it for $28'",
+    "Opening shot: bottle and dropper close-up versus hand absorption demo",
+    "Routine framing: morning only versus morning and night"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Does this serum soak in fast?",
+      "camera": "Close-up of the back of a hand; a glass dropper places one clear drop of serum on the skin, and a fingertip pats it in until it vanishes.",
+      "on_screen_text": "Watch it disappear",
+      "why_relevant": "The only claim we can prove on camera is fast absorption, so this hook pays off in the first few seconds.",
+      "viewer_motivation": "Want skincare that absorbs without waiting"
+    },
+    {
+      "angle": "problem",
+      "says": "Does your serum feel sticky?",
+      "camera": "Creator rubs their fingertips together to show tackiness, then holds up the Lumen bottle and applies one drop to the back of their hand.",
+      "on_screen_text": "Not this one",
+      "why_relevant": "It names a real irritation with other serums, then positions this serum as the alternative.",
+      "viewer_motivation": "Avoid tacky, irritating skincare"
+    },
+    {
+      "angle": "comparison",
+      "says": "Do you want thick serum or light?",
+      "camera": "Creator holds the glass dropper bottle, squeezes one drop onto the back of their hand, and the drop spreads thin and clear like water.",
+      "on_screen_text": "See the difference",
+      "why_relevant": "It sets up a texture choice viewers make, then shows this product is the lightweight option.",
+      "viewer_motivation": "Prefer lightweight serum over heavy cream"
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Should you spend twenty eight dollars?",
+      "camera": "Creator holds the bottle near their face, turns it to show the label, then puts one drop onto the back of their hand.",
+      "on_screen_text": "You decide",
+      "why_relevant": "It names the price objection upfront so the rest of the video can show the texture and routine fit.",
+      "viewer_motivation": "Decide if the price matches the quality"
+    },
+    {
+      "angle": "curiosity",
+      "says": "What does one drop do?",
+      "camera": "Extreme close-up of the glass dropper tip releasing one clear drop onto the back of a hand.",
+      "on_screen_text": "Watch it sink",
+      "why_relevant": "It teases a visible result viewers can only see if they keep watching the absorption demo.",
+      "viewer_motivation": "See proof before buying"
+    }
+  ],
+  "script": {
+    "target_seconds": 40,
+    "beats": [
+      {
+        "start": 0,
+        "end": 6,
+        "delivery": "voiceover",
+        "says": "Does this serum soak in fast?",
+        "camera": "Close-up of the back of a hand; a glass dropper places one clear drop of serum on the skin, and a fingertip pats it in until it vanishes.",
+        "on_screen_text": "Watch it disappear",
+        "broll": "",
+        "delivery_notes": "Direct, curious tone, like asking a real question."
+      },
+      {
+        "start": 6,
+        "end": 12,
+        "delivery": "to_camera",
+        "says": "I just washed my face and I need my serum to sink in fast.",
+        "camera": "Creator in bathroom with freshly cleansed face, talking to the phone.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Casual, slightly rushed, relatable."
+      },
+      {
+        "start": 12,
+        "end": 19,
+        "delivery": "to_camera",
+        "says": "This is the Lumen Daily Hydrating Serum. Water-gel texture, fragrance-free, with hyaluronic acid and 4% niacinamide.",
+        "camera": "Creator holds the glass dropper bottle up to the light with the label facing the camera, then unscrews the cap.",
+        "on_screen_text": "Lumen Daily Hydrating Serum",
+        "broll": "",
+        "delivery_notes": "Clear, steady, product-focused."
+      },
+      {
+        "start": 19,
+        "end": 27,
+        "delivery": "voiceover",
+        "says": "One dropper after cleansing, before moisturizer. I pat it in and it's gone—no sticky layer.",
+        "camera": "Close-up of a hand; one dropper of serum is patted into the skin until absorbed, then moisturizer is smoothed over the same spot.",
+        "on_screen_text": "No sticky layer",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact, show don't sell."
+      },
+      {
+        "start": 27,
+        "end": 33,
+        "delivery": "to_camera",
+        "says": "It layers under moisturizer, no fragrance, and it's $28 for 30ml.",
+        "camera": "Creator applies moisturizer over the serum spot, then lightly touches the skin to show the finish.",
+        "on_screen_text": "$28 for 30ml",
+        "broll": "",
+        "delivery_notes": "Honest, addressing price directly."
+      },
+      {
+        "start": 33,
+        "end": 40,
+        "delivery": "to_camera",
+        "says": "Tap the link in bio to try it for $28. Morning and night, it fits.",
+        "camera": "Creator smiles and points down toward the link in bio, bottle held low in the frame.",
+        "on_screen_text": "Link in bio",
+        "broll": "",
+        "delivery_notes": "Friendly, not pushy."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-6s",
+      "purpose": "Hook: prove fast absorption",
+      "framing": "9:16 close-up",
+      "angle": "Top-down on the back of a hand",
+      "action": "Glass dropper places one clear drop of serum on skin; fingertip pats it in until it vanishes",
+      "product_placement": "Dropper enters from top center; hand sits center-left, clear of bottom fifth",
+      "lighting": "Soft natural light from a side window",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Static tripod",
+      "edit_note": "Cut to creator at 6s",
+      "audio": "Natural sound of dropper, then voiceover",
+      "duration_s": 6
+    },
+    {
+      "n": 2,
+      "timestamp": "6-12s",
+      "purpose": "Relatable morning situation",
+      "framing": "9:16 medium close-up",
+      "angle": "Eye-level, phone on tripod",
+      "action": "Creator talks to camera with freshly cleansed face, slight towel visible behind",
+      "product_placement": "No product in frame",
+      "lighting": "Bathroom ring light or window light",
+      "props": [
+        "Clean towel"
+      ],
+      "movement": "Handheld slight sway",
+      "edit_note": "Jump cut from hook",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 6
+    },
+    {
+      "n": 3,
+      "timestamp": "12-19s",
+      "purpose": "Introduce product name and key facts",
+      "framing": "9:16 close-up",
+      "angle": "Bottle held toward camera lens",
+      "action": "Creator holds the bottle with label facing camera, then unscrews the cap",
+      "product_placement": "Bottle center frame, label visible, away from right edge and bottom fifth",
+      "lighting": "Soft side light catching the glass",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Slow tilt up the bottle",
+      "edit_note": "Match cut to hand demo",
+      "audio": "Talk to camera",
+      "duration_s": 7
+    },
+    {
+      "n": 4,
+      "timestamp": "19-27s",
+      "purpose": "Show serum absorption and moisturizer layering",
+      "framing": "9:16 close-up",
+      "angle": "Close-up of hand or cheek",
+      "action": "Dropper releases serum onto skin; fingertip pats until absorbed; moisturizer is smoothed over the same area",
+      "product_placement": "Dropper top center; skin area lower center but above bottom fifth",
+      "lighting": "Same natural side light",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle",
+        "Moisturizer"
+      ],
+      "movement": "Static",
+      "edit_note": "Optional speed ramp on patting motion",
+      "audio": "Natural sound plus voiceover",
+      "duration_s": 8
+    },
+    {
+      "n": 5,
+      "timestamp": "27-33s",
+      "purpose": "Address price and fragrance objection",
+      "framing": "9:16 medium close-up",
+      "angle": "Eye-level",
+      "action": "Creator touches treated skin, nods, holds bottle low while speaking",
+      "product_placement": "Bottle held low center, clear of platform buttons",
+      "lighting": "Same as shot 2",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Static",
+      "edit_note": "Text overlay appears",
+      "audio": "Talk to camera",
+      "duration_s": 6
+    },
+    {
+      "n": 6,
+      "timestamp": "33-40s",
+      "purpose": "Call to action",
+      "framing": "9:16 medium close-up",
+      "angle": "Eye-level",
+      "action": "Creator smiles and points down toward the link in bio",
+      "product_placement": "Bottle out of frame or held below bottom fifth",
+      "lighting": "Same as shot 2",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Static",
+      "edit_note": "Hold on smile for one second before end",
+      "audio": "Talk to camera",
+      "duration_s": 7
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Product label facing camera in shot 3",
+    "Dropper cleaned before use",
+    "Natural light source to the side, not behind the creator",
+    "Bottle and text kept out of the bottom fifth and right edge",
+    "Moisturizer layered over the same spot as serum in shot 4",
+    "Audio recorded in a quiet room",
+    "9:16 framing checked before each take"
+  ],
+  "applied_fixes": [
+    {
+      "beat_index": 4,
+      "problem": "States 'without pilling,' a performance result not supported by any supplied fact.",
+      "replacement_says": "It layers under moisturizer, no fragrance, and it's $28 for 30ml."
+    }
+  ],
+  "claims": [
+    {
+      "wording": "Contains hyaluronic acid and 4% niacinamide",
+      "evidence_ids": [
+        "e3"
+      ],
+      "status": "verified",
+      "qualification": ""
+    },
+    {
+      "wording": "Fragrance-free",
+      "evidence_ids": [
+        "e4"
+      ],
+      "status": "verified",
+      "qualification": ""
+    },
+    {
+      "wording": "Suitable for all skin types",
+      "evidence_ids": [
+        "e6"
+      ],
+      "status": "verified",
+      "qualification": "Customer-supplied claim; brand to confirm suitability testing or basis before publishing."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a clean bathroom or well-lit room with a freshly cleansed face.",
+      "Hold the glass dropper bottle so the label faces the camera when naming the product.",
+      "Show one dropper of serum patted into the back of a hand until it absorbs.",
+      "Smooth moisturizer over the same spot to show it layers.",
+      "Speak casually and directly to the phone, like explaining a routine to a friend.",
+      "Use only one dropper per application as shown in the script.",
+      "Include a clear sponsorship disclosure in the caption and/or on-screen text.",
+      "Touch the skin lightly after moisturizer to show the finish."
+    ],
+    "donts": [
+      "Do not claim it treats acne, dark spots, wrinkles, or any medical skin condition.",
+      "Do not say it is 'pore-minimizing,' 'brightening,' 'anti-aging,' or 'dermatologist-tested.'",
+      "Do not claim it is 'non-comedogenic' or 'hypoallergenic.'",
+      "Do not compare it to other serums or name competitors.",
+      "Do not show more than one dropper or suggest using more than directed.",
+      "Do not film with competitor bottles, logos, or cluttered backgrounds in frame.",
+      "Do not say it works instantly, overnight, or guarantees results.",
+      "Do not pronounce niacinamide incorrectly; say 'nye-a-sin-ah-mide.'"
+    ],
+    "can_adapt": [
+      "I just washed my face and I need my serum to sink in fast.",
+      "One dropper after cleansing, before moisturizer. I pat it in and it's gone—no sticky layer.",
+      "Tap the link in bio to try it for $28. Morning and night, it fits."
+    ],
+    "must_say_exact": [
+      "This is the Lumen Daily Hydrating Serum. Water-gel texture, fragrance-free, with hyaluronic acid and 4% niacinamide.",
+      "It layers under moisturizer, no fragrance, and it's $28 for 30ml."
+    ]
+  },
+  "compliance": {
+    "disclosure": "Include a clear sponsorship disclosure (such as #ad or a verbal 'this is a sponsored post') in the TikTok caption and/or on-screen, per FTC guidance. This is guidance, not legal advice.",
+    "flags": [
+      "'Suitable for all skin types' is a customer-supplied claim; confirm the brand has a basis before publishing.",
+      "'No sticky layer' is a sensory observation from the demo, not a product claim—keep it framed as what the creator experiences.",
+      "Price ($28) and size (30ml) are customer-supplied; confirm current pricing before airing."
+    ]
+  }
+}
