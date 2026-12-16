@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T00:30:52.753Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 442,
+    "usage": {
+      "prompt_tokens": 8577,
+      "completion_tokens": 11338
+    },
+    "stages": {
+      "research": {
+        "attempts": 2,
+        "ok": true
+      },
+      "strategy": {
+        "attempts": 2,
+        "ok": true
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true
+      },
+      "script": {
+        "attempts": 1,
+        "ok": false,
+        "error": "Provider returned an empty response."
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "Generation stopped early: Provider returned an empty response. Completed sections are kept; retry to finish the rest."
+    ]
+  },
+  "input": {
+    "product_info": "30ml glass dropper bottle. Water-gel texture. Contains hyaluronic acid and niacinamide (4%). Fragrance-free. Use morning and night after cleansing, before moisturiser. Suitable for all skin types. Price $28.",
+    "product_name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "platform": "TikTok",
+    "duration_s": 40,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "summary": "Lumen Daily Hydrating Serum is a 30ml glass dropper bottle with a water-gel texture containing hyaluronic acid and 4% niacinamide. It is fragrance-free, suitable for all skin types, and used morning and night after cleansing before moisturiser."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Product name is Lumen Daily Hydrating Serum",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Lumen Daily Hydrating Serum"
+    },
+    {
+      "id": "e2",
+      "fact": "Brand is Lumen Skin",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Lumen Skin"
+    },
+    {
+      "id": "e3",
+      "fact": "Category is Skincare",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Skincare"
+    },
+    {
+      "id": "e4",
+      "fact": "Platform is TikTok",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    },
+    {
+      "id": "e5",
+      "fact": "Video duration is 40 seconds",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    },
+    {
+      "id": "e6",
+      "fact": "Market is US",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "US"
+    },
+    {
+      "id": "e7",
+      "fact": "Bottle is 30ml glass dropper bottle",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "30ml glass dropper bottle"
+    },
+    {
+      "id": "e8",
+      "fact": "Texture is water-gel",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Water-gel texture"
+    },
+    {
+      "id": "e9",
+      "fact": "Contains hyaluronic acid and niacinamide (4%)",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Contains hyaluronic acid and niacinamide (4%)"
+    },
+    {
+      "id": "e10",
+      "fact": "Fragrance-free",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Fragrance-free"
+    },
+    {
+      "id": "e11",
+      "fact": "Use morning and night after cleansing, before moisturiser",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Use morning and night after cleansing, before moisturiser"
+    },
+    {
+      "id": "e12",
+      "fact": "Suitable for all skin types",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Suitable for all skin types"
+    },
+    {
+      "id": "e13",
+      "fact": "Price is $28",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Price $28"
+    }
+  ],
+  "assumptions": [
+    "No official_page source was provided; all product facts are customer-supplied.",
+    "Target buyer, typical skin concerns, and purchase barriers are not stated and are treated as creative hypotheses.",
+    "No reviews, clinical results, or certifications are provided to support performance claims."
+  ],
+  "audience": {
+    "primary_viewer": "A person getting ready at 7:40am who usually skips serum because it feels tacky under moisturiser",
+    "situation": "Bathroom after cleansing, about to apply moisturiser and SPF",
+    "pain_point": "Serums that leave a sticky film or ball up under the next layer",
+    "desired_outcome": "Hydration that absorbs cleanly without interfering with moisturiser or makeup",
+    "main_objection": "Will it pill or feel tacky under moisturiser?"
+  },
+  "strategy": {
+    "concept": "The layer test: one hydration step that won't mess up the next one",
+    "supporting_feature": "Water-gel texture (e8), fragrance-free (e10), use after cleansing before moisturiser (e11), suitable for all skin types (e12)",
+    "visual_proof": "Continuous shot: creator dispenses one dropper onto freshly cleansed skin, rubs it in, waits, then applies moisturiser over the same area while the camera checks for tackiness, residue, or pilling",
+    "emotional_motivation": "Relief that a hydration step won't ruin the rest of the routine or leave skin feeling tacky",
+    "angle": "Objection handling / product demonstration",
+    "rationale": "The water-gel texture (e8) and pre-moisturiser usage (e11) directly answer a common layering objection, while fragrance-free (e10) and all-skin-types (e12) lower the barrier to try. This assumes the viewer's main barrier is texture and pilling, which is not stated in the source; no performance claims are made, only the visible application is shown.",
+    "cta": "Apply it after cleansing, before moisturiser.",
+    "test_variation": "Honest texture first-impression: creator places one drop on the back of their hand, rubs it in, and describes the finish and absorption without claiming any skin results."
+  },
+  "testing_recommendations": [
+    "Hook A: 'Will it pill under moisturiser?' vs Hook B: 'Fragrance-free serum, real texture test.'",
+    "CTA A: 'Apply after cleansing, before moisturiser' vs CTA B: 'Patch test your inner arm first.'",
+    "Visual proof: serum applied to one side of the face only vs full-face application.",
+    "Format: creator on camera talking to lens vs voiceover over a close-up hand demonstration."
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Does this serum feel tacky?",
+      "camera": "Creator holds the glass dropper over a freshly cleansed cheek; one drop falls onto skin.",
+      "on_screen_text": "Tacky or smooth?",
+      "why_relevant": "It names the main layering objection and promises a visible texture test in the first second.",
+      "viewer_motivation": "Wanting hydration that absorbs without stickiness."
+    },
+    {
+      "angle": "problem",
+      "says": "Moisturiser pills over sticky serum.",
+      "camera": "Creator rubs moisturiser over a tacky patch on the back of their hand, showing the product bunching up.",
+      "on_screen_text": "Layering fail.",
+      "why_relevant": "It states the exact routine frustration this serum is positioned to avoid.",
+      "viewer_motivation": "Avoiding ruined skincare layers."
+    },
+    {
+      "angle": "comparison",
+      "says": "One side serum, one side none.",
+      "camera": "Creator applies serum to the back of one hand only, leaving the other hand bare.",
+      "on_screen_text": "Split-hand test.",
+      "why_relevant": "It sets up a fair visual contrast between treated and untreated skin under the same next layer.",
+      "viewer_motivation": "Seeing a direct difference."
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Will this suit my skin type?",
+      "camera": "Creator holds the bottle close to the lens with the label visible, then taps their own cheek.",
+      "on_screen_text": "All skin types.",
+      "why_relevant": "It turns the suitability fact into a direct question a new buyer would ask.",
+      "viewer_motivation": "Needing confidence it won't irritate their skin."
+    },
+    {
+      "angle": "curiosity",
+      "says": "What does this serum feel like?",
+      "camera": "Creator squeezes one drop onto the back of their hand and begins to rub it in.",
+      "on_screen_text": "Touch test.",
+      "why_relevant": "It teases the sensory experience without promising any skin result.",
+      "viewer_motivation": "Curiosity about texture before buying."
+    }
+  ]
+}

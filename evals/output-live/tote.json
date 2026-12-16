@@ -1,0 +1,395 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T00:30:52.762Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 493,
+    "usage": {
+      "prompt_tokens": 25915,
+      "completion_tokens": 37258
+    },
+    "stages": {
+      "research": {
+        "attempts": 3,
+        "ok": true
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true
+      },
+      "review": {
+        "attempts": 3,
+        "ok": false,
+        "error": "The reply was not valid JSON: Expected double-quoted property name in JSON at position 2043 (line 1 column 2044)"
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "Generation stopped early: review could not produce a valid result: The reply was not valid JSON: Expected double-quoted property name in JSON at position 2043 (line 1 column 2044) Completed sections are kept; retry to finish the rest."
+    ]
+  },
+  "input": {
+    "product_info": "Yellow canvas tote bag. Open top. Two shoulder straps.",
+    "product_name": "Everyday Canvas Tote",
+    "audience": "Students and commuters carrying everyday essentials",
+    "category": "Bags",
+    "platform": "TikTok",
+    "duration_s": 40,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Everyday Canvas Tote",
+    "brand": "",
+    "category": "Bags",
+    "summary": "The Everyday Canvas Tote is a yellow canvas tote bag with an open top and two shoulder straps. It is intended for students and commuters carrying everyday essentials."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "The tote bag is yellow.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Yellow canvas tote bag."
+    },
+    {
+      "id": "e2",
+      "fact": "The tote bag is made of canvas.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Yellow canvas tote bag."
+    },
+    {
+      "id": "e3",
+      "fact": "The tote bag has an open top.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Open top."
+    },
+    {
+      "id": "e4",
+      "fact": "The tote bag has two shoulder straps.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Two shoulder straps."
+    },
+    {
+      "id": "e5",
+      "fact": "The target audience is students and commuters carrying everyday essentials.",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    },
+    {
+      "id": "e6",
+      "fact": "The video platform is TikTok.",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    },
+    {
+      "id": "e7",
+      "fact": "The video duration is 40 seconds.",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    },
+    {
+      "id": "e8",
+      "fact": "The market is the US.",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    }
+  ],
+  "assumptions": [
+    "The bag's exact dimensions and weight capacity are unknown.",
+    "The price point is unknown.",
+    "The specific types of everyday essentials the bag can hold are unknown."
+  ],
+  "audience": {
+    "primary_viewer": "A commuter who leaves for the bus stop at 8:15am with everyday essentials",
+    "situation": "Standing by the front door with the yellow canvas tote, needing to load up and leave without fumbling with closures",
+    "pain_point": "Zippers and buckles slow them down when they’re running late, and single-strap bags slide off their shoulder while walking",
+    "desired_outcome": "Load essentials quickly through the open top and walk out with both straps on their shoulder, hands free",
+    "main_objection": "An open-top tote might not stay on the shoulder during a fast walk, and there’s no zipper to keep things from falling out"
+  },
+  "strategy": {
+    "concept": "The 8:15am door check: one continuous shot of loading the tote at the door and walking out, proving open-top access and two-strap carry",
+    "supporting_feature": "Open top and two shoulder straps (e3, e4)",
+    "visual_proof": "In one continuous take, the creator places their everyday essentials into the yellow canvas tote through the open top, swings both shoulder straps on, and walks toward the door without stopping to adjust the bag",
+    "emotional_motivation": "Relief of leaving the house without digging through zippers, and confidence the bag stays put while walking",
+    "angle": "Product demonstration / everyday routine",
+    "rationale": "The only verifiable product facts are that it is yellow canvas (e1, e2), has an open top (e3), and two shoulder straps (e4), so the video centers on what can be shown on camera: loading through the open top and carrying with both straps. It assumes the viewer is rushing to a transit stop, but dimensions, capacity, and long-term comfort are unknown and not claimed. This is a hypothesis to test, not a performance guarantee.",
+    "cta": "Save this video before your next bag purchase",
+    "test_variation": "Objection-handling angle: the creator walks with one strap to show it slipping, then switches to both straps to show the difference, without claiming either is universally better"
+  },
+  "testing_recommendations": [
+    "Test Hook A ('I stopped fighting with zippers') against Hook B ('Two straps, one bag') in the first three seconds.",
+    "Test CTA wording: 'Save this' versus 'Comment what you carry every day.'",
+    "Test whether showing the creator walking toward the door outperforms a static shot of the bag being packed.",
+    "Test opening with a close-up of the yellow canvas texture versus starting with the creator already wearing the tote."
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Open top, load and go.",
+      "camera": "Creator stands at the front door holding the yellow canvas tote, drops in a notebook and water bottle through the open top, swings both shoulder straps on, and walks toward the door.",
+      "on_screen_text": "Both straps on",
+      "why_relevant": "It demonstrates the two verified features—open top and two straps—in the exact situation the audience faces.",
+      "viewer_motivation": "Leave the house fast."
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Will books fit in this tote?",
+      "camera": "Creator holds the yellow canvas tote open at the door and places a stack of books inside one by one.",
+      "on_screen_text": "Honest fit test",
+      "why_relevant": "It answers a real purchase question without inventing capacity claims, since dimensions are unknown.",
+      "viewer_motivation": "Know if books fit."
+    },
+    {
+      "angle": "comparison",
+      "says": "One strap slips, two stay put.",
+      "camera": "Creator walks with one strap on the shoulder until the bag slides, then grabs the second strap and walks steadily toward the door.",
+      "on_screen_text": "Walk without adjusting",
+      "why_relevant": "It tests the strap difference visually without claiming one strap is universally worse.",
+      "viewer_motivation": "Stop bag from slipping."
+    },
+    {
+      "angle": "problem",
+      "says": "Zippers slow down my exit.",
+      "camera": "Creator stands by the door with the yellow tote and everyday essentials, checks the time, then loads the tote through the open top and leaves.",
+      "on_screen_text": "Grab and leave",
+      "why_relevant": "It names a true commuter frustration that the open-top design avoids.",
+      "viewer_motivation": "Avoid fumbling when late."
+    },
+    {
+      "angle": "curiosity",
+      "says": "What fits in a yellow tote?",
+      "camera": "Creator shows the yellow canvas tote, drops in a laptop, notebook, and lunchbox through the open top, then swings both straps on.",
+      "on_screen_text": "See what goes in",
+      "why_relevant": "It teases a concrete packing test using the bag's visible color and shape.",
+      "viewer_motivation": "See what the bag holds."
+    }
+  ],
+  "script": {
+    "target_seconds": 40,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Open top, load and go.",
+        "camera": "Creator stands at the front door holding the yellow canvas tote, drops in a notebook and water bottle through the open top, swings both shoulder straps on, and walks toward the door.",
+        "on_screen_text": "Both straps on",
+        "broll": "",
+        "delivery_notes": "Direct and quick; no extra enthusiasm."
+      },
+      {
+        "start": 3,
+        "end": 8,
+        "delivery": "to_camera",
+        "says": "I’m rushing out the door at 8:15 with my notebook, water bottle, and keys.",
+        "camera": "Creator stands by the front door holding the yellow canvas tote and speaks directly to the phone.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Conversational, slightly breathless to match the rush."
+      },
+      {
+        "start": 8,
+        "end": 15,
+        "delivery": "to_camera",
+        "says": "I drop them straight into the tote through the open top, no zippers to fight.",
+        "camera": "High-angle close-up looking down as the creator drops the notebook, water bottle, and keys into the yellow canvas tote.",
+        "on_screen_text": "Open top",
+        "broll": "",
+        "delivery_notes": "Calm, matter-of-fact delivery while showing the bag opening."
+      },
+      {
+        "start": 15,
+        "end": 24,
+        "delivery": "to_camera",
+        "says": "I swing both shoulder straps on and head out without stopping to adjust the bag at all.",
+        "camera": "Creator swings both canvas straps onto the shoulder and walks forward toward the door.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Confident pace; keep the tote visible on the shoulder."
+      },
+      {
+        "start": 24,
+        "end": 33,
+        "delivery": "to_camera",
+        "says": "One strap slips off my shoulder, but two stay put while I walk.",
+        "camera": "Creator walks with one strap on the shoulder until it slips, then puts both straps on and walks steadily.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Show the contrast without claiming one is universally better."
+      },
+      {
+        "start": 33,
+        "end": 40,
+        "delivery": "to_camera",
+        "says": "Search Everyday Canvas Tote to see if it fits your routine.",
+        "camera": "Creator faces the phone holding the yellow canvas tote at the side and speaks directly to the camera.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Plain, friendly next step; no hype."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook and loading demo",
+      "framing": "Medium shot, 9:16",
+      "angle": "Eye-level",
+      "action": "Creator stands at the front door holding the yellow canvas tote, drops in a notebook and water bottle through the open top, swings both shoulder straps on, and walks toward the door.",
+      "product_placement": "Center-left, away from bottom fifth and right edge",
+      "lighting": "Natural daylight by the door",
+      "props": [
+        "yellow canvas tote",
+        "notebook",
+        "water bottle",
+        "keys"
+      ],
+      "movement": "Creator walks toward the door; camera stays steady",
+      "edit_note": "Continuous take, no cuts during the demo",
+      "audio": "Natural sound of items dropping and footsteps",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-8s",
+      "purpose": "Relatable rush situation",
+      "framing": "Medium close-up, 9:16",
+      "angle": "Eye-level, selfie-style",
+      "action": "Creator speaks to the phone while standing by the front door holding the tote.",
+      "product_placement": "Held in hand at the side of frame",
+      "lighting": "Indoor natural light",
+      "props": [
+        "yellow canvas tote"
+      ],
+      "movement": "Minimal, slight gesturing",
+      "edit_note": "Static shot",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 5
+    },
+    {
+      "n": 3,
+      "timestamp": "8-15s",
+      "purpose": "Show open-top loading",
+      "framing": "High-angle close-up, 9:16",
+      "angle": "Top-down",
+      "action": "Creator drops the notebook, water bottle, and keys into the yellow canvas tote through the open top.",
+      "product_placement": "Center of frame, tote open",
+      "lighting": "Even indoor light",
+      "props": [
+        "yellow canvas tote",
+        "notebook",
+        "water bottle",
+        "keys"
+      ],
+      "movement": "Hands enter frame to drop items",
+      "edit_note": "Match the previous beat’s action",
+      "audio": "Natural sound of items landing in canvas",
+      "duration_s": 7
+    },
+    {
+      "n": 4,
+      "timestamp": "15-24s",
+      "purpose": "Two-strap carry demo",
+      "framing": "Medium-full shot, 9:16",
+      "angle": "Eye-level tracking",
+      "action": "Creator swings both canvas straps onto the shoulder and walks toward the door without stopping to adjust.",
+      "product_placement": "On the creator’s shoulder, clearly visible",
+      "lighting": "Natural light near the door",
+      "props": [
+        "yellow canvas tote",
+        "notebook",
+        "water bottle",
+        "keys"
+      ],
+      "movement": "Creator walks forward; camera tracks backward or stays static",
+      "edit_note": "Continuous walk, no jump cuts",
+      "audio": "Footsteps and canvas rustle",
+      "duration_s": 9
+    },
+    {
+      "n": 5,
+      "timestamp": "24-33s",
+      "purpose": "Answer the shoulder-strap objection",
+      "framing": "Medium shot, 9:16",
+      "angle": "Eye-level",
+      "action": "Creator walks with one strap until it slips off, then puts both straps on and walks steadily.",
+      "product_placement": "On the shoulder during the walk",
+      "lighting": "Same indoor natural light",
+      "props": [
+        "yellow canvas tote"
+      ],
+      "movement": "Walking back and forth slightly",
+      "edit_note": "Continuous take showing the contrast",
+      "audio": "Natural sound",
+      "duration_s": 9
+    },
+    {
+      "n": 6,
+      "timestamp": "33-40s",
+      "purpose": "Plain next step CTA",
+      "framing": "Medium close-up, 9:16",
+      "angle": "Eye-level",
+      "action": "Creator faces the phone holding the yellow canvas tote at the side and speaks the CTA.",
+      "product_placement": "Held at the side, away from bottom fifth and right edge",
+      "lighting": "Indoor light",
+      "props": [
+        "yellow canvas tote"
+      ],
+      "movement": "Minimal",
+      "edit_note": "Static shot",
+      "audio": "Talk to camera",
+      "duration_s": 7
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Yellow canvas tote facing camera in shot 3",
+    "Notebook, water bottle, and keys within reach",
+    "Natural light by front door",
+    "Phone mounted at eye level for talking shots",
+    "High-angle position ready for top-down tote shot",
+    "Clear walking path to door",
+    "Audio test for footsteps and item drops"
+  ]
+}

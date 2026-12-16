@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T00:39:05.903Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 444,
+    "usage": {
+      "prompt_tokens": 24636,
+      "completion_tokens": 31547
+    },
+    "stages": {
+      "research": {
+        "attempts": 2,
+        "ok": true
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "review: Script has only 56 spoken words; for 30s aim for about 66.",
+      "after review: Script has only 56 spoken words; for 30s aim for about 66."
+    ]
+  },
+  "input": {
+    "product_info": "Bamboo cutting board.",
+    "product_name": "Bamboo cutting board",
+    "platform": "TikTok",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Bamboo cutting board",
+    "brand": "",
+    "category": "kitchenware",
+    "summary": "A cutting board made from bamboo. No brand, dimensions, care instructions, or additional features are provided in the source information."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Product name is Bamboo cutting board",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Bamboo cutting board"
+    },
+    {
+      "id": "e2",
+      "fact": "Platform is TikTok",
+      "label": "needs_confirmation",
+      "source": "brief settings",
+      "excerpt": ""
+    },
+    {
+      "id": "e3",
+      "fact": "Video duration is 30 seconds",
+      "label": "needs_confirmation",
+      "source": "brief settings",
+      "excerpt": ""
+    },
+    {
+      "id": "e4",
+      "fact": "Market is US",
+      "label": "needs_confirmation",
+      "source": "brief settings",
+      "excerpt": ""
+    },
+    {
+      "id": "e5",
+      "fact": "Material is bamboo",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Bamboo cutting board"
+    }
+  ],
+  "assumptions": [
+    "Intended buyer is a home cook or kitchen shopper in the US",
+    "Primary use case is food preparation on a countertop",
+    "Price point is unknown",
+    "Exact dimensions, thickness, and weight are unknown",
+    "Whether the board has juice grooves, handles, or non-slip feet is unknown",
+    "Care instructions such as hand-wash only or oiling requirements are unknown"
+  ],
+  "audience": {
+    "primary_viewer": "A home cook in the US making dinner on a weeknight",
+    "situation": "Standing at the kitchen counter chopping vegetables before cooking",
+    "pain_point": "They need a flat prep surface but can't tell from the listing if the board is sturdy enough for real chopping",
+    "desired_outcome": "A board that stays flat on the counter and works for chopping vegetables",
+    "main_objection": "No size, thickness, or construction details are provided, so they don't know if it will actually work"
+  },
+  "strategy": {
+    "concept": "A creator films themselves chopping carrots and an onion on the board during a normal weeknight dinner prep",
+    "supporting_feature": "Material is bamboo (e5); product is a cutting board (e1)",
+    "visual_proof": "One continuous phone shot of the knife cutting through vegetables on the bamboo surface, then the creator lifts the board to show the edges and grain",
+    "emotional_motivation": "Confidence that the board is real and usable, not just a product photo",
+    "angle": "Product demonstration",
+    "rationale": "Since the only confirmed facts are that it is a bamboo cutting board (e1, e5), the video proves basic usability instead of inventing features like juice grooves or non-slip feet. It assumes the buyer is a home cook prepping dinner, which is untested. This is a hypothesis to validate, not a performance guarantee.",
+    "cta": "Save this video for your next kitchen update",
+    "test_variation": "Unboxing angle: the creator opens the package, takes out the board, and does one chop to show first impressions straight out of the box"
+  },
+  "testing_recommendations": [
+    "Hook A ('I needed a cutting board') vs Hook B ('My weeknight chop setup')",
+    "CTA A ('Save this video') vs CTA B ('Comment if you want to know where I got it')",
+    "Show the board flat on the counter vs held up to the camera before chopping",
+    "Voiceover explaining the meal vs only kitchen sounds and chopping"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "I chop carrots on this board.",
+      "camera": "Close-up of a knife slicing carrots on the bamboo board; creator’s hands and countertop visible.",
+      "on_screen_text": "Weeknight dinner prep",
+      "why_relevant": "Shows the only confirmed use—cutting vegetables on bamboo—so viewers see it in action.",
+      "viewer_motivation": "Confidence the board is usable for real chopping."
+    },
+    {
+      "angle": "problem",
+      "says": "Will this board hold up?",
+      "camera": "Creator taps the board’s corner, then begins chopping an onion on it.",
+      "on_screen_text": "Weeknight chop test",
+      "why_relevant": "Addresses the missing size and thickness details by testing the board during normal prep.",
+      "viewer_motivation": "Reassurance it won’t crack or slide."
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Is this board thick enough?",
+      "camera": "Creator lifts the board to the lens to show its edge, then sets it flat.",
+      "on_screen_text": "No specs listed",
+      "why_relevant": "Converts missing product details into a visible check the viewer can judge.",
+      "viewer_motivation": "Honest answer to a real buying question."
+    },
+    {
+      "angle": "curiosity",
+      "says": "What does this board cut?",
+      "camera": "Creator holds the bamboo board up, then starts chopping carrots.",
+      "on_screen_text": "Not just a photo",
+      "why_relevant": "Promises a real use case instead of a static product image.",
+      "viewer_motivation": "Curiosity about actual kitchen performance."
+    },
+    {
+      "angle": "comparison",
+      "says": "Board or counter for chopping?",
+      "camera": "Knife taps the countertop, then moves to the board and slices an onion.",
+      "on_screen_text": "Two surfaces, one meal",
+      "why_relevant": "Contrasts prep areas without claiming the board wins, letting viewers see the difference.",
+      "viewer_motivation": "Practical choice about where to chop."
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "voiceover",
+        "says": "I chop carrots on this board.",
+        "camera": "Close-up of a knife slicing carrots on the bamboo board; creator’s hands and countertop visible.",
+        "on_screen_text": "Weeknight dinner prep",
+        "broll": "",
+        "delivery_notes": "Flat, confident tone; let the chopping sound carry."
+      },
+      {
+        "start": 3,
+        "end": 7,
+        "delivery": "to_camera",
+        "says": "It's just a flat piece of bamboo sitting on my counter.",
+        "camera": "Medium shot of creator standing at the counter with the bamboo board flat in front of them; phone on tripod.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Casual, like explaining to a friend; no enthusiasm spikes."
+      },
+      {
+        "start": 7,
+        "end": 12,
+        "delivery": "voiceover",
+        "says": "I set it down, grab my knife, and start slicing carrots.",
+        "camera": "Close-up of hands on the bamboo board; knife slices through carrots while the board stays on the counter.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Natural chopping audio; creator's voice only if needed."
+      },
+      {
+        "start": 12,
+        "end": 19,
+        "delivery": "voiceover",
+        "says": "The knife goes through, the board stays put, and I can see the grain.",
+        "camera": "Creator finishes slicing, then lifts the bamboo board with both hands to show edges and grain before setting it back down.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Show the lift slowly; do not claim the board is non-slip."
+      },
+      {
+        "start": 19,
+        "end": 25,
+        "delivery": "to_camera",
+        "says": "It's not fancy, but it's there for weeknight chopping.",
+        "camera": "Creator stands behind the counter with the board and knife visible; gestures to the board.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Honest, understated tone; avoid hype words."
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "Save this video for later.",
+        "camera": "Creator faces the phone with the bamboo board on the counter behind them, away from the right edge.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Direct CTA; look at lens; end on a pause."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: knife slicing carrots on bamboo board",
+      "framing": "Close-up, 9:16, hands and countertop visible, product away from bottom fifth and right edge",
+      "angle": "High angle, slightly overhead",
+      "action": "Close-up of a knife slicing carrots on the bamboo board; creator’s hands and countertop visible.",
+      "product_placement": "Bamboo board flat on counter, carrots to the side",
+      "lighting": "Natural side light on the countertop",
+      "props": [
+        "Bamboo cutting board",
+        "carrots",
+        "chef's knife",
+        "countertop"
+      ],
+      "movement": "Static phone on tripod or stack of books; only hands move",
+      "edit_note": "Continuous shot matching hook; no cuts during the slice",
+      "audio": "natural sound of chopping",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-7s",
+      "purpose": "Relatable situation: board on counter",
+      "framing": "Medium shot, creator at counter, board visible but not in bottom fifth",
+      "angle": "Eye-level, hands-free tripod",
+      "action": "Creator gestures to the bamboo board and speaks to camera",
+      "product_placement": "Board flat on counter in front of creator",
+      "lighting": "Soft indoor kitchen lighting, no backlight",
+      "props": [
+        "Bamboo cutting board",
+        "countertop"
+      ],
+      "movement": "Phone static; creator enters and gestures",
+      "edit_note": "Continuous from previous shot; no jump cut hiding the board",
+      "audio": "talk to camera, quiet kitchen",
+      "duration_s": 4
+    },
+    {
+      "n": 3,
+      "timestamp": "7-12s",
+      "purpose": "Product in action: slicing carrots",
+      "framing": "Close-up of hands, knife, and board",
+      "angle": "Over-the-shoulder or high angle",
+      "action": "Creator grips knife and slices carrots on the bamboo surface",
+      "product_placement": "Board center-left, carrots being cut",
+      "lighting": "Natural side light on the board",
+      "props": [
+        "Bamboo cutting board",
+        "carrots",
+        "chef's knife"
+      ],
+      "movement": "Phone static; hands move into frame to chop",
+      "edit_note": "One continuous take; no misleading edits during the test",
+      "audio": "natural sound of chopping",
+      "duration_s": 5
+    },
+    {
+      "n": 4,
+      "timestamp": "12-19s",
+      "purpose": "Visible payoff: lift board to show edges and grain",
+      "framing": "Medium close-up, creator's torso and board",
+      "angle": "Eye-level, hands-free tripod",
+      "action": "Creator finishes slicing, lifts the bamboo board with both hands to show edges and grain, then sets it back down",
+      "product_placement": "Board lifted toward camera then returned to counter",
+      "lighting": "Natural side light on the board edges",
+      "props": [
+        "Bamboo cutting board",
+        "carrots",
+        "chef's knife"
+      ],
+      "movement": "Phone static; creator lifts and lowers board",
+      "edit_note": "No cut between chopping and lift; show real board movement",
+      "audio": "natural sound of chopping and board placement",
+      "duration_s": 7
+    },
+    {
+      "n": 5,
+      "timestamp": "19-25s",
+      "purpose": "Honest assessment: board holds up for chopping",
+      "framing": "Medium shot, creator behind counter with board visible",
+      "angle": "Eye-level, hands-free tripod",
+      "action": "Creator gestures to the board and speaks to camera",
+      "product_placement": "Board on counter behind creator, away from right edge",
+      "lighting": "Soft indoor kitchen lighting",
+      "props": [
+        "Bamboo cutting board",
+        "chef's knife",
+        "countertop"
+      ],
+      "movement": "Phone static; creator gestures",
+      "edit_note": "Continuous shot; board remains in frame",
+      "audio": "talk to camera, quiet kitchen",
+      "duration_s": 6
+    },
+    {
+      "n": 6,
+      "timestamp": "25-30s",
+      "purpose": "CTA: save the video",
+      "framing": "Medium shot, creator faces phone, board behind away from right edge",
+      "angle": "Eye-level, hands-free tripod",
+      "action": "Creator speaks directly to lens with the bamboo board on the counter behind them",
+      "product_placement": "Board on counter behind creator, away from bottom fifth and right edge",
+      "lighting": "Soft indoor kitchen lighting",
+      "props": [
+        "Bamboo cutting board",
+        "countertop"
+      ],
+      "movement": "Phone static; creator looks at lens",
+      "edit_note": "End on a pause after the CTA",
+      "audio": "talk to camera, quiet kitchen",
+      "duration_s": 5
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Bamboo board grain facing camera in shot 4",
+    "Phone on tripod or stable stack for all shots",
+    "Carrots pre-sliced for easy chopping in shot 1 and 3",
+    "Natural light positioned to side, not behind creator",
+    "Board kept away from bottom fifth and right edge",
+    "Audio recorded in quiet kitchen",
+    "Creator looks at lens for CTA in shot 6"
+  ],
+  "applied_fixes": [
+    {
+      "beat_index": 4,
+      "problem": "Unsupported claim that the board holds up for real chopping",
+      "replacement_says": "It's not fancy, but it's there for weeknight chopping."
+    },
+    {
+      "beat_index": 5,
+      "problem": "CTA names a destination not supplied by customer",
+      "replacement_says": "Save this video for later."
+    }
+  ],
+  "claims": [
+    {
+      "wording": "The board is made from bamboo.",
+      "evidence_ids": [
+        "e1",
+        "e5"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a home kitchen with the board flat on a clean countertop.",
+      "Wear a plain top and keep hands visible during the chopping demo.",
+      "Hold the phone steady on a tripod or stack of books at counter height.",
+      "Speak casually, like explaining something to a friend.",
+      "Show the knife slicing carrots on the bamboo surface as the key demo.",
+      "Lift the board slowly with both hands to show edges and grain.",
+      "Include a clear sponsorship disclosure if this is a paid partnership.",
+      "If the board slides or the knife slips, stop and reset rather than forcing the take."
+    ],
+    "donts": [
+      "Do not claim the board is non-slip, thick, durable, or knife-friendly.",
+      "Do not claim it protects counters, resists stains, or is easy to clean.",
+      "Do not compare it to wood, plastic, or other boards.",
+      "Do not show juice grooves, handles, or feet unless they are visibly on this board.",
+      "Do not add care instructions like hand-wash only or oiling requirements.",
+      "Do not use competitor logos or other branded kitchenware in frame.",
+      "Do not exaggerate the result or use hype words like amazing or life-changing."
+    ],
+    "can_adapt": [
+      "I chop carrots on this board.",
+      "It's just a flat piece of bamboo sitting on my counter.",
+      "I set it down, grab my knife, and start slicing carrots.",
+      "The knife goes through, the board stays put, and I can see the grain.",
+      "It's not fancy, but it's there for weeknight chopping.",
+      "Save this video for later."
+    ],
+    "must_say_exact": []
+  },
+  "compliance": {
+    "disclosure": "If this video is a paid partnership, include a clear sponsorship disclosure such as #ad or #sponsored in the caption or as on-screen text, per FTC guidance in the US. This is guidance, not legal advice.",
+    "flags": [
+      "Beat 4 original line 'holds up for real weeknight chopping' implies durability without evidence; replacement applied.",
+      "Beat 5 original CTA 'Save this video for your next kitchen update' names a destination not supplied; replacement applied.",
+      "Hooks 'Will this board hold up?' and 'Is this board thick enough?' raise unanswered questions; use only if footage supports the answer.",
+      "No brand name, dimensions, care instructions, or additional features are confirmed; avoid stating them."
+    ]
+  }
+}
