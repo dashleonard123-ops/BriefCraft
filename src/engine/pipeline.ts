@@ -3,7 +3,7 @@ import { extractJson, ProviderError, type ChatMessage, type Provider } from "./l
 import { fetchProductPage } from "./fetchProduct.js";
 import * as P from "./prompts.js";
 import { groundClaims, groundFacts } from "./evidence.js";
-import { checkRewrite, craftIssues, type Specifics } from "./craft.js";
+import { craftIssues, evaluateFixes, type Specifics } from "./craft.js";
 import {
   BriefInput, HooksOut, ResearchOut, ReviewOut, ScriptOut, StrategyOut,
   SCHEMA_VERSION, defaultUsageRights, type Brief,
@@ -31,18 +31,31 @@ async function runStage<S extends ZodTypeAny>(
   ];
   let best: { value: z.infer<S>; issues: Issue[] } | undefined;
   let lastError = "";
+  let providerRetried = false;
+  const stage = (brief.meta.stages[name] = { attempts: 0, ok: false, ms: 0, prompt_tokens: 0, completion_tokens: 0, reasoning_tokens: 0, recovered: [] as string[] } as Required<Brief["meta"]["stages"][string]>);
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    brief.meta.stages[name] = { attempts: attempt, ok: false };
+    stage.attempts = attempt;
+    stage.ok = false;
+    const t = Date.now();
     let reply;
     try {
-      reply = await provider.chat(messages, { temperature: opts.temperature, thinking: opts.thinking });
+      // Every stage answers directly: a reasoning model can spend its whole budget thinking and return nothing.
+      reply = await provider.chat(messages, { temperature: opts.temperature, thinking: opts.thinking ?? false, json: true });
     } catch (e) {
+      stage.ms += Date.now() - t;
       if (e instanceof ProviderError) {
-        brief.meta.stages[name].error = e.message;
+        // The provider has already retried and changed the request. One more stage-level try, then stop.
+        if (e.retryable && !providerRetried && attempt < MAX_ATTEMPTS) { providerRetried = true; brief.meta.warnings.push(`${name}: ${e.message} Retrying the stage once.`); continue; }
+        stage.error = e.message;
         throw new StageFailed(e.message);
       }
       throw e;
     }
+    stage.ms += reply.ms ?? Date.now() - t;
+    stage.prompt_tokens += reply.usage.prompt_tokens;
+    stage.completion_tokens += reply.usage.completion_tokens;
+    stage.reasoning_tokens += reply.reasoning_tokens ?? 0;
+    if (reply.recovered) stage.recovered.push(reply.recovered);
     brief.meta.usage.prompt_tokens += reply.usage.prompt_tokens;
     brief.meta.usage.completion_tokens += reply.usage.completion_tokens;
 
@@ -61,7 +74,7 @@ async function runStage<S extends ZodTypeAny>(
         const issues = opts.quality?.(res.data) ?? [];
         if (!best || issues.length < best.issues.length) best = { value: res.data, issues };
         if (!issues.length) {
-          brief.meta.stages[name].ok = true;
+          stage.ok = true;
           return res.data;
         }
         problems = issues.map((i) => i.message);
@@ -72,11 +85,11 @@ async function runStage<S extends ZodTypeAny>(
   }
   // Out of repair attempts. Keep a schema-valid result with its remaining quality warnings rather than failing.
   if (best) {
-    brief.meta.stages[name].ok = true;
+    stage.ok = true;
     brief.meta.warnings.push(...best.issues.map((i) => `${name}: ${i.message}`));
     return best.value;
   }
-  brief.meta.stages[name].error = lastError;
+  stage.error = lastError;
   throw new StageFailed(`${name} could not produce a valid result: ${lastError}`);
 }
 
@@ -122,7 +135,13 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     const research = await runStage(brief, provider, "research", P.researchPrompt(P.describeInput(input, page)), ResearchOut, {
       temperature: 0.2,
       thinking: false,
-      quality: r => groundFacts(r.evidence, input, page).issues,
+      // Unmatched excerpts are downgraded to needs_confirmation either way, so asking again costs a full call.
+      // Only ask when too little supported evidence is left to write from, or when ids collide.
+      quality: r => {
+        const g = groundFacts(r.evidence, input, page);
+        const supported = g.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").length;
+        return supported >= 3 ? g.issues.filter(i => i.code === "duplicate_id") : g.issues;
+      },
     });
     research.evidence = groundFacts(research.evidence, input, page).evidence;
     Object.assign(brief, research);
@@ -174,35 +193,24 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     const review = await runStage(brief, provider, "review",
       P.reviewPrompt(ctx, research, script.beats, input.market, visuals), ReviewOut, {
         temperature: 0.2, thinking: false,
-        quality: r => {
-          const issues = groundClaims(r.claims, research.evidence).issues;
-          const updated = script.beats.map(x => ({ ...x }));
-          const seen = new Set<number>();
-          for (const f of r.script_fixes) {
-            if (!updated[f.beat_index] || seen.has(f.beat_index)) {
-              issues.push({ code: "fix_index", message: "Use a real zero-based beat index and at most one fix per beat." });
-              continue;
-            }
-            seen.add(f.beat_index);
-            if (f.beat_index > 0) updated[f.beat_index].says = f.replacement_says;
-          }
-          // Ask for another review only when the review itself introduces a problem.
-          const before = new Set(checkScript(script.beats, input.duration_s).map(i => i.code));
-          return issues
-            .concat(checkScript(updated, input.duration_s).filter(i => !before.has(i.code)))
-            .concat(checkRewrite(script.beats, updated, input));
-        },
+        quality: r => groundClaims(r.claims, research.evidence).issues
+          .concat(evaluateFixes(script.beats, r.script_fixes, input, specifics.facts ?? [], input.duration_s).issues),
       });
-    const applied = review.script_fixes.filter((f, i, fixes) =>
-      f.beat_index > 0 && f.beat_index < script.beats.length &&
-      fixes.findIndex(other => other.beat_index === f.beat_index) === i);
-    for (const f of applied) brief.script.beats[f.beat_index].says = f.replacement_says;
+    // Only fixes that resolve their problem, keep the read natural and keep the length are applied.
+    // Anything else keeps the creator's original line and is flagged for a person, never silently rewritten.
+    const outcome = evaluateFixes(script.beats, review.script_fixes, input, specifics.facts ?? [], input.duration_s);
+    const applied = outcome.accepted;
+    brief.script.beats = outcome.beats;
     for (const f of review.script_fixes.filter((f) => f.beat_index === 0))
       brief.meta.warnings.push(`Review flagged the opening hook: ${f.problem} Consider choosing a different lead hook.`);
+    const unresolvedFlags = [
+      ...outcome.rejected.filter((r) => r.fix.beat_index > 0).map((r) => `Beat ${r.fix.beat_index + 1} needs a person: "${r.fix.problem}" The suggested rewrite was not used (${r.issues.map((i) => i.message).join(" ")})`),
+      ...outcome.unresolved.map((u) => `${u.message} Left for a person to resolve.`),
+    ];
     brief.applied_fixes = applied;
     brief.claims = groundClaims(review.claims, research.evidence).claims;
     brief.creator_guidance = review.creator_guidance;
-    brief.compliance = review.compliance;
+    brief.compliance = { ...review.compliance, flags: [...review.compliance.flags, ...unresolvedFlags] };
     if (applied.length) brief.meta.warnings.push(...checkScript(brief.script.beats, input.duration_s).map((i) => `after review: ${i.message}`));
     // Internal notes never go in dialogue. Flag unsupported destinations for the brand instead.
     const leftovers = craftIssues({ beats: brief.script.beats, hooks: hooks.hooks, shots: brief.shots, input, specifics });

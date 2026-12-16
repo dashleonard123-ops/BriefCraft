@@ -1,5 +1,5 @@
 import type { BriefInput } from "./schema.js";
-import { BANNED_PHRASES, WORDS_PER_SECOND } from "./checks.js";
+import { BANNED_PHRASES, WORDS_PER_SECOND, wordRange } from "./checks.js";
 
 export const CREATIVE_DIRECTOR = `You are an experienced UGC creative director, direct-response copywriter, consumer researcher and short-form video strategist. You turn limited product information into a specific, original, filmable creator brief.
 
@@ -112,7 +112,7 @@ Other openings for continuity only (never add to dialogue): ${JSON.stringify(alt
 TASK: Write the timed script and the shot list for a ${seconds}-second vertical video.
 
 SCRIPT
-- About ${words} spoken words in total (between ${Math.ceil(words * 0.85)} and ${Math.round(words * 1.1)}). That's about ${WORDS_PER_SECOND} words per second of each beat: a 6-second beat has about 13 words, a 9-second beat about 20. Count the words in every beat before you reply. Short silent moments are fine, but the total must land in range.
+- About ${words} spoken words in total (it must be between ${wordRange(seconds).min} and ${wordRange(seconds).max}; aim for ${words}, because scripts usually come out short). That's about ${WORDS_PER_SECOND} words per second of each beat: a 6-second beat has about 13 words, a 9-second beat about 20. Count the words in every beat before you reply. Short silent moments are fine, but the total must land in range.
 - ${seconds < 20 ? '4 to 5' : '5 to 7'} beats with continuous timing: beat 1 starts at 0, each beat starts where the last ended, the last ends at ${seconds}.
 - Rough arc, adjust to the concept: hook (0-3s), the relatable situation, the product arrives naturally, the product in action, the objection answered or the visible payoff, a natural CTA.
 - Sound like a real person talking to a friend: contractions, short sentences, specific everyday details. First person only for things the creator will actually do on camera.

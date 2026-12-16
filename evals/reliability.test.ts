@@ -1,0 +1,192 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { extractJson, openAICompatible, ProviderError, type Provider } from "../src/engine/llm.js";
+import { checkScript, scriptWords, wordRange } from "../src/engine/checks.js";
+import { evaluateFixes, unsupportedClaims, checkDialogueClaims } from "../src/engine/craft.js";
+import { generateBrief } from "../src/engine/pipeline.js";
+import { BriefInput, type Brief } from "../src/engine/schema.js";
+import { metrics, scoreBrief } from "./check.js";
+
+const saved = (dir: string, n: string) => JSON.parse(readFileSync(new URL(`./${dir}/${n}.json`, import.meta.url), "utf8")) as Brief;
+const beat = (start: number, end: number, says: string) => ({ start, end, says, delivery: "to_camera" as const, camera: "Hold the mug", on_screen_text: "", broll: "", delivery_notes: "" });
+
+/* ---- 1. empty NVIDIA responses: the budget was spent on reasoning ---- */
+
+function fakeFetch(replies: { status?: number; body: unknown }[], seen: any[]) {
+  const real = globalThis.fetch;
+  globalThis.fetch = (async (_url: any, init: any) => {
+    seen.push(JSON.parse(init.body));
+    const r = replies.shift()!;
+    return { ok: (r.status ?? 200) < 400, status: r.status ?? 200, text: async () => JSON.stringify(r.body) } as Response;
+  }) as typeof fetch;
+  return () => { globalThis.fetch = real; };
+}
+const completion = (content: string | null, finish: string, reasoning = 0) => ({
+  choices: [{ message: { content, reasoning_content: content ? undefined : "thinking..." }, finish_reason: finish }],
+  usage: { prompt_tokens: 10, completion_tokens: 20, completion_tokens_details: { reasoning_tokens: reasoning } },
+});
+const nvidia = () => openAICompatible({ name: "t", baseUrl: "http://x", apiKey: "k", model: "m", supportsThinkingToggle: true, supportsJsonMode: true });
+
+test("a reply with no text because reasoning used the whole budget is retried with thinking off", async () => {
+  const seen: any[] = [];
+  const restore = fakeFetch([{ body: completion(null, "length", 8000) }, { body: completion('{"ok":true}', "stop") }], seen);
+  try {
+    const r = await nvidia().chat([{ role: "user", content: "x" }], { thinking: undefined, json: true });
+    assert.equal(r.text, '{"ok":true}');
+    assert.equal(seen[0].chat_template_kwargs, undefined, "first call used the model's default thinking");
+    assert.equal(seen[1].chat_template_kwargs.enable_thinking, false, "the retry answers directly");
+    assert.match(r.recovered ?? "", /thinking off/);
+    assert.equal(r.finish, "stop");
+  } finally { restore(); }
+});
+
+test("a reply cut off at the token limit is never accepted as complete", async () => {
+  const seen: any[] = [];
+  const restore = fakeFetch([{ body: completion('{"a":', "length") }, { body: completion('{"a":1}', "stop") }], seen);
+  try {
+    const r = await nvidia().chat([{ role: "user", content: "x" }], { thinking: false, json: true, maxTokens: 1000 });
+    assert.equal(r.text, '{"a":1}');
+    assert.equal(seen[1].max_tokens, 1500, "the retry gets a larger budget because thinking was already off");
+  } finally { restore(); }
+});
+
+test("the error explains why a reply was empty", async () => {
+  const seen: any[] = [];
+  const restore = fakeFetch(Array.from({ length: 3 }, () => ({ body: completion(null, "length", 8000) })), seen);
+  try {
+    await assert.rejects(nvidia().chat([{ role: "user", content: "x" }], { thinking: false }), (e: any) =>
+      e instanceof ProviderError && e.kind === "truncated" && /finish_reason=length/.test(e.message) && /reasoning_tokens=8000/.test(e.message) && /max_tokens=/.test(e.message));
+  } finally { restore(); }
+});
+
+/* ---- 2. invalid JSON ---- */
+
+test("JSON mode is requested, and an API that rejects it falls back to prompt-only JSON", async () => {
+  const seen: any[] = [];
+  const restore = fakeFetch([
+    { body: completion('{"x":1}', "stop") },
+    { status: 400, body: { error: "response_format is not supported" } },
+    { body: completion('{"x":2}', "stop") },
+  ], seen);
+  try {
+    const p = nvidia();
+    await p.chat([{ role: "user", content: "x" }], { json: true });
+    assert.deepEqual(seen[0].response_format, { type: "json_object" });
+    const r = await p.chat([{ role: "user", content: "x" }], { json: true });
+    assert.equal(r.text, '{"x":2}');
+    assert.equal(seen[2].response_format, undefined, "the fallback request omits response_format");
+  } finally { restore(); }
+});
+
+test("trailing commas are repaired, other malformed JSON still fails and is validated afterwards", () => {
+  assert.deepEqual(extractJson('{"a":[1,2,],"b":{"c":3,},}'), { a: [1, 2], b: { c: 3 } });
+  assert.deepEqual(extractJson('```json\n{"a":1,}\n```'), { a: 1 });
+  assert.throws(() => extractJson("{'a':1}"));
+  assert.throws(() => extractJson('{"a":'));
+  assert.deepEqual(extractJson('{"text":"keep, } inside"}'), { text: "keep, } inside" }, "valid JSON is never altered");
+});
+
+/* ---- 3. script length after every edit ---- */
+
+test("length repair messages give the range, the shortfall and per-beat budgets", () => {
+  const beats = [beat(0, 3, "Does this leak?"), beat(3, 10, "I lock the lid."), beat(10, 20, "Then I turn it over.")];
+  const issue = checkScript(beats, 20).find((i) => i.code === "too_short")!;
+  const { min, max, target } = wordRange(20);
+  assert.deepEqual([min, max, target], [38, 50, 44]);
+  assert.match(issue.message, /must be 38-50/);
+  assert.match(issue.message, /Add at least 26 words/);
+  assert.match(issue.message, /beat 1 3\/7, beat 2 4\/15, beat 3 5\/22/);
+  assert.match(issue.message, /Do not repeat a line or add filler/);
+});
+
+test("a review fix can never push a script out of range, and can't make a bad range worse", () => {
+  const facts = ["Leak-proof flip lid with lock"];
+  const lines = ["Does it leak upside down?", "I lock the lid and turn the mug over for ten seconds right here on camera.", "Then I flip it open and drink, easy.", "I wipe the lid and check the seal for any drips at all.", "Check the sage one if you commute."];
+  const bounds = [0, 3, 8, 13, 19, 24];
+  const beats = lines.map((says, i) => beat(bounds[i], bounds[i + 1], says));
+  const r = wordRange(24);
+  const base = scriptWords(beats);
+  assert.ok(base >= r.min && base <= r.max, `fixture should start in range: ${base} vs ${r.min}-${r.max}`);
+  const longFix = { beat_index: 3, problem: "tone", replacement_says: "I wipe the lid, check the seal for drips, check it twice more, then dry it with a towel too." };
+  const out = evaluateFixes(beats, [longFix], { product_info: facts[0] }, facts, 24);
+  assert.equal(out.accepted.length, 0);
+  assert.ok(out.rejected[0].issues.some((i) => i.code === "rewrite_length" || i.code === "review_length"));
+  assert.equal(out.beats[3].says, lines[3], "the original line is kept");
+});
+
+/* ---- 4. compliance rewrites ---- */
+
+test("a fix must remove the unsupported claim without adding another", () => {
+  const facts = ["Leak-proof flip lid with lock", "Fits most car cup holders", "16oz capacity"];
+  const beats = [beat(0, 3, "Will this mug leak upside down?"), beat(3, 8, "It fits my car cup holder perfectly."), beat(8, 13, "It holds sixteen ounces."), beat(13, 18, "Check the sage one if you commute.")];
+  const input = { product_info: facts.join(" ") };
+  const go = (replacement: string) => evaluateFixes(beats, [{ beat_index: 1, problem: "overclaim", replacement_says: replacement }], input, facts, 18);
+  assert.equal(go("It fit my car cup holder, like most do.").accepted.length, 1);
+  assert.equal(go("It fits my car cup holder perfectly well.").rejected[0].issues[0].code, "fix_unresolved");
+  assert.ok(go("It fit my cup holder and keeps drinks hot for 12 hours.").rejected[0].issues.some((i) => i.code === "fix_new_claim"));
+  assert.ok(go("It fits my car cup holder perfectly.").rejected[0].issues.some((i) => i.code === "fix_unchanged" || i.code === "fix_unresolved"));
+  assert.ok(go("").rejected.length === 1);
+});
+
+test("a claim the review missed is reported back so another fix can be asked for", () => {
+  const facts = ["Bamboo board with rubber feet"];
+  const beats = [beat(0, 3, "Does your board slide?"), beat(3, 8, "Mine never slides and it dries fast."), beat(8, 12, "Try one on your counter.")];
+  const out = evaluateFixes(beats, [], { product_info: facts[0] }, facts, 12);
+  assert.ok(out.unresolved.length === 1);
+  assert.ok(out.issues.some((i) => i.code === "claim_unfixed"));
+});
+
+test("claims: spoken numbers, questions and supported facts are handled", () => {
+  const facts = ["Price is $149", "Battery life up to 30 hours with ANC on", "Leak-proof flip lid"];
+  assert.deepEqual(unsupportedClaims("They're one hundred forty-nine dollars.", facts), []);
+  assert.deepEqual(unsupportedClaims("Thirty hours with ANC on.", facts), []);
+  assert.ok(unsupportedClaims("Forty hours of battery.", facts).length > 0);
+  assert.deepEqual(unsupportedClaims("Will it stay put on a wet counter?", facts), [], "a question makes no claim");
+  assert.ok(unsupportedClaims("It stays put on a wet counter.", facts).length > 0);
+  assert.deepEqual(unsupportedClaims("Lock the lid, turn it over, nothing spills.", facts), [], "leak-proof is a supplied fact");
+  assert.ok(unsupportedClaims("I never have to chase anyone.", facts).includes("never"));
+  assert.ok(checkDialogueClaims([beat(0, 3, "It's the best.")], facts).length === 1);
+});
+
+/* ---- 5 and 6. speed, token accounting, reporting ---- */
+
+test("each stage records its time, tokens and any provider recovery", async () => {
+  const provider: Provider = { name: "m", model: "m", async chat() { throw new ProviderError("down", "other", false); } };
+  const b = await generateBrief(BriefInput.parse({ product_info: "A mug." }), provider);
+  assert.equal(b.meta.stages.research.ok, false);
+  assert.ok(typeof b.meta.stages.research.ms === "number");
+  assert.equal(b.meta.stages.research.prompt_tokens, 0);
+});
+
+test("a retryable provider failure gets one more stage-level try, never an endless loop", async () => {
+  let calls = 0;
+  const provider: Provider = { name: "m", model: "m", async chat() { calls++; throw new ProviderError("Provider returned an empty response.", "empty", true); } };
+  const b = await generateBrief(BriefInput.parse({ product_info: "A mug." }), provider);
+  assert.equal(calls, 2);
+  assert.equal(b.meta.stages.research.ok, false);
+  assert.match(b.meta.stages.research.error ?? "", /empty response/);
+});
+
+test("incomplete briefs fail every check instead of being skipped", () => {
+  const live = saved("output-live", "headphones");
+  assert.equal(live.meta.stages.script.ok, false);
+  const { checks } = scoreBrief(live);
+  const failedNames = checks.filter(([, ok]) => !ok).map(([n]) => n);
+  for (const name of ["All stages completed", "Script timing and length", "Opening beat = lead hook", "Continuous shot coverage and matching durations",
+    "No repeated or paraphrased dialogue", "Closing CTA is supported and clean", "Every hook can be shown and paid off", "Script is specific to this product",
+    "No unsupported product claims in the dialogue", "Claims cite supported evidence with accurate labels"])
+    assert.ok(failedNames.includes(name), `${name} must fail for an incomplete brief`);
+  assert.ok(checks.find(([n]) => n.startsWith("Script timing"))![2].includes("not generated"));
+});
+
+test("completion, word range, failures, time and tokens are reported separately from quality", () => {
+  const m = (n: string) => metrics(saved("output-live", n));
+  assert.deepEqual([m("headphones").complete, m("serum").complete, m("tote").complete, m("minimal").complete], [false, false, false, true]);
+  assert.equal(m("headphones").emptyResponseFailure, true);
+  assert.equal(m("tote").unresolvedJsonFailure, true);
+  assert.equal(m("minimal").wordsInRange, false, "56 words is below the 57-word minimum for 30s");
+  assert.equal(m("saas").seconds, 351);
+  assert.equal(m("saas").promptTokens, 35429);
+  assert.equal(m("saas").repairCalls, 7);
+});

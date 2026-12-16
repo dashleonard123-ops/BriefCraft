@@ -180,7 +180,12 @@ export type Brief = {
     source_url?: string;
     elapsed_s: number;
     usage: { prompt_tokens: number; completion_tokens: number };
-    stages: Record<string, { attempts: number; ok: boolean; error?: string }>;
+    stages: Record<string, {
+      attempts: number; ok: boolean; error?: string;
+      /** Wall time, tokens and provider diagnostics summed over every call in this stage. */
+      ms?: number; prompt_tokens?: number; completion_tokens?: number; reasoning_tokens?: number;
+      recovered?: string[];
+    }>;
     warnings: string[];
   };
   input: BriefInput;

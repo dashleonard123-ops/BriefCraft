@@ -4,6 +4,12 @@ import type { Beat, Hook, Shot } from "./schema.js";
 /** Deterministic quality checks. Used by the pipeline to decide what to repair, and by the evals. */
 
 export const WORDS_PER_SECOND = 2.2;
+
+/** The accepted spoken-word range for a target length: 85% to 115% of 2.2 words per second. */
+export function wordRange(seconds: number) {
+  const target = Math.round(seconds * WORDS_PER_SECOND);
+  return { target, min: Math.ceil(target * 0.85), max: Math.floor(target * 1.15) };
+}
 export const BANNED_PHRASES = [
   "game changer", "game-changer", "you need this in your life", "this changed everything", "changed my life",
   "say goodbye to", "the ultimate", "you won't believe", "revolutionary", "must-have", "holy grail", "obsessed",
@@ -69,9 +75,12 @@ export function checkScript(beats: z.infer<typeof Beat>[], targetSeconds: number
   if (Math.abs(total - targetSeconds) > 0.01)
     issues.push({ code: "duration", message: `Script runs ${total}s; target is ${targetSeconds}s.` });
   const words = scriptWords(beats);
-  const target = Math.round(targetSeconds * WORDS_PER_SECOND);
-  if (words > target * 1.15) issues.push({ code: "too_long", message: `Script has ${words} spoken words; for ${targetSeconds}s aim for about ${target} (max ${Math.round(target * 1.15)}).` });
-  if (words < target * 0.85) issues.push({ code: "too_short", message: `Script has only ${words} spoken words; for ${targetSeconds}s aim for about ${target}.` });
+  const { target, min, max } = wordRange(targetSeconds);
+  // Give per-beat budgets so a repair can fix the length without padding: grow the beats that are thinnest.
+  const budget = beats.map((b) => Math.max(1, Math.round((b.end - b.start) * WORDS_PER_SECOND)));
+  const perBeat = `Words per beat now vs about: ${beats.map((b, i) => `beat ${i + 1} ${wordCount(b.says)}/${budget[i]}`).join(", ")}.`;
+  if (words > max) issues.push({ code: "too_long", message: `Script has ${words} spoken words; for ${targetSeconds}s it must be ${min}-${max} (aim for ${target}). Cut at least ${words - max} words by trimming spec lists and restatements. ${perBeat}` });
+  if (words < min) issues.push({ code: "too_short", message: `Script has only ${words} spoken words; for ${targetSeconds}s it must be ${min}-${max} (aim for ${target}). Add at least ${min - words} words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. ${perBeat}` });
   return issues;
 }
 

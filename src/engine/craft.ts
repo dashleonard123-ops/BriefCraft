@@ -1,6 +1,6 @@
 import type { Beat, BriefInput, Hook, Shot } from "./schema.js";
 import type { z } from "zod";
-import { wordCount, type Issue } from "./checks.js";
+import { scriptWords, wordCount, wordRange, type Issue } from "./checks.js";
 
 type BeatT = z.infer<typeof Beat>;
 type HookT = z.infer<typeof Hook>;
@@ -248,5 +248,135 @@ export function craftIssues(args: {
     ...checkCta(args.beats, args.input),
     ...checkHookPayoffs(args.hooks, args.beats, args.shots, args.specifics.proof ?? ""),
     ...checkGenericScript(args.beats, args.specifics),
+    ...checkDialogueClaims(args.beats, args.specifics.facts ?? []),
   ];
+}
+
+/* ---------- unsupported product claims and review-fix resolution ---------- */
+
+const NUM_WORDS: Record<string, string> = { one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12", fifteen: "15", twenty: "20", thirty: "30", forty: "40", fifty: "50", sixty: "60", hundred: "100" };
+const ABSOLUTE = /\b(always|never|everyone|everything|guarantee[sd]?|perfect(ly)?|flawless(ly)?|100%|zero|instantly|all[- ]day|best|clinically|proven|cures?|heals?|dermatologist|better than|no (mess|spill|leaks?|stains?|residue|sticky \w+|sliding|cleanup))\b/gi;
+/** Result claims. Each is supported only if the facts mention one of the "needs" stems. */
+const RESULT_CLAIMS: [RegExp, string[]][] = [
+  [/stays? put|won'?t slide|doesn'?t slide|no sliding|stays? in place/i, ["slip", "grip", "rubber", "anti", "nonslip", "stay"]],
+  [/nothing spills?|doesn'?t leak|won'?t leak|no leaks?|never leaks?|leak[- ]?proof/i, ["leak", "spill"]],
+  [/dries fast|dry fast|stays? dry|quick[- ]dry/i, ["dry", "quick"]],
+  [/soaks? in (fast|quickly)|absorbs? (fast|quickly)|gone in seconds|sinks? in fast/i, ["absorb", "fast"]],
+  [/blocks? (out )?(all |the )?noise|cancels? (the )?noise|silences?/i, ["cancel", "anc", "noise"]],
+  [/keeps? (drinks? |it )?(hot|cold)/i, ["hot", "cold", "insulat", "vacuum"]],
+];
+const ONES: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
+const TENS: Record<string, number> = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+/** "one hundred forty-nine" becomes "149". Plain digits pass through. */
+const normNums = (t: string) => {
+  const words = t.toLowerCase().split(/(\s+|-)/);
+  const out: string[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (!(w in ONES) && !(w in TENS) && w !== "hundred") { out.push(w); continue; }
+    let total = 0, current = 0, j = i;
+    for (; j < words.length; j++) {
+      const x = words[j];
+      if (/^(\s+|-)$/.test(x)) { if (j + 1 < words.length && (words[j + 1] in ONES || words[j + 1] in TENS || words[j + 1] === "hundred")) continue; break; }
+      if (x in ONES) current += ONES[x];
+      else if (x in TENS) current += TENS[x];
+      else if (x === "hundred") current = Math.max(current, 1) * 100;
+      else break;
+    }
+    total += current;
+    out.push(String(total));
+    i = j - 1;
+  }
+  return out.join("");
+};
+
+/** Claims in a spoken line that no supplied fact supports. Deliberately conservative and lexical, so it flags for review rather than approving. */
+export function unsupportedClaims(line: string, facts: string[]): string[] {
+  const factText = normNums(facts.join(" "));
+  const factStems = contentStems(facts.join(" "));
+  const out = new Set<string>();
+  // A question makes no claim. Only statements are checked for absolutes and results.
+  const statements = (line.match(/[^.!?]+[.!?]?/g) ?? []).filter((x) => x.trim() && !x.trim().endsWith("?")).join(" ");
+  for (const a of statements.match(ABSOLUTE) ?? []) if (!factText.includes(a.toLowerCase())) out.add(a.toLowerCase());
+  for (const [re, needs] of RESULT_CLAIMS) {
+    const m = statements.match(re);
+    if (m && !needs.some((n) => [...factStems].some((f) => f.startsWith(n)))) out.add(m[0].toLowerCase());
+  }
+  const spoken = normNums(line);
+  for (const m of spoken.matchAll(/\b(\d+(?:\.\d+)?)\s?(%|hours?|hrs?|days?|minutes?|mins?|seconds?|oz|ml|inch(?:es)?|lbs?|kg|g|dollars?)?\b/g)) {
+    const [whole, n, unit] = m;
+    if (!unit && Number(n) < 13) continue; // "one hand", "three steps" are not product numbers
+    if (!new RegExp(`(?<![\\d.])${n}(\\.0+)?(?![\\d])`).test(factText)) out.add(whole.trim());
+  }
+  const dollars = spoken.match(/\$\s?(\d+(?:\.\d+)?)/);
+  if (dollars && !factText.includes(dollars[1])) out.add(`$${dollars[1]}`);
+  return [...out];
+}
+
+export function checkDialogueClaims(beats: BeatT[], facts: string[]): Issue[] {
+  return beats.flatMap((b, i) => {
+    const bad = unsupportedClaims(b.says, facts);
+    return bad.length ? [{ code: "unsupported_claim", message: `Beat ${i + 1} says ${bad.map((x) => `"${x}"`).join(", ")}, which no supplied fact supports. Say what the creator does or sees instead, or ask a question.` }] : [];
+  });
+}
+
+/**
+ * A review fix has to solve the problem it was raised for. It fails if the flagged claim is still there,
+ * if it adds a new unsupported claim, or if it only changes punctuation.
+ */
+export function checkFixResolves(original: string, replacement: string, facts: string[], beatNo: number): Issue[] {
+  const issues: Issue[] = [];
+  const before = unsupportedClaims(original, facts);
+  const after = unsupportedClaims(replacement, facts);
+  const kept = after.filter((x) => before.includes(x));
+  if (kept.length) issues.push({ code: "fix_unresolved", message: `Beat ${beatNo} fix still says ${kept.map((x) => `"${x}"`).join(", ")}. Remove it or turn it into an on-camera test.` });
+  const added = after.filter((x) => !before.includes(x));
+  if (added.length) issues.push({ code: "fix_new_claim", message: `Beat ${beatNo} fix adds ${added.map((x) => `"${x}"`).join(", ")}, which no supplied fact supports.` });
+  const o = contentStems(original), r = contentStems(replacement);
+  if (o.size && r.size && overlap(o, r).jaccard > 0.95) issues.push({ code: "fix_unchanged", message: `Beat ${beatNo} fix doesn't change the wording that was flagged.` });
+  if (!replacement.trim()) issues.push({ code: "fix_empty", message: `Beat ${beatNo} fix is empty. Replace the line with real dialogue.` });
+  return issues;
+}
+
+/* ---------- applying review fixes safely ---------- */
+
+export type Fix = { beat_index: number; problem: string; replacement_says: string };
+
+/**
+ * Apply review fixes one at a time. A fix is accepted only if it resolves its problem, keeps the beat's timing
+ * and job, keeps the closing CTA, adds no unsupported claim or internal note, and leaves the script inside the
+ * accepted word range (or no further from it than before). Rejected fixes are returned with the reasons, so the
+ * model can be asked again and, if it never gets there, the original line is kept and flagged for a person.
+ */
+export function evaluateFixes(beats: BeatT[], fixes: Fix[], input: Input, facts: string[], seconds: number) {
+  const { min, max } = wordRange(seconds);
+  const accepted: Fix[] = [];
+  const rejected: { fix: Fix; issues: Issue[] }[] = [];
+  let working = beats.map((b) => ({ ...b }));
+  const seen = new Set<number>();
+  const distance = (w: number) => (w < min ? min - w : w > max ? w - max : 0);
+  for (const fix of fixes) {
+    const n = fix.beat_index + 1;
+    if (!working[fix.beat_index] || seen.has(fix.beat_index)) {
+      rejected.push({ fix, issues: [{ code: "fix_index", message: "Use a real zero-based beat index and at most one fix per beat." }] });
+      continue;
+    }
+    seen.add(fix.beat_index);
+    if (fix.beat_index === 0) continue; // the lead hook is never rewritten silently; the pipeline reports it
+    const candidate = working.map((b, i) => (i === fix.beat_index ? { ...b, says: fix.replacement_says.trim() } : b));
+    const issues = [
+      ...checkFixResolves(working[fix.beat_index].says, candidate[fix.beat_index].says, facts, n),
+      ...checkRewrite(working, candidate, input),
+    ];
+    const before = scriptWords(working), after = scriptWords(candidate);
+    if (distance(after) > 0 && distance(after) >= distance(before) && after !== before)
+      issues.push({ code: "review_length", message: `Beat ${n} fix leaves the script at ${after} spoken words; it must stay within ${min}-${max}. Keep the replacement close to the original length.` });
+    if (issues.length) rejected.push({ fix, issues });
+    else { accepted.push(fix); working = candidate; }
+  }
+  const unresolved = checkDialogueClaims(working, facts).filter((i) => !/^Beat 1 /.test(i.message));
+  return {
+    accepted, rejected, unresolved, beats: working,
+    issues: [...rejected.flatMap((r) => r.issues), ...unresolved.map((u) => ({ ...u, code: "claim_unfixed", message: `${u.message} Add a fix for it.` }))],
+  };
 }
