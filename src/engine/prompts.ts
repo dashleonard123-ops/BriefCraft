@@ -173,22 +173,25 @@ JSON shape:
 export const repairPrompt = (problems: string[]) =>
   `Your previous reply had these problems:\n${problems.map((p) => `- ${p}`).join("\n")}\n\nFix every problem and reply with the complete corrected JSON object only.`;
 
-/** A small, targeted rewrite of the spoken lines only, used when the script is still outside the word range or has dialogue problems. */
+/** A targeted rewrite of the spoken lines after the hook, used when the script is outside the word range or has dialogue problems. Beats are numbered from 1. */
 export const polishPrompt = (ctx: string, facts: string[], beats: { start: number; end: number; says: string; camera: string }[], problems: string[], range: { min: number; max: number; target: number }) => `${ctx}
 
 Supplied product facts (the only product claims allowed): ${JSON.stringify(facts)}
 
-Current script beats (index from 0):
-${JSON.stringify(beats.map((b, i) => ({ index: i, seconds: `${b.start}-${b.end}`, words: b.says.split(/\s+/).filter(Boolean).length, about_words: Math.round((b.end - b.start) * WORDS_PER_SECOND), says: b.says, camera: b.camera })), null, 1)}
+Current script beats, numbered from 1. Beat 1 is the chosen hook and must not change:
+${JSON.stringify(beats.map((b, i) => {
+  const goal = (b.end - b.start) * WORDS_PER_SECOND;
+  return { beat: i + 1, seconds: `${b.start}-${b.end}`, words_now: b.says.split(/\s+/).filter(Boolean).length, write_between: i === 0 ? "keep" : `${Math.round(goal * 0.8)}-${Math.round(goal * 1.25)} words`, says: b.says, camera: b.camera };
+}), null, 1)}
 
 Problems to fix:
 ${problems.map((p) => `- ${p}`).join("\n")}
 
-TASK: Rewrite ONLY the spoken lines that need it so the whole script has between ${range.min} and ${range.max} spoken words (aim for ${range.target}). Beat 0 is the chosen hook and must not change.
-- Where a beat is thin, narrate what the creator is doing on camera step by step (what they pick up, where they put it, what they check next), or say one supplied fact the way a person would. A short product description is enough: the creator's own actions fill the time truthfully. Use real contractions and short sentences, and write each beat to its own word range.
-- Never pad. No filler, no restating an earlier line in other words, no list of specs, no new product claims beyond the facts above, no "link in bio" or "tap to shop", and no notes inside a line.
+TASK: Rewrite the spoken line of EVERY beat from 2 to ${beats.length}, each inside its own word range, so the whole script has between ${range.min} and ${range.max} spoken words (aim for ${range.target}).
+- Narrate what the creator is doing on camera step by step (what they pick up, where they put it, what they check next), or say one supplied fact the way a person would. A short product description is enough: the creator's own actions fill the time truthfully.
+- Use real contractions and short sentences. Every beat must move the story on: no filler, no restating an earlier line in other words, no list of specs.
+- No new product claims beyond the facts above. No invented web address, "link in bio" or "tap to shop", and no notes inside a line.
 - Keep the closing call to action as one plain next step in the last beat.
-- If you change what a creator does in a beat, update that beat's "camera" to match. Otherwise leave "camera" out.
-- Return only the beats you changed.
+- If you change what the creator does in a beat, update that beat's "camera" to match. Otherwise leave "camera" out.
 
-JSON shape: {"beats":[{"index":1,"says":"","camera":""}]}`;
+JSON shape: {"beats":[{"beat":2,"says":"","camera":""}]}`;

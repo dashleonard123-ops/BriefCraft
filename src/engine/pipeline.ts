@@ -204,18 +204,22 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     const remaining = dialogueIssues(script.beats);
     if (remaining.length) {
       onProgress("Polishing the script");
-      const PolishOut = zod.object({ beats: zod.array(zod.object({ index: zod.number().int(), says: zod.string(), camera: zod.string().optional() })).min(1) });
+      const PolishOut = zod.object({ beats: zod.array(zod.object({ beat: zod.number().int(), says: zod.string(), camera: zod.string().optional() })).min(1) });
       const withLines = (lines: zod.infer<typeof PolishOut>["beats"]) => {
         const next = script.beats.map(b => ({ ...b }));
-        for (const l of lines) if (l.index > 0 && next[l.index]) { next[l.index].says = l.says.trim(); if (l.camera?.trim()) next[l.index].camera = l.camera.trim(); }
+        for (const l of lines) if (l.beat > 1 && next[l.beat - 1]) { next[l.beat - 1].says = l.says.trim(); if (l.camera?.trim()) next[l.beat - 1].camera = l.camera.trim(); }
         return next;
       };
       const polished = await runStage(brief, provider, "polish",
         P.polishPrompt(ctx, specifics.facts ?? [], script.beats, [...remaining.map(i => i.message), ...beatRanges(script.beats).map(i => i.message)], wordRange(input.duration_s)), PolishOut, {
           temperature: 0.5,
-          quality: out => out.beats.some(l => l.index === 0 || !script.beats[l.index])
-            ? [{ code: "polish_index", message: "Return only beats 1 and up, using real zero-based indexes. Beat 0 is the hook and must not change." }]
-            : [...dialogueIssues(withLines(out.beats)), ...beatRanges(withLines(out.beats))],
+          quality: out => {
+            const given = new Set(out.beats.map(l => l.beat));
+            const missing = script.beats.map((_, i) => i + 1).filter(n => n > 1 && !given.has(n));
+            if (out.beats.some(l => l.beat < 2 || l.beat > script.beats.length) || missing.length)
+              return [{ code: "polish_beats", message: `Return a line for every beat from 2 to ${script.beats.length}, numbered from 1. Beat 1 is the hook and must not change.${missing.length ? ` Missing: ${missing.join(", ")}.` : ""}` }];
+            return [...dialogueIssues(withLines(out.beats)), ...beatRanges(withLines(out.beats))];
+          },
         });
       // Never swap in a rewrite that has more problems than the script it replaces.
       const rewritten = withLines(polished.beats);

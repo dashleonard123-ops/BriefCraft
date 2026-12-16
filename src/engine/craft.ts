@@ -115,6 +115,13 @@ export function checkCta(beats: BeatT[], input: Input): Issue[] {
     if (!known)
       issues.push({ code: "unsupported_cta", message: `Beat ${i + 1} says "${m[0]}", but no such destination, code or offer was supplied. Use a plain next step (for example "Search the product name") and flag the destination for the brand.` });
   });
+  // A web address the customer never supplied is invented, however plausible it looks.
+  const domainRe = /\b[a-z0-9][a-z0-9-]*\.(com|io|co|app|net|org|shop|store|ai|dev)\b/gi;
+  const knownText = `${suppliedDestination(input)} ${input.url ?? ""}`.toLowerCase();
+  beats.forEach((b, i) => {
+    for (const d of b.says.match(domainRe) ?? [])
+      if (!knownText.includes(d.toLowerCase())) issues.push({ code: "unsupported_cta", message: `Beat ${i + 1} says the web address "${d}", which the customer did not supply. Use a plain next step instead.` });
+  });
   const offerWords = /(\d+\s*%|free (trial|shipping|plan)|discount|offer|coupon)/i;
   beats.forEach((b, i) => {
     const m = b.says.match(offerWords);

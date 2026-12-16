@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { extractJson, openAICompatible, ProviderError, type Provider } from "../src/engine/llm.js";
 import { checkScript, scriptWords, wordRange } from "../src/engine/checks.js";
-import { evaluateFixes, unsupportedClaims, checkDialogueClaims } from "../src/engine/craft.js";
+import { evaluateFixes, unsupportedClaims, checkDialogueClaims, checkCta } from "../src/engine/craft.js";
 import { generateBrief } from "../src/engine/pipeline.js";
 import { BriefInput, type Brief } from "../src/engine/schema.js";
 import { metrics, scoreBrief } from "./check.js";
@@ -217,9 +217,10 @@ function replay(extra: { polish?: unknown; polishTimes?: number } = {}) {
 
 test("a short, repetitive script goes through one targeted polish and lands in range with the hook untouched", async () => {
   const polish = { beats: [
-    { index: 2, says: "Now I slice an onion on the same board while you watch the whole counter.", camera: "Creator slices an onion on the board; the phone stays on the counter edge." },
-    { index: 3, says: "I lift the bamboo board with one hand and set it back down, then I wipe the surface clean with a cloth.", camera: "Creator lifts the board, sets it down and wipes it." },
-    { index: 4, says: "Search bamboo cutting board and compare it with the one you use now.", camera: "Creator holds the board up to the lens." },
+    { beat: 2, says: "I chop carrots and onions on the bamboo board every night." },
+    { beat: 3, says: "Now I slice an onion on the same board while you watch the whole counter.", camera: "Creator slices an onion on the board; the phone stays on the counter edge." },
+    { beat: 4, says: "I lift the bamboo board with one hand and set it back down, then I wipe the surface clean with a cloth.", camera: "Creator lifts the board, sets it down and wipes it." },
+    { beat: 5, says: "Search bamboo cutting board and compare it with the one you use now.", camera: "Creator holds the board up to the lens." },
   ] };
   const { d, provider, calls } = replay({ polish });
   const b = await generateBrief(BriefInput.parse({ ...d.input }), provider);
@@ -229,18 +230,25 @@ test("a short, repetitive script goes through one targeted polish and lands in r
   assert.equal(b.script!.beats[0].says, d.script!.beats[0].says, "the lead hook is unchanged");
   assert.equal(b.meta.stages.polish.attempts, 1);
   assert.equal(calls.length, 8);
-  assert.match(calls[6], /Beat 0 is the chosen hook/);
+  assert.match(calls[6], /Beat 1 is the chosen hook and must not change/);
   assert.match(calls[6], /Add at least 6 words/);
   assert.match(calls[6], /Beat 4 \(15-24s\) has 13 words\. Write 16-25 words/);
   assert.equal(checkScript(b.script!.beats, 30).filter((i) => i.code === "too_short" || i.code === "too_long").length, 0);
 });
 
 test("a polish that is worse than the script it replaces is discarded and says so", async () => {
-  const worse = { beats: [{ index: 4, says: "Tap the link in bio, it never slips and it's the best.", camera: "" }] };
+  const worse = { beats: [{ beat: 5, says: "Tap the link in bio, it never slips and it's the best.", camera: "" }] };
   const { d, provider, calls } = replay({ polish: worse, polishTimes: 3 }); // the polish stage is bounded to three attempts
   const b = await generateBrief(BriefInput.parse({ ...d.input }), provider);
   assert.ok(b.meta.warnings.some((w) => /polish: the rewrite was not better/.test(w)), JSON.stringify(b.meta.warnings));
   assert.equal(b.script!.beats[4].says, d.script!.beats[4].says, "the original closing line is kept");
   assert.ok(!/link in bio|never slips/i.test(b.script!.beats.map((x) => x.says).join(" ")));
   assert.equal(calls.length, 10, "3 script + 3 polish attempts, never more");
+});
+
+test("an invented web address is an unsupported CTA, a supplied one is not", () => {
+  const close = (says: string) => [beat(0, 3, "Will it fit?"), beat(3, 8, says)];
+  assert.ok(checkCta(close("Sign up for free at tallyo.io"), { product_info: "Invoicing app" }).some((i) => i.code === "unsupported_cta" && /tallyo\.io/.test(i.message)));
+  assert.deepEqual(checkCta(close("Sign up for free at tallyo.io"), { product_info: "Invoicing app", url: "https://tallyo.io/" }), []);
+  assert.deepEqual(checkCta(close("Try the free plan today."), { product_info: "Invoicing app with a free plan" }), []);
 });
