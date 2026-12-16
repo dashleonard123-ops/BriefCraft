@@ -20,7 +20,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{margin:0 0 .5em;font-weight:800;line-height:1.08;letter-spacing:-.03em}
-h1{font-size:clamp(36px,4.6vw,60px)}h2{font-size:clamp(28px,3.3vw,42px)}h3{font-size:18px;letter-spacing:-.015em;line-height:1.25}
+h1{font-size:clamp(38px,4.7vw,62px);line-height:1.06;letter-spacing:-.032em}h2{font-size:clamp(28px,3.3vw,42px)}h3{font-size:18px;letter-spacing:-.015em;line-height:1.25}
 p{margin:0 0 1em}a{color:inherit}
 button{font-family:inherit}
 .ic{flex:none;display:block}
@@ -69,9 +69,6 @@ nav .btn{min-height:42px;padding:0 16px;font-size:14.5px}
 .hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px);align-items:center}
 .hero .pillrow{margin-bottom:18px}
-.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
-.ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}
-.ticks .ic{color:var(--red);margin-top:2px}
 .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
 .fine{font-size:13.5px;color:var(--mute);margin:12px 0 0}
 @media(max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -143,14 +140,15 @@ nav .btn{min-height:42px;padding:0 16px;font-size:14.5px}
 /* examples */
 .exh{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:24px}
 .exh .shead{margin:0}
-.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.seg button{border:0;background:none;color:var(--mute);font-weight:700;font-size:14.5px;padding:0 16px;min-height:42px;border-radius:9px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh1),0 0 0 1px var(--line)}
+.seg{position:relative;display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{position:relative;z-index:1;border:0;background:none;color:var(--mute);font-weight:700;font-size:14.5px;padding:0 16px;min-height:44px;border-radius:9px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.seg button[aria-selected=true]{color:var(--ink)}
+.seg .ind{position:absolute;top:4px;left:0;height:44px;width:0;background:var(--card);border-radius:9px;box-shadow:var(--sh1),0 0 0 1px var(--line);transition:transform .28s cubic-bezier(.3,.7,.2,1),width .28s}
 .win{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);overflow:hidden}
 .app{display:grid;grid-template-columns:208px minmax(0,1fr) 260px;min-height:540px}
 .side{border-right:1px solid var(--line);padding:14px 10px;background:var(--bg2);display:flex;flex-direction:column;gap:2px}
 .side .who{padding:6px 10px 14px;font-size:13px;color:var(--mute)}.side .who b{display:block;color:var(--ink);font-size:14.5px;letter-spacing:-.01em}
-.side button{font:600 14px "Plus Jakarta Sans",sans-serif;text-align:left;background:none;border:0;border-radius:8px;padding:0 10px;min-height:42px;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:10px}
+.side button{font:600 14px "Plus Jakarta Sans",sans-serif;text-align:left;background:none;border:0;border-radius:8px;padding:0 10px;min-height:44px;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:10px}
 .side button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .side button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),var(--sh1)}
 .main{padding:20px clamp(16px,2.4vw,30px) 26px}
@@ -188,7 +186,7 @@ nav .btn{min-height:42px;padding:0 16px;font-size:14.5px}
 .chk i{flex:none;width:18px;height:18px;border-radius:50%;margin-top:1px;display:grid;place-items:center;color:#fff;background:#2a9d5c}.chk i.w{background:var(--redf)}
 .lead{background:var(--bg2);border-radius:8px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.35}
 @media(max-width:1060px){.app{grid-template-columns:190px minmax(0,1fr)}.panel{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap}.panel>div{flex:1 1 230px}}
-@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;scrollbar-width:none;gap:4px}.side .who{display:none}.side button{flex:none;white-space:nowrap;padding:0 14px}.url{display:none}}
+@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;scrollbar-width:none;gap:4px}.side .who{display:none}.side button{flex:none;white-space:nowrap;padding:0 14px}.side{padding-right:40px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.url{display:none}}
 .exnote{margin:14px 2px 0;font-size:13.5px;color:var(--mute);display:flex;gap:8px;align-items:flex-start}.exnote .ic{margin-top:2px}
 
 /* creator */
@@ -271,14 +269,68 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 footer nav{all:unset;display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none;color:#d1d3d9}footer a:hover{color:#fff}
 dialog{border:0;border-radius:16px;padding:28px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:var(--sh3)}
 dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--mute)}dialog .ctas{margin-top:20px}
+
+/* v3 additions */
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}.skip:focus{top:10px}
+nav{transition:box-shadow .2s}nav.sc{box-shadow:var(--sh2)}
+.links a[aria-current]{color:var(--ink);background:var(--bg2)}
+.eyb{font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.eyb::before{content:"";width:18px;height:2px;background:var(--redf);border-radius:2px}
+.hpick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;font-weight:700;color:var(--mute)}
+#hpick{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px}
+#hpick button{border:0;background:none;color:var(--mute);font:700 13.5px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 14px;border-radius:7px;cursor:pointer}
+#hpick button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh1),0 0 0 1px var(--line)}
+.gcur{position:absolute;left:0;top:0;width:22px;height:22px;pointer-events:none;opacity:0;z-index:4;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.fbtn{transition:transform .12s,filter .12s}.fbtn.press{transform:scale(.97);filter:brightness(1.35)}
+.hopen{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:10px;min-height:46px;background:var(--ink);color:var(--bg);font:700 14.5px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.hopen:hover{transform:translateY(-1px)}
+.bens{padding-block:clamp(26px,3.5vw,40px)}
+.bens .wrap{grid-template-columns:minmax(0,1.15fr) repeat(4,minmax(0,1fr));align-items:start;gap:clamp(16px,2.4vw,32px)}
+.bi h2{font-size:clamp(20px,2vw,24px);margin:0 0 4px;letter-spacing:-.025em}.bi p{margin:0;color:var(--mute);font-size:15px}
+.bl p{margin:8px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+@media(max-width:1060px){.bens .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.bi{grid-column:1/-1}}
+@media(max-width:860px){.bens .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.bens .wrap{grid-template-columns:minmax(0,1fr)}}
+.cmp .col:first-child .note{opacity:0;transform:translateY(4px) scale(.94);transition:opacity .4s,transform .4s;transition-delay:calc(var(--i)*.45s + .2s)}
+.cmp.go .col:first-child .note{opacity:1;transform:none}
+.step3{display:flex;flex-direction:column}
+.step3 .num{font-size:13px;font-weight:800;color:var(--red);letter-spacing:.02em;margin-bottom:14px}
+.step3 p{flex:1}
+.mu{margin-top:20px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;font-size:13.5px}
+.mu .f{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:9px 11px;color:var(--ink);overflow:hidden;white-space:nowrap}.mu .f .ic{color:var(--mute)}.mu .f span{overflow:hidden;text-overflow:ellipsis}
+.mu .r{display:flex;gap:6px;flex-wrap:wrap}
+.mu .l{display:flex;align-items:center;gap:9px;font-weight:600}
+.mu .ck{width:18px;height:18px;border-radius:50%;background:#2a9d5c;display:grid;place-items:center;flex:none}
+.mu .sp{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);border-right-color:transparent;flex:none;animation:spin .9s linear infinite}
+.mu .c{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-weight:600}
+.hint{margin:10px 0 2px;font-size:13.5px;color:var(--mute)}
+.hr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cp{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:700 12.5px "Plus Jakarta Sans",sans-serif;padding:0 11px;min-height:34px;border-radius:8px;cursor:pointer}
+.cp:hover{border-color:var(--ink)}
+.tphint{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);background:#f2f1ed;color:#121316;font:700 12.5px "Plus Jakarta Sans",sans-serif;padding:7px 13px;border-radius:999px;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#pbody[data-playing] .tphint{display:none}
+.feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px)}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}}
+.fr{display:flex;gap:16px;padding:24px 0;border-top:1px solid var(--line2)}
+.fr .ico{flex:none;width:38px;height:38px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;color:var(--red);box-shadow:inset 0 0 0 1px var(--line)}
+.fr .ft{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.fr h3{margin:0}.fr p{margin:0;color:var(--mute);font-size:15px}
+.mbar{display:none}
+@media(max-width:700px){
+ .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+ .mbar.on{transform:none;visibility:visible;transition:transform .25s}
+ .mbar .btn{width:100%}
+ footer{padding-bottom:84px}
+ .hpick{gap:8px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hwin,.phwrap{transform:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <nav aria-label="Main">
   <div class="in">
     <a class="logo" href="#top"><i></i>Briefcraft</a>
-    <div class="links"><a href="#how">How it works</a><a href="#examples">Example briefs</a><a href="#creator">Creator view</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="links"><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#creator">Creator view</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <div class="end">
       <button class="txt" data-account="signin">Sign in</button>
       <button class="btn pri" data-account="start">Start free</button>
@@ -286,7 +338,7 @@ dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--
     </div>
   </div>
   <div class="menu" id="menu">
-    <a href="#how">How it works</a><a href="#examples">Example briefs</a><a href="#creator">Creator view</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <a href="#how">How it works</a><a href="#examples">Examples</a><a href="#creator">Creator view</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     <div class="acts"><button class="btn sec" data-account="signin">Sign in</button><button class="btn pri" data-account="start">Start free</button></div>
   </div>
 </nav>
@@ -297,36 +349,25 @@ dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--
       <div class="pillrow"><span class="pill">For UGC agencies, brands and creators</span></div>
       <h1>Give creators a brief they can <mark>actually film.</mark></h1>
       <p class="lede">Paste a product link. Get five hooks, a timed script and a shot list, with every product claim checked against its source.</p>
-      <div class="ctas"><button class="btn pri" data-account="start">Start free <span data-ic="arrow-right" data-s="16"></span></button><a class="btn sec" href="#examples">See an example brief</a></div>
-      <p class="fine">Accounts open at launch. Your first full brief is free, with no card needed.</p>
-      <ul class="ticks">
-        <li><span data-ic="shield-check" data-s="18"></span>Claims marked verified, or flagged for you to confirm</li>
-        <li><span data-ic="message-square" data-s="18"></span>Five different hooks, short enough to say in three seconds</li>
-        <li><span data-ic="smartphone" data-s="18"></span>A handoff the creator can read and film from on their phone</li>
-      </ul>
-    </div>
+      <div class="ctas"><a class="btn pri" href="#examples">Try an example brief <span data-ic="arrow-right" data-s="16"></span></a><button class="btn sec" data-account="start">Start free</button></div>
+      <p class="fine">Example briefs work now. Accounts open at launch, with your first full brief free and no card needed.</p>
+          </div>
     <div id="heroStage">
+      <div class="hpick" role="group" aria-label="Choose an example product"><span>Example product</span><div id="hpick"></div></div>
       <div class="hwin" id="hwin" role="group" aria-label="Animated example of generating a brief">
         <div class="chrome"><div class="dots"><b></b><b></b><b></b></div><div class="url">app.briefcraft.com/new</div><span class="tag"><i></i>Example</span></div>
-        <div class="hbody" id="hbody" aria-hidden="true">
+        <div class="hbody" id="hbody"><span class="gcur" id="gcur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6 1.8L10.5 19z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
           <div class="hs on" id="hs0">
             <div class="lab">Product link</div>
             <div class="field"><span data-ic="link" data-s="16"></span><span id="typed"></span><span class="caret"></span></div>
-            <div class="chips"><span class="pill">TikTok</span><span class="pill">40 seconds</span><span class="pill">Audience: auto</span><span class="pill">Tone: auto</span></div>
+            <div class="chips" id="hchips"></div>
             <div class="fbtn">Generate brief <span data-ic="arrow-right" data-s="16"></span></div>
             <div class="lab" style="margin-top:24px">What you get</div>
             <div class="gets"><span data-ic="search" data-s="16"></span><b>Research</b><i>Facts, each with its source</i><span data-ic="message-square" data-s="16"></span><b>Five hooks</b><i>Different angles, three seconds each</i><span data-ic="clock" data-s="16"></span><b>Timed script</b><i>Spoken words only</i><span data-ic="video" data-s="16"></span><b>Shot list</b><i>Matched to every line</i><span data-ic="send" data-s="16"></span><b>Creator handoff</b><i>Document or phone link</i></div>
             <p class="cap" style="margin-top:14px">Only the link is required. Anything Briefcraft assumes is labelled.</p>
           </div>
           <div class="hs" id="hs1"><div class="lab">Generating your brief</div><div id="stages"></div><div class="pbar"><i id="pfill"></i></div></div>
-          <div class="hs" id="hs2">
-            <div class="done-h"><div><h3>Lumen Daily Hydrating Serum</h3><small>TikTok · 40s · 9:16</small></div><span class="pill ok"><span data-ic="check" data-s="12"></span>Brief ready</span></div>
-            <div class="leadbox"><div class="lab">Lead hook</div><b>"Does this serum feel sticky?"</b></div>
-            <div class="mini"><span>0–3s</span><div>Hold the dropper over the back of your hand as one drop lands.</div></div>
-            <div class="mini"><span>3–9s</span><div>"Fresh face, no makeup, and I want one simple step."</div></div>
-            <div class="mini"><span>9–17s</span><div>"It's a clear gel with hyaluronic acid and niacinamide, and no scent."</div></div>
-            <div class="chips" style="margin:14px 0 0"><span class="pill">5 hooks</span><span class="pill">6 beats</span><span class="pill">6 shots</span><span class="pill ok">2 claims verified</span><span class="pill warn">1 to confirm</span></div>
-          </div>
+          <div class="hs" id="hs2"></div>
         </div>
       </div>
       <div class="hnav" id="hnav" role="group" aria-label="Preview steps">
@@ -335,27 +376,29 @@ dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--
         <button class="step" data-s="2" aria-pressed="false"><span class="n">3</span><span class="l">Review the brief</span></button>
         <button class="pp" id="pp" aria-label="Pause animation"><span data-ic="pause" data-s="18"></span></button>
       </div>
-      <p class="cap">Example run with a fictional product. Briefs for your own products open at launch.</p>
+      <p class="cap">Fictional products. Briefs from your own link open at launch.</p>
       <p class="sr">Example: you paste a product link, Briefcraft works through reading the page, checking the source, finding an angle, writing hooks, building the script and checking claims, then you review the finished brief.</p>
     </div>
   </div>
 </header>
 
-<section class="bens" aria-label="Benefits"><div class="wrap">
-  <div class="ben"><div class="ico"><span data-ic="file-text" data-s="20"></span></div><div><h3>No more blank page</h3><p>A full brief starts from a product link and a few optional details.</p></div></div>
-  <div class="ben"><div class="ico"><span data-ic="shield-check" data-s="20"></span></div><div><h3>Claims you can defend</h3><p>Each claim is tied to its source. Anything unsupported stays out of the creator's script.</p></div></div>
-  <div class="ben"><div class="ico"><span data-ic="video" data-s="20"></span></div><div><h3>Fewer revision rounds</h3><p>Creators get the exact words, the shot behind each one and the lines they can make their own.</p></div></div>
+<section class="bens" aria-label="How facts are labelled"><div class="wrap">
+  <div class="bi"><h2>Every fact wears a label.</h2><p>Nothing reaches the creator's script without one.</p></div>
+  <div class="bl"><span class="pill ok">Verified</span><p>Found on the product page or a cited source.</p></div>
+  <div class="bl"><span class="pill">You told us</span><p>Supplied by you, like the price or the audience.</p></div>
+  <div class="bl"><span class="pill hyp">Hypothesis</span><p>Our idea, labelled so you can overrule it.</p></div>
+  <div class="bl"><span class="pill warn">Needs confirmation</span><p>Kept out of the creator's lines until you approve it.</p></div>
 </div></section>
 
 <section class="band" id="why"><div class="wrap">
-  <div class="shead"><h2>Vague direction gets <mark>filmed twice.</mark></h2><p class="lede">"Just make it feel natural." "Okay… how?" Here is the same brief, before and after.</p></div>
-  <div class="cmp">
+  <div class="shead"><div class="eyb">Why briefs fail</div><h2>Vague direction gets <mark>filmed twice.</mark></h2><p class="lede">"Just make it feel natural." "Okay… how?" Here is the same brief, before and after.</p></div>
+  <div class="cmp" id="cmp">
     <div class="col"><h3><span class="tag"><i></i>Typical brief</span></h3>
       <div class="sheet"><h4>Creator brief: draft 3</h4><div class="m">Spring launch · TikTok</div>
-        <p class="v"><u>Make it feel natural.</u><span class="note">Natural how?</span></p>
-        <p class="v"><u>Show the product in a fun way.</u><span class="note">Fun = what?</span></p>
-        <p class="v"><u>Use our brand voice.</u><span class="note">Which one?</span></p>
-        <p class="v"><u>Hook them in the first few seconds.</u><span class="note">With what?</span></p>
+        <p class="v"><u>Make it feel natural.</u><span class="note" style="--i:0">Natural how?</span></p>
+        <p class="v"><u>Show the product in a fun way.</u><span class="note" style="--i:1">Fun = what?</span></p>
+        <p class="v"><u>Use our brand voice.</u><span class="note" style="--i:2">Which one?</span></p>
+        <p class="v"><u>Hook them in the first few seconds.</u><span class="note" style="--i:3">With what?</span></p>
       </div></div>
     <div class="col"><h3><span class="tag live"><i></i>Briefcraft brief</span></h3>
       <div class="sheet good"><h4>Creator brief: Lumen serum</h4><div class="m">Example · fictional product · TikTok · 40s</div>
@@ -368,17 +411,20 @@ dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--
 </div></section>
 
 <section class="band" id="how" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
-  <div class="shead"><h2>From product link to filming plan</h2><p class="lede">Three steps, and you stay in control of every line.</p></div>
+  <div class="shead"><div class="eyb">How it works</div><h2>From product link to filming plan</h2><p class="lede">Three steps, and you stay in control of every line.</p></div>
   <div class="steps">
-    <div class="step3"><div class="ico"><span data-ic="link" data-s="20"></span></div><h3>1. Add your product</h3><p>Paste a product URL or a few details. Platform, length, audience and tone are optional.</p></div>
-    <div class="step3"><div class="ico"><span data-ic="list-checks" data-s="20"></span></div><h3>2. Generate your brief</h3><p>Briefcraft reads the page, checks the facts, picks one creative idea and writes the hooks, script and shots.</p></div>
-    <div class="step3"><div class="ico"><span data-ic="send" data-s="20"></span></div><h3>3. Review and hand over</h3><p>Edit anything, approve the claims, set usage rights, then send the creator a document or phone link.</p></div>
+    <div class="step3"><span class="num">01</span><h3>Add your product</h3><p>Paste a product URL or a few details. Platform, length, audience and tone are optional.</p>
+      <div class="mu" aria-hidden="true"><div class="f"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>shop.example.com/products/lumen…</span></div><div class="r"><span class="pill">TikTok</span><span class="pill">40 seconds</span></div></div></div>
+    <div class="step3"><span class="num">02</span><h3>Generate your brief</h3><p>Briefcraft reads the page, checks the facts, picks one creative idea and writes the hooks, script and shots.</p>
+      <div class="mu" aria-hidden="true"><div class="l d"><i class="ck"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Reading your product</div><div class="l d"><i class="ck"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Checking the source</div><div class="l n"><i class="sp"></i>Writing hooks</div></div></div>
+    <div class="step3"><span class="num">03</span><h3>Review and hand over</h3><p>Edit anything, approve the claims, set usage rights, then send the creator a document or phone link.</p>
+      <div class="mu" aria-hidden="true"><div class="c"><span>Fragrance-free</span><span class="pill ok">Verified</span></div><div class="c"><span>Does not pill</span><span class="pill warn">Confirm</span></div></div></div>
   </div>
 </div></section>
 
 <section class="band" id="examples"><div class="wrap">
   <div class="exh">
-    <div class="shead"><h2>Explore an example brief</h2><p class="lede">Three products, one format. Switch products, open each section and choose a different lead hook.</p></div>
+    <div class="shead"><div class="eyb">Example briefs</div><h2>Explore a full brief</h2><p class="lede">Three products, one format. Switch products, choose a lead hook and watch the script, shots and phone view follow.</p></div>
     <div class="seg" id="seg" role="tablist" aria-label="Example product"></div>
   </div>
   <div class="win" id="exwin">
@@ -394,15 +440,15 @@ dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--
 
 <section class="band creator" id="creator"><div class="wrap">
   <div>
-    <span class="tag"><i></i>Preview</span>
-    <h2 style="margin-top:14px">What the creator sees</h2>
+    <div class="eyb">Creator view</div>
+    <h2>What the creator sees</h2>
     <p class="lede">Creators film on their phones, so the handoff is built for one. Open the prompter, set the pace and film.</p>
     <ul class="cl">
       <li><div class="ico"><span data-ic="smartphone" data-s="20"></span></div><div><b>One link, no login</b><span>A readable brief with the opening line, the must-say lines and what to avoid.</span></div></li>
-      <li><div class="ico"><span data-ic="play" data-s="20"></span></div><div><b>Teleprompter built in</b><span>Adjustable speed and text size. Tap the screen in the demo to try it.</span></div></li>
+      <li><div class="ico"><span data-ic="play" data-s="20"></span></div><div><b>Teleprompter built in</b><span>Adjustable speed and text size. It plays once when you scroll here. Tap the phone to take over.</span></div></li>
       <li><div class="ico"><span data-ic="list-checks" data-s="20"></span></div><div><b>Shot checklist</b><span>Tick off each shot as it's filmed so nothing is missed on the day.</span></div></li>
     </ul>
-    <p class="fine">The phone shows the example product selected above. Shareable creator links open with accounts.</p>
+    <p class="fine"><span class="tag"><i></i>Preview</span> The phone shows the example product selected above. Shareable creator links open with accounts.</p>
   </div>
   <div class="stagep" id="stagep"><div class="phwrap" id="phwrap">
     <div class="phone"><div class="scr">
@@ -415,7 +461,7 @@ dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--
 </div></section>
 
 <section class="band" id="features"><div class="wrap">
-  <div class="shead"><h2>Everything between the idea and the take</h2><p class="lede">Tags show what you can try on this page today and what opens at launch.</p></div>
+  <div class="shead"><div class="eyb">What is inside</div><h2>Everything between the idea and the take</h2><p class="lede">Tags show what you can try on this page today and what opens at launch.</p></div>
   <div class="feat" id="feat"></div>
 </div></section>
 
@@ -450,14 +496,14 @@ dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--
 </div></section>
 
 <section class="band" id="faq"><div class="wrap" style="max-width:820px">
-  <div class="shead"><h2>Questions</h2></div>
+  <div class="shead"><div class="eyb">FAQ</div><h2>Questions</h2></div>
   <div id="faqs"></div>
 </div></section>
 
 <section class="band final"><div class="wrap">
   <h2>Give your next creator a brief they can film.</h2>
   <p class="lede">Accounts open at launch. Your first brief is free, with no card needed.</p>
-  <div class="ctas"><button class="btn pri on-dark" data-account="start">Start free <span data-ic="arrow-right" data-s="16"></span></button><a class="btn sec on-dark" href="#examples">See an example brief</a></div>
+  <div class="ctas"><a class="btn pri on-dark" href="#examples">Try an example brief <span data-ic="arrow-right" data-s="16"></span></a><button class="btn sec on-dark" data-account="start">Start free</button></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -465,6 +511,8 @@ dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--
   <nav aria-label="Footer"><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   <span>Preview build · accounts and checkout are not live yet</span>
 </div></footer>
+
+<div class="mbar" id="mbar"><button class="btn pri" id="mbtn">Try an example brief</button></div>
 
 <dialog id="acct" aria-labelledby="acctT">
   <h3 id="acctT">Accounts aren't open yet</h3>
@@ -519,31 +567,6 @@ $('#acctX').addEventListener('click',()=>dlg.close());
 $('#acctGo').addEventListener('click',()=>{dlg.close();location.hash='#examples'});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-/* ---------- hero animation ---------- */
-const URLTXT='shop.example.com/products/lumen-daily-serum';
-const STG=[['Reading your product','6 facts found'],['Checking the source','5 verified, 1 to confirm'],['Finding creative angles','Routine demonstration chosen'],['Writing hooks','5 hooks, 5 different angles'],['Building the script','40 seconds, 6 beats'],['Checking the claims','3 claims reviewed']];
-$('#stages').innerHTML=STG.map((s,i)=>`<div class="stage" id="sg${i}"><span class="dot">${ic('check',12)}</span><div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('');
-let hstep=0,hauto=!reduce,htimers=[];
-const hclear=()=>{htimers.forEach(clearTimeout);htimers=[]};
-const later=(f,ms)=>htimers.push(setTimeout(f,ms));
-function hshow(n){hstep=n;$$('#hbody .hs').forEach((e,i)=>e.classList.toggle('on',i==n));$$('#hnav .step').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==n))}
-function hrun(n){
- hclear();hshow(n);
- if(n==0){const t=$('#typed');t.textContent='';if(reduce){t.textContent=URLTXT}else{[...URLTXT].forEach((c,i)=>later(()=>{t.textContent+=c},300+i*32))}
-  if(hauto)later(()=>hrun(1),reduce?2500:300+URLTXT.length*32+1100)}
- if(n==1){$$('.stage').forEach(s=>s.className='stage');$('#pfill').style.width='0';
-  const step=reduce?0:650;
-  STG.forEach((_,i)=>{later(()=>{if(i>0)$('#sg'+(i-1)).className='stage done';$('#sg'+i).className='stage now';$('#pfill').style.width=((i+.5)/STG.length*100)+'%'},step*i+200)});
-  later(()=>{$('#sg'+(STG.length-1)).className='stage done';$('#pfill').style.width='100%'},step*STG.length+200);
-  if(hauto)later(()=>hrun(2),step*STG.length+900)}
- if(n==2&&hauto)later(()=>hrun(0),6500)}
-$('#hnav').addEventListener('click',e=>{const b=e.target.closest('.step');if(b){hauto=false;setPP();hrun(+b.dataset.s)}});
-function setPP(){const p=$('#pp');p.innerHTML=ic(hauto?'pause':'play',18);p.setAttribute('aria-label',hauto?'Pause animation':'Play animation')}
-$('#pp').addEventListener('click',()=>{hauto=!hauto;setPP();if(hauto)hrun(hstep==2?0:hstep);else hclear()});
-setPP();
-if(reduce){hrun(2)}else{
- let seen=false;new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!seen){seen=true;hrun(0)}else if(!en.isIntersecting&&hauto){hclear()}else if(en.isIntersecting&&hauto&&seen)hrun(hstep)}),{threshold:.25}).observe($('#hwin'))}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hclear();else if(hauto)hrun(hstep)});
 
 /* ---------- example briefs ---------- */
 const P=[
@@ -576,24 +599,26 @@ const P=[
  dos:['Say your size and height','Film in natural light at a clean mirror','Show the real pocket test'],donts:['Promise a fit for every body','Claim care instructions until confirmed','Use another brand\'s pieces on camera'],must:['Don\'t mention washing until the care label is confirmed.']}
 ];
 const ST={v:['ok','Verified'],c:['','You told us'],h:['hyp','Hypothesis'],n:['warn','Needs confirmation']};
-let pi=0,sec='research';const lead=[0,0,0];
+let pi=0,sec='hooks';const lead=[0,0,0];
 const cur=()=>P[pi],hk=()=>cur().hooks[lead[pi]];
 const beats=()=>[{s:0,e:3,say:hk()[1],cam:hk()[2],x:hk()[3]},...cur().beats.map(b=>({s:b[0],e:b[1],say:b[2],cam:b[3],x:b[4]}))];
 const spoken=()=>beats().reduce((n,b)=>n+words(b.say),0);
 const SECS=[['research','Research','search'],['hooks','Hooks','message-square'],['script','Script','clock'],['shots','Shots','video'],['hand','Creator handoff','send']];
-$('#seg').innerHTML=P.map((p,i)=>`<button role="tab" data-k="${i}" aria-selected="false">${p.tab}</button>`).join('');
+$('#seg').innerHTML='<i class="ind" aria-hidden="true"></i>'+P.map((p,i)=>`<button role="tab" data-k="${i}" aria-selected="false">${p.tab}</button>`).join('');
 $('#side').innerHTML='<div class="who"><b id="wn"></b><span id="wp"></span></div>'+SECS.map(s=>`<button role="tab" data-k="${s[0]}" aria-selected="false" aria-controls="main">${ic(s[2],18)}${s[1]}</button>`).join('');
 roving($('#seg'));roving($('#side'));
 const head=(t,r)=>`<div class="mh"><h3>${t}</h3>${r||''}</div>`;
 const V={
  research:p=>head('Research and strategy',`<span class="pill">${p.facts.length} facts</span>`)+p.facts.map(f=>`<div class="fact"><span>${f[0]}<small>${f[1]}</small></span><span class="pill ${ST[f[2]][0]}">${ST[f[2]][1]}</span></div>`).join('')+`<div class="trio"><div><b>Who it's for</b>${p.viewer}</div><div><b>Main objection</b>${p.obj}</div><div><b>The one idea</b>${p.idea}</div></div>`,
- hooks:p=>head('Choose your lead hook','<span class="pill">Strongest first</span>')+p.hooks.map((h,i)=>`<button class="hk" data-h="${i}" aria-pressed="${i==lead[pi]}"><small><span>${h[0]}</span>${i==lead[pi]?'<span style="color:var(--ink)">Lead</span>':''}</small><span>"${h[1]}"</span><em>${h[2]}</em></button>`).join(''),
- script:p=>{const b=beats(),w=spoken();return head('Timed script',`<span class="pill">${w} words · about ${Math.round(w/2.2)}s spoken</span>`)+`<div class="tl">${b.map(x=>`<i style="flex:${x.e-x.s}"></i>`).join('')}</div><div class="tls"><span>0s</span><span>${p.dur}s</span></div>`+b.map(x=>`<div class="row"><div class="t">${x.s}–${x.e}s</div><div class="say">"${esc(x.say)}"</div><div class="cam">${esc(x.cam)}${x.x?`<b>On screen: ${esc(x.x)}</b>`:''}</div></div>`).join('')},
+ hooks:p=>head('Choose your lead hook','<span class="pill">Strongest first</span>')+'<p class="hint">Pick a different hook. The script, shots and phone view rewrite around it.</p>'+p.hooks.map((h,i)=>`<button class="hk" data-h="${i}" aria-pressed="${i==lead[pi]}"><small><span>${h[0]}</span>${i==lead[pi]?'<span style="color:var(--ink)">Lead</span>':''}</small><span>"${h[1]}"</span><em>${h[2]}</em></button>`).join(''),
+ script:p=>{const b=beats(),w=spoken();return head('Timed script',`<span class="hr"><span class="pill">${w} words · about ${Math.round(w/2.2)}s spoken</span><button class="cp" id="cpy">${ic('file-text',15)}<span>Copy script</span></button></span>`)+`<div class="tl">${b.map(x=>`<i style="flex:${x.e-x.s}"></i>`).join('')}</div><div class="tls"><span>0s</span><span>${p.dur}s</span></div>`+b.map(x=>`<div class="row"><div class="t">${x.s}–${x.e}s</div><div class="say">"${esc(x.say)}"</div><div class="cam">${esc(x.cam)}${x.x?`<b>On screen: ${esc(x.x)}</b>`:''}</div></div>`).join('')},
  shots:p=>head('Shot list','<span class="pill">9:16 · phone-friendly</span>')+[['0–3s',p.s1[0],hk()[2],p.s1[1]],...p.shots].map((s,i)=>`<div class="shot"><b>${i+1}</b><span class="t">${s[0]}</span><span>${esc(s[2])}<br><span class="d">${s[1]}</span></span><span class="d">${s[3]}</span></div>`).join(''),
  hand:p=>head('Creator handoff','<span class="pill">Page 1 of 3</span>')+`<div class="paper"><h4>${p.name}</h4><div class="meta">${p.plat} · ${p.dur} seconds · Creator: not assigned · Delivery: not confirmed</div>${beats().map(x=>`<p class="l"><span>${x.s}–${x.e}s</span>"${esc(x.say)}"</p>`).join('')}<div class="dd"><div><b>Do</b><ul>${p.dos.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><b>Don't</b><ul>${p.donts.map(d=>`<li>${d}</li>`).join('')}</ul></div></div><p class="foot">Usage rights: not confirmed. Research and strategy aren't included in the creator document.</p></div>`
 };
+function moveInd(){const s=$('#seg'),b=$('[aria-selected=true]',s),i=$('.ind',s);if(b){i.style.width=b.offsetWidth+'px';i.style.transform='translateX('+b.offsetLeft+'px)'}}
+addEventListener('resize',moveInd);document.fonts&&document.fonts.ready.then(moveInd);
 function renderEx(){
- const p=cur();syncTabs($('#seg'),pi);syncTabs($('#side'),sec);
+ const p=cur();syncTabs($('#seg'),pi);moveInd();syncTabs($('#side'),sec);
  $('#wn').textContent=p.name;$('#wp').textContent=p.plat+' · '+p.dur+'s';
  $('#exurl').textContent='app.briefcraft.com/briefs/'+p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
  $('#main').innerHTML=V[sec](p);
@@ -605,12 +630,14 @@ function renderEx(){
 }
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b){pi=+b.dataset.k;ph.stop();renderEx()}});
 $('#side').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b){sec=b.dataset.k;renderEx()}});
-$('#main').addEventListener('click',e=>{const b=e.target.closest('.hk');if(b){lead[pi]=+b.dataset.h;ph.stop();renderEx()}});
+$('#main').addEventListener('click',e=>{const c=e.target.closest('#cpy');if(c){const t=beats().map(x=>x.s+'-'+x.e+'s: '+x.say).join('\n');const done=()=>{c.lastChild.textContent='Copied';setTimeout(()=>{if(c.isConnected)c.lastChild.textContent='Copy script'},1800)};
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(done,()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy');done()}catch(_){}a.remove()});return}
+ const b=e.target.closest('.hk');if(b){lead[pi]=+b.dataset.h;ph.stop();renderEx()}});
 
 /* ---------- phone ---------- */
-const ph={tab:'brief',on:false,speed:46,size:22,pos:0,last:0,raf:0,done:{},
- stop(){this.on=false;cancelAnimationFrame(this.raf);const g=$('#tpgo');if(g){g.innerHTML=ic('play',20);g.setAttribute('aria-label','Start teleprompter')}}};
-const PT=[['brief','Brief','file-text'],['prompter','Prompter','play'],['checklist','Checklist','list-checks']];
+const ph={tab:'prompter',on:false,speed:46,size:22,pos:0,last:0,raf:0,done:{},
+ stop(){this.on=false;cancelAnimationFrame(this.raf);$('#pbody').removeAttribute('data-playing');const g=$('#tpgo');if(g){g.innerHTML=ic('play',20);g.setAttribute('aria-label','Start teleprompter')}}};
+const PT=[['prompter','Prompter','play'],['brief','Brief','file-text'],['checklist','Checklist','list-checks']];
 $('#ptabs').innerHTML=PT.map(t=>`<button role="tab" data-k="${t[0]}" aria-selected="false">${ic(t[2],20)}${t[1]}</button>`).join('');
 roving($('#ptabs'));
 function renderPhone(){
@@ -623,7 +650,7 @@ function renderPhone(){
   <div class="pcard"><small>Don't</small><ul>${p.donts.map(m=>`<li>${m}</li>`).join('')}</ul></div>
   <button class="pbtn" data-go="prompter">${ic('play',18)}Open teleprompter</button><button class="pbtn g" data-go="checklist">${ic('list-checks',18)}Shot checklist</button></div></div>
  <div class="pv" data-v="prompter"><div class="tp" id="tp" tabindex="0" aria-label="Teleprompter script"><div style="--tps:${ph.size}px" id="tpin">${b.map(x=>`<p><small>${x.s}–${x.e}s</small>${esc(x.say)}</p>`).join('')}</div></div>
-  <div class="tpc"><button class="go" id="tpgo" aria-label="Start teleprompter">${ic('play',20)}</button><button id="tpreset" aria-label="Back to the start">${ic('rotate',18)}</button><label>Speed<input type="range" id="tpspd" min="20" max="110" value="${ph.speed}" aria-label="Scroll speed"></label><button id="tpsm" aria-label="Smaller text">A−</button><button id="tpbg" aria-label="Larger text">A+</button></div></div>
+  <div class="tphint">Tap to play</div><div class="tpc"><button class="go" id="tpgo" aria-label="Start teleprompter">${ic('play',20)}</button><button id="tpreset" aria-label="Back to the start">${ic('rotate',18)}</button><label>Speed<input type="range" id="tpspd" min="20" max="110" value="${ph.speed}" aria-label="Scroll speed"></label><button id="tpsm" aria-label="Smaller text">A−</button><button id="tpbg" aria-label="Larger text">A+</button></div></div>
  <div class="pv" data-v="checklist"><div class="pscroll"><h4 class="ph1">Shot checklist</h4><div class="pmeta" id="cprog"></div>${p.check.map((c,i)=>`<button class="ci" role="checkbox" aria-checked="${dn.has(i)}" data-i="${i}"><i>${ic('check',14)}</i><span>${c}</span></button>`).join('')}</div></div>`;
  showPhone();const prog=$('#cprog');if(prog)prog.textContent=dn.size+' of '+p.check.length+' ready';hl();
 }
@@ -631,7 +658,7 @@ function showPhone(){$$('#pbody .pv').forEach(v=>v.classList.toggle('on',v.datas
 function hl(){const tp=$('#tp');if(!tp)return;const r=tp.getBoundingClientRect(),line=r.top+r.height*.36;let best=null,bd=1e9;$$('p',tp).forEach(p=>{const q=p.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-line);if(d<bd){bd=d;best=p}});$$('p',tp).forEach(p=>p.classList.toggle('on',p===best))}
 function tick(t){if(!ph.on)return;const tp=$('#tp');const dt=Math.min((t-ph.last)/1000,.1);ph.last=t;ph.pos+=ph.speed*dt;tp.scrollTop=ph.pos;hl();
  if(tp.scrollTop>=tp.scrollHeight-tp.clientHeight-2){ph.stop();return}ph.raf=requestAnimationFrame(tick)}
-function play(){const tp=$('#tp');if(tp.scrollTop>=tp.scrollHeight-tp.clientHeight-2){tp.scrollTop=0}ph.pos=tp.scrollTop;ph.on=true;ph.last=performance.now();$('#tpgo').innerHTML=ic('pause',20);$('#tpgo').setAttribute('aria-label','Pause teleprompter');ph.raf=requestAnimationFrame(tick)}
+function play(){const tp=$('#tp');if(tp.scrollTop>=tp.scrollHeight-tp.clientHeight-2){tp.scrollTop=0}ph.pos=tp.scrollTop;ph.on=true;$('#pbody').setAttribute('data-playing','');ph.last=performance.now();$('#tpgo').innerHTML=ic('pause',20);$('#tpgo').setAttribute('aria-label','Pause teleprompter');ph.raf=requestAnimationFrame(tick)}
 $('#pbody').addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){ph.tab=g.dataset.go;showPhone();hl();return}
  if(e.target.closest('#tpgo')){ph.on?ph.stop():play();return}
@@ -649,17 +676,80 @@ if(!reduce&&fine){const sec2=$('#creator'),w=$('#phwrap');
  hs.addEventListener('pointerleave',()=>{hw.style.removeProperty('--ry');hw.style.removeProperty('--rx')})}
 renderEx();
 
+/* ---------- hero (driven by the example data) ---------- */
+const URLS=['shop.example.com/products/lumen-daily-serum','shop.example.com/products/aero-anc-headphones','shop.example.com/products/marlow-everyday-overshirt'];
+const cnt=(p,k)=>p.facts.filter(f=>f[2]==k).length;
+let hp=0,hstep=0,hauto=!reduce,htimers=[],STG=[];
+$('#hpick').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="${i==0}">${p.tab}</button>`).join('');
+function heroData(){
+ const p=P[hp],h=p.hooks[lead[hp]],b=p.beats,ok=p.claims.filter(c=>c[1]).length,no=p.claims.length-ok;
+ STG=[['Reading your product',p.facts.length+' facts found'],['Checking the source',cnt(p,'v')+' verified, '+cnt(p,'n')+' to confirm'],['Finding creative angles',p.idea.split(':')[0]],['Writing hooks','5 hooks, 5 different angles'],['Building the script',p.dur+' seconds, '+(b.length+1)+' beats'],['Checking the claims',p.claims.length+' claims reviewed']];
+ $('#stages').innerHTML=STG.map((s,i)=>`<div class="stage" id="sg${i}"><span class="dot">${ic('check',12)}</span><div><b>${s[0]}</b><span>${esc(s[1])}</span></div></div>`).join('');
+ $('#hchips').innerHTML=`<span class="pill">${p.plat}</span><span class="pill">${p.dur} seconds</span><span class="pill">Audience: auto</span><span class="pill">Tone: auto</span>`;
+ $('#hs2').innerHTML=`<div class="done-h"><div><h3>${p.name}</h3><small>${p.plat} · ${p.dur}s · 9:16</small></div><span class="pill ok">${ic('check',12)}Brief ready</span></div>
+ <div class="leadbox"><div class="lab">Lead hook</div><b>"${esc(h[1])}"</b></div>
+ <div class="mini"><span>0–3s</span><div>${esc(h[2])}</div></div>
+ <div class="mini"><span>${b[0][0]}–${b[0][1]}s</span><div>"${esc(b[0][2])}"</div></div>
+ <div class="mini"><span>${b[1][0]}–${b[1][1]}s</span><div>"${esc(b[1][2])}"</div></div>
+ <div class="chips" style="margin:14px 0 14px"><span class="pill">5 hooks</span><span class="pill">${b.length+1} beats</span><span class="pill">${p.shots.length+1} shots</span><span class="pill ok">${ok} claims verified</span>${no?`<span class="pill warn">${no} to confirm</span>`:''}</div>
+ <button class="hopen" id="hopen">Open the full brief ${ic('arrow-right',16)}</button>`;
+ $$('#hpick button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i==hp));
+}
+const hclear=()=>{htimers.forEach(clearTimeout);htimers=[];const c=$('#gcur');c.style.opacity='0';const f=$('#hs0 .fbtn');f.classList.remove('press')};
+const later=(f,ms)=>htimers.push(setTimeout(f,ms));
+function hshow(n){hstep=n;$$('#hbody .hs').forEach((e,i)=>e.classList.toggle('on',i==n));$$('#hnav .step').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==n))}
+function curGo(){const c=$('#gcur'),w=$('#hwin').getBoundingClientRect(),b=$('#hs0 .fbtn').getBoundingClientRect(),x=b.left-w.left+b.width*.62,y=b.top-w.top+b.height*.5;
+ c.style.transition='none';c.style.opacity='0';c.style.transform=`translate(${x+120}px,${y+80}px)`;c.offsetWidth;
+ c.style.transition='transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s';c.style.opacity='1';c.style.transform=`translate(${x}px,${y}px)`}
+function hrun(n){
+ hclear();hshow(n);
+ if(n==0){const U=URLS[hp],t=$('#typed');t.textContent='';
+  if(reduce){t.textContent=U;if(hauto)later(()=>hrun(1),2500)}
+  else{[...U].forEach((c,i)=>later(()=>{t.textContent+=c},300+i*30));
+   if(hauto){const e=300+U.length*30+450;later(curGo,e);later(()=>$('#hs0 .fbtn').classList.add('press'),e+900);later(()=>hrun(1),e+1150)}}}
+ if(n==1){$$('.stage').forEach(s=>s.className='stage');$('#pfill').style.width='0';
+  const step=reduce?0:650;
+  STG.forEach((_,i)=>{later(()=>{if(i>0)$('#sg'+(i-1)).className='stage done';$('#sg'+i).className='stage now';$('#pfill').style.width=((i+.5)/STG.length*100)+'%'},step*i+200)});
+  later(()=>{$('#sg'+(STG.length-1)).className='stage done';$('#pfill').style.width='100%'},step*STG.length+200);
+  if(hauto)later(()=>hrun(2),step*STG.length+900)}
+ if(n==2&&hauto)later(()=>hrun(0),9000)}
+$('#hnav').addEventListener('click',e=>{const b=e.target.closest('.step');if(b){hauto=false;setPP();hrun(+b.dataset.s)}});
+function setPP(){const p=$('#pp');p.innerHTML=ic(hauto?'pause':'play',18);p.setAttribute('aria-label',hauto?'Pause animation':'Play animation')}
+$('#pp').addEventListener('click',()=>{hauto=!hauto;setPP();if(hauto)hrun(hstep==2?0:hstep);else hclear()});
+$('#hpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hp=+b.dataset.i;heroData();hauto=true;setPP();hrun(reduce?2:0)});
+$('#hs2').addEventListener('click',e=>{if(e.target.closest('#hopen')){pi=hp;sec='hooks';ph.stop();renderEx();$('#examples').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+heroData();setPP();
+if(reduce){hrun(2)}else{
+ let seen=false;new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!seen){seen=true;hrun(0)}else if(!en.isIntersecting&&hauto){hclear()}else if(en.isIntersecting&&hauto&&seen)hrun(hstep)}),{threshold:.25}).observe($('#hwin'))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hclear();else if(hauto)hrun(hstep)});
+
+/* ---------- page behaviour: nav state, mobile bar, red-pen reveal ---------- */
+const nv=$('nav'),mbar=$('#mbar'),mb=$('#mbtn'),lk=$$('.links a'),SIDS=['how','examples','creator','pricing','faq'];
+let tk=0;
+function onScroll(){tk=0;const vh=innerHeight;nv.classList.toggle('sc',scrollY>8);
+ let cur='';SIDS.forEach(id=>{const r=$('#'+id).getBoundingClientRect();if(r.top<vh*.4&&r.bottom>vh*.4)cur=id});
+ lk.forEach(a=>{a.getAttribute('href')=='#'+cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+ const top=$('#top').getBoundingClientRect().bottom,ex=$('#examples').getBoundingClientRect().top,cr=$('#creator').getBoundingClientRect().bottom,fin=$('.final').getBoundingClientRect().top;
+ const past=cr<vh*.25,inDemo=ex<vh&&!past;
+ mbar.classList.toggle('on',top<0&&!inDemo&&fin>vh-90);
+ const lbl=past?'Start free':'Try an example brief';
+ if(mb.textContent!=lbl){mb.textContent=lbl;past?mb.setAttribute('data-account','start'):mb.removeAttribute('data-account')}}
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(onScroll)},{passive:true});
+mb.addEventListener('click',()=>{if(!mb.dataset.account)$('#examples').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+onScroll();
+const cmp=$('#cmp');if(reduce)cmp.classList.add('go');else new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){cmp.classList.add('go');o.disconnect()}}),{threshold:.35}).observe(cmp);
+/* teleprompter plays once when first seen, unless the visitor has touched the phone */
+if(!reduce){let touched=false,done=false;$('#stagep').addEventListener('pointerdown',()=>touched=true);
+ new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting&&!done&&!touched){done=true;o.disconnect();setTimeout(()=>{if(!touched&&ph.tab=='prompter'&&!ph.on)play()},900)}}),{threshold:.7}).observe($('#phwrap'))}
+
 /* ---------- features + faq ---------- */
-const F=[['search','Product research','Reads your product page and public sources, and links every fact back to where it came from.',0],
-['shield-check','Claims you can trust','Every claim is marked verified, supplied by you, or needs confirmation. Unchecked claims stay out of the script.',1],
-['lightbulb','Creative strategy','One clear idea: who it\'s for, the moment they need it, the objection to answer and what to show.',1],
-['message-square','Five different hooks','Problem, demo, comparison, honest question and curiosity. Each is short, with a payoff the footage can deliver.',1],
-['clock','Timed script','Spoken lines kept apart from camera notes, with a live word count and speaking time.',1],
-['video','Shot list','Five to eight phone-friendly shots, each matched to a moment in the script.',1],
-['smartphone','Creator view and teleprompter','A phone-friendly brief with a teleprompter and shot checklist for the shoot.',1],
-['lock','Usage rights','Editable terms for organic, paid, whitelisting and Spark Ads. Nothing is assumed.',0],
-['download','Word and PDF export','Creator and internal-strategy documents, laid out for sending to clients.',0]];
-$('#feat').innerHTML=F.map(f=>`<div class="fc"><div class="top"><div class="ico">${ic(f[0],20)}</div>${f[3]?'<span class="tag live"><i></i>In the examples</span>':'<span class="tag"><i></i>At launch</span>'}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+const F=[['search','Source-checked research','Reads your product page and public sources, and links each fact back to where it came from. Ends in one clear idea: who it is for and what to show.',0],
+['shield-check','Claims you can defend','Every claim is verified, supplied by you, or marked needs confirmation. Unconfirmed claims stay out of the creator\'s lines.',1],
+['message-square','Five different hooks','Problem, demonstration, comparison, honest question and curiosity. Each is short enough to say in three seconds.',1],
+['clock','Timed script and shot list','Spoken lines kept apart from camera notes, with a live word count and a phone-friendly shot behind every beat.',1],
+['smartphone','Creator view with teleprompter','A readable brief, an adjustable teleprompter and a shot checklist, built for filming on a phone.',1],
+['download','Usage rights and exports','Editable terms for organic, paid and Spark Ads, with Word and PDF export and shareable creator links.',0]];
+$('#feat').innerHTML=F.map(f=>`<div class="fr"><div class="ico">${ic(f[0],20)}</div><div><div class="ft"><h3>${f[1]}</h3>${f[3]?'<span class="tag live"><i></i>In the examples</span>':'<span class="tag"><i></i>At launch</span>'}</div><p>${f[2]}</p></div></div>`).join('');
 const FQ=[['Is Briefcraft live yet?','Not yet. This page is a preview: the example briefs, teleprompter and checklist work, but accounts, brief generation from your own link and billing open at launch. Nothing you do here is saved or charged.'],
 ['Who is Briefcraft for?','UGC agencies and managers, ecommerce and DTC brands, freelance creative strategists and independent creators who write their own briefs.'],
 ['How does the research work?','Briefcraft reads the product page you give it and, where available, public sources such as specs and FAQs. Every finding links to its source. If research isn\'t available, the brief says it was built from your information only.'],
