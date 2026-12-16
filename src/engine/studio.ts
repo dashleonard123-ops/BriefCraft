@@ -1,6 +1,7 @@
 import type { Brief } from "./schema.js";
 import { checkHooks, checkScript, checkShots } from "./checks.js";
 import { groundClaims } from "./evidence.js";
+import { craftIssues } from "./craft.js";
 
 /** Keep the draft visible to its owner. This never grants approval to share it. */
 export function reviewIssues(b: Brief): string[] {
@@ -17,6 +18,14 @@ export function reviewIssues(b: Brief): string[] {
       b.shots[0]?.action !== lead.camera) issues.push("Align the lead hook, first beat and opening shot.");
   const checks = [...checkHooks(b.hooks), ...checkScript(beats, b.script.target_seconds), ...checkShots(b.shots, beats)];
   issues.push(...checks.map(i => i.message));
+  issues.push(...craftIssues({
+    beats, hooks: b.hooks, shots: b.shots, input: b.input,
+    specifics: {
+      name: b.product?.name, brand: b.product?.brand, category: b.product?.category,
+      facts: (b.evidence ?? []).filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact),
+      proof: b.strategy?.visual_proof,
+    },
+  }).map(i => i.message));
   const audited = groundClaims(b.claims, b.evidence ?? []);
   for (const [i, c] of audited.claims.entries()) {
     if (b.claims[i].status !== c.status || (c.status === "verified" && b.meta.sources_mode !== "url"))

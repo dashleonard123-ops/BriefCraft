@@ -3,6 +3,7 @@ import { extractJson, ProviderError, type ChatMessage, type Provider } from "./l
 import { fetchProductPage } from "./fetchProduct.js";
 import * as P from "./prompts.js";
 import { groundClaims, groundFacts } from "./evidence.js";
+import { checkRewrite, craftIssues, type Specifics } from "./craft.js";
 import {
   BriefInput, HooksOut, ResearchOut, ReviewOut, ScriptOut, StrategyOut,
   SCHEMA_VERSION, defaultUsageRights, type Brief,
@@ -141,6 +142,11 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     onProgress("Building the script");
     onProgress("Planning the shots");
     const lead = hooks.hooks[brief.lead_hook_index];
+    const specifics: Specifics = {
+      name: research.product.name, brand: research.product.brand ?? input.brand, category: research.product.category,
+      facts: research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact),
+      proof: strategy.strategy.visual_proof,
+    };
     const script = await runStage(brief, provider, "script", P.scriptPrompt(ctx, research, strategy, lead, input.duration_s, hooks.hooks.slice(1).map(h => h.says)), ScriptOut, {
       temperature: 0.7,
       quality: (s) => [
@@ -149,6 +155,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
           ? [{ code: "opening", message: "Both beat 1 and shot 1 must run 0-3s with a spoken hook." }] : []),
         ...checkScript(s.beats, input.duration_s),
         ...checkShots(s.shots, s.beats),
+        ...craftIssues({ beats: s.beats, hooks: hooks.hooks, shots: s.shots, input, specifics }),
       ],
     });
     // Keep the selected opening consistent across all views, even after repairs.
@@ -181,7 +188,9 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
           }
           // Ask for another review only when the review itself introduces a problem.
           const before = new Set(checkScript(script.beats, input.duration_s).map(i => i.code));
-          return issues.concat(checkScript(updated, input.duration_s).filter(i => !before.has(i.code)));
+          return issues
+            .concat(checkScript(updated, input.duration_s).filter(i => !before.has(i.code)))
+            .concat(checkRewrite(script.beats, updated, input));
         },
       });
     const applied = review.script_fixes.filter((f, i, fixes) =>
@@ -195,6 +204,11 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     brief.creator_guidance = review.creator_guidance;
     brief.compliance = review.compliance;
     if (applied.length) brief.meta.warnings.push(...checkScript(brief.script.beats, input.duration_s).map((i) => `after review: ${i.message}`));
+    // Internal notes never go in dialogue. Flag unsupported destinations for the brand instead.
+    const leftovers = craftIssues({ beats: brief.script.beats, hooks: hooks.hooks, shots: brief.shots, input, specifics });
+    for (const i of leftovers.filter(x => x.code === "unsupported_cta" || x.code === "missing_cta"))
+      if (!brief.compliance.flags.includes(i.message)) brief.compliance.flags.push(i.message);
+    brief.meta.warnings.push(...leftovers.filter(x => !["unsupported_cta", "missing_cta"].includes(x.code)).map(i => `craft: ${i.message}`));
 
     onProgress("Preparing your brief");
   } catch (e) {

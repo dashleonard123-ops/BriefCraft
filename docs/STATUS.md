@@ -34,3 +34,12 @@ The repo started empty. The engine is TypeScript on Node 20+, so it drops straig
 ## Config
 - `NVIDIA_API_KEY` (required, server-side only)
 - `BRIEFCRAFT_MODEL` (default `nvidia/nemotron-3.5-super-vl-120b-a12b`)
+
+## Craft checks (`src/engine/craft.ts`)
+- **Paraphrased repetition:** stemmed content-word overlap with a small synonym table. It is lexical, not embedding-based, so it needs no paid service. It cannot judge tone.
+- **CTAs:** "link in bio", "tap to shop", codes and offers are flagged unless the customer supplied them. A missing closing next step is flagged. Internal notes such as "creator to confirm" never go in dialogue; unsupported destinations go to `compliance.flags`.
+- **Compliance rewrites:** a review fix may not change timing, change length by more than 3 words, drop the closing CTA, add a note, or restate a neighbouring line.
+- **Hooks:** each needs an on-camera action, a payoff in the body, and proof the camera can capture (for example a phone mic cannot show what a headphone wearer hears).
+- **Generic scripts:** flagged when the dialogue uses few product-specific words, never names the product, or relies on stock phrases.
+- The script stage repairs these (max 2 repairs, as before). Anything left over is shown in warnings or flags. The input is still a URL and a short description.
+- A subjective scorecard of the six example briefs is in `docs/CREATIVE_REVIEW.md`.

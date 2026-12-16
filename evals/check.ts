@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { groundClaims } from "../src/engine/evidence.js";
 import type { Brief } from "../src/engine/schema.js";
+import { craftIssues } from "../src/engine/craft.js";
 import { BANNED_PHRASES, checkHooks, checkScript, checkShots, jaccard, scriptWords, type Issue } from "../src/engine/checks.js";
 
 const DIR = "evals/output";
@@ -22,6 +23,16 @@ export function scoreBrief(b: Brief): { checks: [string, boolean, string][] } {
     add("Opening beat = lead hook", b.script.beats[0].says === b.hooks?.[b.lead_hook_index].says);
   }
   if (b.script && b.shots) add("Continuous shot coverage and matching durations", checkShots(b.shots, b.script.beats));
+  if (b.script && b.shots && b.hooks) {
+    const facts = (b.evidence ?? []).filter((e) => e.label === "verified" || e.label === "customer_supplied").map((e) => e.fact);
+    const specifics = { name: b.product?.name, brand: b.product?.brand, category: b.product?.category, facts, proof: b.strategy?.visual_proof };
+    const all = craftIssues({ beats: b.script.beats, hooks: b.hooks, shots: b.shots, input: b.input, specifics });
+    const by = (...codes: string[]) => all.filter((i) => codes.includes(i.code));
+    add("No repeated or paraphrased dialogue", by("paraphrase_repeat"));
+    add("Closing CTA is supported and clean", by("unsupported_cta", "missing_cta", "internal_note_in_dialogue"));
+    add("Every hook can be shown and paid off", by("hook_no_demo", "hook_unfilmable", "hook_unprovable", "hook_no_payoff", "proof_unprovable"));
+    add("Script is specific to this product", by("generic_script"));
+  }
   else add("Continuous shot coverage and matching durations", false, "Missing shots or script");
   if (b.claims) {
     const audited = groundClaims(b.claims, b.evidence ?? []);

@@ -1,0 +1,252 @@
+import type { Beat, BriefInput, Hook, Shot } from "./schema.js";
+import type { z } from "zod";
+import { wordCount, type Issue } from "./checks.js";
+
+type BeatT = z.infer<typeof Beat>;
+type HookT = z.infer<typeof Hook>;
+type ShotT = z.infer<typeof Shot>;
+type Input = Pick<BriefInput, "url" | "product_info" | "offer" | "notes" | "must_say" | "price" | "product_name" | "brand" | "category">;
+
+/**
+ * Craft checks that go beyond length and timing: paraphrased repetition, CTAs
+ * with no supported destination, internal notes leaking into dialogue, hooks
+ * with no filmable payoff, and scripts any other product could reuse.
+ *
+ * Everything here is deterministic and offline. "Semantic" means lexical
+ * semantics (stemming plus a small synonym table), not embeddings, so no paid
+ * service is involved. It catches paraphrase of the same words; it cannot
+ * judge tone, which still needs a human reading the script aloud.
+ */
+
+const STOP = new Set(("a an the and or but so if then than that this these those it its it's i i'm i've i'll i'd me my mine we our you your " +
+  "to of in on at by for with from up out off over into as is are was were be been am do does did have has had can could will would " +
+  "just really very now not no yes too also all any some more most one two get got going goes go here there what when where which who how " +
+  "about again still even ever like okay ok").split(/\s+/));
+
+const SYNONYMS: Record<string, string> = {
+  concentrate: "focus", concentration: "focus", attention: "focus",
+  purchase: "buy", order: "buy", shop: "buy",
+  quiet: "silent", silence: "silent", hush: "silent",
+  cheap: "afford", affordable: "afford", price: "cost", pricey: "cost",
+  begin: "start", commence: "start", launch: "start",
+  tote: "bag", purse: "bag", sack: "bag",
+  stick: "stay", hold: "stay", remain: "stay", stays: "stay",
+  swap: "switch", change: "switch", replace: "switch", swapped: "switch",
+  tiny: "small", little: "small", compact: "small",
+  speedy: "fast", quick: "fast", quickly: "fast", rapid: "fast",
+  spill: "leak", drip: "leak", seep: "leak",
+  clean: "wash", rinse: "wash",
+  last: "durable", lasts: "durable", durability: "durable",
+};
+
+export function stem(word: string): string {
+  let w = word.toLowerCase().replace(/[’']/g, "");
+  if (SYNONYMS[w]) return SYNONYMS[w];
+  if (w.length > 5 && w.endsWith("ing")) w = w.slice(0, -3);
+  else if (w.length > 4 && w.endsWith("ed")) w = w.slice(0, -2);
+  else if (w.length > 4 && w.endsWith("ies")) w = w.slice(0, -3) + "y";
+  else if (w.length > 3 && w.endsWith("es") && /(ch|sh|ss|x|z)es$/.test(w)) w = w.slice(0, -2);
+  else if (w.length > 3 && w.endsWith("s") && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
+  if (w.length > 4 && w.endsWith("e")) w = w.slice(0, -1);
+  return SYNONYMS[w] ?? w;
+}
+
+export function contentStems(text: string): Set<string> {
+  const out = new Set<string>();
+  for (const raw of text.toLowerCase().match(/[a-z0-9][a-z0-9'’-]*/g) ?? []) {
+    if (STOP.has(raw) || STOP.has(raw.replace(/[’']/g, ""))) continue;
+    out.add(stem(raw));
+  }
+  return out;
+}
+
+const overlap = (a: Set<string>, b: Set<string>) => {
+  const inter = [...a].filter(x => b.has(x)).length;
+  return { jaccard: inter / Math.max(1, a.size + b.size - inter), containment: inter / Math.max(1, Math.min(a.size, b.size)), shared: inter };
+};
+
+/* ---------- 1. repetition, including paraphrase ---------- */
+
+export function checkRepetition(beats: BeatT[]): Issue[] {
+  const issues: Issue[] = [];
+  const sets = beats.map(b => contentStems(b.says));
+  for (let j = 1; j < beats.length; j++)
+    for (let i = 0; i < j; i++) {
+      if (sets[i].size < 2 || sets[j].size < 2) continue;
+      const o = overlap(sets[i], sets[j]);
+      // Jaccard catches near-identical wording; containment catches a line folded into a longer one.
+      const adjacent = j - i === 1;
+      if ((o.jaccard >= 0.6 && o.shared >= 2) || (o.containment >= 0.75 && o.shared >= 2 && (adjacent || o.containment >= 0.9)))
+        issues.push({ code: "paraphrase_repeat", message: `Beat ${j + 1} restates beat ${i + 1} in other words ("${beats[j].says}"). Give it a new job: the next action, the payoff or the CTA.` });
+    }
+  return issues;
+}
+
+/* ---------- 2. CTA support and internal notes ---------- */
+
+const INTERNAL_NOTE = /creator to confirm|to be confirmed|\btbc\b|\btbd\b|confirm (with|this|the)|needs? (brand )?confirmation|brand to (confirm|approve)|placeholder|\binsert\b|\bnote:|\[[^\]]*\]|\bcheck with\b/i;
+const LINK_CTA = /link in (my )?bio|bio link|tap (to )?(shop|buy)|shop now|buy now|swipe up|link below|link in (the )?(comments|description)|use (the )?code|\bcode\s+[A-Z0-9]{3,}\b|\bdiscount\b|% off|limited time|while (stocks?|supplies) last|today only|sale ends|last chance/i;
+const CTA_VERB = /\b(tap|shop|buy|order|use|click|go|book|try|start|check|look|search|see|compare|find|visit|get|pick|grab|send|test|tell|comment|save|watch|join|sign|download|read|ask|choose|open|follow)\b/i;
+
+export function checkInternalNotes(beats: BeatT[]): Issue[] {
+  return beats.flatMap((b, i) => INTERNAL_NOTE.test(b.says)
+    ? [{ code: "internal_note_in_dialogue", message: `Beat ${i + 1} contains an internal note in spoken dialogue ("${b.says}"). Dialogue is spoken words only; put confirmation notes in compliance flags or creator guidance.` }] : []);
+}
+
+/** Destination phrases the customer actually supplied. A page URL alone does not place a link in bio. */
+function suppliedDestination(input: Input): string {
+  return [input.product_info, input.offer, input.notes, input.must_say].filter(Boolean).join(" ").toLowerCase();
+}
+
+export function checkCta(beats: BeatT[], input: Input): Issue[] {
+  const issues: Issue[] = [];
+  if (!beats.length) return issues;
+  const supplied = suppliedDestination(input);
+  const last = beats.at(-1)!;
+  if (!last.says.trim() && last.delivery !== "silence") return issues; // empty_line already covers this
+  if (!CTA_VERB.test(last.says) && !/\?\s*$/.test(last.says))
+    issues.push({ code: "missing_cta", message: `The closing beat ("${last.says}") gives the viewer no next step. End on one plain action the viewer can take.` });
+  beats.forEach((b, i) => {
+    const m = b.says.match(LINK_CTA);
+    if (!m) return;
+    const phrase = m[0].toLowerCase();
+    const known = supplied.includes(phrase) || (phrase.includes("bio") && supplied.includes("bio")) ||
+      (/shop|buy/.test(phrase) && /\b(shop|store)\b/.test(supplied));
+    if (!known)
+      issues.push({ code: "unsupported_cta", message: `Beat ${i + 1} says "${m[0]}", but no such destination, code or offer was supplied. Use a plain next step (for example "Search the product name") and flag the destination for the brand.` });
+  });
+  const offerWords = /(\d+\s*%|free (trial|shipping|plan)|discount|offer|coupon)/i;
+  beats.forEach((b, i) => {
+    const m = b.says.match(offerWords);
+    if (m && !suppliedDestination(input).includes(m[0].toLowerCase()) && !(input.product_info ?? "").toLowerCase().includes(m[0].toLowerCase()))
+      issues.push({ code: "unsupported_cta", message: `Beat ${i + 1} mentions "${m[0]}", which the customer did not supply.` });
+  });
+  return issues;
+}
+
+/* ---------- 3. compliance rewrites must keep the read natural ---------- */
+
+export function checkRewrite(before: BeatT[], after: BeatT[], input: Input): Issue[] {
+  const issues: Issue[] = [];
+  if (before.length !== after.length) return [{ code: "rewrite_structure", message: "A review fix must not add or remove beats." }];
+  after.forEach((b, i) => {
+    const o = before[i];
+    if (o.start !== b.start || o.end !== b.end) issues.push({ code: "rewrite_timing", message: `Beat ${i + 1} timing changed during review.` });
+    if (o.says === b.says) return;
+    if (Math.abs(wordCount(o.says) - wordCount(b.says)) > 3)
+      issues.push({ code: "rewrite_length", message: `Beat ${i + 1} fix changes length by more than 3 words, which breaks the timing.` });
+    if (i > 0 && i < after.length - 1 && contentStems(b.says).size > 0) {
+      // A fix may swap a claim, but must keep the line's subject so the story still reads.
+      const keeps = overlap(contentStems(b.says), contentStems(o.says)).shared + overlap(contentStems(b.says), contentStems(after[i - 1].says)).shared;
+      if (!keeps) issues.push({ code: "rewrite_story", message: `Beat ${i + 1} fix shares no subject with the original or the line before it. Keep the same job in the story.` });
+    }
+  });
+  const hadCta = CTA_VERB.test(before.at(-1)?.says ?? "");
+  const lastAfter = after.at(-1)?.says ?? "";
+  if (hadCta && !CTA_VERB.test(lastAfter))
+    issues.push({ code: "rewrite_cta_lost", message: `Review replaced the closing call to action with "${lastAfter}". Keep one clear next step in the last beat.` });
+  const beforeCodes = new Set([...checkRepetition(before), ...checkInternalNotes(before), ...checkCta(before, input)].map(x => `${x.code}:${x.message}`));
+  for (const x of [...checkRepetition(after), ...checkInternalNotes(after), ...checkCta(after, input)])
+    if (!beforeCodes.has(`${x.code}:${x.message}`)) issues.push(x);
+  return issues;
+}
+
+/* ---------- 4. hooks need a payoff the creator can show ---------- */
+
+const ACTION_VERBS = new Set(("hold show press pour open fold pack place put tap type scroll apply pat chop turn flip drop plug walk wear compare measure pick lift pull " +
+  "unzip zip slide fill sit toggle switch click send rinse spray point stack drag swipe add film record cover wince react brush rub squeeze stir wipe tilt shake lock " +
+  "unlock load unload stuff tuck carry grab reach look glance gesture nod smile say speak read write draw sketch cut slice cook pour mix tear peel stretch bend " +
+  "lower raise slip insert roll unroll wrap snap fit dip soak swirl sip serve plate heat boil bake wash dry sort tidy organise organize log sign tick check count top "+
+  "step enter pass scan paste copy select choose set start enter name invite create fumble struggle try test line stand lean lay hang clip strap sling throw toss").split(" "));
+
+/** Plain stemming for verbs: no synonym table, so "holding" stays a verb. */
+function verbStem(w: string): string {
+  w = w.toLowerCase();
+  if (w.endsWith("ing") && w.length > 5) { w = w.slice(0, -3); if (/(.)\1$/.test(w)) w = w.slice(0, -1); }
+  else if (w.endsWith("ied")) w = w.slice(0, -3) + "y";
+  else if (w.endsWith("ed") && w.length > 4) { w = w.slice(0, -2); if (/(.)\1$/.test(w)) w = w.slice(0, -1); }
+  else if (w.endsWith("es") && w.length > 4 && /(ch|sh|ss|x|z|o)es$/.test(w)) w = w.slice(0, -2);
+  else if (w.endsWith("s") && !w.endsWith("ss") && w.length > 3) w = w.slice(0, -1);
+  return w;
+}
+const hasAction = (text: string) => (text.toLowerCase().match(/[a-z]+/g) ?? []).some(w => ACTION_VERBS.has(w) || ACTION_VERBS.has(verbStem(w)) || ACTION_VERBS.has(verbStem(w) + "e"));
+const UNFILMABLE = /\b(imagine|feel(s|ing)? (the|your)|in (my|your|their) (head|mind)|inner|deep down)\b/i;
+const UNPROVABLE: [RegExp, string][] = [
+  [/(?=[\s\S]*\b(noise|anc|cancel\w*|ear cups?|ear ?buds?|headphones?)\b)[\s\S]*(\bmic\b|microphone|phone (records|picks up)|recorded? (on|by) (my|the) phone)[\s\S]*/i, "a phone microphone outside the ear cups cannot capture what the wearer hears"],
+  [/(long[- ]term|over (weeks|months)|after \d+ (days|weeks|months)|overnight results?)/i, "a single take cannot prove a result over time"],
+];
+const GENERIC_HOOK_TERMS = new Set(["watch", "see", "look", "test", "try", "review", "need", "want", "good", "great", "best", "know", "think", "tell", "wait", "happen", "why", "what"]);
+
+export function checkHookPayoffs(hooks: HookT[], beats: BeatT[], shots: ShotT[], visualProof = ""): Issue[] {
+  const issues: Issue[] = [];
+  const body = contentStems([...beats.slice(1).map(b => `${b.says} ${b.camera} ${b.broll}`), ...shots.map(s => `${s.purpose} ${s.action}`), visualProof].join(" "));
+  const bodyActions = [...beats.slice(1).map(b => b.camera), ...shots.map(s => s.action)].some(hasAction);
+  hooks.forEach((h, i) => {
+    if (!hasAction(h.camera)) issues.push({ code: "hook_no_demo", message: `Hook ${i + 1}'s first frame shows no action the creator can perform ("${h.camera}"). Describe what the hands or body do.` });
+    if (UNFILMABLE.test(h.camera) || UNFILMABLE.test(h.says)) issues.push({ code: "hook_unfilmable", message: `Hook ${i + 1} depends on something the camera cannot capture.` });
+    const bad = UNPROVABLE.find(([re]) => re.test(h.camera) || re.test(h.says));
+    if (bad) issues.push({ code: "hook_unprovable", message: `Hook ${i + 1}: ${bad[1]}. Narrow the promise to what the camera can show.` });
+    const key = [...contentStems(`${h.says} ${h.camera}`)].filter(t => !GENERIC_HOOK_TERMS.has(t));
+    const hit = key.filter(t => body.has(t));
+    if (key.length && hit.length < 2 && !(hit.length === 1 && key.length <= 3))
+      issues.push({ code: "hook_no_payoff", message: `Hook ${i + 1} ("${h.says}") has no matching payoff in the body. Shots or beats must show what the hook promises.` });
+  });
+  if (!bodyActions) issues.push({ code: "hook_no_demo", message: "The body shows no action the creator performs, so no hook can pay off." });
+  for (const [re, why] of UNPROVABLE) {
+    const text = [visualProof, ...shots.map(s => `${s.purpose} ${s.action}`), ...beats.map(b => b.camera)].join(" ");
+    if (re.test(text) && re === UNPROVABLE[0][0])
+      issues.push({ code: "proof_unprovable", message: `Visual proof: ${why}. Show the creator's reaction and the control being used, and state what the footage cannot prove.` });
+  }
+  return issues;
+}
+
+/* ---------- 5. generic scripts ---------- */
+
+const TEMPLATE_PHRASES = [
+  /couldn'?t (focus|think) at all/i, /works? (like|so) (magic|well)/i, /so (good|easy)/i, /perfect for (everyday|any)/i,
+  /i('ve| have) been (using|loving)/i, /you (need|have) to try/i, /life[- ]?changing/i, /everything you need/i, /\bquality you can feel\b/i,
+  /does what it says/i, /exactly what i needed/i, /fits (right )?into my (life|routine)/i, /for (busy|everyday) (people|professionals|life)/i,
+];
+
+export type Specifics = { name?: string; brand?: string; category?: string; facts?: string[]; proof?: string };
+
+/** Words that belong to this product: its name, brand and supported facts. Category words alone don't count. */
+export function productVocabulary(s: Specifics): Set<string> {
+  const v = new Set<string>();
+  for (const t of [s.name, s.brand, ...(s.facts ?? []), s.proof])
+    for (const w of contentStems(t ?? "")) v.add(w);
+  return v;
+}
+
+export function checkGenericScript(beats: BeatT[], s: Specifics): Issue[] {
+  const issues: Issue[] = [];
+  const dialogue = beats.map(b => b.says).join(" ");
+  const vocab = productVocabulary(s);
+  const named = new Set([...contentStems(`${s.name ?? ""} ${s.brand ?? ""}`)]);
+  const used = [...contentStems(dialogue)].filter(w => vocab.has(w));
+  const middle = beats.slice(1, -1);
+  const specificMiddle = middle.filter(b => [...contentStems(b.says)].some(w => vocab.has(w))).length;
+  const template = TEMPLATE_PHRASES.filter(re => re.test(dialogue));
+  if (used.length < 3)
+    issues.push({ code: "generic_script", message: `Only ${used.length} product-specific word(s) in the dialogue. A script another product could reuse unchanged needs this product's own actions, parts and facts.` });
+  if (middle.length >= 2 && specificMiddle / middle.length < 0.5)
+    issues.push({ code: "generic_script", message: `Fewer than half of the middle beats mention anything specific to this product. Name the part, setting or action the camera shows.` });
+  if (named.size && !beats.some(b => [...contentStems(b.says)].some(w => named.has(w))))
+    issues.push({ code: "generic_script", message: `The product is never named in the dialogue.` });
+  if (template.length >= 1)
+    issues.push({ code: "generic_script", message: `Stock phrase in the dialogue ("${dialogue.match(template[0])![0]}"). Replace it with a detail only this creator and product would have.` });
+  return issues;
+}
+
+/** Everything the script stage must satisfy, in one place so the pipeline, the studio review and the evals agree. */
+export function craftIssues(args: {
+  beats: BeatT[]; hooks: HookT[]; shots: ShotT[]; input: Input; specifics: Specifics;
+}): Issue[] {
+  return [
+    ...checkRepetition(args.beats),
+    ...checkInternalNotes(args.beats),
+    ...checkCta(args.beats, args.input),
+    ...checkHookPayoffs(args.hooks, args.beats, args.shots, args.specifics.proof ?? ""),
+    ...checkGenericScript(args.beats, args.specifics),
+  ];
+}

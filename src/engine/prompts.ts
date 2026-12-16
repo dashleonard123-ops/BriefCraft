@@ -117,6 +117,9 @@ SCRIPT
 - Rough arc, adjust to the concept: hook (0-3s), the relatable situation, the product arrives naturally, the product in action, the objection answered or the visible payoff, a natural CTA.
 - Sound like a real person talking to a friend: contractions, short sentences, specific everyday details. First person only for things the creator will actually do on camera.
 - Make beat 1 exactly 0-3s. Match the chosen hook's camera and overlay. Make beat 2 work after any of the five hooks. The middle shows one action and answers the opening. Finish with ONE next step from the strategy. No stray feature or second CTA.
+- CTA: end on ONE plain next step. Use "link in bio", "tap to shop", a code, a discount, a trial or urgency ONLY if the customer supplied that exact destination or offer. Otherwise use a platform-neutral step such as searching the product name, or trying the free plan if one is supplied. Never write "creator to confirm", "TBC" or any note in "says"; put confirmation notes in delivery_notes.
+- Every hook must pay off in the SAME body: its first frame shows an action the creator performs, and a later beat or shot shows the thing it promised. Reject proof the camera cannot capture.
+- Write for THIS product: use its own part, action, setting or fact in most middle beats. If another product's creator could say the line unchanged, rewrite it. No line may restate an earlier line in other words.
 - Read through only the dialogue. Remove lines that repeat the previous beat, narrate obvious motions or list specs. A real hesitation, an ordinary object or the exact wording of a task beats vague enthusiasm. Leave the result of an untested demo open. Never assume a link in bio.
 - "says" holds ONLY spoken words. Never put camera notes, brackets, citations, fact ids or links in it.
 - Only state product facts labelled verified or customer_supplied. Never state anything labelled needs_confirmation or creative_hypothesis as a fact.
@@ -150,6 +153,7 @@ TASK: Act as the compliance reviewer and production lead.
    - An honest question ("Will my books fit?") makes no promise. Visible actions are fine. A scripted test result still needs proof. Where uncertain, describe the test and leave the result to the footage.
    - Fix invented backstories, offers or links, dropped qualifiers and exaggerated outcomes. Preserve the function of each line. If one phrase is unsupported, edit that phrase. Never replace a CTA with a feature or create duplicate adjacent lines.
    - Check all proposed hooks, overlays and shot actions too. List remaining risks in flags with the relevant hook or shot number. Do not say an edit was applied. Opening-hook fixes go to human review.
+   A fix must keep the story moving: same job, same timing, the same closing call to action, no repeated or paraphrased neighbour line, and no note such as "creator to confirm" inside "replacement_says". If a CTA names a destination or offer the customer did not supply, replace it with a plain next step and list the destination in flags.
    Also fix unsupported numbers, comparisons, testimonials, guarantees, medical or financial outcomes, false urgency and banned phrases.
    A replacement must sound like the same person talking (contractions, casual, never a list of features), keep the same job in the story, and stay within 3 words of the original length. If nothing needs fixing, return [].
 3. CREATOR GUIDANCE specific to THIS product and concept (not generic advice):
