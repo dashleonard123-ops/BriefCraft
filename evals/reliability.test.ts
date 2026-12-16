@@ -125,7 +125,9 @@ test("a fix must remove the unsupported claim without adding another", () => {
   assert.equal(go("It fit my car cup holder, like most do.").accepted.length, 1);
   assert.equal(go("It fits my car cup holder perfectly well.").rejected[0].issues[0].code, "fix_unresolved");
   assert.ok(go("It fit my cup holder and keeps drinks hot for 12 hours.").rejected[0].issues.some((i) => i.code === "fix_new_claim"));
-  assert.ok(go("It fits my car cup holder perfectly.").rejected[0].issues.some((i) => i.code === "fix_unchanged" || i.code === "fix_unresolved"));
+  const same = go("It fits my car cup holder perfectly.");
+  assert.equal(same.accepted.length + same.rejected.length, 0, "an unchanged line is a no-op, not a fix");
+  assert.ok(same.issues.some((i) => i.code === "claim_unfixed"), "but the claim is still reported as unresolved");
   assert.ok(go("").rejected.length === 1);
 });
 
@@ -216,6 +218,7 @@ function replay(extra: { polish?: unknown; polishTimes?: number } = {}) {
 test("a short, repetitive script goes through one targeted polish and lands in range with the hook untouched", async () => {
   const polish = { beats: [
     { index: 2, says: "Now I slice an onion on the same board while you watch the whole counter.", camera: "Creator slices an onion on the board; the phone stays on the counter edge." },
+    { index: 3, says: "I lift the bamboo board with one hand and set it back down, then I wipe the surface clean with a cloth.", camera: "Creator lifts the board, sets it down and wipes it." },
     { index: 4, says: "Search bamboo cutting board and compare it with the one you use now.", camera: "Creator holds the board up to the lens." },
   ] };
   const { d, provider, calls } = replay({ polish });
@@ -228,6 +231,7 @@ test("a short, repetitive script goes through one targeted polish and lands in r
   assert.equal(calls.length, 8);
   assert.match(calls[6], /Beat 0 is the chosen hook/);
   assert.match(calls[6], /Add at least 6 words/);
+  assert.match(calls[6], /Beat 4 \(15-24s\) has 13 words\. Write 16-25 words/);
   assert.equal(checkScript(b.script!.beats, 30).filter((i) => i.code === "too_short" || i.code === "too_long").length, 0);
 });
 
@@ -235,7 +239,7 @@ test("a polish that is worse than the script it replaces is discarded and says s
   const worse = { beats: [{ index: 4, says: "Tap the link in bio, it never slips and it's the best.", camera: "" }] };
   const { d, provider, calls } = replay({ polish: worse, polishTimes: 3 }); // the polish stage is bounded to three attempts
   const b = await generateBrief(BriefInput.parse({ ...d.input }), provider);
-  assert.ok(b.meta.warnings.some((w) => /polish: the rewrite had more problems/.test(w)), JSON.stringify(b.meta.warnings));
+  assert.ok(b.meta.warnings.some((w) => /polish: the rewrite was not better/.test(w)), JSON.stringify(b.meta.warnings));
   assert.equal(b.script!.beats[4].says, d.script!.beats[4].says, "the original closing line is kept");
   assert.ok(!/link in bio|never slips/i.test(b.script!.beats.map((x) => x.says).join(" ")));
   assert.equal(calls.length, 10, "3 script + 3 polish attempts, never more");

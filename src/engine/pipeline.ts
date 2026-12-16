@@ -8,7 +8,7 @@ import {
   BriefInput, HooksOut, ResearchOut, ReviewOut, ScriptOut, StrategyOut,
   SCHEMA_VERSION, defaultUsageRights, type Brief,
 } from "./schema.js";
-import { checkHooks, checkScript, checkShots, wordRange, type Issue } from "./checks.js";
+import { checkHooks, checkScript, checkShots, scriptWords, wordRange, type Issue } from "./checks.js";
 import { z as zod } from "zod";
 
 /** User-facing progress labels, each tied to a real stage below. */
@@ -70,7 +70,12 @@ async function runStage<S extends ZodTypeAny>(
     if (parsed !== undefined) {
       const res = schema.safeParse(parsed);
       if (!res.success) {
-        problems = res.error.issues.slice(0, 12).map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`);
+        problems = res.error.issues.slice(0, 12).map((i) => {
+          const where = i.path.join(".") || "(root)";
+          return i.message === "Required"
+            ? `${where} is missing. Add it to the object with a real, non-empty value and keep every other field.`
+            : `${where}: ${i.message}`;
+        });
       } else {
         const issues = opts.quality?.(res.data) ?? [];
         if (!best || issues.length < best.issues.length) best = { value: res.data, issues };
@@ -188,6 +193,14 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       ...checkScript(beats, input.duration_s),
       ...craftIssues({ beats, hooks: hooks.hooks, shots: script.shots, input, specifics }),
     ].filter(i => DIALOGUE_CODES.has(i.code));
+    // Per-beat targets are easier to follow than one total: each beat after the hook gets its own word range.
+    const beatRanges = (beats: typeof script.beats) => beats.flatMap((b, i): Issue[] => {
+      if (i === 0) return [];
+      const goal = (b.end - b.start) * 2.2, n = b.says.trim().split(/\s+/).filter(Boolean).length;
+      const lo = Math.round(goal * 0.8), hi = Math.round(goal * 1.25);
+      return n < lo || n > hi ? [{ code: "beat_words", message: `Beat ${i + 1} (${b.start}-${b.end}s) has ${n} words. Write ${lo}-${hi} words for it.` }] : [];
+    });
+    const distance = (beats: typeof script.beats) => { const w = scriptWords(beats), r = wordRange(input.duration_s); return w < r.min ? r.min - w : w > r.max ? w - r.max : 0; };
     const remaining = dialogueIssues(script.beats);
     if (remaining.length) {
       onProgress("Polishing the script");
@@ -198,16 +211,17 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
         return next;
       };
       const polished = await runStage(brief, provider, "polish",
-        P.polishPrompt(ctx, specifics.facts ?? [], script.beats, remaining.map(i => i.message), wordRange(input.duration_s)), PolishOut, {
+        P.polishPrompt(ctx, specifics.facts ?? [], script.beats, [...remaining.map(i => i.message), ...beatRanges(script.beats).map(i => i.message)], wordRange(input.duration_s)), PolishOut, {
           temperature: 0.5,
           quality: out => out.beats.some(l => l.index === 0 || !script.beats[l.index])
             ? [{ code: "polish_index", message: "Return only beats 1 and up, using real zero-based indexes. Beat 0 is the hook and must not change." }]
-            : dialogueIssues(withLines(out.beats)),
+            : [...dialogueIssues(withLines(out.beats)), ...beatRanges(withLines(out.beats))],
         });
       // Never swap in a rewrite that has more problems than the script it replaces.
       const rewritten = withLines(polished.beats);
-      if (dialogueIssues(rewritten).length <= remaining.length) script.beats = rewritten;
-      else brief.meta.warnings.push("polish: the rewrite had more problems than the original script, so the original lines were kept.");
+      const better = dialogueIssues(rewritten).length < remaining.length || (dialogueIssues(rewritten).length === remaining.length && distance(rewritten) < distance(script.beats));
+      if (better) script.beats = rewritten;
+      else brief.meta.warnings.push("polish: the rewrite was not better than the original script, so the original lines were kept.");
     }
     brief.script = { target_seconds: input.duration_s, beats: script.beats };
     brief.shots = script.shots;

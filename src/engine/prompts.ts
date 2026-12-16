@@ -185,7 +185,7 @@ Problems to fix:
 ${problems.map((p) => `- ${p}`).join("\n")}
 
 TASK: Rewrite ONLY the spoken lines that need it so the whole script has between ${range.min} and ${range.max} spoken words (aim for ${range.target}). Beat 0 is the chosen hook and must not change.
-- Where a beat is thin, give it one more concrete thing the creator does or notices that the camera can show, or one supplied fact said the way a person would say it. Use real contractions and short sentences.
+- Where a beat is thin, narrate what the creator is doing on camera step by step (what they pick up, where they put it, what they check next), or say one supplied fact the way a person would. A short product description is enough: the creator's own actions fill the time truthfully. Use real contractions and short sentences, and write each beat to its own word range.
 - Never pad. No filler, no restating an earlier line in other words, no list of specs, no new product claims beyond the facts above, no "link in bio" or "tap to shop", and no notes inside a line.
 - Keep the closing call to action as one plain next step in the last beat.
 - If you change what a creator does in a beat, update that beat's "camera" to match. Otherwise leave "camera" out.

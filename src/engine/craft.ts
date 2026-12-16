@@ -363,6 +363,7 @@ export function evaluateFixes(beats: BeatT[], fixes: Fix[], input: Input, facts:
     }
     seen.add(fix.beat_index);
     if (fix.beat_index === 0) continue; // the lead hook is never rewritten silently; the pipeline reports it
+    if (fix.replacement_says.trim() === working[fix.beat_index].says.trim()) continue; // a no-op fix changes nothing and needs no verdict
     const candidate = working.map((b, i) => (i === fix.beat_index ? { ...b, says: fix.replacement_says.trim() } : b));
     const issues = [
       ...checkFixResolves(working[fix.beat_index].says, candidate[fix.beat_index].says, facts, n),
