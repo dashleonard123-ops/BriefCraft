@@ -1,0 +1,483 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T02:05:57.703Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 76,
+    "usage": {
+      "prompt_tokens": 35993,
+      "completion_tokens": 9099
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 2025,
+        "prompt_tokens": 718,
+        "completion_tokens": 217,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 3270,
+        "prompt_tokens": 1700,
+        "completion_tokens": 377,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 12514,
+        "prompt_tokens": 5564,
+        "completion_tokens": 1585,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 36502,
+        "prompt_tokens": 13925,
+        "completion_tokens": 4432,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 4,
+        "ok": true,
+        "ms": 7593,
+        "prompt_tokens": 8196,
+        "completion_tokens": 847,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 13974,
+        "prompt_tokens": 5890,
+        "completion_tokens": 1641,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 48 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 9 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 7/7, beat 2 8/11, beat 3 10/13, beat 4 8/13, beat 5 7/13, beat 6 8/9.",
+      "Review flagged the opening hook: The phrase \"waking him up\" invents a personal history and a specific person for the creator. Consider choosing a different lead hook.",
+      "review note on the opening hook (honest question or test, so not a blocker): The phrase \"waking him up\" invents a personal history and a specific person for the creator."
+    ],
+    "script_thinking": false,
+    "review_blockers": [],
+    "creator_ready": true,
+    "blockers": []
+  },
+  "input": {
+    "product_info": "Clip-on LED reading light. USB rechargeable.",
+    "product_name": "ClipLight Book Light",
+    "platform": "TikTok",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "ClipLight Book Light",
+    "brand": "",
+    "category": "Clip-on LED reading light",
+    "summary": "A clip-on LED reading light that is USB rechargeable. It is designed to attach to books or reading material for illumination."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Clip-on LED reading light",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Clip-on LED reading light. USB rechargeable."
+    },
+    {
+      "id": "e2",
+      "fact": "USB rechargeable",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Clip-on LED reading light. USB rechargeable."
+    }
+  ],
+  "assumptions": [
+    "Target audience includes readers who need light in low-light environments",
+    "Intended use case is reading books or similar materials",
+    "Price point is unknown",
+    "Clip mechanism compatibility with various book thicknesses is unknown",
+    "Battery life and brightness levels are unknown"
+  ],
+  "audience": {
+    "primary_viewer": "Someone reading in bed while their partner sleeps",
+    "situation": "Trying to read at night without turning on the main room light",
+    "pain_point": "Room light is too bright and risks waking someone else",
+    "desired_outcome": "Enough light on the page to read comfortably without disturbing others",
+    "main_objection": "Whether the clip will hold securely to their book or e-reader"
+  },
+  "strategy": {
+    "concept": "The creator clips the light onto a paperback in a dim room and checks whether it stays put while they turn a page",
+    "supporting_feature": "Clip-on design",
+    "visual_proof": "Continuous shot of the light clipped to a book, then the creator flips a page to see if the clip shifts or falls",
+    "emotional_motivation": "Wanting to read at night without disturbing someone sleeping nearby",
+    "angle": "product demonstration",
+    "rationale": "The supplied facts confirm it is a clip-on LED reading light that is USB rechargeable (e1, e2), so the most honest proof is showing the clip in action on a book. Whether it stays secure during normal reading is an assumption we can test visually rather than claim as a fact.",
+    "cta": "Tap to see the ClipLight Book Light",
+    "test_variation": "Clip the light onto a tablet or e-reader instead of a paperback to test compatibility with different reading materials"
+  },
+  "testing_recommendations": [
+    "Hook 1: \"Will this stay clipped to my book?\" vs Hook 2: \"Reading in the dark without waking him up\"",
+    "CTA wording: \"Tap to see it\" vs \"Learn more\"",
+    "Test filming in a bedroom versus a living room setting"
+  ],
+  "hooks": [
+    {
+      "angle": "problem",
+      "says": "Can I read without waking him up?",
+      "camera": "Bedroom, dim light. Creator holds the ClipLight Book Light and a paperback.",
+      "on_screen_text": "Night reading test",
+      "why_relevant": "Directly states the viewer's frustration: needing light without disturbing a sleeping partner.",
+      "viewer_motivation": "Read at night without waking someone else",
+      "four_s": {
+        "subject": "The line names the situation (reading without waking someone); the camera shows the product being tested.",
+        "stakes": "Whether the light lets them read in the dark without disturbing a partner.",
+        "simple": "Everyday words, short sentence, no jargon.",
+        "super_clear": "One idea, six words, active voice, sayable in under three seconds."
+      }
+    },
+    {
+      "angle": "demonstration",
+      "says": "Will it stay clipped to my book?",
+      "camera": "Creator clips the light onto a paperback and flips a page to see if it shifts.",
+      "on_screen_text": "Clip test",
+      "why_relevant": "Targets the main objection about whether the clip holds securely during normal reading.",
+      "viewer_motivation": "Know if the clip stays put while turning pages",
+      "four_s": {
+        "subject": "Names the product action (clipped to my book).",
+        "stakes": "Whether the clip holds during page turns.",
+        "simple": "Simple, conversational words.",
+        "super_clear": "One idea, six words, active voice, sayable in under three seconds."
+      }
+    },
+    {
+      "angle": "comparison",
+      "says": "Book light or room light?",
+      "camera": "Creator turns on the main room light, then switches it off and clips on the light.",
+      "on_screen_text": "Light test",
+      "why_relevant": "Contrasts two ways to read at night without claiming one is better.",
+      "viewer_motivation": "Find a dimmer way to read without disturbing others",
+      "four_s": {
+        "subject": "Names the two options being compared.",
+        "stakes": "Choosing between room light and the clip light for night reading.",
+        "simple": "Basic words a child would use.",
+        "super_clear": "One idea, four words, active voice, sayable in under three seconds."
+      }
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Will the book light clip hold?",
+      "camera": "Creator holds the ClipLight Book Light over a paperback, ready to clip it on.",
+      "on_screen_text": "Honest test",
+      "why_relevant": "Asks the question a shopper already has about the clip mechanism without inventing testimonials.",
+      "viewer_motivation": "Verify the clip works before buying",
+      "four_s": {
+        "subject": "Names the product and what is being tested (book light clip hold).",
+        "stakes": "Whether the clip mechanism works as expected.",
+        "simple": "Plain, everyday language.",
+        "super_clear": "One idea, six words, active voice, sayable in under three seconds."
+      }
+    },
+    {
+      "angle": "curiosity",
+      "says": "Can it light one page?",
+      "camera": "Creator points the light at a single page in a dark room.",
+      "on_screen_text": "Page light test",
+      "why_relevant": "Tests whether the light provides focused illumination on reading material.",
+      "viewer_motivation": "See if the light is bright enough for one page",
+      "four_s": {
+        "subject": "Names the action (light one page).",
+        "stakes": "Whether the light illuminates a single page for reading.",
+        "simple": "Simple words, no jargon.",
+        "super_clear": "One idea, five words, active voice, sayable in under three seconds."
+      }
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Can I read without waking him up?",
+        "camera": "Bedroom, dim light. Creator holds the ClipLight Book Light and a paperback.",
+        "on_screen_text": "Night reading test",
+        "broll": "",
+        "delivery_notes": "Speak naturally, like asking a friend. Keep the light visible but not switched on yet."
+      },
+      {
+        "start": 3,
+        "end": 8,
+        "delivery": "to_camera",
+        "says": "Clip it onto the paperback cover and turn it on.",
+        "camera": "Creator clips the light onto the paperback cover.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Show the clip attaching clearly. No claims about security yet."
+      },
+      {
+        "start": 8,
+        "end": 14,
+        "delivery": "to_camera",
+        "says": "Turn the page and watch the light stay clipped to the book cover.",
+        "camera": "Creator turns a page while the light stays clipped to the book.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "One continuous shot. Let the viewer watch for movement."
+      },
+      {
+        "start": 14,
+        "end": 20,
+        "delivery": "to_camera",
+        "says": "Hold the book at a reading angle and check the page is lit.",
+        "camera": "Creator holds the book at reading angle, light still attached.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Keep the product in frame, angled toward the page."
+      },
+      {
+        "start": 20,
+        "end": 26,
+        "delivery": "to_camera",
+        "says": "It's USB rechargeable, so open the port and plug in a charging cable.",
+        "camera": "Creator shows the USB charging port on the light.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "State only the supplied fact. Show the port clearly."
+      },
+      {
+        "start": 26,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "Search ClipLight Book Light and have a look.",
+        "camera": "Creator holds the book with the light clipped on, facing the camera.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Plain next step, no urgency or store mention."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: state the night-reading problem",
+      "framing": "9:16 vertical, medium close-up",
+      "angle": "Eye-level, creator facing camera",
+      "action": "Bedroom, dim light. Creator holds the ClipLight Book Light and a paperback.",
+      "product_placement": "Held in creator's hand, left side of frame",
+      "lighting": "Dim room light, product visible",
+      "props": [
+        "ClipLight Book Light",
+        "paperback book"
+      ],
+      "movement": "Minimal, handheld or tripod",
+      "edit_note": "Start at 0s, end at 3s",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-8s",
+      "purpose": "Attach the clip to the book",
+      "framing": "9:16 vertical, close-up on hands and book",
+      "angle": "Over-the-shoulder or side angle showing the clip",
+      "action": "Creator clips the light onto the paperback cover.",
+      "product_placement": "Clipped to the book cover",
+      "lighting": "Dim room light",
+      "props": [
+        "ClipLight Book Light",
+        "paperback book"
+      ],
+      "movement": "Hands enter frame to clip",
+      "edit_note": "Continuous from previous shot",
+      "audio": "Natural sound of clip attaching",
+      "duration_s": 5
+    },
+    {
+      "n": 3,
+      "timestamp": "8-14s",
+      "purpose": "Test if the clip stays put during a page turn",
+      "framing": "9:16 vertical, medium shot of book and hands",
+      "angle": "Side angle, page and clip in frame",
+      "action": "Creator turns a page while watching the clip.",
+      "product_placement": "Clipped to the book",
+      "lighting": "Dim room light",
+      "props": [
+        "ClipLight Book Light",
+        "paperback book"
+      ],
+      "movement": "Page turn",
+      "edit_note": "One continuous take, no cuts during the test",
+      "audio": "Natural sound of page turning",
+      "duration_s": 6
+    },
+    {
+      "n": 4,
+      "timestamp": "14-20s",
+      "purpose": "Show the light held on the book at reading angle",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Creator holds book toward camera",
+      "action": "Creator holds the book with the light still attached.",
+      "product_placement": "Clipped to the book, facing the page",
+      "lighting": "Dim room light",
+      "props": [
+        "ClipLight Book Light",
+        "paperback book"
+      ],
+      "movement": "Slight tilt to show angle",
+      "edit_note": "Steady shot",
+      "audio": "Talk to camera",
+      "duration_s": 6
+    },
+    {
+      "n": 5,
+      "timestamp": "20-26s",
+      "purpose": "Show the USB rechargeable port",
+      "framing": "9:16 vertical, extreme close-up",
+      "angle": "Top-down on the light body",
+      "action": "Creator points to or shows the USB charging port.",
+      "product_placement": "Held in hand, port facing camera",
+      "lighting": "Dim room light, enough to see port",
+      "props": [
+        "ClipLight Book Light"
+      ],
+      "movement": "Small adjustment to show port",
+      "edit_note": "Close-up insert",
+      "audio": "Talk to camera",
+      "duration_s": 6
+    },
+    {
+      "n": 6,
+      "timestamp": "26-30s",
+      "purpose": "Closing next step",
+      "framing": "9:16 vertical, medium close-up",
+      "angle": "Eye-level, creator facing camera",
+      "action": "Creator holds the book with the light clipped on.",
+      "product_placement": "Clipped to the book",
+      "lighting": "Dim room light",
+      "props": [
+        "ClipLight Book Light",
+        "paperback book"
+      ],
+      "movement": "None",
+      "edit_note": "End at 30s",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 4
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Product label facing camera in shot 5",
+    "Clip mechanism visible in shot 2",
+    "Page turn is one continuous take in shot 3",
+    "USB port clearly visible in shot 5",
+    "Text kept away from bottom fifth and right edge"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "Clip-on LED reading light",
+      "evidence_ids": [
+        "e1"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "USB rechargeable",
+      "evidence_ids": [
+        "e2"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a dim bedroom with a paperback and the ClipLight Book Light.",
+      "Wear casual, comfortable clothing suitable for a bedroom setting.",
+      "Hold the light and book clearly toward the camera so the clip and page are visible.",
+      "Position the camera steady at eye level for talking segments.",
+      "Speak naturally and casually, as if talking to a friend.",
+      "Demonstrate clipping the light onto the book cover and turning a page.",
+      "Show the USB charging port clearly in a close-up insert.",
+      "Include a sponsorship disclosure if this is a paid partnership.",
+      "Beat 1 (\"Can I read without waking him up?\") sets up a test. Film the genuine result in one take, and if it doesn't work out, say so honestly instead of reshooting until it does."
+    ],
+    "donts": [
+      "Do not claim the light stays secure or doesn't shift unless the footage proves it.",
+      "Do not invent a backstory about a partner, child, or roommate being woken up.",
+      "Do not claim specific battery life, brightness levels, or clip strength.",
+      "Do not show competitor logos or other branded lights in the background.",
+      "Do not use urgency phrases like \"buy now\" or \"limited time.\"",
+      "Do not claim it works with all book thicknesses or sizes.",
+      "Do not exaggerate the lighting effect or claim it illuminates the whole room."
+    ],
+    "can_adapt": [
+      "The opening question about reading in the dark.",
+      "The instruction to clip the light onto the book.",
+      "The observation about the light staying clipped while turning a page.",
+      "The description of holding the book at a reading angle.",
+      "The statement that it is USB rechargeable.",
+      "The closing suggestion to search for the product name."
+    ],
+    "must_say_exact": [
+      "USB rechargeable"
+    ]
+  },
+  "compliance": {
+    "disclosure": "If this video is a sponsored partnership, include a clear and conspicuous disclosure such as #ad or a verbal statement that the content is sponsored, consistent with FTC guidance. This is guidance, not legal advice.",
+    "flags": [
+      "Beat 0 originally referenced \"waking him up,\" which invents a personal backstory; it has been replaced with a neutral question.",
+      "Hook 2 \"Book light or room light?\" implies a comparison not supported by supplied facts.",
+      "Hook 4 \"Will the book light clip hold?\" implies a result about clip security that cannot be confirmed from supplied facts.",
+      "Shot 3 \"watching the clip\" could imply a stated result about stability; leave the result to the footage.",
+      "No battery life, brightness, or compatibility facts were supplied; avoid claims about these attributes."
+    ]
+  }
+}

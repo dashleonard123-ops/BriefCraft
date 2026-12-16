@@ -1,0 +1,475 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T02:05:57.710Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 88,
+    "usage": {
+      "prompt_tokens": 53043,
+      "completion_tokens": 9754
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 7044,
+        "prompt_tokens": 727,
+        "completion_tokens": 213,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 4617,
+        "prompt_tokens": 1703,
+        "completion_tokens": 529,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 11270,
+        "prompt_tokens": 5902,
+        "completion_tokens": 1339,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 26259,
+        "prompt_tokens": 13651,
+        "completion_tokens": 3706,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 5,
+        "ok": true,
+        "ms": 9235,
+        "prompt_tokens": 12155,
+        "completion_tokens": 890,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 23464,
+        "prompt_tokens": 9636,
+        "completion_tokens": 2331,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "repair": {
+        "attempts": 4,
+        "ok": true,
+        "ms": 6460,
+        "prompt_tokens": 9269,
+        "completion_tokens": 746,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 46 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 11 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 7/7, beat 2 6/9, beat 3 9/11, beat 4 12/22, beat 5 12/18.",
+      "polish: Script has only 50 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 7 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 7/7, beat 2 9/9, beat 3 10/11, beat 4 12/22, beat 5 12/18.",
+      "polish: Line 2 (\"He gulps his kibble in seconds flat every time.\") has a made-up personal experience (\"every time\") that the customer never supplied. Say what the creator does on camera instead, or ask a question.",
+      "polish: Beat 4 (12-22s) has 12 words. Write 21-26 words for it.",
+      "polish: Beat 5 (22-30s) has 12 words. Write 17-21 words for it.",
+      "polish: the rewrite was not better than the original script, so the original lines were kept.",
+      "review: Beat 2 fix leaves the script at 45 spoken words; it must stay within 57-75. Keep the replacement close to the original length.",
+      "Review flagged the opening hook: The line 'Will this maze bowl slow him down?' implies a result that is not supported by supplied facts. Consider choosing a different lead hook.",
+      "repair: Script has only 54 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 3 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 7/7, beat 2 8/9, beat 3 10/11, beat 4 13/22, beat 5 16/18.",
+      "repair: Beat 4 (12-22s) has 13 words. Write 21-26 words for it.",
+      "repair: Beat 5 (22-30s) has 16 words. Write 17-21 words for it.",
+      "repair: flagged lines were rewritten and re-checked against the full script.",
+      "review note on the opening hook (honest question or test, so not a blocker): The line 'Will this maze bowl slow him down?' implies a result that is not supported by supplied facts."
+    ],
+    "script_thinking": false,
+    "review_blockers": [],
+    "creator_ready": false,
+    "blockers": [
+      "The script has 54 words; 30s needs 57-75. The product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler."
+    ],
+    "recommended_duration_s": 25
+  },
+  "input": {
+    "product_info": "Slow feeder dog bowl with a raised maze pattern. Dishwasher safe.",
+    "product_name": "PawPal Slow Feeder Bowl",
+    "platform": "TikTok",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "PawPal Slow Feeder Bowl",
+    "brand": "PawPal",
+    "category": "Dog slow feeder bowl",
+    "summary": "A slow feeder dog bowl with a raised maze pattern designed to slow down eating. It is dishwasher safe."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "The bowl has a raised maze pattern.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Slow feeder dog bowl with a raised maze pattern."
+    },
+    {
+      "id": "e2",
+      "fact": "The bowl is dishwasher safe.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Dishwasher safe."
+    }
+  ],
+  "assumptions": [
+    "The intended buyer is a dog owner whose dog eats too quickly.",
+    "The product is intended for dogs of various sizes, though exact dimensions are unknown.",
+    "The material of the bowl is not specified."
+  ],
+  "audience": {
+    "primary_viewer": "A dog owner whose dog eats too fast and gags or chokes on kibble",
+    "situation": "The creator is standing in their kitchen right now, pouring kibble into a bowl while their dog waits nearby",
+    "pain_point": "The dog gulps food down in seconds and makes gagging sounds",
+    "desired_outcome": "The dog eats at a slower, safer pace without the creator having to hand-feed",
+    "main_objection": "Will the maze actually stop my dog from inhaling food, or will they just push kibble around?"
+  },
+  "strategy": {
+    "concept": "The creator pours kibble into the PawPal Slow Feeder Bowl and watches their dog eat, testing whether the raised maze pattern visibly slows the dog down compared to a normal eating experience.",
+    "supporting_feature": "The raised maze pattern forces the dog to work around obstacles to reach the food.",
+    "visual_proof": "A continuous shot of the dog eating from the bowl, with the creator pointing to the raised ridges and narrating what the dog is doing—navigating around the maze instead of gulping in one sweep.",
+    "emotional_motivation": "Relief and safety—wanting to stop the scary gagging sounds and feel better about mealtime.",
+    "angle": "Product demonstration",
+    "rationale": "The only supplied facts are the raised maze pattern (e1) and dishwasher safe (e2), so the video builds around a visible test the camera can capture: does the maze slow the dog down? The dishwasher-safe fact is not central to the buying question and is left out of the script. The assumption that the buyer is a dog owner whose dog eats too quickly guides the situation, but no results are claimed.",
+    "cta": "Tap to see the PawPal Slow Feeder Bowl.",
+    "test_variation": "The creator compares two bowls side by side: the PawPal maze bowl and a standard flat bowl, pouring the same amount of kibble into each and filming both dogs eating simultaneously to see if there is a visible difference in speed."
+  },
+  "testing_recommendations": [
+    "Hook 1: 'Does this bowl actually slow him down?' vs Hook 3: 'Watch what happens when I pour kibble into the maze bowl.'",
+    "CTA wording: 'Tap to see the bowl' vs 'Link in bio to shop.'",
+    "Test variation: side-by-side bowl comparison vs single-bowl dog reaction."
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Will this maze bowl slow him down?",
+      "camera": "Creator pours kibble into PawPal bowl; dog sniffs at the rim.",
+      "on_screen_text": "Does the maze work?",
+      "why_relevant": "Directly states the buying question and sets up the visible test.",
+      "viewer_motivation": "Proof the maze actually slows eating",
+      "four_s": {
+        "subject": "maze bowl",
+        "stakes": "uncertainty about whether it works",
+        "simple": "everyday words only",
+        "super_clear": "one question, six words, present tense"
+      }
+    },
+    {
+      "angle": "comparison",
+      "says": "PawPal bowl vs a plain bowl.",
+      "camera": "Creator places two bowls side by side on counter.",
+      "on_screen_text": "Side-by-side test",
+      "why_relevant": "Sets up a visible contrast without claiming a winner.",
+      "viewer_motivation": "Seeing if there's a real difference",
+      "four_s": {
+        "subject": "PawPal bowl vs a plain bowl",
+        "stakes": "deciding which bowl works better",
+        "simple": "short, concrete nouns",
+        "super_clear": "one sentence, six words, active voice"
+      }
+    },
+    {
+      "angle": "problem",
+      "says": "Does this bowl stop fast eating?",
+      "camera": "Creator stands in kitchen holding kibble; dog waits at feet.",
+      "on_screen_text": "Slow feeder bowl test",
+      "why_relevant": "Names the product and the exact frustration: fast eating that worries owners.",
+      "viewer_motivation": "Relief from scary gagging sounds",
+      "four_s": {
+        "subject": "this bowl",
+        "stakes": "worries about dog choking or gagging",
+        "simple": "common short words, no jargon",
+        "super_clear": "one question, six words, active voice"
+      }
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Can a maze bowl stop the gulping?",
+      "camera": "Creator holds PawPal bowl up to camera while dog watches.",
+      "on_screen_text": "Honest question",
+      "why_relevant": "Asks the question shoppers already ask instead of inventing testimonials.",
+      "viewer_motivation": "Wanting an honest answer before buying",
+      "four_s": {
+        "subject": "maze bowl",
+        "stakes": "whether it stops fast gulping",
+        "simple": "basic vocabulary",
+        "super_clear": "one question, seven words, active voice"
+      }
+    },
+    {
+      "angle": "curiosity",
+      "says": "Will he eat slower from this bowl?",
+      "camera": "Creator sets PawPal bowl on floor; dog approaches.",
+      "on_screen_text": "Watch the test",
+      "why_relevant": "Concrete subject with a visible action to watch.",
+      "viewer_motivation": "Seeing how the dog handles the maze",
+      "four_s": {
+        "subject": "this bowl",
+        "stakes": "curiosity about what happens next",
+        "simple": "plain words",
+        "super_clear": "one question, seven words, active voice"
+      }
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Will this maze bowl slow him down?",
+        "camera": "Creator pours kibble into PawPal bowl; dog sniffs at the rim.",
+        "on_screen_text": "Does the maze work?",
+        "broll": "",
+        "delivery_notes": "Speak straight to the lens, curious tone, not hype."
+      },
+      {
+        "start": 3,
+        "end": 7,
+        "delivery": "to_camera",
+        "says": "He usually gulps his kibble in seconds flat.",
+        "camera": "Creator stands in kitchen with dog waiting beside them.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Casual, like explaining to a friend."
+      },
+      {
+        "start": 7,
+        "end": 12,
+        "delivery": "to_camera",
+        "says": "Same amount of kibble goes right into the raised maze.",
+        "camera": "Creator pours kibble into the PawPal bowl, showing the raised ridges.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Focus on the bowl as kibble hits it."
+      },
+      {
+        "start": 12,
+        "end": 22,
+        "delivery": "to_camera",
+        "says": "Watch how he has to work around each ridge to get every piece.",
+        "camera": "Dog eats from the PawPal bowl; creator points at the raised maze pattern.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Let the dog eat naturally; narrator points without touching the dog."
+      },
+      {
+        "start": 22,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "It's dishwasher safe too. Search PawPal Slow Feeder Bowl and have a look at the size.",
+        "camera": "Creator holds bowl up to the lens, showing the maze pattern.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Plain, direct next step; no urgency."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: state the buying question",
+      "framing": "Medium shot, creator and dog in kitchen",
+      "angle": "Eye level, phone handheld or on a small tripod",
+      "action": "Creator pours kibble into PawPal bowl; dog sniffs at the rim.",
+      "product_placement": "Center frame, label facing camera",
+      "lighting": "Natural kitchen light, no shadows on bowl",
+      "props": [
+        "PawPal Slow Feeder Bowl",
+        "kibble",
+        "dog"
+      ],
+      "movement": "Slow pour into bowl",
+      "edit_note": "Cut on the pour",
+      "audio": "Talk to camera, kibble pouring",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-7s",
+      "purpose": "Relatable situation: fast eater",
+      "framing": "Medium shot, creator in kitchen",
+      "angle": "Eye level",
+      "action": "Creator stands with dog waiting beside them",
+      "product_placement": "Bowl on counter beside creator",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "PawPal Slow Feeder Bowl",
+        "dog"
+      ],
+      "movement": "Creator gestures slightly while speaking",
+      "edit_note": "Static shot",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 4
+    },
+    {
+      "n": 3,
+      "timestamp": "7-12s",
+      "purpose": "Product arrives: pour kibble into maze",
+      "framing": "Close-up on bowl and hand",
+      "angle": "High angle looking down into bowl",
+      "action": "Creator pours same amount of kibble into PawPal bowl",
+      "product_placement": "Center frame, maze ridges visible",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "PawPal Slow Feeder Bowl",
+        "kibble"
+      ],
+      "movement": "Hand pours kibble",
+      "edit_note": "Match cut from previous shot",
+      "audio": "Talk to camera, kibble pouring",
+      "duration_s": 5
+    },
+    {
+      "n": 4,
+      "timestamp": "12-22s",
+      "purpose": "Product in action: dog eats from maze",
+      "framing": "Medium close-up of dog eating",
+      "angle": "Eye level with dog",
+      "action": "Dog eats from PawPal bowl; creator points to raised ridges",
+      "product_placement": "Bowl on floor, maze pattern clear",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "PawPal Slow Feeder Bowl",
+        "dog",
+        "kibble"
+      ],
+      "movement": "Dog moves head around bowl",
+      "edit_note": "One continuous take, no cuts during eating",
+      "audio": "Talk to camera, dog eating sounds",
+      "duration_s": 10
+    },
+    {
+      "n": 5,
+      "timestamp": "22-30s",
+      "purpose": "CTA: plain next step",
+      "framing": "Medium shot, creator holding bowl",
+      "angle": "Eye level",
+      "action": "Creator holds PawPal bowl up to lens",
+      "product_placement": "Held close to camera, maze facing lens",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "PawPal Slow Feeder Bowl"
+      ],
+      "movement": "Creator tilts bowl slightly to show pattern",
+      "edit_note": "End on product",
+      "audio": "Talk to camera",
+      "duration_s": 8
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "PawPal bowl label facing camera in shot 1",
+    "Same kibble amount for the pour",
+    "Dog is hungry and ready to eat",
+    "One continuous take for the eating shot"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "The bowl has a raised maze pattern.",
+      "evidence_ids": [
+        "e1"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "The bowl is dishwasher safe.",
+      "evidence_ids": [
+        "e2"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a well-lit kitchen or feeding area.",
+      "Wear a casual t-shirt or hoodie.",
+      "Hold the bowl close to the lens to show the raised maze pattern.",
+      "Keep the camera steady at eye level when speaking to camera.",
+      "Use a natural, conversational tone like talking to a friend.",
+      "Pour the same amount of kibble into the bowl for the demo.",
+      "Let the dog eat naturally without touching them during the take.",
+      "Include a clear sponsorship disclosure in the video or caption.",
+      "Beat 1 (\"Will this maze bowl slow him down?\") sets up a test. Film the genuine result in one take, and if it doesn't work out, say so honestly instead of reshooting until it does.",
+      "Beat 4 (\"Watch how he has to work around each ridge to get every piece.\") sets up a test. Film the genuine result in one take, and if it doesn't work out, say so honestly instead of reshooting until it does."
+    ],
+    "donts": [
+      "Do not claim the bowl stops gulping or improves digestion.",
+      "Do not claim the bowl works for all dog sizes or breeds.",
+      "Do not compare the PawPal bowl to a plain bowl or any competitor.",
+      "Do not use urgency phrases like 'buy now' or 'limited time'.",
+      "Do not show competitor logos or other branded bowls.",
+      "Do not invent a personal story about your own dog's eating habits.",
+      "Do not guarantee specific results from using the bowl.",
+      "Do not film in a cluttered or distracting background."
+    ],
+    "can_adapt": [
+      "Will this maze bowl slow him down?",
+      "He usually eats really fast.",
+      "Same amount of kibble, right into the raised maze.",
+      "Watch how he has to work around each ridge to get it."
+    ],
+    "must_say_exact": [
+      "Search PawPal Slow Feeder Bowl and have a look at the size."
+    ]
+  },
+  "compliance": {
+    "disclosure": "In the US, clearly disclose the sponsorship (e.g., 'This video is sponsored by PawPal' or '#ad') in a way that is easy for viewers to notice and understand. This is general guidance, not legal advice.",
+    "flags": [
+      "Beat 0 asks an honest question about a result; the footage must not imply the maze slows eating unless proven.",
+      "Beat 1's original line stated a specific eating speed without evidence.",
+      "Hooks 2, 3, and 5 ask honest questions about results; footage must not imply a positive outcome.",
+      "Hook 2 implies a side-by-side comparison with a plain bowl, which is not supported by supplied facts."
+    ]
+  }
+}

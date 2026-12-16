@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { ProviderError, type Provider } from "../src/engine/llm.js";
-import { classifyLine, evaluateFixes, outcomeClaims, unsupportedClaims, filmTruthNotes, checkRewrite } from "../src/engine/craft.js";
+import { checkInventions, classifyLine, evaluateFixes, outcomeClaims, unsupportedClaims, filmTruthNotes, checkRewrite } from "../src/engine/craft.js";
 import { scriptWords, wordRange } from "../src/engine/checks.js";
 import { computeReadiness } from "../src/engine/studio.js";
 import { generateBrief } from "../src/engine/pipeline.js";
@@ -134,4 +134,22 @@ test("a brief that generation marked not ready can never score as ready in the e
   assert.equal(check[1], false);
   const ok = { ...b, meta: { ...b.meta, creator_ready: true, blockers: [] } } as Brief;
   assert.equal(typeof scoreBrief(ok).checks.find((c) => /Creator-ready/.test(c[0]))![1], "boolean");
+});
+
+/* ---- gaps found by reading the live fresh-product run ---- */
+
+test("an invented habit or an unmentioned person is an invented experience, but a supplied pet is not", () => {
+  const bowl = { product_info: "Slow feeder dog bowl with a raised maze pattern." };
+  const light = { product_info: "Clip-on LED reading light. USB rechargeable." };
+  assert.deepEqual(classifyLine("He usually gulps his kibble in seconds flat.", [], bowl).map((c) => c.kind), ["invented_experience"]);
+  assert.ok(checkInventions([{ says: "Can I read without waking him up?" }], light).length > 0, "a person the customer never mentioned");
+  assert.ok(checkInventions([{ says: "My husband always steals the lamp." }], light).length > 0);
+  assert.equal(checkInventions([{ says: "Will he eat slower from this bowl?" }], bowl).length, 0, "the dog comes from the supplied description");
+  assert.equal(checkInventions([{ says: "Can I read in bed with this light?" }], light).length, 0);
+});
+
+test("the saved fresh-product run is re-scored with the tightened detector", () => {
+  const light = saved("output-rewrite", "book-light");
+  const r = scoreBrief(light).checks.find((c) => /Creator-ready/.test(c[0]))!;
+  assert.equal(r[1], false, "the hook that invents a person no longer passes");
 });

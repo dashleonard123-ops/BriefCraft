@@ -52,3 +52,6 @@ The repo started empty. The engine is TypeScript on Node 20+, so it drops straig
 
 ## Thinking comparison
 One controlled OFF/ON run on three fresh products. See docs/THINKING_COMPARISON.md. Default stays OFF; 0/3 creator-ready in both modes.
+
+## Rewrite and claim pass
+See docs/REWRITE_RUN.md. One live run of three new products; thinking off.

@@ -482,10 +482,24 @@ export function filmTruthNotes(beats: BeatT[]): string[] {
 /* ---------- invented experiences, testimonials, urgency and results ---------- */
 
 /** The creator's own past. A brief may only use history the customer supplied; it never invents it. */
-const EXPERIENCE = /\b(i (opened|stared|scrolled|spent|bought|ordered|struggled|wasted|forgot|lost|missed|tried|started|switched|found|noticed|realised|realized|added|dropped|packed|poured|loaded|tested|used|was|were|had|got|went|needed|wanted|kept)\b|my (old|last|previous|usual|favou?rite|current) (\w+)|i used to\b|i('ve| have) (been|always|used|had|tried|owned|worn|carried)\b|i('ve| have) never\b|i always\b|i never\b|every (single )?(day|night|morning|evening|weekend|time|week)\b|most (days|mornings|afternoons|nights|evenings)\b|last (week|month|year|night|summer|winter)\b|for (years|months|weeks)\b|i (love|loved|swear by|can'?t live without)\b|changed my (life|routine|mornings?|mind)|since i (started|got|switched|bought)\b|ever since\b|after (a|\d+|two|three|four|five|six|ten) (days?|weeks?|months?|years?)\b|(a|one) (month|week|year) (ago|later|in)\b|when i (first|bought|got)\b)/i;
+const EXPERIENCE = /\b((?:he|she|they|we|i|it|my \w+|the \w+) (?:usually|normally|typically|often|always|constantly|tends? to|keeps?) \w+|i (opened|stared|scrolled|spent|bought|ordered|struggled|wasted|forgot|lost|missed|tried|started|switched|found|noticed|realised|realized|added|dropped|packed|poured|loaded|tested|used|was|were|had|got|went|needed|wanted|kept)\b|my (old|last|previous|usual|favou?rite|current) (\w+)|i used to\b|i('ve| have) (been|always|used|had|tried|owned|worn|carried)\b|i('ve| have) never\b|i always\b|i never\b|every (single )?(day|night|morning|evening|weekend|time|week)\b|most (days|mornings|afternoons|nights|evenings)\b|last (week|month|year|night|summer|winter)\b|for (years|months|weeks)\b|i (love|loved|swear by|can'?t live without)\b|changed my (life|routine|mornings?|mind)|since i (started|got|switched|bought)\b|ever since\b|after (a|\d+|two|three|four|five|six|ten) (days?|weeks?|months?|years?)\b|(a|one) (month|week|year) (ago|later|in)\b|when i (first|bought|got)\b)/i;
 const TESTIMONIAL = /\b((customers?|people|everyone|users?|reviewers?|buyers?|shoppers?|fans) (say|says|love|loves|swear|swears|rave|raves|report|reports|tell|trust)|(5|five)[- ]stars?|rated \d|reviews? (say|show|are)|my (friends?|mum|mom|dad|sister|brother|partner|roommate|boss|wife|husband|coworkers?|colleagues?|followers?) (loves?|swears?|says?|told|recommended|asked|noticed|has|have|use|uses)|best[- ]?sell(ing|er)|award[- ]winning|recommended by|trusted by|thousands of|millions of|#1\b|number one\b|viral|tiktok made me)\b/i;
 const URGENCY = /\b(only \d+ (left|remaining)|\d+ left\b|back in stock|restock(ed)?|sold out|limited (edition|stock|run|supply|time|offer)|while (it|they|stocks?|supplies) lasts?|ends? (soon|tonight|today|tomorrow|sunday)|this week only|today only|last chance|sell(s|ing)? out|selling (out|fast)|running out|almost gone|going fast|don'?t miss|hurry|act now|before (they|it)('s| is| are)? (gone|sold)|grab (yours|one|it) (before|now|today)|dropping (soon|today))\b/i;
 const RESULT = /\b(worked|works) (great|perfectly|beautifully|like a charm|amazingly)|held up (well|great|perfectly)?|lasted (all|through|for)|kept (it|my \w+|the \w+) (hot|cold|dry|safe|clean|fresh)|exactly what i needed|did the job|(never|didn'?t|doesn'?t) (leak(ed)?|slip(ped)?|fail(ed)?|broke|spill(ed)?|stain(ed)?|crack(ed)?)|no (problems|issues|complaints)|(so|really|super|incredibly) (good|easy|comfy|comfortable|soft|light|fast)|blew me away|better than (i|any|my)\b|(huge|big) (difference|upgrade)|game[- ]?chang/i;
+
+/** A person the customer never mentioned ("waking him up", "my husband") is an invented part of the creator's life. */
+const PERSON_ALWAYS = /\bmy (husband|wife|partner|boyfriend|girlfriend|fianc[ée]e?|kids?|son|daughter|mum|mom|dad|roommate|flatmate|baby|toddler|boss|friend|neighbou?r)\b/i;
+const PRONOUN_PERSON = /\b(him|her|he|she)\b/i;
+const MENTIONS_BEING = /\b(dog|dogs|puppy|cat|cats|kitten|pet|pets|kid|kids|child|children|baby|toddler|man|men|woman|women|partner|friend|people|person)\b/i;
+export function checkInventedPeople(beats: { says: string }[], input: Input): Issue[] {
+  const known = supplied(input);
+  const beingSupplied = MENTIONS_BEING.test(known);
+  return beats.flatMap((b, i) => {
+    const m = b.says.match(PERSON_ALWAYS) ?? (beingSupplied ? null : b.says.match(PRONOUN_PERSON));
+    if (!m || known.includes(m[0].toLowerCase())) return [];
+    return [{ code: "invented_experience", message: `Line ${i + 1} ("${b.says}") brings in a person ("${m[0]}") the customer never mentioned. Keep the scene to the creator and the product, or ask the question about the viewer.` }];
+  });
+}
 
 const supplied = (input: Input) => [input.product_info, input.offer, input.notes, input.must_say].filter(Boolean).join(" ").toLowerCase();
 
@@ -506,7 +520,7 @@ export const checkInventedResults = (beats: { says: string }[], input: Input) =>
 export function checkInventions(beats: { says: string }[], input: Input): Issue[] {
   return [
     ...checkInventedExperience(beats, input), ...checkInventedTestimonials(beats, input),
-    ...checkInventedUrgency(beats, input), ...checkInventedResults(beats, input),
+    ...checkInventedUrgency(beats, input), ...checkInventedResults(beats, input), ...checkInventedPeople(beats, input),
   ];
 }
 
