@@ -62,13 +62,14 @@ TASK: Build the creative strategy. Build the whole video around ONE clear creati
 - Pick a buying question the product information can actually answer. Choose one decisive moment, one obstacle and one observable payoff. Skip generic morning routines, arbitrary countdowns and invented success stories.
 - "visual_proof" gives a precise action the camera can capture. For software, show a real setting using demo data, never predicted business results. For physical items, show the action continuously. A phone mic outside headphones cannot capture noise cancellation inside the ear cups. A texture shot cannot prove long-term effects.
 - "cta" is one action available to this viewer. No assumed link placement, discounts, trials or purchase buttons. Preserve free plan limits. Never imply a feature is free unless the source says so.
+- "test_variation" goes INSIDE the "strategy" object and is never omitted: one genuinely different second angle worth testing.
 - "rationale": why this angle, in 2-3 sentences, citing fact ids and naming any assumption. Never claim it will perform well; frame it as a hypothesis to test.
 - "test_variation": a genuinely different second angle worth testing.
 - "testing_recommendations": 2-4 concrete A/B tests (e.g. hook 1 vs hook 3, CTA wording), each one sentence.
 
 JSON shape:
 {"audience":{"primary_viewer":"","situation":"","pain_point":"","desired_outcome":"","main_objection":""},
- "strategy":{"concept":"","supporting_feature":"","visual_proof":"","emotional_motivation":"","angle":"","rationale":"","cta":"","test_variation":""},
+ "strategy":{"concept":"","supporting_feature":"","visual_proof":"","emotional_motivation":"","angle":"","test_variation":"","rationale":"","cta":""},
  "testing_recommendations":[""]}`;
 
 export const hooksPrompt = (ctx: string, research: unknown, strategy: unknown) => `${ctx}

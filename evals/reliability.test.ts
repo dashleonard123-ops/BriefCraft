@@ -238,12 +238,12 @@ test("a short, repetitive script goes through one targeted polish and lands in r
 
 test("a polish that is worse than the script it replaces is discarded and says so", async () => {
   const worse = { beats: [{ beat: 5, says: "Tap the link in bio, it never slips and it's the best.", camera: "" }] };
-  const { d, provider, calls } = replay({ polish: worse, polishTimes: 3 }); // the polish stage is bounded to three attempts
+  const { d, provider, calls } = replay({ polish: worse, polishTimes: 5 }); // the polish stage is bounded to five attempts
   const b = await generateBrief(BriefInput.parse({ ...d.input }), provider);
   assert.ok(b.meta.warnings.some((w) => /polish: the rewrite was not better/.test(w)), JSON.stringify(b.meta.warnings));
   assert.equal(b.script!.beats[4].says, d.script!.beats[4].says, "the original closing line is kept");
   assert.ok(!/link in bio|never slips/i.test(b.script!.beats.map((x) => x.says).join(" ")));
-  assert.equal(calls.length, 10, "3 script + 3 polish attempts, never more");
+  assert.equal(calls.length, 12, "3 script + 5 polish attempts, never more");
 });
 
 test("an invented web address is an unsupported CTA, a supplied one is not", () => {
@@ -254,4 +254,30 @@ test("an invented web address is an unsupported CTA, a supplied one is not", () 
   assert.ok(checkCta(close("Tap to see the headphones."), { product_info: "Headphones" }).some((i) => i.code === "unsupported_cta"));
   assert.deepEqual(checkCta([beat(0, 3, "x"), beat(3, 6, "I tap the button on the ear cup."), beat(6, 9, "Search the product name.")], { product_info: "Headphones" }), []);
   assert.deepEqual(checkCta(close("Try the free plan today."), { product_info: "Invoicing app with a free plan" }), []);
+});
+
+test("a second angle written beside the strategy is moved inside it, and a missing one is asked for precisely", async () => {
+  const d = saved("output-reliability", "minimal");
+  const { test_variation, ...strategy } = d.strategy!;
+  const research = { product: d.product, evidence: d.evidence, assumptions: d.assumptions };
+  const run = async (plan: unknown[]) => {
+    const replies: unknown[] = [research, ...plan];
+    const calls: string[] = [];
+    const provider: Provider = { name: "m", model: "m", async chat(m) {
+      calls.push(m.at(-1)!.content);
+      if (!replies.length) throw new ProviderError("stop", "other", false);
+      return { text: JSON.stringify(replies.shift()), usage: { prompt_tokens: 1, completion_tokens: 1 }, ms: 1 };
+    } };
+    const b = await generateBrief(BriefInput.parse({ ...d.input }), provider);
+    return { b, calls };
+  };
+  const misplaced = await run([{ audience: d.audience, strategy, test_variation, testing_recommendations: d.testing_recommendations }]);
+  assert.equal(misplaced.b.meta.stages.strategy.attempts, 1);
+  assert.equal(misplaced.b.strategy!.test_variation, test_variation);
+  const omitted = await run([
+    { audience: d.audience, strategy, testing_recommendations: d.testing_recommendations },
+    { audience: d.audience, strategy: { ...strategy, test_variation }, testing_recommendations: d.testing_recommendations },
+  ]);
+  assert.equal(omitted.b.meta.stages.strategy.attempts, 2);
+  assert.match(omitted.calls[2], /Add the "test_variation" field inside the "strategy" object/);
 });

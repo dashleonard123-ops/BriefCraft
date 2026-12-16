@@ -24,7 +24,7 @@ async function runStage<S extends ZodTypeAny>(
   name: string,
   prompt: string,
   schema: S,
-  opts: { temperature: number; thinking?: boolean; quality?: (v: z.infer<S>) => Issue[] },
+  opts: { temperature: number; thinking?: boolean; maxAttempts?: number; normalize?: (raw: any) => unknown; quality?: (v: z.infer<S>) => Issue[] },
 ): Promise<z.infer<S>> {
   const messages: ChatMessage[] = [
     { role: "system", content: P.CREATIVE_DIRECTOR },
@@ -34,7 +34,8 @@ async function runStage<S extends ZodTypeAny>(
   let lastError = "";
   let providerRetried = false;
   const stage = (brief.meta.stages[name] = { attempts: 0, ok: false, ms: 0, prompt_tokens: 0, completion_tokens: 0, reasoning_tokens: 0, recovered: [] as string[] } as Required<Brief["meta"]["stages"][string]>);
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  const limit = opts.maxAttempts ?? MAX_ATTEMPTS;
+  for (let attempt = 1; attempt <= limit; attempt++) {
     stage.attempts = attempt;
     stage.ok = false;
     const t = Date.now();
@@ -46,7 +47,7 @@ async function runStage<S extends ZodTypeAny>(
       stage.ms += Date.now() - t;
       if (e instanceof ProviderError) {
         // The provider has already retried and changed the request. One more stage-level try, then stop.
-        if (e.retryable && !providerRetried && attempt < MAX_ATTEMPTS) { providerRetried = true; brief.meta.warnings.push(`${name}: ${e.message} Retrying the stage once.`); continue; }
+        if (e.retryable && !providerRetried && attempt < limit) { providerRetried = true; brief.meta.warnings.push(`${name}: ${e.message} Retrying the stage once.`); continue; }
         stage.error = e.message;
         throw new StageFailed(e.message);
       }
@@ -64,6 +65,7 @@ async function runStage<S extends ZodTypeAny>(
     let parsed: unknown;
     try {
       parsed = extractJson(reply.text);
+      if (opts.normalize) parsed = opts.normalize(parsed);
     } catch (e: any) {
       problems = [`The reply was not valid JSON: ${e.message}`];
     }
@@ -72,8 +74,9 @@ async function runStage<S extends ZodTypeAny>(
       if (!res.success) {
         problems = res.error.issues.slice(0, 12).map((i) => {
           const where = i.path.join(".") || "(root)";
+          const parent = i.path.slice(0, -1).join(".");
           return i.message === "Required"
-            ? `${where} is missing. Add it to the object with a real, non-empty value and keep every other field.`
+            ? `${where} is missing. Add the "${i.path.at(-1)}" field${parent ? ` inside the "${parent}" object` : ""} with a real, non-empty value and keep every other field.`
             : `${where}: ${i.message}`;
         });
       } else {
@@ -154,7 +157,17 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
 
     onProgress("Researching the audience");
     onProgress("Finding creative angles");
-    const strategy = await runStage(brief, provider, "strategy", P.strategyPrompt(ctx, research), StrategyOut, { temperature: 0.7 });
+    const strategy = await runStage(brief, provider, "strategy", P.strategyPrompt(ctx, research), StrategyOut, {
+      temperature: 0.7,
+      // A common slip: the second angle is written next to "strategy" instead of inside it. Move it, then validate as usual.
+      normalize: raw => {
+        if (raw && typeof raw === "object" && raw.strategy && typeof raw.strategy === "object" && raw.strategy.test_variation === undefined && typeof raw.test_variation === "string") {
+          const { test_variation, ...rest } = raw;
+          return { ...rest, strategy: { ...raw.strategy, test_variation } };
+        }
+        return raw;
+      },
+    });
     Object.assign(brief, strategy);
 
     onProgress("Writing hooks");
@@ -214,6 +227,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       const polished = await runStage(brief, provider, "polish",
         P.polishPrompt(ctx, specifics.facts ?? [], script.beats, [...remaining.map(i => i.message), ...beatRanges(script.beats).map(i => i.message)], wordRange(input.duration_s)), PolishOut, {
           temperature: 0.5,
+          maxAttempts: 5, // a short, cheap call that converges on the length range; still bounded
           quality: out => {
             const given = new Set(out.beats.map(l => l.beat));
             const missing = script.beats.map((_, i) => i + 1).filter(n => n > 1 && !given.has(n));

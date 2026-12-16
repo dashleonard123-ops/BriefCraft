@@ -1,0 +1,518 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:23:22.608Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 89,
+    "usage": {
+      "prompt_tokens": 35309,
+      "completion_tokens": 9500
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 7183,
+        "prompt_tokens": 795,
+        "completion_tokens": 671,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 8119,
+        "prompt_tokens": 3743,
+        "completion_tokens": 920,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 6402,
+        "prompt_tokens": 2031,
+        "completion_tokens": 436,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 34389,
+        "prompt_tokens": 12361,
+        "completion_tokens": 4225,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 13746,
+        "prompt_tokens": 5933,
+        "completion_tokens": 1076,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 19362,
+        "prompt_tokens": 10446,
+        "completion_tokens": 2172,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Beat 1 \"says\" must be exactly the chosen hook: \"Send this invoice in ten seconds.\".",
+      "script: Script has only 51 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 6 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 5/7, beat 2 9/9, beat 3 13/11, beat 4 11/15, beat 5 7/11, beat 6 6/13.",
+      "polish: Return a line for every beat from 2 to 6, numbered from 1. Beat 1 is the hook and must not change.",
+      "review: Beat 5 fix leaves the script at 54 spoken words; it must stay within 57-75. Keep the replacement close to the original length.",
+      "Review flagged the opening hook: Unsupported time claim 'ten seconds'. Consider choosing a different lead hook.",
+      "craft: Beat 1 says \"10 seconds\", which no supplied fact supports. Say what the creator does or sees instead, or ask a question."
+    ]
+  },
+  "input": {
+    "product_info": "Web app for freelancers to create and send invoices. Saves client details. Recurring invoices. Automatic payment reminder emails. Accepts card payments through Stripe. Free plan for up to 3 clients; Pro plan $12/month for unlimited clients.",
+    "product_name": "Tallyo",
+    "audience": "Freelance designers and photographers",
+    "category": "Software: invoicing for freelancers",
+    "objective": "Free sign-ups",
+    "platform": "Instagram Reels",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Tallyo",
+    "brand": "Tallyo",
+    "category": "Software: invoicing for freelancers",
+    "summary": "Tallyo is a web app that lets freelancers create and send invoices. It saves client details, supports recurring invoices, sends automatic payment reminder emails, and accepts card payments through Stripe."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Web app for freelancers to create and send invoices.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Web app for freelancers to create and send invoices."
+    },
+    {
+      "id": "e2",
+      "fact": "Saves client details.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Saves client details."
+    },
+    {
+      "id": "e3",
+      "fact": "Supports recurring invoices.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Recurring invoices."
+    },
+    {
+      "id": "e4",
+      "fact": "Sends automatic payment reminder emails.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Automatic payment reminder emails."
+    },
+    {
+      "id": "e5",
+      "fact": "Accepts card payments through Stripe.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Accepts card payments through Stripe."
+    },
+    {
+      "id": "e6",
+      "fact": "Free plan for up to 3 clients.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e7",
+      "fact": "Pro plan costs $12/month for unlimited clients.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Pro plan $12/month for unlimited clients."
+    },
+    {
+      "id": "e8",
+      "fact": "Target audience is freelance designers and photographers.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e9",
+      "fact": "Campaign objective is free sign-ups.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e10",
+      "fact": "Platform is Instagram Reels with a 30-second duration.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e11",
+      "fact": "Market/jurisdiction is the US.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    }
+  ],
+  "assumptions": [
+    "The product is a web-based application rather than a mobile app.",
+    "The target audience of freelance designers and photographers is the primary buyer for this campaign.",
+    "The free plan is the primary conversion point for sign-ups."
+  ],
+  "audience": {
+    "primary_viewer": "Freelance photographer with three retainer clients",
+    "situation": "Sitting at their desk on a Friday afternoon preparing invoices for the week",
+    "pain_point": "Manually recreating the same invoice every week and chasing late payments by email",
+    "desired_outcome": "Send invoices faster and get paid without sending reminder emails",
+    "main_objection": "Setting up a new invoicing tool takes too long and might cost more than it's worth"
+  },
+  "strategy": {
+    "concept": "A creator films themselves at their desk, opens Tallyo on a laptop, selects a saved client, creates a recurring invoice, enables automatic payment reminders, and shows the card payment option through Stripe",
+    "supporting_feature": "Saves client details, recurring invoices, automatic payment reminder emails, accepts card payments through Stripe",
+    "visual_proof": "Screen recording of the Tallyo web app showing a saved client profile, a recurring invoice schedule, a reminder email toggle, and a Stripe card payment field on the invoice",
+    "emotional_motivation": "Relief from repetitive admin and payment chasing",
+    "angle": "problem/solution",
+    "rationale": "Freelance designers and photographers repeatedly invoice the same clients, so showing saved client details (e2), recurring invoices (e3), automatic reminder emails (e4), and Stripe card payments (e5) directly answers the admin burden. The free plan for up to 3 clients (e6) is treated as an assumption that needs confirmation, and the CTA keeps sign-up free without implying a trial or discount.",
+    "cta": "Sign up for free at Tallyo.com",
+    "test_variation": "Honest review angle where the creator shows their current manual invoicing spreadsheet, then switches to Tallyo to send the same invoice side by side"
+  },
+  "testing_recommendations": [
+    "Test hook 1 (pain point on camera) vs hook 3 (screen recording first)",
+    "Test CTA wording \"sign up for free\" vs \"create your first invoice\"",
+    "Test vertical phone selfie vs laptop screen recording as the dominant visual"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Send this invoice in ten seconds.",
+      "camera": "Laptop screen showing Tallyo web app; creator clicks a saved client, generates an invoice, and hits send.",
+      "on_screen_text": "Saved client, sent fast",
+      "why_relevant": "Directly shows the product doing the core task the viewer needs.",
+      "viewer_motivation": "Want faster invoicing"
+    },
+    {
+      "angle": "problem",
+      "says": "I write the same invoice every week.",
+      "camera": "Creator at their desk, pointing at a spreadsheet or paper invoice on screen.",
+      "on_screen_text": "Weekly repeat admin",
+      "why_relevant": "Names the exact repetitive task freelancers do before using Tallyo.",
+      "viewer_motivation": "Stop repeating admin"
+    },
+    {
+      "angle": "comparison",
+      "says": "Spreadsheet or app for this client?",
+      "camera": "Split view: manual spreadsheet on one side, Tallyo client record on the other.",
+      "on_screen_text": "Manual vs saved",
+      "why_relevant": "Contrasts current manual work with Tallyo's saved client details without claiming a winner.",
+      "viewer_motivation": "Find an easier way"
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Who emails clients to pay on time?",
+      "camera": "Creator looking at camera, then holding up their phone showing an unpaid invoice.",
+      "on_screen_text": "Chasing payments?",
+      "why_relevant": "Asks the exact question freelancers face when payments are late.",
+      "viewer_motivation": "Avoid awkward payment emails"
+    },
+    {
+      "angle": "curiosity",
+      "says": "My card payment landed Friday.",
+      "camera": "Creator checking their phone or laptop, showing a Stripe card payment notification.",
+      "on_screen_text": "Paid by card",
+      "why_relevant": "Shows the card payment result through Stripe without promising timing for everyone.",
+      "viewer_motivation": "Get paid faster"
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Send this invoice in ten seconds.",
+        "camera": "Laptop screen showing Tallyo web app; creator clicks a saved client, generates an invoice, and hits send.",
+        "on_screen_text": "Saved client, sent fast",
+        "broll": "",
+        "delivery_notes": "Direct and fast. No smile, just the task."
+      },
+      {
+        "start": 3,
+        "end": 7,
+        "delivery": "to_camera",
+        "says": "I used to rebuild the same invoice every Friday.",
+        "camera": "Creator at desk, laptop open, hand on trackpad.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Tired, familiar tone. Ordinary desk moment."
+      },
+      {
+        "start": 7,
+        "end": 12,
+        "delivery": "to_camera",
+        "says": "Now I pick the client, set it to repeat, and turn on reminders.",
+        "camera": "Over-the-shoulder laptop screen; cursor clicks saved client, toggles recurring and reminder settings.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Calm, specific. Show the clicks, don't narrate them."
+      },
+      {
+        "start": 12,
+        "end": 19,
+        "delivery": "to_camera",
+        "says": "Clients pay by card through Stripe right on the invoice I send.",
+        "camera": "Laptop screen zooms to invoice preview showing the Stripe card field.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact. Point at the screen if helpful."
+      },
+      {
+        "start": 19,
+        "end": 24,
+        "delivery": "to_camera",
+        "says": "The free plan covers up to three clients.",
+        "camera": "Creator back in frame at desk, laptop open beside them.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Straight statement. No hype."
+      },
+      {
+        "start": 24,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "Start your free plan at Tallyo today.",
+        "camera": "Creator points down toward the bio area.",
+        "on_screen_text": "Start free at Tallyo",
+        "broll": "",
+        "delivery_notes": "Natural sign-off. Point to where the link lives."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: demonstrate core task",
+      "framing": "Close-up of laptop screen",
+      "angle": "Eye-level with screen, slight overhead",
+      "action": "Laptop screen showing Tallyo web app; creator clicks a saved client, generates an invoice, and hits send.",
+      "product_placement": "Tallyo web app centered on screen",
+      "lighting": "Desk lamp or window light on screen, no glare",
+      "props": [
+        "Laptop",
+        "Desk"
+      ],
+      "movement": "Static tripod",
+      "edit_note": "Cut cleanly to creator at 3s",
+      "audio": "Keyboard clicks, soft room tone",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-7s",
+      "purpose": "Relatable pain point",
+      "framing": "Medium selfie shot",
+      "angle": "Eye-level, hands-free on tripod or stack of books",
+      "action": "Creator talks to camera, gestures at laptop",
+      "product_placement": "Laptop open beside creator, screen visible",
+      "lighting": "Face lit from front, window or ring light",
+      "props": [
+        "Laptop",
+        "Coffee mug",
+        "Desk"
+      ],
+      "movement": "Static",
+      "edit_note": "None",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 4
+    },
+    {
+      "n": 3,
+      "timestamp": "7-12s",
+      "purpose": "Product in action",
+      "framing": "Over-the-shoulder screen recording",
+      "angle": "Behind creator, looking at laptop screen",
+      "action": "Cursor selects saved client, enables recurring invoice and reminder emails",
+      "product_placement": "Tallyo interface fills screen",
+      "lighting": "Screen brightness adjusted, no reflection",
+      "props": [
+        "Laptop"
+      ],
+      "movement": "Static",
+      "edit_note": "No misleading edits during the setup demo",
+      "audio": "Natural typing and click sounds",
+      "duration_s": 5
+    },
+    {
+      "n": 4,
+      "timestamp": "12-19s",
+      "purpose": "Show payment option",
+      "framing": "Close-up of laptop screen",
+      "angle": "Direct on invoice preview",
+      "action": "Cursor hovers over Stripe card payment field on invoice",
+      "product_placement": "Stripe card field centered in frame",
+      "lighting": "Screen only, dim room",
+      "props": [
+        "Laptop"
+      ],
+      "movement": "Static",
+      "edit_note": "Hold on the card field long enough to read",
+      "audio": "Quiet room tone",
+      "duration_s": 7
+    },
+    {
+      "n": 5,
+      "timestamp": "19-24s",
+      "purpose": "Answer cost objection",
+      "framing": "Medium selfie shot",
+      "angle": "Eye-level, hands-free",
+      "action": "Creator speaks to camera with laptop visible beside them",
+      "product_placement": "Laptop open in background",
+      "lighting": "Face lit from front",
+      "props": [
+        "Laptop",
+        "Desk"
+      ],
+      "movement": "Static",
+      "edit_note": "None",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 5
+    },
+    {
+      "n": 6,
+      "timestamp": "24-30s",
+      "purpose": "CTA",
+      "framing": "Medium selfie shot",
+      "angle": "Eye-level, hands-free",
+      "action": "Creator points down toward bio/link area",
+      "product_placement": "None",
+      "lighting": "Face lit from front",
+      "props": [],
+      "movement": "Static",
+      "edit_note": "End on creator's face",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 6
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Tallyo login ready before recording",
+    "Saved client profile visible in account",
+    "Stripe card field visible on test invoice",
+    "Phone on tripod or stack of books at eye level",
+    "Screen brightness set, no glare on laptop",
+    "Record in 9:16 vertical",
+    "Text kept away from bottom fifth and right edge"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "Create and send invoices as a freelancer, save client details, set up recurring invoices, send automatic payment reminder emails, and accept card payments through Stripe.",
+      "evidence_ids": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Free plan for up to 3 clients.",
+      "evidence_ids": [
+        "e6"
+      ],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    },
+    {
+      "wording": "Pro plan costs $12/month for unlimited clients.",
+      "evidence_ids": [
+        "e7"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a clean home office or studio desk setting.",
+      "Wear casual, neutral clothing.",
+      "Hold the laptop steady or use a tripod for screen recordings.",
+      "Position the camera to clearly capture both your face and the laptop screen.",
+      "Speak casually and directly to the camera using contractions.",
+      "Demonstrate clicking a saved client, setting recurring invoices, and enabling reminders.",
+      "Show the Stripe card field on the invoice preview.",
+      "Include a clear sponsorship disclosure in the caption or video."
+    ],
+    "donts": [
+      "Do not claim invoices are sent in a specific number of seconds.",
+      "Do not state a specific number of clients covered by the free plan.",
+      "Do not direct viewers to a 'bio' or specific link location not supplied by the brand.",
+      "Do not show competitor logos or other invoicing software.",
+      "Do not exaggerate payment speeds or financial outcomes.",
+      "Do not invent a personal backstory about past invoicing struggles.",
+      "Do not use misleading edits during the software demo."
+    ],
+    "can_adapt": [
+      "Send this invoice fast.",
+      "I used to rebuild the same invoice every Friday.",
+      "Now I pick the client, set it to repeat, and turn on reminders.",
+      "Clients pay by card through Stripe right on the invoice I send.",
+      "Start your free plan at Tallyo today."
+    ],
+    "must_say_exact": []
+  },
+  "compliance": {
+    "disclosure": "Include a clear and conspicuous sponsorship disclosure (e.g., #ad or #sponsored) in the video caption or as on-screen text, per FTC guidelines for the US market. This is guidance, not legal advice.",
+    "flags": [
+      "Beat 0 original claim 'ten seconds' is unsupported.",
+      "Beat 4 original claim 'three clients' is unsupported.",
+      "Beat 5 original CTA references 'bio' which was not supplied by the brand.",
+      "Hook 2 claims 'Weekly repeat admin' which implies a specific frequency not confirmed.",
+      "Hook 4 'Chasing payments?' implies a problem the creator may not have experienced.",
+      "Beat 5 needs a person: \"Unsupported specific limit 'three clients'.\" The suggested rewrite was not used (Beat 5 fix leaves the script at 54 spoken words; it must stay within 57-75. Keep the replacement close to the original length.)"
+    ]
+  }
+}
