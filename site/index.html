@@ -3,257 +3,419 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Briefcraft homepage</title>
-<meta name="claude:search" content="Marketing homepage for Briefcraft, software that turns a product page into a ready-to-film UGC creator brief with five hooks, a timed script and a shot list. A large realistic laptop-style app window lets visitors click through a real example brief; a hook demo, pricing and FAQ follow. Clean near-white and charcoal design with a single red-pen accent, like a modern SaaS landing page.">
+<title>Briefcraft homepage redesign</title>
+<meta name="claude:search" content="Redesigned marketing homepage for Briefcraft, software that turns a product link into a ready-to-film UGC creator brief. Two-column hero with an animated product preview, an annotated bad brief versus a specific one, three interactive example briefs (skincare, technology, clothing) with research, hooks, script, shots and handoff, and a realistic phone mockup with a working teleprompter. Warm white and charcoal with one red accent, like a modern SaaS landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbfbf9,#101113);--soft:light-dark(#f1f0ec,#17181b);--card:light-dark(#fff,#1a1b1f);
---ink:light-dark(#111214,#f3f2ee);--mute:light-dark(#585b62,#a6a9b0);--line:light-dark(#e3e2dd,#2b2d32);
---red:light-dark(#c93a20,#ff6f52);--redfill:#d63d22;--dark:#15161a;--darkline:#2c2e34;--darkmute:#a9acb4}
+--bg:light-dark(#fbfaf7,#0f1011);--bg2:light-dark(#f3f1ec,#151618);--card:light-dark(#fff,#18191c);
+--ink:light-dark(#121316,#f2f1ed);--mute:light-dark(#585b62,#a4a7ae);--line:light-dark(#e4e1da,#2a2c31);--line2:light-dark(#d2cfc6,#3b3e45);
+--red:light-dark(#c13a21,#ff7358);--redf:#d63d22;
+--ok:light-dark(#17703f,#7fd9a3);--okbg:light-dark(#e0f1e6,#183024);--warn:light-dark(#b5311b,#ff8a72);--warnbg:light-dark(#fbe5e0,#35201c);--hyp:light-dark(#76560f,#e6c675);--hypbg:light-dark(#f3ead2,#2c2718);
+--dark:#131417;--darkline:#2b2d33;--darkmute:#a9acb4;
+--sh1:0 1px 2px rgba(18,19,22,.06);--sh2:0 10px 28px -10px rgba(18,19,22,.18),0 2px 6px rgba(18,19,22,.06);--sh3:0 40px 70px -28px rgba(18,19,22,.4),0 14px 28px -14px rgba(18,19,22,.22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0 0 .5em;font-weight:800;line-height:1.05;letter-spacing:-.03em}
-h1{font-size:clamp(38px,5.6vw,72px)}
-h2{font-size:clamp(30px,3.8vw,48px)}
-h3{font-size:19px;letter-spacing:-.01em;line-height:1.25}
-p{margin:0 0 1em}
-a{color:inherit}
-.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:58ch}
-.btn{font:700 16px "Plus Jakarta Sans",sans-serif;border:0;border-radius:10px;padding:0 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,background .15s}
+h1,h2,h3,h4{margin:0 0 .5em;font-weight:800;line-height:1.08;letter-spacing:-.03em}
+h1{font-size:clamp(36px,4.6vw,60px)}h2{font-size:clamp(28px,3.3vw,42px)}h3{font-size:18px;letter-spacing:-.015em;line-height:1.25}
+p{margin:0 0 1em}a{color:inherit}
+button{font-family:inherit}
+.ic{flex:none;display:block}
+.band{padding-block:clamp(52px,6.5vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lede{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:58ch}
+.shead{max-width:720px;margin-bottom:clamp(28px,4vw,48px)}.shead p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{font:700 15px "Plus Jakarta Sans",sans-serif;border:0;border-radius:10px;padding:0 20px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
-.pri{background:var(--ink);color:var(--bg)}
-.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.sec:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-mark{background:none;color:inherit;box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--redfill) 28%,transparent)}
+.pri{background:var(--ink);color:var(--bg);box-shadow:var(--sh1)}
+.sec{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.sec:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.on-dark.pri{background:#f2f1ed;color:#131417}
+.on-dark.sec{background:transparent;color:#f2f1ed;box-shadow:inset 0 0 0 1px #4a4d55}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+mark{background:none;color:inherit;box-shadow:inset 0 -.3em 0 color-mix(in srgb,var(--redf) 26%,transparent)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;background:var(--bg2);color:var(--mute);white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line)}
+.pill.ok{background:var(--okbg);color:var(--ok);box-shadow:none}.pill.warn{background:var(--warnbg);color:var(--warn);box-shadow:none}.pill.hyp{background:var(--hypbg);color:var(--hyp);box-shadow:none}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 9px;border-radius:6px;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line2);background:var(--card)}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--redf);display:block}
+.tag.live i{background:#2a9d5c}
 
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{padding-inline:max(5vw,16px)}
-nav .in{display:flex;align-items:center;gap:28px;padding:10px 0;min-height:64px;max-width:1240px;margin:0 auto}
-.logo{font-weight:800;font-size:21px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px}
-.logo i{width:22px;height:26px;background:var(--ink);border-radius:3px 9px 3px 3px;position:relative;display:block}
-.logo i::after{content:"";position:absolute;left:5px;top:7px;width:12px;height:2px;background:var(--bg);box-shadow:0 5px 0 var(--bg),0 10px 0 var(--redfill)}
-.links{display:flex;gap:24px;margin-left:8px}
-.links a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
-.links a:hover{color:var(--ink)}
-nav .end{margin-left:auto;display:flex;gap:16px;align-items:center}
-nav .end>a:not(.btn){text-decoration:none;font-weight:600;font-size:15px}
-nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:900px){.links{display:none}}
-@media(max-width:480px){.signin{display:none}}
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:24px;min-height:64px;max-width:1200px;margin:0 auto}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px}
+.logo i{width:20px;height:24px;background:var(--ink);border-radius:3px 8px 3px 3px;position:relative;display:block}
+.logo i::after{content:"";position:absolute;left:5px;top:7px;width:10px;height:2px;background:var(--bg);box-shadow:0 5px 0 var(--bg),0 10px 0 var(--redf)}
+.links{display:flex;gap:4px;margin-left:8px}
+.links a{text-decoration:none;color:var(--mute);font-weight:600;font-size:14.5px;padding:8px 10px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--bg2)}
+nav .end{margin-left:auto;display:flex;gap:8px;align-items:center}
+.txt{background:none;border:0;font-weight:600;font-size:14.5px;color:var(--ink);cursor:pointer;padding:0 12px;min-height:44px;border-radius:8px}
+.txt:hover{background:var(--bg2)}
+nav .btn{min-height:42px;padding:0 16px;font-size:14.5px}
+.burger{display:none;width:44px;height:44px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--ink);align-items:center;justify-content:center}
+.burger:hover{background:var(--bg2)}
+.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--sh2);padding:8px max(5vw,16px) 18px}
+.menu[data-open]{display:block}
+.menu a{display:block;text-decoration:none;font-weight:600;padding:13px 4px;border-bottom:1px solid var(--line)}
+.menu .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:920px){.links,nav .end .txt,nav .end .btn{display:none}.burger{display:flex}nav .end{margin-left:auto}}
 
 /* hero */
-.hero{padding-bottom:0}
-.hero{padding-top:clamp(40px,5vw,72px)}
-.hero h1{max-width:15ch}
-.hero .lede{max-width:52ch}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
-.hero .fine{font-size:14px;color:var(--mute)}
-.desk{background:var(--dark);padding:clamp(28px,4vw,56px) max(3vw,12px) clamp(36px,5vw,72px);margin-top:clamp(32px,4vw,56px);perspective:1800px}
-.tilt{max-width:1280px;margin:0 auto;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
-.win{position:relative;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #0004,0 2px 4px #0003,0 24px 48px -12px #000a,0 60px 90px -30px #000a;color:var(--ink)}
-.win::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,70%) var(--my,10%),color-mix(in srgb,var(--redfill) 7%,transparent),transparent 60%)}
-.chrome{display:flex;align-items:center;gap:14px;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
-.dots{display:flex;gap:7px}.dots b{width:11px;height:11px;border-radius:50%;background:var(--line)}
-.url{flex:1;max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 12px;font-size:13px;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.app{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;min-height:560px}
-.side{border-right:1px solid var(--line);padding:16px 12px;background:var(--soft);display:flex;flex-direction:column;gap:2px}
-.side .wm{font-weight:800;font-size:15px;padding:4px 10px 14px}
-.side button{font:600 14px "Plus Jakarta Sans",sans-serif;text-align:left;background:none;border:0;border-radius:8px;padding:9px 10px;min-height:40px;color:var(--mute);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
-.side button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
-.side button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
-.side .n{font-size:12px;color:var(--mute);font-weight:600}
-.side .prog{margin-top:auto;padding:12px 10px 0;font-size:13px;color:var(--mute)}
-.bar{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);width:62%}
-.main{padding:20px clamp(16px,2.4vw,32px) 24px;min-height:0}
-.mh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
-.mh h3{margin:0;font-size:20px}
-.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mute);white-space:nowrap}
-.pill.ok{background:color-mix(in srgb,#1f8a4c 16%,transparent);color:light-dark(#176b3b,#7fd9a3)}
-.pill.warn{background:color-mix(in srgb,var(--redfill) 15%,transparent);color:var(--red)}
-.pill.hyp{background:color-mix(in srgb,#8a6a1f 18%,transparent);color:light-dark(#7a5b12,#e6c675)}
-.tl{display:flex;gap:3px;height:8px;margin-bottom:6px}.tl i{display:block;background:var(--line);border-radius:2px}.tl i.on{background:var(--ink)}
-.tls{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:12px}
-.row{display:grid;grid-template-columns:64px minmax(0,1.4fr) minmax(0,1fr);gap:6px 18px;padding:13px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}
-.row .t{font-size:13px;font-weight:700;color:var(--mute);padding-top:3px}
-.say{font-size:clamp(16px,1.5vw,19px);font-weight:700;line-height:1.35;letter-spacing:-.01em}
-.cam{font-size:14px;color:var(--mute);line-height:1.5}.cam b{display:block;color:var(--ink);font-weight:600;margin-top:3px}
-@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}}
-.hk{display:block;width:100%;text-align:left;font:inherit;background:none;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;color:var(--ink)}
-.hk:hover{border-color:var(--mute)}
-.hk[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.hk small{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:2px}
-.hk span{font-weight:700;font-size:17px}.hk em{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:2px}
-.fact{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
-.fact span:first-child{font-weight:600}.fact small{display:block;color:var(--mute);font-weight:400;font-size:13px}
-.sh{display:grid;grid-template-columns:32px 64px minmax(0,1fr) minmax(0,1fr);gap:6px 14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
-.sh b{font-weight:700}.sh .t{color:var(--mute);font-weight:700;font-size:13px}.sh .d{color:var(--mute)}
-@media(max-width:700px){.sh{grid-template-columns:28px minmax(0,1fr)}.sh>b{grid-row:span 3}.sh>:not(b){grid-column:2}}
-.paper{background:#fff;color:#111214;border-radius:6px;padding:clamp(18px,3vw,32px);box-shadow:0 0 0 1px var(--line),0 12px 28px -14px #0005;max-width:620px}
-.paper h4{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:800}
-.paper .meta{font-size:13px;color:#5b5e65;margin:4px 0 16px;padding-bottom:12px;border-bottom:2px solid #111214}
-.paper p.l{font-size:clamp(17px,1.7vw,21px);font-weight:700;line-height:1.3;margin:0 0 14px;letter-spacing:-.01em}
-.paper p.l span{display:block;font-size:12px;font-weight:700;color:#585b62;margin-bottom:2px}
-.paper .foot{font-size:12px;color:#5b5e65;border-top:1px solid #e3e2dd;padding-top:10px;margin:0}
-.panel{border-left:1px solid var(--line);padding:20px 18px;font-size:14px;display:flex;flex-direction:column;gap:18px;background:var(--bg)}
-.panel h4{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--mute)}
-.chk{display:flex;gap:9px;align-items:flex-start;padding:5px 0;line-height:1.4}
-.chk i{flex:none;width:16px;height:16px;border-radius:50%;margin-top:2px;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#1f8a4c}
-.chk i.w{background:var(--redfill)}
-.lead{background:var(--soft);border-radius:8px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.35}
-@media(max-width:1060px){.app{grid-template-columns:180px minmax(0,1fr)}.panel{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap}.panel>div{flex:1 1 240px}}
-@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side .wm,.side .prog{display:none}.side button{flex:none;white-space:nowrap}.url{display:none}}
-.cap{max-width:1280px;margin:18px auto 0;color:var(--darkmute);font-size:14px;text-align:center}
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .pillrow{margin-bottom:18px}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}
+.ticks .ic{color:var(--red);margin-top:2px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.fine{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+@media(max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hwin{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh3);overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.chrome{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots b{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.url{flex:1;max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:3px 12px;font-size:12.5px;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gets{display:grid;grid-template-columns:20px auto minmax(0,1fr);gap:9px 10px;align-items:center;font-size:13.5px}.gets .ic{color:var(--red)}.gets i{font-style:normal;color:var(--mute)}
+.hbody{padding:clamp(16px,2.4vw,26px);min-height:440px;position:relative;font-size:14px}
+.hs{display:none}.hs.on{display:block;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lab{font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.field{border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:13px 14px;font-size:14.5px;min-height:48px;display:flex;align-items:center;gap:10px;overflow:hidden;white-space:nowrap}
+.field .ic{color:var(--mute)}.caret{display:inline-block;width:1.5px;height:17px;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 20px}
+.fbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:var(--bg);font-weight:700;border-radius:10px;min-height:46px}
+.stage{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);opacity:.4;transition:opacity .3s}
+.stage:last-child{border:0}.stage.done,.stage.now{opacity:1}
+.stage .dot{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:#fff;margin-top:1px}
+.stage.done .dot{background:#2a9d5c}.stage.now .dot{background:none;border:2px solid var(--ink);border-right-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage b{display:block;font-size:14.5px}.stage span{font-size:13px;color:var(--mute)}
+.pbar{height:4px;background:var(--line);border-radius:2px;margin:16px 0 4px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ink);width:0;transition:width .5s}
+.done-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.done-h h3{margin:0 0 2px;font-size:17px}.done-h small{color:var(--mute);font-size:13px}
+.leadbox{background:var(--bg2);border-radius:10px;padding:14px;margin-bottom:12px}
+.leadbox b{display:block;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.mini{display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.mini span{color:var(--mute);font-weight:700;font-size:12.5px;padding-top:1px}
+.hnav{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hnav button.step{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:44px;font-weight:700;font-size:13.5px;color:var(--mute);cursor:pointer;flex:1 1 0;justify-content:center;white-space:nowrap}
+.hnav button.step[aria-pressed=true]{color:var(--ink);border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.hnav .n{width:20px;height:20px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:12px}
+.hnav button.step[aria-pressed=true] .n{background:var(--ink);color:var(--bg)}
+.hnav .pp{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.cap{font-size:13px;color:var(--mute);margin:10px 2px 0}
+@media(max-width:480px){.hnav button.step span.l{display:none}.hnav button.step[aria-pressed=true] span.l{display:inline}}
 
-/* problem */
-.prob{background:var(--bg)}
-.prob .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-@media(max-width:860px){.prob .wrap{grid-template-columns:minmax(0,1fr)}}
-.sheet{background:#fff;color:#111214;border-radius:6px;padding:28px 28px 20px;box-shadow:0 0 0 1px var(--line),0 24px 48px -24px #0006;position:relative;margin-right:clamp(0px,9vw,120px)}
-.sheet h4{margin:0 0 2px;font-size:18px;font-weight:800}
-.sheet .m{font-size:13px;color:#5b5e65;margin-bottom:16px}
-.sheet p.v{margin:0 0 14px;font-size:16px;position:relative}
-.sheet p.v u{text-decoration:none;box-shadow:inset 0 -2px 0 var(--redfill)}
-.note{position:absolute;right:calc(-1 * clamp(0px,9vw,120px) + 6px);background:var(--redfill);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:6px 6px 6px 0;white-space:nowrap;top:-6px}
-@media(max-width:860px){.sheet{margin-right:0}.note{position:static;display:inline-block;margin-left:8px;top:auto}}
+/* benefits */
+.bens{border-block:1px solid var(--line);background:var(--card);padding-block:clamp(28px,4vw,44px)}
+.bens .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.ben{display:flex;gap:14px;align-items:flex-start}
+.ben .ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;color:var(--red);box-shadow:inset 0 0 0 1px var(--line)}
+.ben h3{margin:0 0 4px}.ben p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.bens .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* compare */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.col h3{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sheet{background:#fff;color:#121316;border-radius:8px;padding:clamp(18px,2.6vw,28px);box-shadow:0 0 0 1px var(--line),var(--sh2)}
+.sheet h4{margin:0 0 2px;font-size:17px}.sheet .m{font-size:13px;color:#5b5e65;margin-bottom:18px}
+.sheet .v{position:relative;margin:0 0 18px;font-size:15.5px;padding-bottom:2px}
+.sheet .v u{text-decoration:none;box-shadow:inset 0 -2px 0 var(--redf)}
+.note{display:inline-block;margin-left:8px;background:var(--redf);color:#fff;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:6px 6px 6px 0;vertical-align:1px;white-space:nowrap}
+.sheet.good .v{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5}
+.sheet.good .ic{color:#17703f;margin-top:3px}
+.sheet.good .v b{display:block;font-size:12.5px;color:#5b5e65;font-weight:700;margin-bottom:1px}
+.sheet .v:last-child{margin-bottom:0}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
-.step .ui{background:var(--soft);border-radius:12px;padding:18px;height:210px;margin-bottom:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:14px;overflow:hidden}
-.step .ui .f{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.step .ui .b{background:var(--ink);color:var(--bg);font-weight:700;border-radius:8px;padding:10px;text-align:center}
-.pl{display:flex;gap:9px;align-items:center;color:var(--mute)}.pl i{flex:none;width:14px;height:14px;border-radius:50%;background:#1f8a4c}.pl.now{color:var(--ink);font-weight:700}.pl.now i{background:none;border:2px solid var(--ink);border-right-color:transparent}.pl.todo i{background:var(--line)}
-.step h3{margin-bottom:6px}.step p{color:var(--mute);font-size:15px}
+.step3{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--sh1)}
+.step3 .ico{width:40px;height:40px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;margin-bottom:18px}
+.step3 p{color:var(--mute);font-size:15px;margin:0}
 
-/* demo */
-.demo{background:var(--soft)}
-.demo .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
-@media(max-width:860px){.demo .wrap{grid-template-columns:minmax(0,1fr)}}
-form{display:grid;gap:14px;margin-top:20px}
-label{font-weight:600;font-size:14px;display:grid;gap:6px}
-input,select{font:16px "Plus Jakarta Sans",sans-serif;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px}
-input:focus,select:focus{border-color:var(--ink);outline:none}
-.out{background:var(--card);border-radius:12px;padding:clamp(20px,3vw,32px);box-shadow:0 0 0 1px var(--line),0 24px 48px -28px #0004}
-.out .lab{font-size:13px;font-weight:700;color:var(--mute);margin:16px 0 3px}
-.out .big{font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.02em;margin:0}
-.out p{margin:0}
-.lock{margin-top:20px;padding:14px;border-radius:10px;background:var(--soft);font-size:14px;color:var(--mute)}
+/* examples */
+.exh{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:24px}
+.exh .shead{margin:0}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{border:0;background:none;color:var(--mute);font-weight:700;font-size:14.5px;padding:0 16px;min-height:42px;border-radius:9px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh1),0 0 0 1px var(--line)}
+.win{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh2);overflow:hidden}
+.app{display:grid;grid-template-columns:208px minmax(0,1fr) 260px;min-height:540px}
+.side{border-right:1px solid var(--line);padding:14px 10px;background:var(--bg2);display:flex;flex-direction:column;gap:2px}
+.side .who{padding:6px 10px 14px;font-size:13px;color:var(--mute)}.side .who b{display:block;color:var(--ink);font-size:14.5px;letter-spacing:-.01em}
+.side button{font:600 14px "Plus Jakarta Sans",sans-serif;text-align:left;background:none;border:0;border-radius:8px;padding:0 10px;min-height:42px;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:10px}
+.side button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.side button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line),var(--sh1)}
+.main{padding:20px clamp(16px,2.4vw,30px) 26px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+.mh h3{margin:0;font-size:19px}
+.fact{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fact span:first-child{font-weight:600}.fact small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.trio div{background:var(--bg2);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}.trio b{display:block;font-size:12.5px;color:var(--mute);margin-bottom:3px}
+@media(max-width:700px){.trio{grid-template-columns:minmax(0,1fr)}}
+.hk{display:block;width:100%;text-align:left;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px;cursor:pointer;color:var(--ink)}
+.hk:hover{border-color:var(--line2)}.hk[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.hk small{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.hk span{font-weight:700;font-size:17px;letter-spacing:-.01em}.hk em{display:block;font-style:normal;font-size:13.5px;color:var(--mute);margin-top:2px}
+.tl{display:flex;gap:3px;height:6px;margin:14px 0 4px}.tl i{display:block;background:var(--ink);border-radius:2px;opacity:.85}
+.tls{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:4px}
+.row{display:grid;grid-template-columns:62px minmax(0,1.35fr) minmax(0,1fr);gap:6px 18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row .t{font-size:13px;font-weight:700;color:var(--mute);padding-top:3px}
+.say{font-size:clamp(16px,1.4vw,18px);font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.cam{font-size:14px;color:var(--mute);line-height:1.5}.cam b{display:block;color:var(--ink);font-weight:600;margin-top:3px}
+.shot{display:grid;grid-template-columns:28px 62px minmax(0,1fr) minmax(0,.7fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.shot b{font-weight:800}.shot .t{color:var(--mute);font-weight:700;font-size:13px}.shot .d{color:var(--mute)}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.shot{grid-template-columns:28px minmax(0,1fr)}.shot>b{grid-row:span 3}.shot>:not(b){grid-column:2}}
+.paper{background:#fff;color:#121316;border-radius:6px;padding:clamp(18px,3vw,30px);box-shadow:0 0 0 1px var(--line),var(--sh2);margin-top:14px}
+.paper h4{margin:0;font-size:21px}.paper .meta{font-size:13px;color:#5b5e65;margin:4px 0 16px;padding-bottom:12px;border-bottom:2px solid #121316}
+.paper p.l{font-size:clamp(16px,1.6vw,19px);font-weight:700;line-height:1.3;margin:0 0 12px;letter-spacing:-.01em}
+.paper p.l span{display:block;font-size:12px;color:#585b62;margin-bottom:1px}
+.paper .dd{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;padding-top:14px;border-top:1px solid #e4e1da;font-size:13.5px}
+.paper .dd b{display:block;margin-bottom:4px}.paper ul{margin:0;padding-left:18px;color:#3b3d42}
+.paper .foot{font-size:12px;color:#5b5e65;border-top:1px solid #e4e1da;padding-top:10px;margin:16px 0 0}
+@media(max-width:560px){.paper .dd{grid-template-columns:minmax(0,1fr)}}
+.panel{border-left:1px solid var(--line);padding:20px 18px;font-size:14px;display:flex;flex-direction:column;gap:20px}
+.panel h4{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:0}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:5px 0;line-height:1.4}
+.chk i{flex:none;width:18px;height:18px;border-radius:50%;margin-top:1px;display:grid;place-items:center;color:#fff;background:#2a9d5c}.chk i.w{background:var(--redf)}
+.lead{background:var(--bg2);border-radius:8px;padding:10px 12px;font-weight:700;font-size:15px;line-height:1.35}
+@media(max-width:1060px){.app{grid-template-columns:190px minmax(0,1fr)}.panel{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap}.panel>div{flex:1 1 230px}}
+@media(max-width:700px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;scrollbar-width:none;gap:4px}.side .who{display:none}.side button{flex:none;white-space:nowrap;padding:0 14px}.url{display:none}}
+.exnote{margin:14px 2px 0;font-size:13.5px;color:var(--mute);display:flex;gap:8px;align-items:flex-start}.exnote .ic{margin-top:2px}
+
+/* creator */
+.creator{background:var(--bg2);border-block:1px solid var(--line)}
+.creator .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,88px);align-items:center}
+@media(max-width:900px){.creator .wrap{grid-template-columns:minmax(0,1fr)}}
+.cl{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:18px}
+.cl li{display:flex;gap:14px}.cl .ico{flex:none;width:40px;height:40px;border-radius:10px;background:var(--card);display:grid;place-items:center;color:var(--red);box-shadow:inset 0 0 0 1px var(--line)}
+.cl b{display:block;margin-bottom:2px}.cl span{color:var(--mute);font-size:15px}
+.stagep{display:flex;justify-content:center;perspective:1200px}
+.phwrap{width:min(300px,100%);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out}
+.phone{width:100%;aspect-ratio:300/620;background:#0a0a0c;border-radius:48px;padding:10px;position:relative;box-shadow:0 0 0 2px #34363c,0 0 0 3.5px #0a0a0c,var(--sh3)}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;background:#34363c;border-radius:2px}
+.phone::before{left:-5px;top:118px;height:54px;box-shadow:0 70px 0 #34363c}.phone::after{right:-5px;top:150px;height:84px}
+.scr{height:100%;border-radius:39px;overflow:hidden;background:#0e0f11;color:#f2f1ed;display:flex;flex-direction:column;position:relative}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:88px;height:25px;background:#000;border-radius:14px;z-index:5}
+.stat{height:48px;flex:none;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:13px;font-weight:700}
+.stat .r{display:flex;gap:5px;align-items:center}
+.pbody{flex:1;position:relative;overflow:hidden}
+.pv{position:absolute;inset:0;display:none;flex-direction:column}.pv.on{display:flex}
+.pscroll{flex:1;overflow-y:auto;padding:6px 18px 16px;scrollbar-width:none}.pscroll::-webkit-scrollbar{display:none}
+.pmeta{font-size:12px;color:#a4a7ae;margin-bottom:2px}.ph1{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0 0 4px}
+.pcard{background:#1b1c20;border-radius:14px;padding:13px;margin-top:12px}
+.pcard small{display:block;font-size:12px;color:#a4a7ae;font-weight:700;margin-bottom:4px}
+.pcard b{font-size:17px;line-height:1.3;display:block}
+.pcard ul{margin:0;padding-left:17px;font-size:13.5px;color:#d7d9de;line-height:1.5}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#f2f1ed;color:#121316;border:0;border-radius:12px;min-height:46px;font-weight:700;font-size:14.5px;cursor:pointer;margin-top:12px}
+.pbtn.g{background:#24262b;color:#f2f1ed}
+.tp{position:absolute;inset:0 0 62px;overflow-y:auto;padding:26% 20px 70%;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 78%,transparent)}
+.tp::-webkit-scrollbar{display:none}
+.tp p{font-size:var(--tps,22px);line-height:1.32;font-weight:700;letter-spacing:-.015em;margin:0 0 24px;opacity:.35;transition:opacity .25s}.tp p.on{opacity:1}
+.tp p small{display:block;font-size:11px;color:#a4a7ae;font-weight:700;margin-bottom:2px;letter-spacing:0}
+.tpc{position:absolute;left:0;right:0;bottom:0;height:62px;background:#17181b;border-top:1px solid #2a2c31;display:flex;align-items:center;gap:6px;padding:0 10px}
+.tpc button{width:44px;height:44px;border-radius:12px;border:0;background:#24262b;color:#f2f1ed;cursor:pointer;display:grid;place-items:center;flex:none;font-weight:800;font-size:14px}
+.tpc button.go{background:#f2f1ed;color:#121316}
+.tpc label{flex:1;display:grid;gap:0;font-size:11px;font-weight:700;color:#a4a7ae}.tpc input[type=range]{width:100%;min-height:0;padding:0;accent-color:#f2f1ed;background:none;border:0;height:24px}
+.ci{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#1b1c20;border:0;border-radius:12px;padding:12px;margin-top:8px;color:#f2f1ed;font:600 14px/1.4 "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:46px}
+.ci i{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid #5a5d64;display:grid;place-items:center;color:transparent;margin-top:1px}
+.ci[aria-checked=true] i{background:#2a9d5c;border-color:#2a9d5c;color:#fff}.ci[aria-checked=true] span{opacity:.55;text-decoration:line-through}
+.ptabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);padding:6px 10px 20px;background:#131417;border-top:1px solid #24262b;position:relative}
+.ptabs button{background:none;border:0;color:#8b8e96;font:700 11px "Plus Jakarta Sans",sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:44px;cursor:pointer;border-radius:10px}
+.ptabs button[aria-selected=true]{color:#f2f1ed}
+.ptabs::after{content:"";position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:104px;height:4px;border-radius:2px;background:#f2f1ed;opacity:.7}
+.capph{text-align:center;margin-top:20px}
 
 /* features */
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:40px}
-@media(max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}}
-.feat div{border-top:2px solid var(--ink);padding-top:14px}
-.feat p{color:var(--mute);font-size:15px;margin:0}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:6px}
+.fc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.fc .ico{width:38px;height:38px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;color:var(--red);box-shadow:inset 0 0 0 1px var(--line)}
+.fc h3{margin:0}.fc p{margin:0;color:var(--mute);font-size:14.5px}
 
 /* pricing */
-.price{background:var(--dark);color:#f3f2ee}
-.price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center}
-@media(max-width:860px){.price .wrap{grid-template-columns:minmax(0,1fr)}}
+.price{background:var(--dark);color:#f2f1ed}
+.price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,80px);align-items:start}
+@media(max-width:900px){.price .wrap{grid-template-columns:minmax(0,1fr)}}
 .price .lede{color:var(--darkmute)}
-.plan{background:#fff;color:#111214;border-radius:14px;padding:32px}
-.plan h3{margin-bottom:4px}
-.amt{font-size:60px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stat2{display:grid;gap:22px;margin-top:30px}
+.stat2 h4{font-size:13.5px;margin:0 0 10px;color:#f2f1ed;display:flex;align-items:center;gap:8px}
+.stat2 ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.stat2 li{display:flex;gap:10px;font-size:15px;color:#d1d3d9;align-items:flex-start}
+.stat2 .ic{margin-top:3px;flex:none}.stat2 .a .ic{color:#5fd08f}.stat2 .b .ic{color:#a9acb4}
+.plan{background:#fff;color:#121316;border-radius:16px;padding:clamp(24px,3vw,34px);box-shadow:0 30px 60px -30px #000}
+.plan h3{margin-bottom:4px}.amt{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1}
 .plan ul{padding:0;list-style:none;margin:22px 0}
 .plan li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid #eceae5;font-size:15px}
-.plan li::before{content:"";position:absolute;left:3px;top:15px;width:13px;height:7px;border-left:2.5px solid var(--redfill);border-bottom:2.5px solid var(--redfill);transform:rotate(-45deg)}
-.plan .btn{width:100%;background:#111214;color:#fff}
-.plan .small{font-size:13px;color:#5b5e65;margin:12px 0 0}
+.plan li::before{content:"";position:absolute;left:3px;top:15px;width:13px;height:7px;border-left:2.5px solid var(--redf);border-bottom:2.5px solid var(--redf);transform:rotate(-45deg)}
+.plan .btn{width:100%;background:#121316;color:#fff}.plan .small{font-size:13px;color:#5b5e65;margin:12px 0 0}
 
 details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;letter-spacing:-.01em}
-summary::after{content:"+";color:var(--red);font-size:26px;line-height:.9;font-weight:500}
-details[open] summary::after{content:"–"}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;letter-spacing:-.01em;min-height:28px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:26px;line-height:.9;font-weight:500}details[open] summary::after{content:"–"}
 details p{margin:10px 0 0;color:var(--mute);max-width:70ch}
-footer{background:var(--dark);color:var(--darkmute);font-size:14px;border-top:1px solid var(--darkline)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-dialog{border:0;border-radius:14px;padding:28px;max-width:420px;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#000a}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.tilt{transform:none!important}}
+.final{background:var(--dark);color:#f2f1ed;text-align:center;border-top:1px solid var(--darkline)}
+.final .lede{color:var(--darkmute);margin-inline:auto}.final .ctas{justify-content:center}
+footer{background:var(--dark);color:var(--darkmute);font-size:14px;border-top:1px solid var(--darkline);padding-block:28px;padding-inline:max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer nav{all:unset;display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none;color:#d1d3d9}footer a:hover{color:#fff}
+dialog{border:0;border-radius:16px;padding:28px;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:var(--sh3)}
+dialog::backdrop{background:#000a}dialog h3{font-size:22px}dialog p{color:var(--mute)}dialog .ctas{margin-top:20px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hwin,.phwrap{transform:none!important}}
 </style>
 </head>
 <body>
-<nav><div class="in">
-  <a class="logo" href="#top"><i></i>Briefcraft</a>
-  <div class="links"><a href="#how">How it works</a><a href="#example">Example brief</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
-  <div class="end"><a href="#" class="signin" data-soon>Sign in</a><a class="btn pri" href="#pricing">Get started</a></div>
-</div></nav>
+<nav aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top"><i></i>Briefcraft</a>
+    <div class="links"><a href="#how">How it works</a><a href="#examples">Example briefs</a><a href="#creator">Creator view</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="end">
+      <button class="txt" data-account="signin">Sign in</button>
+      <button class="btn pri" data-account="start">Start free</button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span data-ic="menu" data-s="22"></span></button>
+    </div>
+  </div>
+  <div class="menu" id="menu">
+    <a href="#how">How it works</a><a href="#examples">Example briefs</a><a href="#creator">Creator view</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <div class="acts"><button class="btn sec" data-account="signin">Sign in</button><button class="btn pri" data-account="start">Start free</button></div>
+  </div>
+</nav>
 
 <header class="band hero" id="top">
-  <div class="wrap top">
-    <h1>Give creators a brief they can <mark>actually film.</mark></h1>
-    <p class="lede">Turn a product page into five hooks, a timed script and a shot list. Give your creator a clear first take and room to make it their own.</p>
-    <div class="ctas"><a class="btn pri" href="#demo">Try a sample brief</a><a class="btn sec" href="#pricing">See pricing</a></div>
-    <p class="fine">Your first full brief is free. No card needed.</p>
+  <div class="wrap">
+    <div>
+      <div class="pillrow"><span class="pill">For UGC agencies, brands and creators</span></div>
+      <h1>Give creators a brief they can <mark>actually film.</mark></h1>
+      <p class="lede">Paste a product link. Get five hooks, a timed script and a shot list, with every product claim checked against its source.</p>
+      <div class="ctas"><button class="btn pri" data-account="start">Start free <span data-ic="arrow-right" data-s="16"></span></button><a class="btn sec" href="#examples">See an example brief</a></div>
+      <p class="fine">Accounts open at launch. Your first full brief is free, with no card needed.</p>
+      <ul class="ticks">
+        <li><span data-ic="shield-check" data-s="18"></span>Claims marked verified, or flagged for you to confirm</li>
+        <li><span data-ic="message-square" data-s="18"></span>Five different hooks, short enough to say in three seconds</li>
+        <li><span data-ic="smartphone" data-s="18"></span>A handoff the creator can read and film from on their phone</li>
+      </ul>
+    </div>
+    <div id="heroStage">
+      <div class="hwin" id="hwin" role="group" aria-label="Animated example of generating a brief">
+        <div class="chrome"><div class="dots"><b></b><b></b><b></b></div><div class="url">app.briefcraft.com/new</div><span class="tag"><i></i>Example</span></div>
+        <div class="hbody" id="hbody" aria-hidden="true">
+          <div class="hs on" id="hs0">
+            <div class="lab">Product link</div>
+            <div class="field"><span data-ic="link" data-s="16"></span><span id="typed"></span><span class="caret"></span></div>
+            <div class="chips"><span class="pill">TikTok</span><span class="pill">40 seconds</span><span class="pill">Audience: auto</span><span class="pill">Tone: auto</span></div>
+            <div class="fbtn">Generate brief <span data-ic="arrow-right" data-s="16"></span></div>
+            <div class="lab" style="margin-top:24px">What you get</div>
+            <div class="gets"><span data-ic="search" data-s="16"></span><b>Research</b><i>Facts, each with its source</i><span data-ic="message-square" data-s="16"></span><b>Five hooks</b><i>Different angles, three seconds each</i><span data-ic="clock" data-s="16"></span><b>Timed script</b><i>Spoken words only</i><span data-ic="video" data-s="16"></span><b>Shot list</b><i>Matched to every line</i><span data-ic="send" data-s="16"></span><b>Creator handoff</b><i>Document or phone link</i></div>
+            <p class="cap" style="margin-top:14px">Only the link is required. Anything Briefcraft assumes is labelled.</p>
+          </div>
+          <div class="hs" id="hs1"><div class="lab">Generating your brief</div><div id="stages"></div><div class="pbar"><i id="pfill"></i></div></div>
+          <div class="hs" id="hs2">
+            <div class="done-h"><div><h3>Lumen Daily Hydrating Serum</h3><small>TikTok · 40s · 9:16</small></div><span class="pill ok"><span data-ic="check" data-s="12"></span>Brief ready</span></div>
+            <div class="leadbox"><div class="lab">Lead hook</div><b>"Does this serum feel sticky?"</b></div>
+            <div class="mini"><span>0–3s</span><div>Hold the dropper over the back of your hand as one drop lands.</div></div>
+            <div class="mini"><span>3–9s</span><div>"Fresh face, no makeup, and I want one simple step."</div></div>
+            <div class="mini"><span>9–17s</span><div>"It's a clear gel with hyaluronic acid and niacinamide, and no scent."</div></div>
+            <div class="chips" style="margin:14px 0 0"><span class="pill">5 hooks</span><span class="pill">6 beats</span><span class="pill">6 shots</span><span class="pill ok">2 claims verified</span><span class="pill warn">1 to confirm</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hnav" id="hnav" role="group" aria-label="Preview steps">
+        <button class="step" data-s="0" aria-pressed="true"><span class="n">1</span><span class="l">Paste a link</span></button>
+        <button class="step" data-s="1" aria-pressed="false"><span class="n">2</span><span class="l">Generate</span></button>
+        <button class="step" data-s="2" aria-pressed="false"><span class="n">3</span><span class="l">Review the brief</span></button>
+        <button class="pp" id="pp" aria-label="Pause animation"><span data-ic="pause" data-s="18"></span></button>
+      </div>
+      <p class="cap">Example run with a fictional product. Briefs for your own products open at launch.</p>
+      <p class="sr">Example: you paste a product link, Briefcraft works through reading the page, checking the source, finding an angle, writing hooks, building the script and checking claims, then you review the finished brief.</p>
+    </div>
   </div>
 </header>
 
-<section class="desk" id="example" aria-label="Example brief in the Briefcraft editor">
-  <div class="tilt" id="tilt"><div class="win" id="win">
-    <div class="chrome"><div class="dots"><b></b><b></b><b></b></div><div class="url">app.briefcraft.com/briefs/everyday-bag-test</div></div>
-    <div class="app">
-      <div class="side" id="side" role="tablist" aria-label="Brief sections"><div class="wm">Briefcraft</div></div>
-      <div class="main" id="mainView" role="tabpanel" aria-live="polite"></div>
-      <aside class="panel" id="panel"></aside>
-    </div>
-  </div></div>
-  <p class="cap">A real example: click through the sections and choose a different lead hook. The product is fictional.</p>
-</section>
+<section class="bens" aria-label="Benefits"><div class="wrap">
+  <div class="ben"><div class="ico"><span data-ic="file-text" data-s="20"></span></div><div><h3>No more blank page</h3><p>A full brief starts from a product link and a few optional details.</p></div></div>
+  <div class="ben"><div class="ico"><span data-ic="shield-check" data-s="20"></span></div><div><h3>Claims you can defend</h3><p>Each claim is tied to its source. Anything unsupported stays out of the creator's script.</p></div></div>
+  <div class="ben"><div class="ico"><span data-ic="video" data-s="20"></span></div><div><h3>Fewer revision rounds</h3><p>Creators get the exact words, the shot behind each one and the lines they can make their own.</p></div></div>
+</div></section>
 
-<section class="band prob"><div class="wrap">
-  <div class="sheet">
-    <h4>Creator brief: draft 3</h4><div class="m">Campaign: Spring launch · TikTok</div>
-    <p class="v"><u>Make it feel natural.</u><span class="note">Natural how?</span></p>
-    <p class="v"><u>Show the product in a fun way.</u><span class="note">Fun = what, exactly?</span></p>
-    <p class="v"><u>Use our brand voice.</u><span class="note">Which one?</span></p>
-    <p class="v" style="margin:0"><u>Hook them in the first few seconds.</u><span class="note">With what?</span></p>
-  </div>
-  <div>
-    <h2>Vague direction gets <mark>filmed twice.</mark></h2>
-    <p class="lede">"Just make it feel natural." "Okay… how?" When a brief doesn't say what to say, what to hold or where the camera goes, the creator guesses. The first cut misses, the notes come back and everyone loses a week.</p>
-    <p class="lede">Briefcraft writes the specific version: the exact first line, the shot that proves it, and the parts the creator is free to say their own way.</p>
+<section class="band" id="why"><div class="wrap">
+  <div class="shead"><h2>Vague direction gets <mark>filmed twice.</mark></h2><p class="lede">"Just make it feel natural." "Okay… how?" Here is the same brief, before and after.</p></div>
+  <div class="cmp">
+    <div class="col"><h3><span class="tag"><i></i>Typical brief</span></h3>
+      <div class="sheet"><h4>Creator brief: draft 3</h4><div class="m">Spring launch · TikTok</div>
+        <p class="v"><u>Make it feel natural.</u><span class="note">Natural how?</span></p>
+        <p class="v"><u>Show the product in a fun way.</u><span class="note">Fun = what?</span></p>
+        <p class="v"><u>Use our brand voice.</u><span class="note">Which one?</span></p>
+        <p class="v"><u>Hook them in the first few seconds.</u><span class="note">With what?</span></p>
+      </div></div>
+    <div class="col"><h3><span class="tag live"><i></i>Briefcraft brief</span></h3>
+      <div class="sheet good"><h4>Creator brief: Lumen serum</h4><div class="m">Example · fictional product · TikTok · 40s</div>
+        <p class="v"><span data-ic="check" data-s="18"></span><span><b>Natural</b>Talk like you're texting a friend. Contractions, no ad voice. Lines marked "your words" are yours to rephrase.</span></p>
+        <p class="v"><span data-ic="check" data-s="18"></span><span><b>Fun</b>Show it working: one dropper on the back of your hand, close-up, no cuts.</span></p>
+        <p class="v"><span data-ic="check" data-s="18"></span><span><b>Voice</b>Plain and warm. Never "game changer". Say the product name once, around 9 seconds.</span></p>
+        <p class="v"><span data-ic="check" data-s="18"></span><span><b>Hook, 0–3s</b>Say "Does this serum feel sticky?" as the drop lands on your hand.</span></p>
+      </div></div>
   </div>
 </div></section>
 
-<section class="band" id="how" style="background:var(--bg)"><div class="wrap">
-  <h2>From product page to filming plan</h2>
+<section class="band" id="how" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="shead"><h2>From product link to filming plan</h2><p class="lede">Three steps, and you stay in control of every line.</p></div>
   <div class="steps">
-    <div class="step"><div class="ui"><div class="f">https://shop.example.com/canvas-tote</div><div class="f" style="opacity:.7">Audience, platform, length (optional)</div><div class="b">Generate brief</div></div><h3>1. Add your product</h3><p>Paste a product URL or a few details. That's the only required field.</p></div>
-    <div class="step"><div class="ui"><div class="pl"><i></i>Reading your product</div><div class="pl"><i></i>Checking the source</div><div class="pl"><i></i>Finding creative angles</div><div class="pl now"><i></i>Writing hooks</div><div class="pl todo"><i></i>Building the script</div><div class="pl todo"><i></i>Checking the claims</div></div><h3>2. Generate your brief</h3><p>Briefcraft reads the product, finds the angle, writes five hooks and plans every shot.</p></div>
-    <div class="step"><div class="ui"><div class="f" style="color:var(--ink)">"Open top, two straps"<span class="pill ok" style="float:right">Verified</span></div><div class="f" style="color:var(--ink)">"Holds a laptop"<span class="pill warn" style="float:right">Needs confirmation</span></div><div class="b">Approve and export</div></div><h3>3. Review and hand over</h3><p>Edit the script, approve the claims, set usage rights, then send a document or a phone-friendly link.</p></div>
+    <div class="step3"><div class="ico"><span data-ic="link" data-s="20"></span></div><h3>1. Add your product</h3><p>Paste a product URL or a few details. Platform, length, audience and tone are optional.</p></div>
+    <div class="step3"><div class="ico"><span data-ic="list-checks" data-s="20"></span></div><h3>2. Generate your brief</h3><p>Briefcraft reads the page, checks the facts, picks one creative idea and writes the hooks, script and shots.</p></div>
+    <div class="step3"><div class="ico"><span data-ic="send" data-s="20"></span></div><h3>3. Review and hand over</h3><p>Edit anything, approve the claims, set usage rights, then send the creator a document or phone link.</p></div>
   </div>
 </div></section>
 
-<section class="band demo" id="demo"><div class="wrap">
+<section class="band" id="examples"><div class="wrap">
+  <div class="exh">
+    <div class="shead"><h2>Explore an example brief</h2><p class="lede">Three products, one format. Switch products, open each section and choose a different lead hook.</p></div>
+    <div class="seg" id="seg" role="tablist" aria-label="Example product"></div>
+  </div>
+  <div class="win" id="exwin">
+    <div class="chrome"><div class="dots"><b></b><b></b><b></b></div><div class="url" id="exurl"></div><span class="tag"><i></i>Example</span></div>
+    <div class="app">
+      <div class="side" id="side" role="tablist" aria-label="Brief sections" aria-orientation="vertical"></div>
+      <div class="main" id="main" role="tabpanel" aria-live="polite"></div>
+      <aside class="panel" id="panel" aria-label="Brief checks"></aside>
+    </div>
+  </div>
+  <p class="exnote"><span data-ic="info" data-s="16"></span><span>These are examples written to show the format, for fictional products. Live brief generation from your own link isn't connected to this page yet.</span></p>
+</div></section>
+
+<section class="band creator" id="creator"><div class="wrap">
   <div>
-    <h2>Try an opening hook</h2>
-    <p class="lede">Give us a product and one detail. You'll get an opening line, the first camera move and the on-screen text.</p>
-    <form id="demoForm">
-      <label for="dName">Product name<input id="dName" required placeholder="e.g. Insulated travel mug" maxlength="60"></label>
-      <label for="dDetail">One detail about it<input id="dDetail" required placeholder="e.g. Keeps coffee hot for 6 hours" maxlength="90"></label>
-      <label for="dAngle">Angle<select id="dAngle"><option value="problem">Problem</option><option value="demo">Demonstration</option><option value="question">Honest question</option><option value="compare">Comparison</option><option value="curious">Curiosity</option></select></label>
-      <button class="btn pri" type="submit">Write my hook</button>
-    </form>
+    <span class="tag"><i></i>Preview</span>
+    <h2 style="margin-top:14px">What the creator sees</h2>
+    <p class="lede">Creators film on their phones, so the handoff is built for one. Open the prompter, set the pace and film.</p>
+    <ul class="cl">
+      <li><div class="ico"><span data-ic="smartphone" data-s="20"></span></div><div><b>One link, no login</b><span>A readable brief with the opening line, the must-say lines and what to avoid.</span></div></li>
+      <li><div class="ico"><span data-ic="play" data-s="20"></span></div><div><b>Teleprompter built in</b><span>Adjustable speed and text size. Tap the screen in the demo to try it.</span></div></li>
+      <li><div class="ico"><span data-ic="list-checks" data-s="20"></span></div><div><b>Shot checklist</b><span>Tick off each shot as it's filmed so nothing is missed on the day.</span></div></li>
+    </ul>
+    <p class="fine">The phone shows the example product selected above. Shareable creator links open with accounts.</p>
   </div>
-  <div class="out" aria-live="polite">
-    <span class="pill">Template preview, not AI</span>
-    <p class="lab">Creator says (0–3s)</p><p class="big" id="oSay">"Is this mug really worth it?"</p>
-    <p class="lab">Opening camera</p><p id="oCam">Talk to camera holding the mug at chest height, then turn it to the lens on "worth it".</p>
-    <p class="lab">On-screen text</p><p id="oTxt"><strong>Honest first try</strong></p>
-    <div class="lock">The full brief adds four more hooks, a timed 30–45s script, a 5–8 shot list, checked product claims, creator do's and don'ts and usage terms. These come with Briefcraft Pro.</div>
-  </div>
+  <div class="stagep" id="stagep"><div class="phwrap" id="phwrap">
+    <div class="phone"><div class="scr">
+      <div class="isl"></div>
+      <div class="stat"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="#f2f1ed" aria-hidden="true"><rect y="7" width="3" height="4" rx=".8"/><rect x="4.5" y="5" width="3" height="6" rx=".8"/><rect x="9" y="2.5" width="3" height="8.5" rx=".8"/><rect x="13.5" width="3" height="11" rx=".8"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#f2f1ed" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#f2f1ed"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#f2f1ed" opacity=".5"/></svg></span></div>
+      <div class="pbody" id="pbody"></div>
+      <div class="ptabs" id="ptabs" role="tablist" aria-label="Phone screens"></div>
+    </div></div>
+  </div></div>
 </div></section>
 
 <section class="band" id="features"><div class="wrap">
-  <h2>Everything between the idea and the take</h2>
+  <div class="shead"><h2>Everything between the idea and the take</h2><p class="lede">Tags show what you can try on this page today and what opens at launch.</p></div>
   <div class="feat" id="feat"></div>
 </div></section>
 
@@ -261,6 +423,16 @@ dialog::backdrop{background:#000a}
   <div>
     <h2>One plan. Cancel any time.</h2>
     <p class="lede">Every new account gets one full brief free, with no card needed. Upgrade when it's useful.</p>
+    <div class="stat2">
+      <div class="a"><h4><span class="tag live"><i></i>Preview</span>Works on this page today</h4><ul>
+        <li><span data-ic="check" data-s="16"></span>Interactive example briefs for three products</li>
+        <li><span data-ic="check" data-s="16"></span>Lead hook switching across script and shots</li>
+        <li><span data-ic="check" data-s="16"></span>Creator phone view with teleprompter and checklist</li></ul></div>
+      <div class="b"><h4><span class="tag"><i></i>At launch</span>Not switched on yet</h4><ul>
+        <li><span data-ic="clock" data-s="16"></span>Briefs generated from your own product link</li>
+        <li><span data-ic="clock" data-s="16"></span>Accounts, saved briefs and billing</li>
+        <li><span data-ic="clock" data-s="16"></span>Word and PDF export, shareable creator links</li></ul></div>
+    </div>
   </div>
   <div class="plan">
     <h3>Briefcraft Pro</h3>
@@ -272,148 +444,233 @@ dialog::backdrop{background:#000a}
       <li>Word, PDF and creator-link exports</li>
       <li>Brand kit, templates and brief library</li>
     </ul>
-    <button class="btn" data-soon>Start with a free brief</button>
-    <p class="small">Billed monthly through Stripe. Cancel from your account; you keep access until the end of the period.</p>
+    <button class="btn" data-account="start">Start free</button>
+    <p class="small">First brief free when accounts open. Billed monthly through Stripe once you upgrade. Cancel from your account; you keep access until the end of the period.</p>
   </div>
 </div></section>
 
-<section class="band" id="faq"><div class="wrap" style="max-width:860px">
-  <h2>Questions</h2>
+<section class="band" id="faq"><div class="wrap" style="max-width:820px">
+  <div class="shead"><h2>Questions</h2></div>
   <div id="faqs"></div>
 </div></section>
 
-<footer class="band" style="padding-block:28px"><div class="wrap">
-  <span class="logo" style="color:#f3f2ee"><i style="background:#f3f2ee"></i>Briefcraft</span>
+<section class="band final"><div class="wrap">
+  <h2>Give your next creator a brief they can film.</h2>
+  <p class="lede">Accounts open at launch. Your first brief is free, with no card needed.</p>
+  <div class="ctas"><button class="btn pri on-dark" data-account="start">Start free <span data-ic="arrow-right" data-s="16"></span></button><a class="btn sec on-dark" href="#examples">See an example brief</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top" style="color:#f2f1ed"><i style="background:#f2f1ed"></i>Briefcraft</a>
+  <nav aria-label="Footer"><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   <span>Preview build · accounts and checkout are not live yet</span>
 </div></footer>
 
-<dialog id="soon">
-  <h3>Almost ready</h3>
-  <p>Accounts and checkout aren't switched on in this preview yet. The example brief and hook demo work now.</p>
-  <button class="btn pri" id="soonClose">Got it</button>
+<dialog id="acct" aria-labelledby="acctT">
+  <h3 id="acctT">Accounts aren't open yet</h3>
+  <p id="acctP">Briefcraft is in preview. Account creation, brief generation and billing aren't switched on, so nothing here is saved or charged. The example briefs on this page are fully interactive.</p>
+  <div class="ctas"><button class="btn pri" id="acctGo">Explore the examples</button><button class="btn sec" id="acctX">Close</button></div>
 </dialog>
 
 <script>
 {
-const $=s=>document.querySelector(s);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const words=s=>(s.match(/[A-Za-z0-9'’-]+/g)||[]).length;
-
-/* ---- example brief data ---- */
-const hooks=[
- {a:'Demonstration',say:'Will my books fit in this tote?',cam:'Hold a notebook and paperback above the open tote.',txt:'The everyday bag test'},
- {a:'Problem',say:'My bag never fits my books.',cam:'Struggle to zip a small bag over a paperback, then drop it.',txt:'Small bag problems'},
- {a:'Comparison',say:'Backpack or tote for the train?',cam:'Backpack on the left, tote on the right, both on the bed.',txt:'Commute bag face-off'},
- {a:'Honest question',say:'Is a canvas tote enough for uni?',cam:'Talk to camera holding the tote by both straps.',txt:'Day-one bag check'},
- {a:'Curiosity',say:'How much fits in this tote?',cam:'Empty tote centre frame, items stacked out of focus behind.',txt:'Keep count'}
-];
-const rest=[
- {s:3,e:9,say:"I've got a meeting, a coffee run and a train ride today.",cam:'Lay the items on the table beside the bag.',x:'My day in one bag'},
- {s:9,e:17,say:"So I'm starting with my notebook, then the book I'm reading on the train.",cam:'Overhead shot as each item goes in.',x:''},
- {s:17,e:26,say:"I'm keeping the camera rolling so you can see how much room I've actually got left.",cam:"Hold on the open bag. Show the space; don't hide the contents.",x:'No cuts on this beat'},
- {s:26,e:34,say:"Keys go on top. Here's how it sits on my shoulder with everything inside.",cam:'Loaded tote, front then side, natural walk.',x:'Fully packed'},
- {s:34,e:40,say:'Check the measurements against your biggest book before you pick one.',cam:'Close-up of the bag, then the product listing.',x:'Link in bio'}
-];
-const shotsRest=[
- ['3–9s','Medium, table top','Place items beside the bag','Window light, left'],
- ['9–17s','Overhead, phone on a shelf','Each item goes in, hands only','Window light, left'],
- ['17–26s','Overhead, locked off','Show the space left, no cuts','Window light, left'],
- ['26–34s','Front, then side','Shoulder the loaded bag, turn once','Even daylight'],
- ['34–40s','Close-up','Bag, then the product listing','Window light, left']
-];
-const facts=[
- ['Open top','Product page','ok','Verified'],['Yellow canvas','Product page','ok','Verified'],['Two shoulder straps','Product page','ok','Verified'],
- ['Suits a daily commute','Our idea, not stated by the brand','hyp','Hypothesis'],['Exact dimensions','Not on the page. Ask the brand.','warn','Needs confirmation']
-];
-let lead=0,view='hooks';
-const tabs=[['facts','Product and research','5'],['hooks','Hooks','5'],['script','Script',''],['shots','Shots','6'],['hand','Creator handoff','']];
-const beats=()=>[{s:0,e:3,say:hooks[lead].say,cam:hooks[lead].cam,x:hooks[lead].txt},...rest];
-const spoken=()=>beats().reduce((n,b)=>n+words(b.say),0);
-
-function head(t,pill){return `<div class="mh"><h3>${t}</h3>${pill||''}</div>`}
-const views={
- facts:()=>head('Product and research','<span class="pill">Everyday canvas tote</span>')+facts.map(f=>`<div class="fact"><span>${f[0]}<small>${f[1]}</small></span><span class="pill ${f[2]}">${f[3]}</span></div>`).join(''),
- hooks:()=>head('Choose your lead hook','<span class="pill">Strongest first</span>')+hooks.map((h,i)=>`<button class="hk" id="hk${i}" aria-pressed="${i==lead}"><small>${h.a}</small><span>"${h.say}"</span><em>${h.cam}</em></button>`).join(''),
- script:()=>{const b=beats();return head('Timed script',`<span class="pill">${spoken()} words · about ${Math.round(spoken()/2.2)}s spoken</span>`)+
-  `<div class="tl">${b.map(x=>`<i class="on" style="flex:${x.e-x.s}"></i>`).join('')}</div><div class="tls"><span>0s</span><span>40s</span></div>`+
-  b.map(x=>`<div class="row"><div class="t">${x.s}–${x.e}s</div><div class="say">"${esc(x.say)}"</div><div class="cam">${esc(x.cam)}${x.x?`<b>On screen: ${esc(x.x)}</b>`:''}</div></div>`).join('')},
- shots:()=>head('Shot list','<span class="pill">9:16 · phone-friendly</span>')+
-  [['0–3s','Close, eye level',hooks[lead].cam,'Window light, left'],...shotsRest].map((s,i)=>`<div class="sh"><b>${i+1}</b><span class="t">${s[0]}</span><span>${esc(s[2])}<br><span class="d">${s[1]}</span></span><span class="d">${s[3]}</span></div>`).join(''),
- hand:()=>head('Creator handoff','<span class="pill">Page 1 of 3</span>')+`<div class="paper"><h4>Everyday bag test</h4><div class="meta">TikTok · 40 seconds · Creator: not assigned · Delivery: not confirmed</div>${beats().map(x=>`<p class="l"><span>${x.s}–${x.e}s</span>"${esc(x.say)}"</p>`).join('')}<p class="foot">Usage rights: not confirmed. Internal research and strategy are not included in this document.</p></div>`
-};
-function render(){
-  $('#side').innerHTML='<div class="wm">Briefcraft</div>'+tabs.map(t=>`<button role="tab" id="tab-${t[0]}" aria-selected="${t[0]==view}">${t[1]}<span class="n">${t[2]}</span></button>`).join('')+'<div class="prog">Brief progress<div class="bar"><i></i></div></div>';
-  $('#mainView').innerHTML=views[view]();
-  const b=beats(),w=spoken();
-  $('#panel').innerHTML=`<div><h4>Lead hook</h4><div class="lead">"${hooks[lead].say}"</div></div>
-  <div><h4>Checks</h4>
-   <div class="chk"><i>✓</i>Dialogue holds spoken words only</div>
-   <div class="chk"><i>✓</i>Every beat has a shot</div>
-   <div class="chk"><i>${w<=88?'✓':'!'}</i>${w} words, about ${Math.round(w/2.2)}s of speech in a 40s video</div>
-   <div class="chk"><i class="w">!</i>1 fact needs confirmation: dimensions</div></div>
-  <div><h4>Claims for approval</h4>
-   <div class="chk"><i>✓</i>Open top, yellow canvas, two straps</div>
-   <div class="chk"><i class="w">!</i>No dimensions or capacity in the script until confirmed</div></div>`;
-}
-$('#side').addEventListener('click',e=>{const b=e.target.closest('button');if(b){view=b.id.slice(4);render()}});
-$('#mainView').addEventListener('click',e=>{const b=e.target.closest('.hk');if(b){lead=+b.id.slice(2);render()}});
-render();
-
-/* pointer tilt + soft highlight (desktop mice only) */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-if(!reduce&&fine){
-  const desk=$('#example'),tilt=$('#tilt'),win=$('#win');
-  desk.addEventListener('pointermove',e=>{
-    const r=desk.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    tilt.style.setProperty('--ry',(x*3.2)+'deg');tilt.style.setProperty('--rx',(-y*2.2)+'deg');
-    const w=win.getBoundingClientRect();win.style.setProperty('--mx',(e.clientX-w.left)+'px');win.style.setProperty('--my',(e.clientY-w.top)+'px');
-  });
-  desk.addEventListener('pointerleave',()=>{tilt.style.removeProperty('--ry');tilt.style.removeProperty('--rx')});
-}
 
-/* demo */
-const short=n=>n.trim().toLowerCase().split(/\s+/).slice(-1)[0]||'product';
-const T={
- problem:(n,d)=>({say:`Is your ${short(n)} letting you down?`,cam:`Start mid-frustration: show the old version failing, then reach for the ${n} in the same shot.`,txt:`Testing: ${d}`}),
- demo:(n,d)=>({say:`Let's test this ${short(n)} for real.`,cam:`Product fills the frame. Set up the test for "${d}" in the first second so viewers see what you're checking.`,txt:'Real test, no cuts'}),
- question:(n,d)=>({say:`Is this ${short(n)} actually worth it?`,cam:`Talk to camera holding the ${n} at chest height, then turn it to the lens on "worth it".`,txt:'Honest first try'}),
- compare:(n,d)=>({say:`My old one versus this ${short(n)}.`,cam:'Both side by side on a table, the old one on the left. Tap each as you name it.',txt:'Same test, two products'}),
- curious:(n,d)=>({say:`I didn't expect this ${short(n)} to…`,cam:`Tight close-up on the detail that proves "${d}". Hold for one beat before speaking.`,txt:'Wait for it'})
+/* icons */
+const I={link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>','message-square':'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',video:'<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',check:'<path d="M20 6 9 17l-5-5"/>',
+'shield-check':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+'file-text':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',
+'arrow-right':'<path d="M5 12h14m-7-7 7 7-7 7"/>',play:'<polygon points="6 3 20 12 6 21 6 3"/>',pause:'<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+'list-checks':'<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8M13 12h8M13 18h8"/>',
+lightbulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/>',
+smartphone:'<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+minus:'<path d="M5 12h14"/>',plus:'<path d="M5 12h14M12 5v14"/>',rotate:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'};
+const ic=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+const hydrate=r=>$$('[data-ic]',r).forEach(e=>{e.outerHTML=ic(e.dataset.ic,+e.dataset.s||18)});
+hydrate();
+
+/* roving tablist */
+function roving(list){list.addEventListener('keydown',e=>{const t=$$('[role=tab]',list),i=t.indexOf(document.activeElement);if(i<0)return;let n=-1;
+ if(['ArrowRight','ArrowDown'].includes(e.key))n=(i+1)%t.length;else if(['ArrowLeft','ArrowUp'].includes(e.key))n=(i-1+t.length)%t.length;else if(e.key=='Home')n=0;else if(e.key=='End')n=t.length-1;
+ if(n>=0){e.preventDefault();t[n].focus();t[n].click()}})}
+function syncTabs(list,id,attr='data-k'){$$('[role=tab]',list).forEach(b=>{const on=b.getAttribute(attr)==id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;if(on&&list.scrollWidth>list.clientWidth)list.scrollTo({left:b.offsetLeft-12,behavior:reduce?'auto':'smooth'})})}
+
+/* nav + dialog */
+const burger=$('#burger'),menu=$('#menu');
+const setMenu=o=>{menu.toggleAttribute('data-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');burger.innerHTML=ic(o?'x':'menu',22)};
+burger.addEventListener('click',()=>setMenu(!menu.hasAttribute('data-open')));
+menu.addEventListener('click',e=>{if(e.target.closest('a')||e.target.closest('[data-account]'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&menu.hasAttribute('data-open')){setMenu(false);burger.focus()}});
+matchMedia('(min-width:921px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+const dlg=$('#acct');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-account]');if(!b)return;const s=b.dataset.account=='signin';
+ $('#acctT').textContent=s?'Sign in isn\'t available yet':'Accounts aren\'t open yet';
+ $('#acctP').textContent=s?'Briefcraft is in preview, so there are no accounts to sign in to yet. Nothing on this page is saved or charged. The example briefs are fully interactive.':'Briefcraft is in preview. Account creation, brief generation and billing aren\'t switched on, so nothing here is saved or charged. The example briefs on this page are fully interactive.';
+ dlg.showModal()});
+$('#acctX').addEventListener('click',()=>dlg.close());
+$('#acctGo').addEventListener('click',()=>{dlg.close();location.hash='#examples'});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- hero animation ---------- */
+const URLTXT='shop.example.com/products/lumen-daily-serum';
+const STG=[['Reading your product','6 facts found'],['Checking the source','5 verified, 1 to confirm'],['Finding creative angles','Routine demonstration chosen'],['Writing hooks','5 hooks, 5 different angles'],['Building the script','40 seconds, 6 beats'],['Checking the claims','3 claims reviewed']];
+$('#stages').innerHTML=STG.map((s,i)=>`<div class="stage" id="sg${i}"><span class="dot">${ic('check',12)}</span><div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('');
+let hstep=0,hauto=!reduce,htimers=[];
+const hclear=()=>{htimers.forEach(clearTimeout);htimers=[]};
+const later=(f,ms)=>htimers.push(setTimeout(f,ms));
+function hshow(n){hstep=n;$$('#hbody .hs').forEach((e,i)=>e.classList.toggle('on',i==n));$$('#hnav .step').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==n))}
+function hrun(n){
+ hclear();hshow(n);
+ if(n==0){const t=$('#typed');t.textContent='';if(reduce){t.textContent=URLTXT}else{[...URLTXT].forEach((c,i)=>later(()=>{t.textContent+=c},300+i*32))}
+  if(hauto)later(()=>hrun(1),reduce?2500:300+URLTXT.length*32+1100)}
+ if(n==1){$$('.stage').forEach(s=>s.className='stage');$('#pfill').style.width='0';
+  const step=reduce?0:650;
+  STG.forEach((_,i)=>{later(()=>{if(i>0)$('#sg'+(i-1)).className='stage done';$('#sg'+i).className='stage now';$('#pfill').style.width=((i+.5)/STG.length*100)+'%'},step*i+200)});
+  later(()=>{$('#sg'+(STG.length-1)).className='stage done';$('#pfill').style.width='100%'},step*STG.length+200);
+  if(hauto)later(()=>hrun(2),step*STG.length+900)}
+ if(n==2&&hauto)later(()=>hrun(0),6500)}
+$('#hnav').addEventListener('click',e=>{const b=e.target.closest('.step');if(b){hauto=false;setPP();hrun(+b.dataset.s)}});
+function setPP(){const p=$('#pp');p.innerHTML=ic(hauto?'pause':'play',18);p.setAttribute('aria-label',hauto?'Pause animation':'Play animation')}
+$('#pp').addEventListener('click',()=>{hauto=!hauto;setPP();if(hauto)hrun(hstep==2?0:hstep);else hclear()});
+setPP();
+if(reduce){hrun(2)}else{
+ let seen=false;new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!seen){seen=true;hrun(0)}else if(!en.isIntersecting&&hauto){hclear()}else if(en.isIntersecting&&hauto&&seen)hrun(hstep)}),{threshold:.25}).observe($('#hwin'))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hclear();else if(hauto)hrun(hstep)});
+
+/* ---------- example briefs ---------- */
+const P=[
+{id:'skin',tab:'Skincare',name:'Lumen Daily Hydrating Serum',brand:'Lumen Skin',plat:'TikTok',dur:40,
+ viewer:'Someone building a simple morning routine who has been put off by sticky serums.',obj:'Will it feel sticky or heavy under moisturiser?',idea:'The one-drop routine: show what one dropper does, from bare skin to moisturiser, in one take.',
+ facts:[['30ml glass bottle with dropper','Product page','v'],['Water-gel texture','Product page','v'],['Hyaluronic acid and 4% niacinamide','Product page','v'],['Fragrance-free','Product page','v'],['Used morning and night, after cleansing and before moisturiser','Product page','v'],['Price: $28','Entered with your product link','c'],['Absorbs quickly','Our idea. The page doesn\'t say how fast.','h'],['Does not pill under moisturiser','Not stated. Film it and show the real result.','n']],
+ claims:[['Hyaluronic acid and 4% niacinamide',1],['Fragrance-free',1],['Does not pill under moisturiser',0]],
+ hooks:[['Demonstration','Does this serum feel sticky?','Hold the dropper over the back of your hand as one drop lands.','One drop test'],['Problem','My serum always feels sticky.','Rub two fingertips together with a tacky grimace.','Sticky again?'],['Comparison','Gel serum or cream: which one?','A gel swatch on one hand, a cream on the other.','Gel vs cream'],['Honest question','Is a 30ml serum worth $28?','Talk to camera, bottle at eye level.','Worth $28?'],['Curiosity','What does one drop actually do?','Extreme close-up of a drop forming on the dropper.','Just one drop']],
+ beats:[[3,9,'Fresh face, no makeup, and I want one simple step.','Bare-faced at the bathroom mirror, towel round your shoulders.','Morning, step one'],[9,17,'It\'s a clear gel with hyaluronic acid and niacinamide, and no scent.','Turn the label to the lens, then press the dropper.',''],[17,26,'One dropper after cleansing. I\'ll pat it in and touch my cheek so you can see how it feels.','Pat into the cheek, then touch it again to the lens side.','No cuts on this beat'],[26,34,'Moisturiser goes on top. If it pills, you\'ll see it right here.','Apply moisturiser in one take. Tilt your face to the window light.',''],[34,40,'It\'s twenty-eight dollars for thirty mil. Link\'s in my bio.','Hold the bottle beside your face.','Link in bio']],
+ s1:['Close, over the hand','Window light, left'],shots:[['3–9s','Medium, at the mirror','Bare face, towel on shoulders','Window light, left'],['9–17s','Close on the label and dropper','Turn the bottle, press the dropper','Window light, left'],['17–26s','Close on the cheek','Pat in, touch the cheek, no cuts','Side window light'],['26–34s','Medium, face tilted','Moisturiser over the serum, one take','Side window light'],['34–40s','Tight on bottle and face','Bottle beside your face','Window light, left']],
+ check:['Wipe the lens','Skin bare before shot 1','Window light on your left','Label faces the lens in shot 2','Moisturiser step in one take','Show the real result, whatever it is'],
+ dos:['Film by a window, bare-faced','Show the label clearly','Say the routine in your own words','Mention the paid partnership'],donts:['Claim it treats skin conditions','Promise results or say "clinically proven"','Compare to named brands'],must:['"No scent" must stay exact, per the product page.']},
+{id:'tech',tab:'Technology',name:'Aero ANC Wireless Headphones',brand:'Aero Audio',plat:'TikTok',dur:45,
+ viewer:'A daily train or bus commuter who works between a phone and a laptop.',obj:'Does noise cancelling really quiet a loud commute, and can I still hear an announcement?',idea:'One loud train ride: test noise cancelling, transparency mode and two-device connection on camera.',
+ facts:[['Active noise cancelling and a transparency mode','Product page','v'],['Up to 40 hours battery with ANC off, 30 with ANC on','Product page, brand-stated','v'],['USB-C charging; 10 minutes gives about 4 hours','Product page, brand-stated','v'],['Foldable, with a hard case','Product page','v'],['Multipoint Bluetooth connects two devices at once','Product page','v'],['Price: $149','Entered with your product link','c'],['Comfortable for long journeys','Our idea. The page doesn\'t say.','h'],['Blocks train noise completely','Not stated and unlikely. Don\'t claim it.','n']],
+ claims:[['Noise cancelling and transparency mode',1],['Connects to two devices at once',1],['Up to 30 hours with ANC on (brand-stated)',1]],
+ hooks:[['Demonstration','Let\'s test these on a loud train.','Platform, headphones in hand, a train arriving behind you.','Loud train test'],['Problem','I can\'t hear my podcast commuting.','Phone volume at max, squinting, leaning in.','Max volume, still lost'],['Comparison','Noise cancelling on, then off.','Thumb on the button, headphones cup on your ear.','On vs off'],['Honest question','Can two devices connect at once?','Phone and laptop side by side on your lap.','Phone and laptop'],['Curiosity','What does transparency mode do?','Close-up of your thumb tapping the mode button.','Tap to find out']],
+ beats:[[3,10,'Every morning it\'s engines, announcements and someone\'s phone call.','Medium on the platform. Let the real noise be heard.','My actual commute'],[10,19,'So here\'s what I\'m checking. Does it quiet this, and can I still hear an announcement?','Put the headphones on, press the noise cancelling button once.',''],[19,28,'Noise cancelling on. Listen for the engine. Now transparency, and I can hear you without taking them off.','Tap through the modes, then turn to someone speaking off camera.','Say only what you hear'],[28,37,'Phone connects, laptop connects. Both at once, no re-pairing.','Overhead: phone and laptop on your lap, audio starting on each.',''],[37,45,'The brand says up to thirty hours with noise cancelling on. They fold into the case. A hundred and forty-nine dollars.','Fold the headphones into the case and close it.','Link in bio']],
+ s1:['Medium, on the platform','Daylight'],shots:[['3–10s','Medium, handheld','Platform noise, headphones on neck','Daylight'],['10–19s','Close on ear and button','Put on, press the button once','Daylight'],['19–28s','Medium, turning','Tap modes, turn to a speaker','Daylight'],['28–37s','Overhead on lap','Phone and laptop, audio on each','Even indoor light'],['37–45s','Close on the case','Fold, close, show the colour','Window light']],
+ check:['Charge the headphones first','Film on a real platform or street','Record talking parts somewhere quiet','Show each mode as you switch it','Say "the brand says" for battery hours','Show both devices connected'],
+ dos:['Say "the brand says" for battery figures','Show each mode switching on camera','Film both devices connected'],donts:['Say it blocks all noise','Make hearing or health claims','Quote battery hours you haven\'t tested'],must:['Battery hours must be attributed: "the brand says".']},
+{id:'cloth',tab:'Clothing',name:'Marlow Everyday Overshirt',brand:'Marlow',plat:'Instagram Reels',dur:40,
+ viewer:'Someone who wants fewer, more versatile pieces and layers all year.',obj:'Will it work with what I already own, and how does the relaxed fit look?',idea:'One overshirt, three outfits, filmed at one mirror without cutting away.',
+ facts:[['Brushed cotton twill','Product page','v'],['Two chest pockets, button front','Product page','v'],['Relaxed fit, sizes XS to XL','Product page','v'],['Colours: olive, stone, charcoal','Product page','v'],['Price: $89','Entered with your product link','c'],['Works as a light spring jacket','Our idea. Depends on the climate.','h'],['Machine washable','Care label isn\'t on the page. Confirm first.','n']],
+ claims:[['Brushed cotton twill, relaxed fit',1],['Two chest pockets',1],['Machine washable',0]],
+ hooks:[['Demonstration','Can one overshirt do three outfits?','The overshirt on a hanger beside three outfit options on a rail.','One layer, three looks'],['Problem','I own nothing that layers well.','Open wardrobe, flick through hangers, shrug.','Nothing layers'],['Comparison','Jacket or overshirt for spring?','Hold up one in each hand.','Spring layers'],['Honest question','How does relaxed fit really look?','Full-length mirror, arms out, turn side to side.','Real fit check'],['Curiosity','Will my phone fit this pocket?','Your phone hovering at the chest pocket.','Pocket test']],
+ beats:[[3,9,'Outfit one: plain tee and jeans. It\'s what I\'d wear to the shops.','Medium at the mirror, overshirt open over the tee.','Outfit 1'],[9,17,'Outfit two: a shirt and trousers underneath. Same overshirt, different day.','Change underneath, keep the overshirt on, no cut.','Outfit 2'],[17,26,'Outfit three: a dress. It just sits open on top.','Full length, turn once to show the back.','Outfit 3'],[26,34,'Pockets. I\'ll check my phone fits, and my keys. Let\'s see.','Put your phone in the chest pocket on camera.','Real pocket test'],[34,40,'It comes in olive, stone and charcoal. Check the size guide for the relaxed fit.','Hold up each colour, then show the size guide.','Link in bio']],
+ s1:['Medium, at the mirror','Window light, front'],shots:[['3–9s','Medium, mirror','Overshirt open over a tee','Window light, front'],['9–17s','Medium, mirror','Swap the layer underneath, no cut','Window light, front'],['17–26s','Full length','Dress, turn once','Window light, front'],['26–34s','Close on the chest','Phone and keys into the pocket','Window light, side'],['34–40s','Flat lay, overhead','Three colours, then the size guide','Daylight']],
+ check:['Steam or iron the overshirt','Mirror is clean and level','Three outfits laid out in order','Phone and keys ready for the pocket test','Show the size guide in the last shot','Tell viewers your size and height'],
+ dos:['Say your size and height','Film in natural light at a clean mirror','Show the real pocket test'],donts:['Promise a fit for every body','Claim care instructions until confirmed','Use another brand\'s pieces on camera'],must:['Don\'t mention washing until the care label is confirmed.']}
+];
+const ST={v:['ok','Verified'],c:['','You told us'],h:['hyp','Hypothesis'],n:['warn','Needs confirmation']};
+let pi=0,sec='research';const lead=[0,0,0];
+const cur=()=>P[pi],hk=()=>cur().hooks[lead[pi]];
+const beats=()=>[{s:0,e:3,say:hk()[1],cam:hk()[2],x:hk()[3]},...cur().beats.map(b=>({s:b[0],e:b[1],say:b[2],cam:b[3],x:b[4]}))];
+const spoken=()=>beats().reduce((n,b)=>n+words(b.say),0);
+const SECS=[['research','Research','search'],['hooks','Hooks','message-square'],['script','Script','clock'],['shots','Shots','video'],['hand','Creator handoff','send']];
+$('#seg').innerHTML=P.map((p,i)=>`<button role="tab" data-k="${i}" aria-selected="false">${p.tab}</button>`).join('');
+$('#side').innerHTML='<div class="who"><b id="wn"></b><span id="wp"></span></div>'+SECS.map(s=>`<button role="tab" data-k="${s[0]}" aria-selected="false" aria-controls="main">${ic(s[2],18)}${s[1]}</button>`).join('');
+roving($('#seg'));roving($('#side'));
+const head=(t,r)=>`<div class="mh"><h3>${t}</h3>${r||''}</div>`;
+const V={
+ research:p=>head('Research and strategy',`<span class="pill">${p.facts.length} facts</span>`)+p.facts.map(f=>`<div class="fact"><span>${f[0]}<small>${f[1]}</small></span><span class="pill ${ST[f[2]][0]}">${ST[f[2]][1]}</span></div>`).join('')+`<div class="trio"><div><b>Who it's for</b>${p.viewer}</div><div><b>Main objection</b>${p.obj}</div><div><b>The one idea</b>${p.idea}</div></div>`,
+ hooks:p=>head('Choose your lead hook','<span class="pill">Strongest first</span>')+p.hooks.map((h,i)=>`<button class="hk" data-h="${i}" aria-pressed="${i==lead[pi]}"><small><span>${h[0]}</span>${i==lead[pi]?'<span style="color:var(--ink)">Lead</span>':''}</small><span>"${h[1]}"</span><em>${h[2]}</em></button>`).join(''),
+ script:p=>{const b=beats(),w=spoken();return head('Timed script',`<span class="pill">${w} words · about ${Math.round(w/2.2)}s spoken</span>`)+`<div class="tl">${b.map(x=>`<i style="flex:${x.e-x.s}"></i>`).join('')}</div><div class="tls"><span>0s</span><span>${p.dur}s</span></div>`+b.map(x=>`<div class="row"><div class="t">${x.s}–${x.e}s</div><div class="say">"${esc(x.say)}"</div><div class="cam">${esc(x.cam)}${x.x?`<b>On screen: ${esc(x.x)}</b>`:''}</div></div>`).join('')},
+ shots:p=>head('Shot list','<span class="pill">9:16 · phone-friendly</span>')+[['0–3s',p.s1[0],hk()[2],p.s1[1]],...p.shots].map((s,i)=>`<div class="shot"><b>${i+1}</b><span class="t">${s[0]}</span><span>${esc(s[2])}<br><span class="d">${s[1]}</span></span><span class="d">${s[3]}</span></div>`).join(''),
+ hand:p=>head('Creator handoff','<span class="pill">Page 1 of 3</span>')+`<div class="paper"><h4>${p.name}</h4><div class="meta">${p.plat} · ${p.dur} seconds · Creator: not assigned · Delivery: not confirmed</div>${beats().map(x=>`<p class="l"><span>${x.s}–${x.e}s</span>"${esc(x.say)}"</p>`).join('')}<div class="dd"><div><b>Do</b><ul>${p.dos.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><b>Don't</b><ul>${p.donts.map(d=>`<li>${d}</li>`).join('')}</ul></div></div><p class="foot">Usage rights: not confirmed. Research and strategy aren't included in the creator document.</p></div>`
 };
-$('#demoForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const n=$('#dName').value.trim(),d=$('#dDetail').value.trim();if(!n||!d)return;
-  const o=T[$('#dAngle').value](n,d);
-  $('#oSay').textContent='"'+o.say+'"';$('#oCam').textContent=o.cam;$('#oTxt').innerHTML='<strong>'+esc(o.txt)+'</strong>';
-});
+function renderEx(){
+ const p=cur();syncTabs($('#seg'),pi);syncTabs($('#side'),sec);
+ $('#wn').textContent=p.name;$('#wp').textContent=p.plat+' · '+p.dur+'s';
+ $('#exurl').textContent='app.briefcraft.com/briefs/'+p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
+ $('#main').innerHTML=V[sec](p);
+ const w=spoken(),conf=p.facts.filter(f=>f[2]=='n').length;
+ $('#panel').innerHTML=`<div><h4>Lead hook</h4><div class="lead">"${esc(hk()[1])}"</div></div>
+ <div><h4>Checks</h4><div class="chk"><i>${ic('check',12)}</i>Dialogue holds spoken words only</div><div class="chk"><i>${ic('check',12)}</i>Every beat has a shot</div><div class="chk"><i class="${w/2.2<=p.dur?'':'w'}">${w/2.2<=p.dur?ic('check',12):'!'}</i>${w} words, about ${Math.round(w/2.2)}s of speech in ${p.dur}s</div>${conf?`<div class="chk"><i class="w">!</i>${conf} fact needs confirmation</div>`:''}</div>
+ <div><h4>Claims for approval</h4>${p.claims.map(c=>`<div class="chk"><i class="${c[1]?'':'w'}">${c[1]?ic('check',12):'!'}</i>${c[0]}${c[1]?'':' (confirm before use)'}</div>`).join('')}</div>`;
+ renderPhone();
+}
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b){pi=+b.dataset.k;ph.stop();renderEx()}});
+$('#side').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b){sec=b.dataset.k;renderEx()}});
+$('#main').addEventListener('click',e=>{const b=e.target.closest('.hk');if(b){lead[pi]=+b.dataset.h;ph.stop();renderEx()}});
 
-const feats=[
- ['Product research','Reads your product page and public sources, and links every fact back to where it came from.'],
- ['Claims you can trust','Every claim is marked verified, supplied by you, or needs confirmation. Unchecked claims stay out of the script.'],
- ['Creative strategy','One clear concept: who it\'s for, the moment they need it, the objection to answer and what to show.'],
- ['Five different hooks','Problem, demo, comparison, honest question and curiosity. Each is short, clear and has a payoff the footage can deliver.'],
- ['Timed script','Spoken lines kept apart from camera notes, with a live word count and speaking time.'],
- ['Shot list','Five to eight phone-friendly shots, each matched to a moment in the script.'],
- ['Creator guidance','Do\'s, don\'ts, disclosure guidance, and which lines can be said in the creator\'s own words.'],
- ['Usage rights','Editable terms for organic, paid, whitelisting and Spark Ads. Nothing is assumed.'],
- ['Exports and creator link','Word and PDF documents, plus a phone link with a teleprompter for the shoot.']
-];
-$('#feat').innerHTML=feats.map(f=>`<div><h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
-const faqs=[
- ['Who is Briefcraft for?','UGC agencies and managers, ecommerce and DTC brands, freelance creative strategists and independent UGC creators who write their own briefs.'],
- ['How does the research work?','Briefcraft reads the product page you give it and, where available, public sources such as specs, FAQs and reviews. Every finding links to its source. If research isn\'t available, the brief says it was built from your information only.'],
- ['What do I need to provide?','A product URL or a short description. Everything else (audience, platform, length, tone) is optional, and any assumption Briefcraft makes is labelled.'],
- ['What happens to claims it can\'t verify?','They\'re flagged "needs confirmation" and kept out of the creator\'s spoken lines until you approve them.'],
- ['Does it handle usage rights?','It records the terms you agree on: organic or paid use, licence length, territory, exclusivity, whitelisting and Spark Ads. It isn\'t a contract, and nothing is assumed by default.'],
- ['Can I edit the brief?','Yes, every section. You can also swap the lead hook, regenerate a single section, or change the length and tone without losing your edits.'],
- ['How do exports work?','Download a Word or PDF document in creator or internal-strategy mode, or share a phone link the creator can film from.'],
- ['Which platforms does it support?','TikTok, Instagram Reels, YouTube Shorts and Facebook and Instagram ads. Vertical 9:16 is the default.'],
- ['How do I cancel?','From your account\'s billing page, any time. You keep access until the end of the period you paid for.']
-];
-$('#faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
-const dlg=$('#soon');
-document.querySelectorAll('[data-soon]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();dlg.showModal()}));
-$('#soonClose').addEventListener('click',()=>dlg.close());
+/* ---------- phone ---------- */
+const ph={tab:'brief',on:false,speed:46,size:22,pos:0,last:0,raf:0,done:{},
+ stop(){this.on=false;cancelAnimationFrame(this.raf);const g=$('#tpgo');if(g){g.innerHTML=ic('play',20);g.setAttribute('aria-label','Start teleprompter')}}};
+const PT=[['brief','Brief','file-text'],['prompter','Prompter','play'],['checklist','Checklist','list-checks']];
+$('#ptabs').innerHTML=PT.map(t=>`<button role="tab" data-k="${t[0]}" aria-selected="false">${ic(t[2],20)}${t[1]}</button>`).join('');
+roving($('#ptabs'));
+function renderPhone(){
+ const p=cur(),b=beats();ph.pos=0;
+ const dn=ph.done[pi]||(ph.done[pi]=new Set());
+ $('#pbody').innerHTML=`
+ <div class="pv" data-v="brief"><div class="pscroll"><div class="pmeta">New brief · example</div><h4 class="ph1">${p.name}</h4><div class="pmeta">${p.plat} · ${p.dur}s · 9:16</div>
+  <div class="pcard"><small>Your opening line</small><b>"${esc(hk()[1])}"</b></div>
+  <div class="pcard"><small>Must stay exact</small><ul>${p.must.map(m=>`<li>${m}</li>`).join('')}</ul></div>
+  <div class="pcard"><small>Don't</small><ul>${p.donts.map(m=>`<li>${m}</li>`).join('')}</ul></div>
+  <button class="pbtn" data-go="prompter">${ic('play',18)}Open teleprompter</button><button class="pbtn g" data-go="checklist">${ic('list-checks',18)}Shot checklist</button></div></div>
+ <div class="pv" data-v="prompter"><div class="tp" id="tp" tabindex="0" aria-label="Teleprompter script"><div style="--tps:${ph.size}px" id="tpin">${b.map(x=>`<p><small>${x.s}–${x.e}s</small>${esc(x.say)}</p>`).join('')}</div></div>
+  <div class="tpc"><button class="go" id="tpgo" aria-label="Start teleprompter">${ic('play',20)}</button><button id="tpreset" aria-label="Back to the start">${ic('rotate',18)}</button><label>Speed<input type="range" id="tpspd" min="20" max="110" value="${ph.speed}" aria-label="Scroll speed"></label><button id="tpsm" aria-label="Smaller text">A−</button><button id="tpbg" aria-label="Larger text">A+</button></div></div>
+ <div class="pv" data-v="checklist"><div class="pscroll"><h4 class="ph1">Shot checklist</h4><div class="pmeta" id="cprog"></div>${p.check.map((c,i)=>`<button class="ci" role="checkbox" aria-checked="${dn.has(i)}" data-i="${i}"><i>${ic('check',14)}</i><span>${c}</span></button>`).join('')}</div></div>`;
+ showPhone();const prog=$('#cprog');if(prog)prog.textContent=dn.size+' of '+p.check.length+' ready';hl();
+}
+function showPhone(){$$('#pbody .pv').forEach(v=>v.classList.toggle('on',v.dataset.v==ph.tab));syncTabs($('#ptabs'),ph.tab)}
+function hl(){const tp=$('#tp');if(!tp)return;const r=tp.getBoundingClientRect(),line=r.top+r.height*.36;let best=null,bd=1e9;$$('p',tp).forEach(p=>{const q=p.getBoundingClientRect(),d=Math.abs(q.top+q.height/2-line);if(d<bd){bd=d;best=p}});$$('p',tp).forEach(p=>p.classList.toggle('on',p===best))}
+function tick(t){if(!ph.on)return;const tp=$('#tp');const dt=Math.min((t-ph.last)/1000,.1);ph.last=t;ph.pos+=ph.speed*dt;tp.scrollTop=ph.pos;hl();
+ if(tp.scrollTop>=tp.scrollHeight-tp.clientHeight-2){ph.stop();return}ph.raf=requestAnimationFrame(tick)}
+function play(){const tp=$('#tp');if(tp.scrollTop>=tp.scrollHeight-tp.clientHeight-2){tp.scrollTop=0}ph.pos=tp.scrollTop;ph.on=true;ph.last=performance.now();$('#tpgo').innerHTML=ic('pause',20);$('#tpgo').setAttribute('aria-label','Pause teleprompter');ph.raf=requestAnimationFrame(tick)}
+$('#pbody').addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){ph.tab=g.dataset.go;showPhone();hl();return}
+ if(e.target.closest('#tpgo')){ph.on?ph.stop():play();return}
+ if(e.target.closest('#tpreset')){ph.stop();$('#tp').scrollTop=0;ph.pos=0;hl();return}
+ if(e.target.closest('#tpsm')||e.target.closest('#tpbg')){ph.size=Math.max(16,Math.min(34,ph.size+(e.target.closest('#tpbg')?2:-2)));$('#tpin').style.setProperty('--tps',ph.size+'px');hl();return}
+ const c=e.target.closest('.ci');if(c){const dn=ph.done[pi],i=+c.dataset.i;dn.has(i)?dn.delete(i):dn.add(i);c.setAttribute('aria-checked',dn.has(i));$('#cprog').textContent=dn.size+' of '+cur().check.length+' ready';return}
+ if(e.target.closest('#tp')){ph.on?ph.stop():play()}});
+$('#pbody').addEventListener('input',e=>{if(e.target.id=='tpspd')ph.speed=+e.target.value});
+$('#pbody').addEventListener('scroll',e=>{if(e.target.id=='tp'&&!ph.on)hl()},true);
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b){if(b.dataset.k!='prompter')ph.stop();ph.tab=b.dataset.k;showPhone();hl()}});
+if(!reduce&&fine){const sec2=$('#creator'),w=$('#phwrap');
+ sec2.addEventListener('pointermove',e=>{const r=sec2.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;w.style.setProperty('--ry',(x*10)+'deg');w.style.setProperty('--rx',(-y*6)+'deg')});
+ sec2.addEventListener('pointerleave',()=>{w.style.removeProperty('--ry');w.style.removeProperty('--rx')});
+ const hw=$('#hwin'),hs=$('#heroStage');hs.addEventListener('pointermove',e=>{const r=hs.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hw.style.setProperty('--ry',(x*2.4)+'deg');hw.style.setProperty('--rx',(-y*1.6)+'deg')});
+ hs.addEventListener('pointerleave',()=>{hw.style.removeProperty('--ry');hw.style.removeProperty('--rx')})}
+renderEx();
+
+/* ---------- features + faq ---------- */
+const F=[['search','Product research','Reads your product page and public sources, and links every fact back to where it came from.',0],
+['shield-check','Claims you can trust','Every claim is marked verified, supplied by you, or needs confirmation. Unchecked claims stay out of the script.',1],
+['lightbulb','Creative strategy','One clear idea: who it\'s for, the moment they need it, the objection to answer and what to show.',1],
+['message-square','Five different hooks','Problem, demo, comparison, honest question and curiosity. Each is short, with a payoff the footage can deliver.',1],
+['clock','Timed script','Spoken lines kept apart from camera notes, with a live word count and speaking time.',1],
+['video','Shot list','Five to eight phone-friendly shots, each matched to a moment in the script.',1],
+['smartphone','Creator view and teleprompter','A phone-friendly brief with a teleprompter and shot checklist for the shoot.',1],
+['lock','Usage rights','Editable terms for organic, paid, whitelisting and Spark Ads. Nothing is assumed.',0],
+['download','Word and PDF export','Creator and internal-strategy documents, laid out for sending to clients.',0]];
+$('#feat').innerHTML=F.map(f=>`<div class="fc"><div class="top"><div class="ico">${ic(f[0],20)}</div>${f[3]?'<span class="tag live"><i></i>In the examples</span>':'<span class="tag"><i></i>At launch</span>'}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+const FQ=[['Is Briefcraft live yet?','Not yet. This page is a preview: the example briefs, teleprompter and checklist work, but accounts, brief generation from your own link and billing open at launch. Nothing you do here is saved or charged.'],
+['Who is Briefcraft for?','UGC agencies and managers, ecommerce and DTC brands, freelance creative strategists and independent creators who write their own briefs.'],
+['How does the research work?','Briefcraft reads the product page you give it and, where available, public sources such as specs and FAQs. Every finding links to its source. If research isn\'t available, the brief says it was built from your information only.'],
+['What do I need to provide?','A product link or a short description. Audience, platform, length and tone are optional, and any assumption Briefcraft makes is labelled.'],
+['What happens to claims it can\'t verify?','They\'re flagged "needs confirmation" and kept out of the creator\'s spoken lines until you approve them.'],
+['Does it handle usage rights?','It records the terms you agree on: organic or paid use, licence length, territory, exclusivity, whitelisting and Spark Ads. It isn\'t a contract, and nothing is assumed by default.'],
+['Can I edit the brief?','Yes, every section. You can swap the lead hook, regenerate a single section, or change the length and tone without losing your edits.'],
+['How do exports work?','At launch you can download a Word or PDF document in creator or internal-strategy mode, or share a phone link the creator can film from.'],
+['Which platforms does it support?','TikTok, Instagram Reels, YouTube Shorts and Facebook and Instagram ads. Vertical 9:16 is the default.'],
+['How do I cancel?','From your account\'s billing page, any time. You keep access until the end of the period you paid for.']];
+$('#faqs').innerHTML=FQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 }
 </script>
 </body>
