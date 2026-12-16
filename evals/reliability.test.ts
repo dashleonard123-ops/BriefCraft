@@ -250,6 +250,7 @@ test("an invented web address is an unsupported CTA, a supplied one is not", () 
   const close = (says: string) => [beat(0, 3, "Will it fit?"), beat(3, 8, says)];
   assert.ok(checkCta(close("Sign up for free at tallyo.io"), { product_info: "Invoicing app" }).some((i) => i.code === "unsupported_cta" && /tallyo\.io/.test(i.message)));
   assert.deepEqual(checkCta(close("Sign up for free at tallyo.io"), { product_info: "Invoicing app", url: "https://tallyo.io/" }), []);
+  assert.ok(checkCta(close("Search the tote. Grab yours before they sell out online."), { product_info: "Tote" }).some((i) => i.code === "unsupported_cta"), "false urgency");
   assert.ok(checkCta(close("Check out the board in my bio."), { product_info: "Board" }).some((i) => i.code === "unsupported_cta"));
   assert.ok(checkCta(close("Tap to see the headphones."), { product_info: "Headphones" }).some((i) => i.code === "unsupported_cta"));
   assert.deepEqual(checkCta([beat(0, 3, "x"), beat(3, 6, "I tap the button on the ear cup."), beat(6, 9, "Search the product name.")], { product_info: "Headphones" }), []);

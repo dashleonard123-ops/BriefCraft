@@ -43,3 +43,9 @@ The repo started empty. The engine is TypeScript on Node 20+, so it drops straig
 - **Generic scripts:** flagged when the dialogue uses few product-specific words, never names the product, or relies on stock phrases.
 - The script stage repairs these (max 2 repairs, as before). Anything left over is shown in warnings or flags. The input is still a URL and a short description.
 - A subjective scorecard of the six example briefs is in `docs/CREATIVE_REVIEW.md`.
+
+## Reliability (see `docs/RELIABILITY_REPORT.md`)
+- All stages answer directly with JSON mode on. The default thinking mode used up the whole token budget and returned nothing.
+- Empty, cut-off and invalid replies are recovered in bounded steps. Per-stage time, tokens and recoveries are saved in `meta.stages`.
+- A bounded polish stage repairs script length and dialogue problems; review fixes are applied only when they pass checks.
+- Open: scripts reach the word range in about half of runs, and dialogue is plainer than before. Not done: 100-run testing, regeneration of the six saved fixture briefs.

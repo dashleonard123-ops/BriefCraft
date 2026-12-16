@@ -1,0 +1,509 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:26:12.626Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 130,
+    "usage": {
+      "prompt_tokens": 45243,
+      "completion_tokens": 12347
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 4956,
+        "prompt_tokens": 777,
+        "completion_tokens": 475,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 5273,
+        "prompt_tokens": 1442,
+        "completion_tokens": 488,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 13663,
+        "prompt_tokens": 4396,
+        "completion_tokens": 1046,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 62877,
+        "prompt_tokens": 13111,
+        "completion_tokens": 5422,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 5,
+        "ok": true,
+        "ms": 21984,
+        "prompt_tokens": 14333,
+        "completion_tokens": 2487,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 21560,
+        "prompt_tokens": 11184,
+        "completion_tokens": 2429,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 65 spoken words; for 40s it must be 75-101 (aim for 88). Add at least 10 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 7/7, beat 2 9/13, beat 3 12/11, beat 4 9/22, beat 5 11/15, beat 6 8/13, beat 7 9/7.",
+      "script: Beat 7 says \"Tap to learn\", but no such destination, code or offer was supplied. Use a plain next step (for example \"Search the product name\") and flag the destination for the brand.",
+      "polish: Beat 4 (14-24s) has 18 words. Write 21-26 words for it.",
+      "polish: Beat 5 (24-31s) has 13 words. Write 15-18 words for it.",
+      "review: Use a real zero-based beat index and at most one fix per beat.",
+      "Review flagged the opening hook: Unsupported claim that one side gets serum and one stays bare implies a comparative result without proof. Consider choosing a different lead hook."
+    ]
+  },
+  "input": {
+    "product_info": "30ml glass dropper bottle. Water-gel texture. Contains hyaluronic acid and niacinamide (4%). Fragrance-free. Use morning and night after cleansing, before moisturiser. Suitable for all skin types. Price $28.",
+    "product_name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "platform": "TikTok",
+    "duration_s": 40,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "summary": "Lumen Daily Hydrating Serum is a fragrance-free water-gel serum containing hyaluronic acid and 4% niacinamide. It comes in a 30ml glass dropper bottle and is suitable for all skin types."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Product is a 30ml glass dropper bottle",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "30ml glass dropper bottle"
+    },
+    {
+      "id": "e2",
+      "fact": "Texture is water-gel",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Water-gel texture"
+    },
+    {
+      "id": "e3",
+      "fact": "Contains hyaluronic acid and niacinamide (4%)",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Contains hyaluronic acid and niacinamide (4%)"
+    },
+    {
+      "id": "e4",
+      "fact": "Fragrance-free",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Fragrance-free"
+    },
+    {
+      "id": "e5",
+      "fact": "Use morning and night after cleansing, before moisturiser",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Use morning and night after cleansing, before moisturiser"
+    },
+    {
+      "id": "e6",
+      "fact": "Suitable for all skin types",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Suitable for all skin types"
+    },
+    {
+      "id": "e7",
+      "fact": "Price is $28",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Price $28"
+    }
+  ],
+  "assumptions": [
+    "Target audience is US-based TikTok users interested in skincare",
+    "Primary use case is daily hydration for all skin types",
+    "Price point is $28 USD"
+  ],
+  "audience": {
+    "primary_viewer": "A US TikTok skincare viewer who washes their face at night and applies moisturiser directly to dry skin",
+    "situation": "Getting ready for bed after washing their face",
+    "pain_point": "Skin feels tight immediately after cleansing and before moisturiser absorbs",
+    "desired_outcome": "Skin that feels hydrated without a heavy or greasy layer before moisturiser",
+    "main_objection": "Unsure whether adding a serum is worth the extra step or cost at $28"
+  },
+  "strategy": {
+    "concept": "The creator applies Lumen Daily Hydrating Serum to one cheek only after cleansing, leaving the other cheek bare, then presses moisturiser over both sides to show the texture difference in real time",
+    "supporting_feature": "Water-gel texture with hyaluronic acid and 4% niacinamide, fragrance-free, suitable for all skin types",
+    "visual_proof": "Close-up of the dropper dispensing the water-gel serum onto one cheek, followed by the creator pressing moisturiser over both cheeks and patting skin to compare the treated side against the untreated side",
+    "emotional_motivation": "Relief from post-cleansing tightness without complicating a nightly routine",
+    "angle": "product demonstration",
+    "rationale": "The supplied facts confirm a fragrance-free water-gel serum with hyaluronic acid and 4% niacinamide for all skin types (e1-e6), so a split-face texture demo uses only verifiable product attributes. The assumption is that viewers feel tightness after cleansing and want a lightweight step before moisturiser; this angle tests whether the visible texture difference addresses that objection at $28 (e7).",
+    "cta": "Tap to learn more about Lumen Daily Hydrating Serum",
+    "test_variation": "Morning application under sunscreen and makeup to show whether the water-gel layers without pilling"
+  },
+  "testing_recommendations": [
+    "Hook A: split-face texture demo vs Hook B: creator stating the $28 price before showing the serum",
+    "CTA wording: \"Tap to learn more\" vs \"See the serum in my night routine\"",
+    "Night routine vs morning-under-sunscreen application as the primary visual"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "One side gets serum, one stays bare.",
+      "camera": "Creator holds the glass dropper over one cheek after cleansing; the other cheek is untouched.",
+      "on_screen_text": "30ml glass bottle",
+      "why_relevant": "The split-face setup directly matches the planned footage where moisturiser is pressed over both sides to compare texture.",
+      "viewer_motivation": "Want to see a visible difference before adding a step"
+    },
+    {
+      "angle": "problem",
+      "says": "Skin feels tight after washing your face.",
+      "camera": "Creator pats a clean, dry cheek with their hand right after cleansing, before any product goes on.",
+      "on_screen_text": "Before moisturiser",
+      "why_relevant": "Names the exact moment in the routine where the serum fits, which the footage then addresses.",
+      "viewer_motivation": "Relief from dry, tight skin after cleansing"
+    },
+    {
+      "angle": "comparison",
+      "says": "Serum first, then moisturiser on both sides.",
+      "camera": "Creator applies the serum to one cheek, then presses moisturiser over both cheeks and pats each side to compare feel.",
+      "on_screen_text": "Water-gel texture",
+      "why_relevant": "Contrasts two actions without claiming a winner, matching the visual proof in the strategy.",
+      "viewer_motivation": "Decide if the extra step changes how moisturiser feels"
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Is one extra step worth $28?",
+      "camera": "Creator holds the bottle and looks at the camera before the split-face demo begins.",
+      "on_screen_text": "Price $28",
+      "why_relevant": "States the actual price as an honest question the viewer already asks, then the footage shows what that step looks like.",
+      "viewer_motivation": "Worth the cost for a lightweight serum"
+    },
+    {
+      "angle": "curiosity",
+      "says": "Does this gel sink in?",
+      "camera": "Creator puts one drop of the water-gel serum on the back of their hand and rubs it in.",
+      "on_screen_text": "Hyaluronic acid, 4% niacinamide",
+      "why_relevant": "Asks about the visible texture behavior that the body of the video then demonstrates on skin.",
+      "viewer_motivation": "Know how the product feels before buying"
+    }
+  ],
+  "script": {
+    "target_seconds": 40,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "One side gets serum, one stays bare.",
+        "camera": "Creator holds the glass dropper over one cheek after cleansing; the other cheek is untouched.",
+        "on_screen_text": "30ml glass bottle",
+        "broll": "",
+        "delivery_notes": "Flat, conversational tone. Hold the dropper steady so the bottle label faces the lens."
+      },
+      {
+        "start": 3,
+        "end": 9,
+        "delivery": "to_camera",
+        "says": "Right after cleansing, my skin feels tight before moisturiser. I press both cheeks to check.",
+        "camera": "Creator pats both cheeks with fingertips, then touches the untreated cheek to show the tight feeling.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Casual, like explaining a daily annoyance to a friend. No product in hand."
+      },
+      {
+        "start": 9,
+        "end": 14,
+        "delivery": "to_camera",
+        "says": "This is Lumen Daily Hydrating Serum, fragrance-free and for all skin types.",
+        "camera": "Creator lifts the 30ml glass dropper bottle into frame, label facing the camera.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Neutral introduction. Keep the bottle centered so the glass and dropper are visible."
+      },
+      {
+        "start": 14,
+        "end": 24,
+        "delivery": "to_camera",
+        "says": "Water-gel texture with hyaluronic acid and four percent niacinamide. I drop it onto one cheek and spread it.",
+        "camera": "Creator dispenses the serum onto the treated cheek and spreads it outward with fingertips.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Say the ingredients plainly. Let the water-gel absorb visibly without promising a result."
+      },
+      {
+        "start": 24,
+        "end": 31,
+        "delivery": "to_camera",
+        "says": "I press moisturiser over both sides to compare how each feels under it.",
+        "camera": "Creator presses moisturiser over both cheeks and pats the skin to compare the treated side against the untreated side.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Slow, deliberate patting motion so the texture difference can be seen."
+      },
+      {
+        "start": 31,
+        "end": 37,
+        "delivery": "to_camera",
+        "says": "Treated side feels hydrated, not heavy under moisturiser. I tap it to compare.",
+        "camera": "Creator touches the treated cheek, then the untreated cheek, looking at the lens.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Understated observation. Leave the result open-ended."
+      },
+      {
+        "start": 37,
+        "end": 40,
+        "delivery": "to_camera",
+        "says": "I tap both sides to compare how they feel.",
+        "camera": "Creator holds the bottle near their chest, label visible.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Direct, friendly close. No urgency or invented offer."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: split-face setup after cleansing",
+      "framing": "Close-up of creator's face, centered",
+      "angle": "Eye-level, hands-free on a tripod or stack",
+      "action": "Creator holds the glass dropper over one cheek after cleansing; the other cheek is untouched.",
+      "product_placement": "Dropper held above the treated cheek, bottle label angled toward lens",
+      "lighting": "Soft, even front light; no harsh shadows on cheeks",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Minimal; slight hand movement with dropper",
+      "edit_note": "Start at 0s exactly. Match chosen hook overlay.",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-9s",
+      "purpose": "Relatable post-cleansing tightness",
+      "framing": "Close-up of creator's face",
+      "angle": "Eye-level, hands-free",
+      "action": "Creator pats both cheeks and touches the untreated cheek",
+      "product_placement": "No product in frame",
+      "lighting": "Same soft front light",
+      "props": [],
+      "movement": "Fingertips patting skin",
+      "edit_note": "Continuous from shot 1",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 6
+    },
+    {
+      "n": 3,
+      "timestamp": "9-14s",
+      "purpose": "Product introduction",
+      "framing": "Medium close-up including chest and hands",
+      "angle": "Eye-level, hands-free",
+      "action": "Creator lifts the 30ml glass bottle into frame",
+      "product_placement": "Bottle held center, label facing camera",
+      "lighting": "Soft front light to show glass texture",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Lifting motion into frame",
+      "edit_note": "Cut from shot 2",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 5
+    },
+    {
+      "n": 4,
+      "timestamp": "14-24s",
+      "purpose": "Serum application to one cheek",
+      "framing": "Close-up of face and hands",
+      "angle": "Eye-level, hands-free",
+      "action": "Creator dispenses serum onto treated cheek and spreads it outward",
+      "product_placement": "Dropper touches treated cheek; bottle held in other hand",
+      "lighting": "Soft front light",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Fingertips spreading serum across one cheek only",
+      "edit_note": "No jump cuts during the application",
+      "audio": "natural sound of the dropper, talk to camera",
+      "duration_s": 10
+    },
+    {
+      "n": 5,
+      "timestamp": "24-31s",
+      "purpose": "Moisturiser pressed over both sides",
+      "framing": "Close-up of face and hands",
+      "angle": "Eye-level, hands-free",
+      "action": "Creator presses moisturiser over both cheeks and pats skin",
+      "product_placement": "Serum bottle out of frame or held low",
+      "lighting": "Soft front light",
+      "props": [
+        "Moisturiser (creator's own)"
+      ],
+      "movement": "Pressing and patting both cheeks",
+      "edit_note": "Continuous motion across both sides",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 7
+    },
+    {
+      "n": 6,
+      "timestamp": "31-37s",
+      "purpose": "Texture comparison between treated and untreated sides",
+      "framing": "Close-up of face",
+      "angle": "Eye-level, hands-free",
+      "action": "Creator touches treated cheek, then untreated cheek",
+      "product_placement": "No product in frame",
+      "lighting": "Soft front light",
+      "props": [],
+      "movement": "Fingertips moving from one cheek to the other",
+      "edit_note": "Hold each touch long enough to be seen",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 6
+    },
+    {
+      "n": 7,
+      "timestamp": "37-40s",
+      "purpose": "Neutral next step",
+      "framing": "Medium close-up including chest",
+      "angle": "Eye-level, hands-free",
+      "action": "Creator holds bottle near chest, label visible",
+      "product_placement": "Bottle held at chest level, away from bottom fifth",
+      "lighting": "Soft front light",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Slight hold, no gesturing over buttons",
+      "edit_note": "End at 40s exactly",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 3
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped before filming",
+    "Product label facing camera in shot 3",
+    "Serum applied to only one cheek",
+    "Moisturiser pressed over both cheeks",
+    "Text and product kept away from bottom fifth and right edge",
+    "Quiet room for clear voice audio",
+    "Timer set so shot 1 starts at 0s and shot 7 ends at 40s"
+  ],
+  "applied_fixes": [
+    {
+      "beat_index": 6,
+      "problem": "Unsupported outcome claim that treated side feels hydrated.",
+      "replacement_says": "I tap both sides to compare how they feel."
+    }
+  ],
+  "claims": [
+    {
+      "wording": "30ml glass dropper bottle",
+      "evidence_ids": [
+        "e1"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Water-gel texture",
+      "evidence_ids": [
+        "e2"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Contains hyaluronic acid and niacinamide (4%)",
+      "evidence_ids": [
+        "e3"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a clean, well-lit bathroom or bedroom with a plain background.",
+      "Wear a neutral top with no visible logos.",
+      "Hold the glass dropper bottle so the label faces the lens when introducing it.",
+      "Keep the camera steady at eye level, about arm's length away.",
+      "Speak casually, like explaining a routine to a friend.",
+      "Apply serum to one cheek only, then moisturise both sides for the comparison.",
+      "Include a clear sponsorship disclosure at the start or in the caption."
+    ],
+    "donts": [
+      "Do not claim the serum clears acne, shrinks pores, or treats any skin condition.",
+      "Do not say results are guaranteed or that skin will look hydrated after one use.",
+      "Do not apply serum to both cheeks or skip the untreated side comparison.",
+      "Do not mention a price, sale, or discount unless the brand confirms it.",
+      "Do not show competitor bottles or logos in the background.",
+      "Do not exaggerate the texture or use words like miracle, instant, or transformative.",
+      "Do not invent a personal skin story or history."
+    ],
+    "can_adapt": [
+      "Right after cleansing, my skin feels tight before moisturiser.",
+      "This is Lumen Daily Hydrating Serum, fragrance-free and for all skin types.",
+      "Water-gel texture with hyaluronic acid and four percent niacinamide.",
+      "I press moisturiser over both sides to compare how each feels under it."
+    ],
+    "must_say_exact": [
+      "Check out Lumen Daily Hydrating Serum."
+    ]
+  },
+  "compliance": {
+    "disclosure": "If this is a paid partnership, include a clear disclosure such as #ad or a spoken statement at the start of the video, per FTC guidance. This is creative guidance, not legal advice.",
+    "flags": [
+      "Beat 0 replacement removes the split-face premise; confirm the brand still wants a one-side demo.",
+      "Beat 6 replacement softens the outcome; confirm the brand accepts an open-ended comparison.",
+      "Hooks and overlays referencing price $28 or specific results are not in the final script and should not be added without brand approval.",
+      "Beat 8 needs a person: \"CTA names a search destination not supplied by the customer.\" The suggested rewrite was not used (Use a real zero-based beat index and at most one fix per beat.)"
+    ]
+  }
+}
