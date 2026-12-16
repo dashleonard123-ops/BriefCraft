@@ -1,0 +1,297 @@
+[
+ {
+  "id": "skin",
+  "tab": "Skincare",
+  "name": "Lumen Daily Hydrating Serum",
+  "brand": "Lumen Skin",
+  "plat": "TikTok",
+  "viewer": "Someone building a simple morning routine who has been put off by sticky serums.",
+  "facts": [
+   [
+    "30ml glass bottle with dropper",
+    "Product page",
+    "v"
+   ],
+   [
+    "Water-gel texture",
+    "Product page",
+    "v"
+   ],
+   [
+    "Hyaluronic acid and 4% niacinamide",
+    "Product page",
+    "v"
+   ],
+   [
+    "Fragrance-free",
+    "Product page",
+    "v"
+   ],
+   [
+    "Used morning and night, after cleansing and before moisturiser",
+    "Product page",
+    "v"
+   ],
+   [
+    "Price: $28",
+    "Entered with your product link",
+    "c"
+   ],
+   [
+    "Absorbs quickly",
+    "Our idea. The page doesn't say how fast.",
+    "h"
+   ],
+   [
+    "Does not pill under moisturiser",
+    "Not stated. Film it and show the real result.",
+    "n"
+   ]
+  ]
+ },
+ {
+  "id": "tech",
+  "tab": "Technology",
+  "name": "Aero ANC Wireless Headphones",
+  "brand": "Aero Audio",
+  "plat": "TikTok",
+  "viewer": "A daily train or bus commuter who works between a phone and a laptop.",
+  "facts": [
+   [
+    "Active noise cancelling and a transparency mode",
+    "Product page",
+    "v"
+   ],
+   [
+    "Up to 40 hours battery with ANC off, 30 with ANC on",
+    "Product page, brand-stated",
+    "v"
+   ],
+   [
+    "USB-C charging; 10 minutes gives about 4 hours",
+    "Product page, brand-stated",
+    "v"
+   ],
+   [
+    "Foldable, with a hard case",
+    "Product page",
+    "v"
+   ],
+   [
+    "Multipoint Bluetooth connects two devices at once",
+    "Product page",
+    "v"
+   ],
+   [
+    "Price: $149",
+    "Entered with your product link",
+    "c"
+   ],
+   [
+    "Comfortable for long journeys",
+    "Our idea. The page doesn't say.",
+    "h"
+   ],
+   [
+    "Blocks train noise completely",
+    "Not stated and unlikely. Don't claim it.",
+    "n"
+   ]
+  ]
+ },
+ {
+  "id": "cloth",
+  "tab": "Fashion",
+  "name": "Marlow Everyday Overshirt",
+  "brand": "Marlow",
+  "plat": "Instagram Reels",
+  "viewer": "Someone who wants fewer, more versatile pieces and layers all year.",
+  "facts": [
+   [
+    "Brushed cotton twill",
+    "Product page",
+    "v"
+   ],
+   [
+    "Two chest pockets, button front",
+    "Product page",
+    "v"
+   ],
+   [
+    "Relaxed fit, sizes XS to XL",
+    "Product page",
+    "v"
+   ],
+   [
+    "Colours: olive, stone, charcoal",
+    "Product page",
+    "v"
+   ],
+   [
+    "Price: $89",
+    "Entered with your product link",
+    "c"
+   ],
+   [
+    "Works as a light spring jacket",
+    "Our idea. Depends on the climate.",
+    "h"
+   ],
+   [
+    "Machine washable",
+    "Care label isn't on the page. Confirm first.",
+    "n"
+   ]
+  ]
+ },
+ {
+  "id": "food",
+  "tab": "Food & drink",
+  "name": "Fernhill Cold Brew Concentrate",
+  "brand": "Fernhill Coffee",
+  "plat": "TikTok",
+  "viewer": "A daily iced-coffee drinker who wants a better routine at home.",
+  "facts": [
+   [
+    "500ml bottle of cold brew concentrate",
+    "Product page",
+    "v"
+   ],
+   [
+    "Mix one part concentrate with three parts water or milk",
+    "Product page",
+    "v"
+   ],
+   [
+    "Single-origin beans, steeped for 18 hours",
+    "Product page, brand-stated",
+    "v"
+   ],
+   [
+    "Unsweetened, no added sugar",
+    "Product page",
+    "v"
+   ],
+   [
+    "Keep refrigerated; use within 14 days of opening",
+    "Product page",
+    "v"
+   ],
+   [
+    "Price: $14",
+    "Entered with your product link",
+    "c"
+   ],
+   [
+    "Tastes smoother than hot coffee",
+    "Our idea. Taste is personal.",
+    "h"
+   ],
+   [
+    "Lower acidity",
+    "Not stated. Confirm before saying it.",
+    "n"
+   ]
+  ]
+ },
+ {
+  "id": "soft",
+  "tab": "Software",
+  "name": "Tallyline Invoicing",
+  "brand": "Tallyline",
+  "plat": "TikTok",
+  "viewer": "A freelancer or small studio owner who still sends invoices from a spreadsheet.",
+  "facts": [
+   [
+    "Create and send an invoice from a template",
+    "Product page",
+    "v"
+   ],
+   [
+    "Schedule automatic payment reminders",
+    "Product page",
+    "v"
+   ],
+   [
+    "Clients pay by card or bank transfer from a payment link",
+    "Product page",
+    "v"
+   ],
+   [
+    "14-day free trial, no card needed",
+    "Product page",
+    "v"
+   ],
+   [
+    "Works in the browser and as a phone app",
+    "Product page",
+    "v"
+   ],
+   [
+    "Price: $12 a month",
+    "Entered with your product link",
+    "c"
+   ],
+   [
+    "Cuts down on admin time",
+    "Our idea. Depends on how you work.",
+    "h"
+   ],
+   [
+    "Syncs with every accounting tool",
+    "Not stated. Don't claim it.",
+    "n"
+   ]
+  ]
+ },
+ {
+  "id": "home",
+  "tab": "Home",
+  "name": "Haven Linen Duvet Cover",
+  "brand": "Haven Home",
+  "plat": "Instagram Reels",
+  "viewer": "Someone refreshing their bedroom who likes the look of linen but worries about upkeep.",
+  "facts": [
+   [
+    "100% European flax linen",
+    "Product page",
+    "v"
+   ],
+   [
+    "Pre-washed for a softer feel",
+    "Product page",
+    "v"
+   ],
+   [
+    "Sizes: double, queen and king",
+    "Product page",
+    "v"
+   ],
+   [
+    "Button closure with ties in the corners to hold the duvet",
+    "Product page",
+    "v"
+   ],
+   [
+    "Colours: oat, sage and clay",
+    "Product page",
+    "v"
+   ],
+   [
+    "Price: $159 (queen)",
+    "Entered with your product link",
+    "c"
+   ],
+   [
+    "Gets softer with every wash",
+    "Our idea. Common for linen, but not stated.",
+    "h"
+   ],
+   [
+    "Doesn't wrinkle",
+    "Linen creases. Don't claim this.",
+    "n"
+   ]
+  ]
+ }
+]
