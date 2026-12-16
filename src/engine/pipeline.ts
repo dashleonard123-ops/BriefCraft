@@ -8,7 +8,8 @@ import {
   BriefInput, HooksOut, ResearchOut, ReviewOut, ScriptOut, StrategyOut,
   SCHEMA_VERSION, defaultUsageRights, type Brief,
 } from "./schema.js";
-import { checkHooks, checkScript, checkShots, type Issue } from "./checks.js";
+import { checkHooks, checkScript, checkShots, wordRange, type Issue } from "./checks.js";
+import { z as zod } from "zod";
 
 /** User-facing progress labels, each tied to a real stage below. */
 export type Progress = (label: string) => void;
@@ -181,6 +182,33 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     if (script.beats[0].delivery === "silence") script.beats[0].delivery = "voiceover";
     Object.assign(script.beats[0], { says: lead.says, camera: lead.camera, on_screen_text: lead.on_screen_text });
     script.shots[0].action = lead.camera;
+    // A bounded, targeted rewrite of the spoken lines when length or dialogue problems survived the script stage.
+    const DIALOGUE_CODES = new Set(["too_short", "too_long", "paraphrase_repeat", "repeated_line", "internal_note_in_dialogue", "unsupported_cta", "missing_cta", "unsupported_claim", "beat_rushed", "banned", "dialogue_direction"]);
+    const dialogueIssues = (beats: typeof script.beats) => [
+      ...checkScript(beats, input.duration_s),
+      ...craftIssues({ beats, hooks: hooks.hooks, shots: script.shots, input, specifics }),
+    ].filter(i => DIALOGUE_CODES.has(i.code));
+    const remaining = dialogueIssues(script.beats);
+    if (remaining.length) {
+      onProgress("Polishing the script");
+      const PolishOut = zod.object({ beats: zod.array(zod.object({ index: zod.number().int(), says: zod.string(), camera: zod.string().optional() })).min(1) });
+      const withLines = (lines: zod.infer<typeof PolishOut>["beats"]) => {
+        const next = script.beats.map(b => ({ ...b }));
+        for (const l of lines) if (l.index > 0 && next[l.index]) { next[l.index].says = l.says.trim(); if (l.camera?.trim()) next[l.index].camera = l.camera.trim(); }
+        return next;
+      };
+      const polished = await runStage(brief, provider, "polish",
+        P.polishPrompt(ctx, specifics.facts ?? [], script.beats, remaining.map(i => i.message), wordRange(input.duration_s)), PolishOut, {
+          temperature: 0.5,
+          quality: out => out.beats.some(l => l.index === 0 || !script.beats[l.index])
+            ? [{ code: "polish_index", message: "Return only beats 1 and up, using real zero-based indexes. Beat 0 is the hook and must not change." }]
+            : dialogueIssues(withLines(out.beats)),
+        });
+      // Never swap in a rewrite that has more problems than the script it replaces.
+      const rewritten = withLines(polished.beats);
+      if (dialogueIssues(rewritten).length <= remaining.length) script.beats = rewritten;
+      else brief.meta.warnings.push("polish: the rewrite had more problems than the original script, so the original lines were kept.");
+    }
     brief.script = { target_seconds: input.duration_s, beats: script.beats };
     brief.shots = script.shots;
     brief.filming_checklist = script.filming_checklist;

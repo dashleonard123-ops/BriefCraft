@@ -172,3 +172,23 @@ JSON shape:
 
 export const repairPrompt = (problems: string[]) =>
   `Your previous reply had these problems:\n${problems.map((p) => `- ${p}`).join("\n")}\n\nFix every problem and reply with the complete corrected JSON object only.`;
+
+/** A small, targeted rewrite of the spoken lines only, used when the script is still outside the word range or has dialogue problems. */
+export const polishPrompt = (ctx: string, facts: string[], beats: { start: number; end: number; says: string; camera: string }[], problems: string[], range: { min: number; max: number; target: number }) => `${ctx}
+
+Supplied product facts (the only product claims allowed): ${JSON.stringify(facts)}
+
+Current script beats (index from 0):
+${JSON.stringify(beats.map((b, i) => ({ index: i, seconds: `${b.start}-${b.end}`, words: b.says.split(/\s+/).filter(Boolean).length, about_words: Math.round((b.end - b.start) * WORDS_PER_SECOND), says: b.says, camera: b.camera })), null, 1)}
+
+Problems to fix:
+${problems.map((p) => `- ${p}`).join("\n")}
+
+TASK: Rewrite ONLY the spoken lines that need it so the whole script has between ${range.min} and ${range.max} spoken words (aim for ${range.target}). Beat 0 is the chosen hook and must not change.
+- Where a beat is thin, give it one more concrete thing the creator does or notices that the camera can show, or one supplied fact said the way a person would say it. Use real contractions and short sentences.
+- Never pad. No filler, no restating an earlier line in other words, no list of specs, no new product claims beyond the facts above, no "link in bio" or "tap to shop", and no notes inside a line.
+- Keep the closing call to action as one plain next step in the last beat.
+- If you change what a creator does in a beat, update that beat's "camera" to match. Otherwise leave "camera" out.
+- Return only the beats you changed.
+
+JSON shape: {"beats":[{"index":1,"says":"","camera":""}]}`;

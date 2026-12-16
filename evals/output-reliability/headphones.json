@@ -1,0 +1,515 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:06:23.302Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 78,
+    "usage": {
+      "prompt_tokens": 28956,
+      "completion_tokens": 8485
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 6321,
+        "prompt_tokens": 800,
+        "completion_tokens": 783,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 5338,
+        "prompt_tokens": 1775,
+        "completion_tokens": 467,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 4127,
+        "prompt_tokens": 2165,
+        "completion_tokens": 404,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 39526,
+        "prompt_tokens": 13117,
+        "completion_tokens": 4574,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 22225,
+        "prompt_tokens": 11099,
+        "completion_tokens": 2257,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 52 spoken words; for 45s it must be 85-113 (aim for 99). Add at least 33 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 5/7, beat 2 10/15, beat 3 9/20, beat 4 12/24, beat 5 8/20, beat 6 8/13.",
+      "review: Beat 2 fix doesn't change the wording that was flagged.",
+      "review: Beat 3 fix doesn't change the wording that was flagged.",
+      "review: Beat 4 fix doesn't change the wording that was flagged.",
+      "review: Beat 5 fix doesn't change the wording that was flagged.",
+      "review: Beat 6 fix leaves the script at 50 spoken words; it must stay within 85-113. Keep the replacement close to the original length.",
+      "Review flagged the opening hook: Scripted test result implies proven noise blocking without evidence Consider choosing a different lead hook."
+    ]
+  },
+  "input": {
+    "product_info": "Over-ear wireless headphones with active noise cancelling and a transparency mode. Brand-stated battery life up to 40 hours with ANC off, 30 hours with ANC on. USB-C charging; 10-minute charge gives about 4 hours. Foldable with a hard case. Multipoint Bluetooth connects two devices at once. Colours: cream, black, sage. $149.",
+    "product_name": "Aero ANC Wireless Headphones",
+    "category": "Audio",
+    "platform": "TikTok",
+    "duration_s": 45,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Aero ANC Wireless Headphones",
+    "brand": "",
+    "category": "Audio",
+    "summary": "Aero ANC Wireless Headphones are over-ear wireless headphones with active noise cancelling and transparency mode. They offer up to 40 hours of battery life with ANC off and 30 hours with ANC on, USB-C charging with a 10-minute charge providing about 4 hours, foldable design with a hard case, multipoint Bluetooth for two devices, and come in cream, black, and sage for $149."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Over-ear wireless headphones with active noise cancelling and transparency mode",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Over-ear wireless headphones with active noise cancelling and a transparency mode."
+    },
+    {
+      "id": "e2",
+      "fact": "Battery life up to 40 hours with ANC off",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Brand-stated battery life up to 40 hours with ANC off"
+    },
+    {
+      "id": "e3",
+      "fact": "Battery life up to 30 hours with ANC on",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "30 hours with ANC on"
+    },
+    {
+      "id": "e4",
+      "fact": "USB-C charging",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "USB-C charging"
+    },
+    {
+      "id": "e5",
+      "fact": "10-minute charge gives about 4 hours",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "10-minute charge gives about 4 hours"
+    },
+    {
+      "id": "e6",
+      "fact": "Foldable with a hard case",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Foldable with a hard case"
+    },
+    {
+      "id": "e7",
+      "fact": "Multipoint Bluetooth connects two devices at once",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Multipoint Bluetooth connects two devices at once"
+    },
+    {
+      "id": "e8",
+      "fact": "Available in cream, black, and sage",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Colours: cream, black, sage"
+    },
+    {
+      "id": "e9",
+      "fact": "Price is $149",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "$149"
+    },
+    {
+      "id": "e10",
+      "fact": "Platform is TikTok",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e11",
+      "fact": "Video duration is 45 seconds",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e12",
+      "fact": "Market / jurisdiction is US",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "US"
+    }
+  ],
+  "assumptions": [
+    "No official_page source was provided; all product facts are customer_supplied and unverified against an official page.",
+    "Target buyer and typical use moments are not stated; any audience or scenario is a creative hypothesis.",
+    "No reviews, ratings, or third-party test results were provided to support performance claims."
+  ],
+  "audience": {
+    "primary_viewer": "A remote worker in a shared apartment who needs to focus while roommates are home",
+    "situation": "Trying to work at a kitchen table during the day with background noise from roommates and street traffic",
+    "pain_point": "Headphones leak sound or let outside noise in, making it hard to concentrate on calls and deep work",
+    "desired_outcome": "Block out distractions so they can stay focused without leaving the house",
+    "main_objection": "Worried that ANC headphones at this price point won't actually block enough noise to justify the cost"
+  },
+  "strategy": {
+    "concept": "The creator films a split-screen or continuous side-by-side test in their noisy apartment: one side with ANC off, one side with ANC on, while talking to the camera about whether they can hear their roommate in the other room",
+    "supporting_feature": "Active noise cancelling (e1) and transparency mode (e1)",
+    "visual_proof": "Creator holds the headphones up to the camera, toggles ANC on and off while a roommate runs a blender or vacuum in the background, then speaks to show the audible difference",
+    "emotional_motivation": "Relief from irritation and the ability to protect focus without conflict",
+    "angle": "demonstration",
+    "rationale": "ANC is the core claim and the only feature a viewer can visibly test on camera by toggling it while background noise plays (e1). Battery life and multipoint are supporting details but cannot be proven in a 45-second video. This is a hypothesis to test, not a performance guarantee.",
+    "cta": "Tap to see the headphones",
+    "test_variation": "Objection-handling angle: creator unboxes the hard case, folds the headphones, and packs them into a bag to demonstrate portability and travel readiness (e6)"
+  },
+  "testing_recommendations": [
+    "Test hook 1 (ANC toggle demo) against hook 2 (folding and case demo)",
+    "Test CTA wording 'Tap to see the headphones' against 'Learn more at $149'",
+    "Test cream colorway against black in the first 3 seconds"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Does this block the noise?",
+      "camera": "Creator holds headphones to camera, roommate runs blender behind them, creator toggles ANC on and off while speaking.",
+      "on_screen_text": "ANC on vs off",
+      "why_relevant": "Directly tests the main claim using available footage.",
+      "viewer_motivation": "Proof that ANC works"
+    },
+    {
+      "angle": "problem",
+      "says": "Roommates too loud to work?",
+      "camera": "Creator sits at kitchen table with headphones off, grimaces at background noise.",
+      "on_screen_text": "Kitchen table focus",
+      "why_relevant": "Names the exact shared-apartment frustration the product targets.",
+      "viewer_motivation": "Relief from distraction"
+    },
+    {
+      "angle": "comparison",
+      "says": "Headphones off or on?",
+      "camera": "Creator taps ANC switch while street traffic plays outside an open window.",
+      "on_screen_text": "Toggle test",
+      "why_relevant": "Shows two states without promising a result.",
+      "viewer_motivation": "Seeing the difference"
+    },
+    {
+      "angle": "curiosity",
+      "says": "Can $149 block this?",
+      "camera": "Creator points at blender noise, then puts headphones on.",
+      "on_screen_text": "Price vs noise",
+      "why_relevant": "Links price to the noise problem without overclaiming.",
+      "viewer_motivation": "Value check"
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Will these help me focus?",
+      "camera": "Creator looks at camera, then puts headphones on at a messy desk.",
+      "on_screen_text": "Honest question",
+      "why_relevant": "Uses a real buyer question since no reviews exist.",
+      "viewer_motivation": "Seeking an answer"
+    }
+  ],
+  "script": {
+    "target_seconds": 45,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Does this block the noise?",
+        "camera": "Creator holds headphones to camera, roommate runs blender behind them, creator toggles ANC on and off while speaking.",
+        "on_screen_text": "ANC on vs off",
+        "broll": "",
+        "delivery_notes": "Speak naturally to camera while background noise is audible; toggle switch visibly."
+      },
+      {
+        "start": 3,
+        "end": 10,
+        "delivery": "to_camera",
+        "says": "Working from the kitchen table with roommates around is loud.",
+        "camera": "Creator puts headphones on and continues talking; blender noise still audible behind.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Casual, relatable tone; no enthusiasm, just stating the situation."
+      },
+      {
+        "start": 10,
+        "end": 19,
+        "delivery": "to_camera",
+        "says": "These fold up and snap into the hard case.",
+        "camera": "Creator folds headphones and places them into the hard case on the table.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Demonstrate the folding action clearly; keep product centered."
+      },
+      {
+        "start": 19,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "I can take calls on my laptop and still get phone alerts.",
+        "camera": "Creator wears headphones, taps an earcup to indicate multipoint switching.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Mention multipoint naturally while gesturing to the headset."
+      },
+      {
+        "start": 30,
+        "end": 39,
+        "delivery": "to_camera",
+        "says": "Ten minutes of charging gets about four hours.",
+        "camera": "Creator holds the USB-C cable near the headphones, then sets it down.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact delivery; avoid hype language."
+      },
+      {
+        "start": 39,
+        "end": 45,
+        "delivery": "to_camera",
+        "says": "Search Aero ANC Wireless Headphones to see them.",
+        "camera": "Creator points down toward the caption area, headphones resting on the table.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Plain next step; no urgency or invented offers."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: ANC toggle demo",
+      "framing": "9:16 medium close-up",
+      "angle": "Eye-level, selfie style",
+      "action": "Creator holds headphones to camera, roommate runs blender behind them, creator toggles ANC on and off while speaking.",
+      "product_placement": "Headphones held center frame, label facing camera",
+      "lighting": "Natural daylight, kitchen table",
+      "props": [
+        "Aero ANC Wireless Headphones",
+        "Blender"
+      ],
+      "movement": "Handheld, slight movement as creator toggles",
+      "edit_note": "No cuts during the toggle test",
+      "audio": "Talk to camera, blender running in background",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-10s",
+      "purpose": "Relatable situation",
+      "framing": "9:16 medium shot",
+      "angle": "Eye-level, tripod or hands-free",
+      "action": "Creator puts headphones on and continues talking; blender noise still audible behind.",
+      "product_placement": "Headphones on creator's ears",
+      "lighting": "Natural daylight, kitchen table",
+      "props": [
+        "Aero ANC Wireless Headphones"
+      ],
+      "movement": "Static shot",
+      "edit_note": "Continuous shot",
+      "audio": "Talk to camera, background noise",
+      "duration_s": 7
+    },
+    {
+      "n": 3,
+      "timestamp": "10-19s",
+      "purpose": "Foldable design and hard case",
+      "framing": "9:16 medium shot",
+      "angle": "Eye-level, tabletop",
+      "action": "Creator folds headphones and places them into the hard case on the table.",
+      "product_placement": "Headphones folded, then inside hard case",
+      "lighting": "Natural daylight, kitchen table",
+      "props": [
+        "Aero ANC Wireless Headphones",
+        "Hard case"
+      ],
+      "movement": "Creator's hands enter frame to fold and pack",
+      "edit_note": "Show the full folding motion without jump cuts",
+      "audio": "Talk to camera",
+      "duration_s": 9
+    },
+    {
+      "n": 4,
+      "timestamp": "19-30s",
+      "purpose": "Multipoint Bluetooth",
+      "framing": "9:16 medium shot",
+      "angle": "Eye-level, selfie style",
+      "action": "Creator wears headphones, taps an earcup to indicate multipoint switching.",
+      "product_placement": "Headphones on creator's ears",
+      "lighting": "Natural daylight, kitchen table",
+      "props": [
+        "Aero ANC Wireless Headphones"
+      ],
+      "movement": "Slight head movement as creator taps earcup",
+      "edit_note": "Continuous shot",
+      "audio": "Talk to camera",
+      "duration_s": 11
+    },
+    {
+      "n": 5,
+      "timestamp": "30-39s",
+      "purpose": "Quick charge feature",
+      "framing": "9:16 close-up",
+      "angle": "Tabletop, product focus",
+      "action": "Creator holds the USB-C cable near the headphones, then sets it down.",
+      "product_placement": "Headphones and USB-C cable on table",
+      "lighting": "Natural daylight, kitchen table",
+      "props": [
+        "Aero ANC Wireless Headphones",
+        "USB-C cable"
+      ],
+      "movement": "Creator's hand brings cable into frame and removes it",
+      "edit_note": "Close-up on product and cable",
+      "audio": "Talk to camera",
+      "duration_s": 9
+    },
+    {
+      "n": 6,
+      "timestamp": "39-45s",
+      "purpose": "CTA",
+      "framing": "9:16 medium shot",
+      "angle": "Eye-level, selfie style",
+      "action": "Creator points down toward the caption area, headphones resting on the table.",
+      "product_placement": "Headphones resting on table in lower frame",
+      "lighting": "Natural daylight, kitchen table",
+      "props": [
+        "Aero ANC Wireless Headphones"
+      ],
+      "movement": "Creator gestures downward with hand",
+      "edit_note": "End on creator looking at camera",
+      "audio": "Talk to camera",
+      "duration_s": 6
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Product label facing camera in shot 1",
+    "Headphones centered in fold shot 3",
+    "USB-C cable visible in shot 5",
+    "Blender noise consistent behind creator in shots 1-2",
+    "Text kept away from bottom fifth and right edge"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "Over-ear wireless headphones with active noise cancelling and transparency mode",
+      "evidence_ids": [
+        "e1"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Up to 40 hours battery life with ANC off, up to 30 hours with ANC on",
+      "evidence_ids": [
+        "e2",
+        "e3"
+      ],
+      "status": "customer_supplied",
+      "qualification": "Brand-stated"
+    },
+    {
+      "wording": "10-minute USB-C charge gives about 4 hours",
+      "evidence_ids": [
+        "e4",
+        "e5"
+      ],
+      "status": "customer_supplied",
+      "qualification": "Brand-stated"
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a real kitchen or home office with everyday background noise",
+      "Wear casual, everyday clothes",
+      "Hold the headphones close to the lens so the ANC switch is visible",
+      "Keep the camera steady at eye level, handheld or on a small tripod",
+      "Speak naturally and casually, like you're talking to a friend",
+      "Show the full fold-and-case motion without jump cuts",
+      "Tap the earcup lightly when mentioning multipoint",
+      "Hold the USB-C cable near the headphones during the charging line",
+      "Add a clear sponsorship disclosure per FTC guidance"
+    ],
+    "donts": [
+      "Don't claim the headphones block all noise or guarantee silence",
+      "Don't say the blender noise disappears completely",
+      "Don't invent battery results or personal stories about the product",
+      "Don't show competitor logos or other headphone brands",
+      "Don't use jump cuts during the ANC toggle test",
+      "Don't add urgency, discounts, or offers not provided by the brand",
+      "Don't claim medical benefits like hearing protection or focus improvement"
+    ],
+    "can_adapt": [
+      "Working from the kitchen table with roommates around is loud",
+      "I can take calls on my laptop and still get phone alerts",
+      "Ten minutes of charging gets about four hours"
+    ],
+    "must_say_exact": []
+  },
+  "compliance": {
+    "disclosure": "Include a clear sponsorship disclosure (e.g., #ad or paid partnership) in the video and caption per FTC guidance. This is guidance, not legal advice.",
+    "flags": [
+      "Opening hook 'Does this block the noise?' goes to human review",
+      "Blender ANC test result is unverified; describe the test only",
+      "Multipoint switching is shown by tapping but not proven on camera",
+      "USB-C 4-hour claim is brand-stated, not independently verified",
+      "CTA 'Search Aero ANC Wireless Headphones to see them' replaced with plain next step",
+      "Beat 2 needs a person: \"None\" The suggested rewrite was not used (Beat 2 fix doesn't change the wording that was flagged.)",
+      "Beat 3 needs a person: \"None\" The suggested rewrite was not used (Beat 3 fix doesn't change the wording that was flagged.)",
+      "Beat 4 needs a person: \"None\" The suggested rewrite was not used (Beat 4 fix doesn't change the wording that was flagged.)",
+      "Beat 5 needs a person: \"None\" The suggested rewrite was not used (Beat 5 fix doesn't change the wording that was flagged.)",
+      "Beat 6 needs a person: \"CTA names a search destination not supplied by customer\" The suggested rewrite was not used (Beat 6 fix leaves the script at 50 spoken words; it must stay within 85-113. Keep the replacement close to the original length.)"
+    ]
+  }
+}

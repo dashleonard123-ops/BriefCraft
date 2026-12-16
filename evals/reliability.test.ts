@@ -190,3 +190,53 @@ test("completion, word range, failures, time and tokens are reported separately 
   assert.equal(m("saas").promptTokens, 35429);
   assert.equal(m("saas").repairCalls, 7);
 });
+
+/* ---- the polish step: a short script is repaired without padding, and never replaced by something worse ---- */
+
+function replay(extra: { polish?: unknown; polishTimes?: number } = {}) {
+  const d = saved("output-reliability", "minimal");
+  const blank = { wording: "", evidence_ids: [], status: "needs_confirmation", qualification: "Check" };
+  const replies: unknown[] = [
+    { product: d.product, evidence: d.evidence, assumptions: d.assumptions },
+    { audience: d.audience, strategy: d.strategy, testing_recommendations: d.testing_recommendations },
+    { hooks: d.hooks },
+    ...Array.from({ length: 3 }, () => ({ beats: d.script!.beats, shots: d.shots, filming_checklist: d.filming_checklist })),
+    ...(extra.polish ? Array.from({ length: extra.polishTimes ?? 1 }, () => extra.polish) : []),
+    { claims: [blank, blank, blank], creator_guidance: d.creator_guidance, compliance: { disclosure: "Confirm with brand", flags: [] }, script_fixes: [] },
+  ];
+  const calls: string[] = [];
+  const provider: Provider = { name: "mock", model: "m", async chat(m) {
+    calls.push(m.at(-1)!.content);
+    if (!replies.length) throw new ProviderError("No more replies", "other", false);
+    return { text: JSON.stringify(replies.shift()), usage: { prompt_tokens: 3, completion_tokens: 4 }, ms: 5 };
+  } };
+  return { d, provider, calls };
+}
+
+test("a short, repetitive script goes through one targeted polish and lands in range with the hook untouched", async () => {
+  const polish = { beats: [
+    { index: 2, says: "Now I slice an onion on the same board while you watch the whole counter.", camera: "Creator slices an onion on the board; the phone stays on the counter edge." },
+    { index: 4, says: "Search bamboo cutting board and compare it with the one you use now.", camera: "Creator holds the board up to the lens." },
+  ] };
+  const { d, provider, calls } = replay({ polish });
+  const b = await generateBrief(BriefInput.parse({ ...d.input }), provider);
+  const words = scriptWords(b.script!.beats);
+  const { min, max } = wordRange(30);
+  assert.ok(words >= min && words <= max, `${words} words, need ${min}-${max}: ${JSON.stringify(b.meta.warnings)}`);
+  assert.equal(b.script!.beats[0].says, d.script!.beats[0].says, "the lead hook is unchanged");
+  assert.equal(b.meta.stages.polish.attempts, 1);
+  assert.equal(calls.length, 8);
+  assert.match(calls[6], /Beat 0 is the chosen hook/);
+  assert.match(calls[6], /Add at least 6 words/);
+  assert.equal(checkScript(b.script!.beats, 30).filter((i) => i.code === "too_short" || i.code === "too_long").length, 0);
+});
+
+test("a polish that is worse than the script it replaces is discarded and says so", async () => {
+  const worse = { beats: [{ index: 4, says: "Tap the link in bio, it never slips and it's the best.", camera: "" }] };
+  const { d, provider, calls } = replay({ polish: worse, polishTimes: 3 }); // the polish stage is bounded to three attempts
+  const b = await generateBrief(BriefInput.parse({ ...d.input }), provider);
+  assert.ok(b.meta.warnings.some((w) => /polish: the rewrite had more problems/.test(w)), JSON.stringify(b.meta.warnings));
+  assert.equal(b.script!.beats[4].says, d.script!.beats[4].says, "the original closing line is kept");
+  assert.ok(!/link in bio|never slips/i.test(b.script!.beats.map((x) => x.says).join(" ")));
+  assert.equal(calls.length, 10, "3 script + 3 polish attempts, never more");
+});
