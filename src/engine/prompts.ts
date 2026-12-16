@@ -1,3 +1,4 @@
+import { writingPass } from "./writing.js";
 import type { BriefInput } from "./schema.js";
 import { BANNED_PHRASES, WORDS_PER_SECOND, wordRange } from "./checks.js";
 
@@ -51,7 +52,7 @@ JSON shape:
  "evidence":[{"id":"e1","fact":"","label":"verified","source":"","excerpt":""}],
  "assumptions":[""]}`;
 
-/** Shared by the strategy, hooks, script and polish prompts. */
+/** Grounding rules for creative stages. */
 export const NO_INVENTIONS = `NEVER INVENT (a creator will say these words on camera, so each must be true for them):
 - the creator's past: no "my old...", "I used to...", "I've been using...", "every morning/night", "last week", "ever since", "I love it", "changed my routine"
 - product results as fact: say what the creator will DO and leave the outcome to the footage ("Let's see if it stays flat in a coat pocket", never "it stays flat")
@@ -59,27 +60,14 @@ export const NO_INVENTIONS = `NEVER INVENT (a creator will say these words on ca
 - urgency or scarcity: no "before they sell out", "limited", "only a few left", "today only", countdowns
 - features, numbers, times or comparisons that the supplied facts don't state`;
 
-export const THIN_INFO_PLAYBOOK = `WHEN THE PRODUCT INFORMATION IS SHORT (it often is), do not pad it and do not invent features. Build the video from what a camera can test instead:
-- a BUYING QUESTION a shopper has about this kind of product, which one honest demonstration can answer (does it fit, fold, pour, open, scan, load, carry, last through one task?)
-- a SCENARIO the viewer recognises, shown through the creator's actions today, not a made-up history
-- a VISUAL EXPERIMENT with ordinary props: put it next to a coin, a hand, a mug or a phone for scale; load it with what a person really carries; do the same task two ways; film one continuous take; show the first ten seconds of using it
-- ask the viewer to compare or guess before the reveal, so the proof is the payoff
-Every step must be something the creator can film in one take with what they have. Say what they check, and let them report what they actually see.
+export const THIN_INFO_PLAYBOOK = `WHEN FACTS ARE THIN:
+- Identify a small decision a real buyer could make after watching this. Choose one supported feature and one visible way to explore that decision.
+- Stage a moment now using an ordinary prop or an authorised demo account. Put the viewer at the decision before the answer. Never supply a fictional person, history, interface or verdict.
+- Let the footage resolve the question. If a test could go either way, plan a take that still works either way. When proof is impossible change the angle.`;
 
-STORY WITHOUT INVENTED HISTORY. Natural, conversational and specific, all in the present tense of the shoot:
-- Open a real SITUATION the creator is in right now ("I'm heading out and my bag is already full"), then one honest QUESTION, then the TEST, then the REAL ANSWER the footage shows. Never "I used to...", "I opened my app and stared at...", "I added a receipt and it sorted into Food".
-- Say what the creator DOES ("I fold it flat and press it into the pocket"), and ask or wonder about the result ("Let's see if it stays flat") instead of announcing it ("It fits without bulging").
-- Talk like a friend: contractions, short sentences, one small reaction beat, a clear thing to look for. Never a list of specs or a product description read aloud.
-- A line that states what the product does is only allowed if a supplied fact says it. Everything else is a question, a test or an action.`;
-
-/** Natural next steps that need no destination, offer or urgency the customer didn't supply. */
-export const NATURAL_CTA = `CLOSING NEXT STEP (one, spoken in the creator's own words, matched to the campaign goal and the product):
-- Look-it-up: "Search the name and have a look at the size/the app/the flavours" (name only what the product is, never a store, link, code or page).
-- Try-it-yourself: "Try the same test with your own bag/pan/phone", which fits any physical product and invents nothing.
-- Compare: "Put it next to what you use now and see which wins."
-- Ask or save: "Tell me what you'd test next" or "Save this for when you're shopping" (engagement, not purchase).
-- Software with a free plan or free download that the customer supplied: "Download it and sort your own week" or similar.
-Never "link in bio", "tap to shop", "product page", "use code", a discount, a trial, a sale, "while stocks last" or any urgency unless the customer supplied that exact thing.`;
+/** Choose the next step from the campaign and the filmed decision. */
+export const NATURAL_CTA = `END ON ONE RELEVANT NEXT STEP. Use a supplied destination or offer when appropriate and preserve its limits. Otherwise give the viewer a concrete comparison to make before choosing, a test to try or a question about their preference when the goal is engagement.
+Avoid a stock "search the name and have a look" ending. Do not invent links, codes, discounts, deadlines, free trials, app stores or buttons. Keep notes for the brand out of dialogue.`;
 
 export const strategyPrompt = (ctx: string, research: unknown) => `${ctx}
 
@@ -88,7 +76,7 @@ ${JSON.stringify(research, null, 1)}
 
 TASK: Build the creative strategy. Build the whole video around ONE clear creative idea that a creator can PROVE on camera. Choose the angle that best fits this product and audience: problem/solution, product demonstration, comparison, curiosity, objection handling, everyday routine, educational, honest review, unboxing, discovery, story, unexpected use.
 
-- Be specific: a real person in a real moment ("commuter packing at 7:40am"), not a demographic ("millennials").
+- Be specific: a real person in a real moment (someone trying to close a full bag). Treat this as a scene to film. A persona is not a fact about the creator.
 ${THIN_INFO_PLAYBOOK}
 
 ${NO_INVENTIONS}
@@ -98,7 +86,6 @@ ${NO_INVENTIONS}
 - "cta" is one action available to this viewer. No assumed link placement, discounts, trials or purchase buttons. Preserve free plan limits. Never imply a feature is free unless the source says so.
 - "test_variation" goes INSIDE the "strategy" object and is never omitted: one genuinely different second angle worth testing.
 - "rationale": why this angle, in 2-3 sentences, citing fact ids and naming any assumption. Never claim it will perform well; frame it as a hypothesis to test.
-- "test_variation": a genuinely different second angle worth testing.
 - "testing_recommendations": 2-4 concrete A/B tests (e.g. hook 1 vs hook 3, CTA wording), each one sentence.
 
 JSON shape:
@@ -117,7 +104,7 @@ TASK: Write exactly 5 opening hooks (the first 0-3 seconds), one for each angle,
 
 THE 4 S's. Every hook must pass all four, and you must check each one before you answer:
 1. SUBJECT: the viewer knows what the video is about from the spoken line alone. Name the product or the thing being tested. "This", "it" and "these" are not subjects.
-2. STAKES: a truthful reason to keep watching, such as a real question, a decision, or a frustration the viewer has. A flat statement is not stakes. Never promise a result the facts don't support.
+2. STAKES: a truthful reason to keep watching, such as a real question, a decision, or a frustration the viewer has. A question mark alone earns nothing. Explain what the answer changes for this viewer. A flat statement is not stakes. Never promise a result the facts don't support.
 3. SIMPLE: everyday words a 10-year-old would use. No jargon, no long words, no clever phrasing.
 4. SUPER CLEAR: one idea, one sentence, active voice, 5-7 words (never more than 8), sayable in 3 seconds, and it makes sense with the sound on and no captions or context.
 PROCESS: draft all five, test each against all four S's, REWRITE any hook that fails any S, then rank the five from strongest to weakest. A hook is stronger when its payoff is easier to show on camera and its stakes are clearer. Put the strongest first.
@@ -129,10 +116,8 @@ ORDER: rank by the 4 S's and by how clearly the footage proves the payoff. Weak 
 
 ${THIN_INFO_PLAYBOOK}
 
-Weak -> better examples (do not reuse these lines):
-"Watch the drop." -> "Does this serum drip or stick?"
-"Same outfit. One switch." -> "Can headphones save a plain outfit?"
-"Can I fit everything?" -> "Will my books fit in this tote?"
+Five openings need different reasons to stay, not five phrasings of one question. Try a decision, a constraint, an obstacle, a visible challenge and a surprising detail. Every one must flow into the same second line. A choice between two approaches needs evidence for both.
+For tone only: "Is this a desk?" names an object. "Can my chair tuck under this desk?" makes a real decision visible. Write fresh lines for this product.
 
 No clickbait, fake urgency, fake testimonials or unsupported promises. Never use: ${BANNED_PHRASES.join(", ")}.
 
@@ -140,7 +125,7 @@ For each hook: "says" = exact words only; "camera" = what's in frame and what th
 
 JSON shape: {"hooks":[{"angle":"problem","says":"","camera":"","on_screen_text":"","why_relevant":"","viewer_motivation":"","four_s":{"subject":"","stakes":"","simple":"","super_clear":""}}]}`;
 
-export const scriptPrompt = (ctx: string, research: unknown, strategy: unknown, leadHook: unknown, seconds: number, alternateLines: string[] = []) => {
+export const scriptPrompt = (ctx: string, research: unknown, strategy: unknown, leadHook: unknown, seconds: number, alternateLines: string[] = [], lesson = "") => {
   const words = Math.round(seconds * WORDS_PER_SECOND);
   return `${ctx}
 
@@ -154,18 +139,13 @@ TASK: Write the timed script and the shot list for a ${seconds}-second vertical 
 SCRIPT
 - About ${words} spoken words in total (it must be between ${wordRange(seconds).min} and ${wordRange(seconds).max}; aim for ${words}, because scripts usually come out short). That's about ${WORDS_PER_SECOND} words per second of each beat: a 6-second beat has about 13 words, a 9-second beat about 20. Count the words in every beat before you reply. Short silent moments are fine, but the total must land in range.
 - ${seconds < 20 ? '4 to 5' : '5 to 7'} beats with continuous timing: beat 1 starts at 0, each beat starts where the last ended, the last ends at ${seconds}.
-- Rough arc, adjust to the concept: hook (0-3s), the relatable situation, the product arrives naturally, the product in action, the objection answered or the visible payoff, a natural CTA.
-- Sound like a real person talking to a friend: contractions, short sentences, specific everyday details. First person only for things the creator will actually do on camera.
-- Make beat 1 exactly 0-3s. Match the chosen hook's camera and overlay. Make beat 2 work after any of the five hooks. The middle shows one action and answers the opening. Finish with ONE next step from the strategy. No stray feature or second CTA.
-- ${NATURAL_CTA}
-- CTA: end on ONE plain next step. Use "link in bio", "tap to shop", a code, a discount, a trial or urgency ONLY if the customer supplied that exact destination or offer. Otherwise use a platform-neutral step such as searching the product name, or trying the free plan if one is supplied. Never write "creator to confirm", "TBC" or any note in "says"; put confirmation notes in delivery_notes.
-- Every hook must pay off in the SAME body: its first frame shows an action the creator performs, and a later beat or shot shows the thing it promised. Reject proof the camera cannot capture.
-- Write for THIS product: use its own part, action, setting or fact in most middle beats. If another product's creator could say the line unchanged, rewrite it. No line may restate an earlier line in other words.
-${THIN_INFO_PLAYBOOK}
-
+${writingPass}
+${lesson}
+- Keep beat 1 at 0-3s with the chosen hook, camera and overlay. Beat 2 must make sense after any opening. Continue one idea. The middle gives the viewer a reason to care about the demonstration, then leaves room for the reveal.
+- Pick ONE concrete detail to carry through the take. Refer back to it at the end. If the middle fits a completely different product, anchor it in the supported feature or the actual prop. Extra seconds can explain how to judge the result, what changes the decision or what the comparison leaves out.
+- Keep the CTA inside the time budget. Give the last line its own breath.
+${NATURAL_CTA}
 ${NO_INVENTIONS}
-- When the facts are thin, the length comes from the creator doing the test step by step and saying what they notice as they go, never from restating the hook or listing specs. If an honest script is shorter than the target, keep it honest and short; do not pad.
-- Read through only the dialogue. Remove lines that repeat the previous beat, narrate obvious motions or list specs. A real hesitation, an ordinary object or the exact wording of a task beats vague enthusiasm. Leave the result of an untested demo open. Never assume a link in bio.
 - "says" holds ONLY spoken words. Never put camera notes, brackets, citations, fact ids or links in it.
 - Only state product facts labelled verified or customer_supplied. Never state anything labelled needs_confirmation or creative_hypothesis as a fact.
 - Never use: ${BANNED_PHRASES.join(", ")}.
@@ -194,9 +174,10 @@ TASK: Act as the compliance reviewer and production lead.
 
 1. CLAIMS: exactly 3 key product claim slots for the brand to approve. Base each one only on facts labelled verified or customer_supplied, and list their ids. If fewer than 3 are supported, fill the remaining slots with {"wording":"","evidence_ids":[],"status":"needs_confirmation","qualification":"Not enough supported information. Add a confirmed fact."}. Never invent a claim to fill a slot.
    A claim is customer_supplied if ANY supporting fact is customer_supplied, verified only if ALL citations are verified. An audience description cannot establish a feature.
-2. SCRIPT FIXES: check the final script as one continuous take.
+2. SCRIPT FIXES: check the final script as one continuous take. Separate a voice problem from a factual one. If dialogue merely gives the creator filming directions, put a precise suggestion in can_adapt. No stylistic preference alone is a compliance failure.
+   Check the specific detail the speaker introduces, including in questions. Does the final shot answer it? A question can assume an invented person or prior habit. Name the exact problem and the affected line.
    - An honest question ("Will my books fit?") makes no promise. Visible actions are fine. A scripted test result still needs proof. Where uncertain, describe the test and leave the result to the footage.
-   - Fix invented backstories, offers or links, dropped qualifiers and exaggerated outcomes. Preserve the function of each line. If one phrase is unsupported, edit that phrase. Never replace a CTA with a feature or create duplicate adjacent lines. Honest questions ("Will this bottle fit my bag?"), on-camera tests ("Let's see if...") and supplied facts are fine and must not be flagged; flag only a stated result with no supplied fact ("it fits without bulging"), an invented personal experience, a testimonial, urgency or an unsupplied destination. A plain "search the product name" is an acceptable next step.
+   - Fix invented backstories, offers or links, dropped qualifiers and exaggerated outcomes. Preserve the function of each line. If one phrase is unsupported, edit that phrase. Never replace a CTA with a feature or create duplicate adjacent lines. Honest questions ("Will this bottle fit my bag?"), on-camera tests ("Let's see if...") and supplied facts are fine and must not be flagged; flag only a stated result with no supplied fact ("it fits without bulging"), an invented personal experience, a testimonial, urgency or an unsupplied destination. A simple next step can refer to the viewer’s own decision. Never infer a shop or link from a product name.
    - Check all proposed hooks, overlays and shot actions too. List remaining risks in flags with the relevant hook or shot number. Do not say an edit was applied. Opening-hook fixes go to human review.
    A fix must keep the story moving: same job, same timing, the same closing call to action, no repeated or paraphrased neighbour line, and no note such as "creator to confirm" inside "replacement_says". If a CTA names a destination or offer the customer did not supply, replace it with a plain next step and list the destination in flags.
    HOOK REVIEW: score every hook on the 4 S's. SUBJECT (names what is being tested), STAKES (truthful reason to keep watching), SIMPLE (a 10-year-old's words), SUPER CLEAR (one idea, 8 words or fewer, makes sense with no captions), and on whether the footage can show its payoff. For each hook that fails, add "Hook N fails <S>: <reason>" to flags. Also flag any hook, overlay or shot that invents the creator's past, a result, a testimonial, urgency or scarcity.
@@ -233,10 +214,10 @@ ${JSON.stringify(beats.map((b, i) => {
 Problems to fix:
 ${problems.map((p) => `- ${p}`).join("\n")}
 
-TASK: Rewrite the spoken line of EVERY beat from 2 to ${beats.length}, each inside its own word range, so the whole script has between ${range.min} and ${range.max} spoken words (aim for ${range.target}).
-- Narrate what the creator is doing on camera step by step (what they pick up, where they put it, what they check next), or say one supplied fact the way a person would. A short product description is enough: the creator's own actions fill the time truthfully.
-- Use real contractions and short sentences. Every beat must move the story on: no filler, no restating an earlier line in other words, no list of specs.
-- Never invent the creator's past, results, testimonials, urgency or scarcity (no "my old...", "I used to...", "every night", "it works great", "customers love", "before they sell out"). Extra length comes from the creator doing the test step by step.
+TASK: Return every beat from 2 to ${beats.length}. Revise the problem lines and preserve the exact wording of good lines wherever possible. Aim at each time budget and keep the whole script between ${range.min} and ${range.max} spoken words (target ${range.target}).
+- Keep the voice, one specific detail and the payoff. Let the picture carry obvious motions. The voice adds why it matters. If the take is short, give a fair comparison, the reason for the test or something specific to look for. Cut repetition first when long.
+- Read it as one voice note. A direction belongs in camera. Keep the speaker's own contractions and vocabulary.
+${NO_INVENTIONS}
 - No new product claims beyond the facts above. No invented web address, "link in bio" or "tap to shop", and no notes inside a line.
 ${NATURAL_CTA}
 - Keep the closing call to action as one plain next step in the last beat.

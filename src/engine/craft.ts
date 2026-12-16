@@ -1,3 +1,4 @@
+import { copiedExample } from "./writing.js";
 import type { Beat, BriefInput, Hook, Shot } from "./schema.js";
 import type { z } from "zod";
 import { scriptWords, wordCount, wordRange, type Issue } from "./checks.js";
@@ -261,6 +262,9 @@ export function craftIssues(args: {
   beats: BeatT[]; hooks: HookT[]; shots: ShotT[]; input: Input; specifics: Specifics;
 }): Issue[] {
   return [
+    ...(copiedExample(args.beats.map(b => b.says), args.input.must_say)
+      ? [{ code: "example_copy", message: "The take repeats a writing example. Use fresh wording and only this product's evidence." }]
+      : []),
     ...checkRepetition(args.beats),
     ...checkInternalNotes(args.beats),
     ...checkCta(args.beats, args.input),
@@ -535,7 +539,10 @@ const syllables = (w: string) => {
   return Math.max(1, groups?.length ?? 1);
 };
 const PRONOUN_SUBJECT = /^(this|it|these|those|that|they|here)\b/i;
-const CONTRAST = /\b(or|vs|versus|instead|without|before|still|but|really|actually|worth|enough|too|why|how|what|which|where|when)\b/i;
+const CONTRAST = /\b(or|vs|versus|instead|without|before|still|but|worth|enough|too)\b/i;
+// These cues are a first pass. The reviewer still has to find an actual payoff in the footage.
+const QUESTION_TASK = /\b(can|could|will|would|does|do|did|should|why|how|which|where|when|whose|what (?:happens|fits|changes|makes|gets|goes)|stick(?:ing)? out|on the go|in the way|too (?:long|wide|small))\b/i;
+const EMPTY_QUESTION = /^(?:what(?:'s| is) (?:this|that|the|a|an)|(?:is|was) (?:this|that|it) (?:a|an|the)|do you (?:see|know|like|want|have) (?:this|that|a|an)|have you seen (?:this|a|the))\b/i;
 const FOUR_S_PROBLEM = /\b(slide|slip|leak|spill|stick|sticky|drip|break|fall|lose|lost|miss|late|wait|stuck|messy|heavy|bulky|fit|fits|survive|last|hold|stay|cost|worth|price|loud|noise|tangle|forget)\b/i;
 
 /**
@@ -551,8 +558,10 @@ export function fourS(says: string, vocab: Set<string>): FourS {
   const subject = named || (vocab.size === 0 && !PRONOUN_SUBJECT.test(says.trim()));
   if (!subject) reasons.push("SUBJECT: never names the product or what is being tested, so the viewer can't tell what the video is about");
   const question = /\?\s*$/.test(says.trim());
-  const stakes = question || CONTRAST.test(says) || FOUR_S_PROBLEM.test(says);
-  if (!stakes) reasons.push("STAKES: states a flat line with no question, problem or decision to keep the viewer watching");
+  const decision = CONTRAST.test(says) || FOUR_S_PROBLEM.test(says);
+  const test = question && QUESTION_TASK.test(says) && !EMPTY_QUESTION.test(says.trim());
+  const stakes = decision || test;
+  if (!stakes) reasons.push("STAKES: show a choice, constraint or test the footage can resolve. Naming an object with a question mark is not enough");
   const syl = words.reduce((n, w) => n + syllables(w), 0);
   const grade = words.length ? 0.39 * words.length + 11.8 * (syl / words.length) - 15.59 : 0;
   const longWords = words.filter((w) => w.replace(/[^a-z]/gi, "").length >= 11 && ![...contentStems(w)].some((t) => vocab.has(t)));

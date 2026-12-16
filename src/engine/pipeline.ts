@@ -1,3 +1,4 @@
+import { selectLesson, voiceExample } from "./writing.js";
 import type { ZodTypeAny, z } from "zod";
 import { extractJson, ProviderError, type ChatMessage, type Provider } from "./llm.js";
 import { fetchProductPage } from "./fetchProduct.js";
@@ -200,7 +201,10 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       facts: research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact),
       proof: strategy.strategy.visual_proof,
     };
-    const script = await runStage(brief, provider, "script", P.scriptPrompt(ctx, research, strategy, lead, input.duration_s, hooks.hooks.slice(1).map(h => h.says)), ScriptOut, {
+    const lesson = selectLesson(research.product.name, input.category || research.product.category, supportedFacts);
+    const writingPrompt = P.scriptPrompt(ctx, research, strategy, lead, input.duration_s,
+      hooks.hooks.slice(1).map(h => h.says), voiceExample(lesson));
+    const script = await runStage(brief, provider, "script", writingPrompt, ScriptOut, {
       temperature: 0.7,
       // The only stage that may think. A larger budget leaves room for the reasoning and the JSON; if it still runs out the provider retries with thinking off.
       ...(scriptThinking ? { thinking: true, maxTokens: 20000, timeoutMs: 420_000 } : {}),
@@ -218,7 +222,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     Object.assign(script.beats[0], { says: lead.says, camera: lead.camera, on_screen_text: lead.on_screen_text });
     script.shots[0].action = lead.camera;
     // A bounded, targeted rewrite of the spoken lines when length or dialogue problems survived the script stage.
-    const DIALOGUE_CODES = new Set(["invented_experience", "invented_testimonial", "invented_urgency", "invented_result", "too_short", "too_long", "paraphrase_repeat", "repeated_line", "internal_note_in_dialogue", "unsupported_cta", "missing_cta", "unsupported_claim", "beat_rushed", "banned", "dialogue_direction"]);
+    const DIALOGUE_CODES = new Set(["example_copy", "invented_experience", "invented_testimonial", "invented_urgency", "invented_result", "too_short", "too_long", "paraphrase_repeat", "repeated_line", "internal_note_in_dialogue", "unsupported_cta", "missing_cta", "unsupported_claim", "beat_rushed", "banned", "dialogue_direction"]);
     const dialogueIssues = (beats: typeof script.beats) => [
       ...checkScript(beats, input.duration_s),
       ...craftIssues({ beats, hooks: hooks.hooks, shots: script.shots, input, specifics }),

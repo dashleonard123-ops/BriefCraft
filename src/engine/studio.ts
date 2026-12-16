@@ -129,6 +129,7 @@ export function creatorPreview(b: Brief): string {
 
 /** Codes that stop a brief being creator-ready: a creator would have to say or film something unsupported, invented or unfilmable. */
 const BLOCKING = new Set([
+  "example_copy",
   "unsupported_claim", "unsupported_cta", "missing_cta", "internal_note_in_dialogue", "paraphrase_repeat", "repeated_line",
   "invented_experience", "invented_testimonial", "invented_urgency", "invented_result",
   "proof_unprovable", "dialogue_direction", "banned",

@@ -206,3 +206,13 @@ test("a required line that vanishes in editing is flagged for the owner", async 
   b.script!.beats[1].says = "A required line";
   assert.ok(!reviewIssues(b).some(x => x.includes("Required wording missing")));
 });
+
+test("the existing script call alone receives a relevant example", async () => {
+  const { provider, calls } = mock(Object.values(fixtures()));
+  const brief = await generateBrief(input, provider);
+  assert.equal(isComplete(brief), true);
+  assert.equal(calls.length, 5);
+  assert.deepEqual(calls.map(c => c.includes("WRITING EXAMPLE ONLY")), [false, false, false, true, false]);
+  assert.match(calls[3], /passport/);
+  assert.ok(!JSON.stringify(brief).includes("passport"));
+});

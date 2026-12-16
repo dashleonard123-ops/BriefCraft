@@ -1,7 +1,7 @@
 ---
 name: briefcraft
-description: Generate, critique or improve BriefCraft UGC briefs from a product URL and a short description. Use for creator scripts, hooks, shot planning, source checks, handoff quality and changes to the TypeScript generation engine.
-argument-hint: "[draft URL and description | audit brief | improve specific issue]"
+description: Generate, coach, critique or improve BriefCraft UGC briefs from a product URL and a short description. Use for creator scripts, hooks, shot planning, source checks, handoff quality and changes to the TypeScript generation engine.
+argument-hint: "[draft URL and description | audit brief | coach script | improve specific issue]"
 ---
 
 # BriefCraft creative director
@@ -16,6 +16,7 @@ $ARGUMENTS
 
 - **Draft** is the default for a product URL or description. Make a brief here in Claude Code. Use the five sections below. Do not edit the project. For a request to run the actual generator, use the existing generation command with the user's inputs when configured. A hand-written reference and a provider result must be labelled accurately.
 - **Audit** reads a supplied brief, path or example ID. With no target, use the six saved examples in `evals/output`. Check the spoken copy against sources, then against shots. Give the three most important fixes with the original line, a better line, what to show and the reason. Show one clean take. Don't change files.
+- **Coach** edits a supplied script or a saved brief. Use `docs/WRITING_ROOM.md` for the read-aloud exercise. If no target is given, use `evals/output-rewrite/hot-sauce.json`. Keep it offline and change no files. First give one clean read-aloud take, with no stage directions. Then show the three most useful line edits with what the viewer sees, why the new line sounds more natural and what evidence supports it. Preserve the market, goal, speaker's voice, approved wording and duration. If a creator supplied their own rewrite, use it to infer a style preference for this conversation only. Give one transferable writing lesson. Keep all customer copy out of shared examples.
 - **Improve** is for an explicit request to modify the product. Read the relevant engine files, `docs/STATUS.md` and the brief requirements in `docs/briefcraft-build-prompt.md`. Reproduce a failure, add a small regression test, then change the relevant runtime prompt or code. Run `npm run typecheck` and `npm run test:brief` when dependencies are available. Report actual results, remaining risks and whether live generation ran. Preserve the provider, repair limits, drafts, existing schema compatibility and workspace isolation. Editing this skill alone has no effect on subscribers.
 
 ## Work from two inputs
@@ -41,11 +42,11 @@ Name the product. Give a short evidence list with a source and label per item. A
 
 ### 2. Hooks
 
-Offer exactly five interchangeable three-second openings, strongest first. Use a problem, demonstration, honest question or sourced social proof, comparison and curiosity once each. For each give the exact spoken line (aim for 5–7 words, maximum 8), first frame, short overlay and why someone would keep watching. Compare situations or methods when evidence for a competitor comparison is missing. Name the lead.
+Apply the four S's to every opening. Name the subject, identify the stakes by saying what the answer changes for the buyer, use simple speech and make one idea super clear. A question mark alone is insufficient. Offer exactly five interchangeable three-second openings, strongest first. Use a problem, demonstration, honest question or sourced social proof, comparison and curiosity once each. For each give the exact spoken line (aim for 5–7 words, maximum 8), first frame, short overlay and why someone would keep watching. Compare situations or methods when evidence for a competitor comparison is missing. Name the lead.
 
 ### 3. Script
 
-Write a timed script that starts with the lead verbatim. Keep time, delivery, dialogue, camera, overlay, B-roll and delivery notes distinct. Aim for 2.2 spoken words per second with room for actions. Close with a single useful next step. A clean reading must flow when all instructions disappear.
+Draft a single spoken take first. Let the picture show the movement and the speaker give the reason for it. Then divide that take into a timed script that starts with the lead verbatim. Keep time, delivery, dialogue, camera, overlay, B-roll and delivery notes distinct. Aim for 2.2 spoken words per second with room for actions. Close with a single useful next step. A clean reading must flow when all instructions disappear.
 
 ### 4. Shot list
 
