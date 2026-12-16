@@ -3,6 +3,8 @@
  * relevant technique, and keep example text out of research and claim review.
  * No examples come from customers or from the evaluation products.
  */
+import { craftPhrases } from "./lessons.js";
+
 type Lesson = {
   id: string;
   match: RegExp;
@@ -147,5 +149,5 @@ export function copiedExample(lines: readonly string[], required = ""): boolean 
   const words = tokens(lines.join(" "));
   const explicit = " " + tokens(required).join(" ") + " ";
   return [6, 7, 8].some(size => windows(words, size)
-    .some(key => examplePhrases.has(key) && !explicit.includes(" " + key + " ")));
+    .some(key => (examplePhrases.has(key) || craftPhrases.has(key)) && !explicit.includes(" " + key + " ")));
 }

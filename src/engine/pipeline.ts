@@ -1,4 +1,6 @@
 import { selectLesson, voiceExample } from "./writing.js";
+import { craftBlock, selectCraft, type CraftContext } from "./lessons.js";
+import { checkWritingCraft } from "./coach.js";
 import type { ZodTypeAny, z } from "zod";
 import { extractJson, ProviderError, type ChatMessage, type Provider } from "./llm.js";
 import { fetchProductPage } from "./fetchProduct.js";
@@ -182,7 +184,15 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     const supportedFacts = research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact);
     const vocab = productVocabulary({ name: research.product.name, brand: research.product.brand ?? input.brand, category: research.product.category, facts: supportedFacts });
     // Every hook is held to the 4 S's, to the facts and to the no-inventions rule, and is rewritten until it passes.
-    const hooks = await runStage(brief, provider, "hooks", P.hooksPrompt(ctx, research, strategy), HooksOut, {
+    // Only the few lessons that fit this product, strategy and goal are sent; research and review never see examples.
+    const craftCtx: CraftContext = {
+      name: research.product.name, category: input.category || research.product.category, facts: supportedFacts,
+      angle: strategy.strategy.angle, concept: strategy.strategy.concept, objection: strategy.audience.main_objection,
+      audience: input.audience, objective: input.objective, brandVoice: input.brand_voice, creatorStyle: input.creator_style,
+      price: input.price, offer: input.offer,
+    };
+    const hookCoaching = selectCraft("hooks", craftCtx);
+    const hooks = await runStage(brief, provider, "hooks", P.hooksPrompt(ctx, research, strategy, craftBlock(hookCoaching)), HooksOut, {
       temperature: 0.8,
       quality: (h) => [...checkHooks(h.hooks), ...checkFourS(h.hooks, vocab, supportedFacts, input)],
     });
@@ -202,8 +212,10 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       proof: strategy.strategy.visual_proof,
     };
     const lesson = selectLesson(research.product.name, input.category || research.product.category, supportedFacts);
+    const scriptCoaching = selectCraft("script", craftCtx);
+    brief.meta.warnings.push(`coaching: hooks ${hookCoaching.map(l => l.id).join(", ") || "none"}; script ${scriptCoaching.map(l => l.id).join(", ") || "none"}`);
     const writingPrompt = P.scriptPrompt(ctx, research, strategy, lead, input.duration_s,
-      hooks.hooks.slice(1).map(h => h.says), voiceExample(lesson));
+      hooks.hooks.slice(1).map(h => h.says), voiceExample(lesson), craftBlock(scriptCoaching));
     const script = await runStage(brief, provider, "script", writingPrompt, ScriptOut, {
       temperature: 0.7,
       // The only stage that may think. A larger budget leaves room for the reasoning and the JSON; if it still runs out the provider retries with thinking off.
@@ -263,6 +275,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       if (better) script.beats = rewritten;
       else brief.meta.warnings.push("polish: the rewrite was not better than the original script, so the original lines were kept.");
     }
+    brief.meta.warnings.push(...checkWritingCraft(script.beats, input.duration_s).map(i => `writing: ${i.message}`));
     brief.script = { target_seconds: input.duration_s, beats: script.beats };
     brief.shots = script.shots;
     brief.filming_checklist = script.filming_checklist;

@@ -93,7 +93,7 @@ JSON shape:
  "strategy":{"concept":"","supporting_feature":"","visual_proof":"","emotional_motivation":"","angle":"","test_variation":"","rationale":"","cta":""},
  "testing_recommendations":[""]}`;
 
-export const hooksPrompt = (ctx: string, research: unknown, strategy: unknown) => `${ctx}
+export const hooksPrompt = (ctx: string, research: unknown, strategy: unknown, coaching = "") => `${ctx}
 
 Facts: ${JSON.stringify(research)}
 Strategy: ${JSON.stringify(strategy)}
@@ -116,6 +116,8 @@ ORDER: rank by the 4 S's and by how clearly the footage proves the payoff. Weak 
 
 ${THIN_INFO_PLAYBOOK}
 
+${coaching}
+
 Five openings need different reasons to stay, not five phrasings of one question. Try a decision, a constraint, an obstacle, a visible challenge and a surprising detail. Every one must flow into the same second line. A choice between two approaches needs evidence for both.
 For tone only: "Is this a desk?" names an object. "Can my chair tuck under this desk?" makes a real decision visible. Write fresh lines for this product.
 
@@ -125,7 +127,7 @@ For each hook: "says" = exact words only; "camera" = what's in frame and what th
 
 JSON shape: {"hooks":[{"angle":"problem","says":"","camera":"","on_screen_text":"","why_relevant":"","viewer_motivation":"","four_s":{"subject":"","stakes":"","simple":"","super_clear":""}}]}`;
 
-export const scriptPrompt = (ctx: string, research: unknown, strategy: unknown, leadHook: unknown, seconds: number, alternateLines: string[] = [], lesson = "") => {
+export const scriptPrompt = (ctx: string, research: unknown, strategy: unknown, leadHook: unknown, seconds: number, alternateLines: string[] = [], lesson = "", coaching = "") => {
   const words = Math.round(seconds * WORDS_PER_SECOND);
   return `${ctx}
 
@@ -141,6 +143,7 @@ SCRIPT
 - ${seconds < 20 ? '4 to 5' : '5 to 7'} beats with continuous timing: beat 1 starts at 0, each beat starts where the last ended, the last ends at ${seconds}.
 ${writingPass}
 ${lesson}
+${coaching}
 - Keep beat 1 at 0-3s with the chosen hook, camera and overlay. Beat 2 must make sense after any opening. Continue one idea. The middle gives the viewer a reason to care about the demonstration, then leaves room for the reveal.
 - Pick ONE concrete detail to carry through the take. Refer back to it at the end. If the middle fits a completely different product, anchor it in the supported feature or the actual prop. Extra seconds can explain how to judge the result, what changes the decision or what the comparison leaves out.
 - Keep the CTA inside the time budget. Give the last line its own breath.

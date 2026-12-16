@@ -55,3 +55,6 @@ One controlled OFF/ON run on three fresh products. See docs/THINKING_COMPARISON.
 
 ## Rewrite and claim pass
 See docs/REWRITE_RUN.md. One live run of three new products; thinking off.
+
+## Craft lessons (review branch)
+See docs/WRITING_LESSONS.md and docs/WRITING_SHOWCASE.md. Selective lessons feed the hooks and script prompts; advisory writing signals are warnings only. No live run yet.
