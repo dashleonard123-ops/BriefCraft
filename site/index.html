@@ -322,6 +322,70 @@ nav{transition:box-shadow .2s}nav.sc{box-shadow:var(--sh2)}
  footer{padding-bottom:84px}
  .hpick{gap:8px}
 }
+/* hero v4 */
+.hero{padding-top:clamp(20px,3.4vw,48px);padding-bottom:clamp(32px,4.5vw,64px)}
+.hero .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4.5vw,64px)}
+h1{font-size:clamp(36px,4.2vw,58px)}
+@media(max-width:920px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{margin-bottom:.45em}.hero .lede{max-width:46ch}
+.btn.big{min-height:56px;padding:0 26px;font-size:16.5px;box-shadow:0 10px 24px -10px rgba(18,19,22,.55),var(--sh1)}
+.hero .ctas{margin-top:26px;align-items:center}
+.hbt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;min-width:0}.hbb{display:flex;gap:6px;flex:none}.hbar .hb{width:40px;height:40px}
+.hbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px clamp(10px,2vw,18px) 5px clamp(16px,2.4vw,24px);border-bottom:1px solid var(--line);font-size:13px}
+.hbar b{font-size:14px}.hbar span{color:var(--mute);font-weight:600}
+.hbody{min-height:424px;padding:clamp(14px,2vw,22px) clamp(14px,2.4vw,24px)}
+.hs .it{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}.hs .it.in{opacity:1;transform:none}
+.hid{margin-bottom:10px}.hid h3{margin:2px 0 2px;font-size:19px}.hid small{color:var(--mute);font-size:13px}
+.hf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.hf small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.hh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:7px;background:var(--card);transition:opacity .35s,transform .35s,border-color .3s,box-shadow .3s}
+.hh .a{font-size:11.5px;font-weight:700;color:var(--mute);min-width:84px}
+.hh .q{font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.3}
+.hh .bd{font-size:11.5px;font-weight:700;opacity:0;color:var(--bg);background:var(--ink);padding:3px 8px;border-radius:999px;transition:opacity .3s;white-space:nowrap}
+.hs.pk .hh:not(.sel){opacity:.38}
+.hh.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.hh.sel .bd{opacity:1}
+.why1{font-size:13px;color:var(--mute);margin:12px 0 0;opacity:0;transition:opacity .4s}.hs.pk .why1{opacity:1}
+.hr2{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.hr2 span{color:var(--mute);font-weight:700;font-size:12px;padding-top:2px}.hr2 div{font-weight:600;line-height:1.35}
+.hr2 em{display:block;font-style:normal;color:var(--mute);font-weight:400;font-size:12.5px}
+.hph2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;min-height:380px}
+.hph{width:clamp(138px,15vw,172px);aspect-ratio:150/300;background:#0a0a0c;border-radius:30px;padding:6px;box-shadow:0 0 0 2px #34363c,var(--sh2)}
+.hph .sc2{height:100%;border-radius:24px;background:#0e0f11;color:#f2f1ed;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.hph .isl{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:44px;height:12px;background:#000;border-radius:8px}
+.hph .tt{padding:24px 12px 4px;font-size:10px;font-weight:700;color:#a4a7ae}
+.hph .tl2{flex:1;padding:8px 12px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 80%,transparent)}
+.hph p{font-size:11.5px;font-weight:700;line-height:1.3;margin:0 0 11px;opacity:.35}.hph p.on{opacity:1}
+.hph .bt{height:34px;border-top:1px solid #2a2c31;display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;color:#a4a7ae}
+.hph .bt i{width:20px;height:20px;border-radius:50%;background:#f2f1ed;display:block;position:relative}.hph .bt i::after{content:"";position:absolute;left:8px;top:6px;border-left:6px solid #121316;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.hco{display:grid;gap:12px}.hco div b{display:block;font-size:13px;color:var(--mute);margin-bottom:1px}.hco div span{font-weight:700;font-size:15px;line-height:1.3;letter-spacing:-.01em}
+.hco .hopen{margin-top:4px;min-height:44px}
+.hctl{display:flex;margin-top:14px}
+.hsteps{display:flex;gap:6px;flex:1;min-width:0}
+.hsteps .step{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 6px;background:var(--card);border:1px solid var(--line);border-radius:10px;font:700 13px "Plus Jakarta Sans",sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
+.hsteps .n{width:20px;height:20px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:11.5px;flex:none}
+.hsteps .step.done .n{background:var(--ink);color:var(--bg);opacity:.55}
+.hsteps .step[aria-current=step]{color:var(--ink);border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.hsteps .step[aria-current=step] .n{background:var(--ink);color:var(--bg);opacity:1}
+.hb{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.hb:hover{border-color:var(--ink)}
+.hfoot{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:10px}.hfoot .cap{margin:0}
+.hfoot .hpick{margin:0}
+@media(max-width:1100px){.hsteps .step .l{display:none}.hsteps .step[aria-current=step] .l{display:inline}.hsteps .step[aria-current=step]{flex:2.4 1 0}}
+@media(max-width:700px){.hsteps .step[aria-current=step] .l{display:none}.hsteps .step[aria-current=step]{flex:1 1 0}.hsteps{gap:5px}.hsteps .step{padding:0}.hbt b{display:none}}
+@media(max-width:700px){
+ .hero{padding-top:14px;padding-bottom:28px}
+ .hero .pillrow{margin-bottom:12px}.hero .pill{font-size:11.5px;white-space:normal}
+ h1{font-size:clamp(33px,9.4vw,40px)}
+ .hero .lede{font-size:16px;line-height:1.5;margin-bottom:0}
+ .hero .ctas{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px}.hero .ctas .btn{padding:0 12px;min-width:0}
+ .btn.big{min-height:52px;font-size:15.5px}.hero .fine{display:none}
+ .hbody{min-height:318px}
+ .hh{grid-template-columns:minmax(0,1fr) auto;padding:8px 10px}.hh .a{grid-column:1/-1;min-width:0;order:-1;font-size:11px;margin-bottom:-6px}.hh .q{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .hr2{grid-template-columns:42px minmax(0,1fr);font-size:13px}.hr2 div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hr2 em{display:none}
+ .hph2{min-height:290px;gap:14px}.hph{width:132px}.hph p{font-size:10.5px}
+ .hco{gap:9px}.hco div span{font-size:13.5px}.hco div:nth-child(3){display:none}
+ .hfoot .cap{font-size:12px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hwin,.phwrap{transform:none!important}}
 </style>
 </head>
@@ -345,39 +409,45 @@ nav{transition:box-shadow .2s}nav.sc{box-shadow:var(--sh2)}
 
 <header class="band hero" id="top">
   <div class="wrap">
-    <div>
-      <div class="pillrow"><span class="pill">For UGC agencies, brands and creators</span></div>
-      <h1>Give creators a brief they can <mark>actually film.</mark></h1>
-      <p class="lede">Paste a product link. Get five hooks, a timed script and a shot list, with every product claim checked against its source.</p>
-      <div class="ctas"><a class="btn pri" href="#examples">Try an example brief <span data-ic="arrow-right" data-s="16"></span></a><button class="btn sec" data-account="start">Start free</button></div>
-      <p class="fine">Example briefs work now. Accounts open at launch, with your first full brief free and no card needed.</p>
-          </div>
+    <div class="hl">
+      <div class="pillrow"><span class="pill">For UGC agencies, ecommerce brands and creators</span></div>
+      <h1 id="h1t">From product link to a brief <mark>worth filming.</mark></h1>
+      <p class="lede" id="hlede">Paste a product link. Briefcraft checks the facts, then writes five hooks, a timed script and a shot list your creator can film from their phone.</p>
+      <div class="ctas"><a class="btn pri big" href="#examples">Try an example brief <span data-ic="arrow-right" data-s="18"></span></a><button class="btn sec" data-account="start">Start free</button></div>
+      <p class="fine">Example briefs work now. Accounts open at launch, with your first full brief free.</p>
+    </div>
     <div id="heroStage">
-      <div class="hpick" role="group" aria-label="Choose an example product"><span>Example product</span><div id="hpick"></div></div>
-      <div class="hwin" id="hwin" role="group" aria-label="Animated example of generating a brief">
-        <div class="chrome"><div class="dots"><b></b><b></b><b></b></div><div class="url">app.briefcraft.com/new</div><span class="tag"><i></i>Example</span></div>
+      <div class="hwin" id="hwin" role="group" aria-label="Example demonstration of Briefcraft building a brief">
+        <div class="chrome"><div class="dots"><b></b><b></b><b></b></div><div class="url">app.briefcraft.com/new</div><span class="tag"><i></i>Example · sped up</span></div>
+        <div class="hbar"><div class="hbt"><b>New brief</b><span id="hstate"></span></div><div class="hbb"><button class="hb" id="pp" aria-label="Pause demonstration"></button><button class="hb" id="rp" aria-label="Replay demonstration"></button></div></div>
         <div class="hbody" id="hbody"><span class="gcur" id="gcur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 7.5-6 1.8L10.5 19z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
           <div class="hs on" id="hs0">
             <div class="lab">Product link</div>
             <div class="field"><span data-ic="link" data-s="16"></span><span id="typed"></span><span class="caret"></span></div>
             <div class="chips" id="hchips"></div>
             <div class="fbtn">Generate brief <span data-ic="arrow-right" data-s="16"></span></div>
-            <div class="lab" style="margin-top:24px">What you get</div>
-            <div class="gets"><span data-ic="search" data-s="16"></span><b>Research</b><i>Facts, each with its source</i><span data-ic="message-square" data-s="16"></span><b>Five hooks</b><i>Different angles, three seconds each</i><span data-ic="clock" data-s="16"></span><b>Timed script</b><i>Spoken words only</i><span data-ic="video" data-s="16"></span><b>Shot list</b><i>Matched to every line</i><span data-ic="send" data-s="16"></span><b>Creator handoff</b><i>Document or phone link</i></div>
             <p class="cap" style="margin-top:14px">Only the link is required. Anything Briefcraft assumes is labelled.</p>
           </div>
-          <div class="hs" id="hs1"><div class="lab">Generating your brief</div><div id="stages"></div><div class="pbar"><i id="pfill"></i></div></div>
+          <div class="hs" id="hs1"></div>
           <div class="hs" id="hs2"></div>
+          <div class="hs" id="hs3"></div>
+          <div class="hs" id="hs4"></div>
+          <div class="hs" id="hs5"></div>
         </div>
       </div>
-      <div class="hnav" id="hnav" role="group" aria-label="Preview steps">
-        <button class="step" data-s="0" aria-pressed="true"><span class="n">1</span><span class="l">Paste a link</span></button>
-        <button class="step" data-s="1" aria-pressed="false"><span class="n">2</span><span class="l">Generate</span></button>
-        <button class="step" data-s="2" aria-pressed="false"><span class="n">3</span><span class="l">Review the brief</span></button>
-        <button class="pp" id="pp" aria-label="Pause animation"><span data-ic="pause" data-s="18"></span></button>
+      <div class="hctl">
+        <div class="hsteps" id="hnav" role="group" aria-label="Demonstration stages">
+          <button class="step" data-s="0"><span class="n">1</span><span class="l">Link</span></button>
+          <button class="step" data-s="1"><span class="n">2</span><span class="l">Product</span></button>
+          <button class="step" data-s="2"><span class="n">3</span><span class="l">Hooks</span></button>
+          <button class="step" data-s="3"><span class="n">4</span><span class="l">Pick</span></button>
+          <button class="step" data-s="4"><span class="n">5</span><span class="l">Script</span></button>
+          <button class="step" data-s="5"><span class="n">6</span><span class="l">Phone</span></button>
+        </div>
       </div>
-      <p class="cap">Fictional products. Briefs from your own link open at launch.</p>
-      <p class="sr">Example: you paste a product link, Briefcraft works through reading the page, checking the source, finding an angle, writing hooks, building the script and checking claims, then you review the finished brief.</p>
+      <div class="hfoot"><p class="cap">Fictional product. Sped up for this demo: real briefs take longer.</p>
+        <div class="hpick" role="group" aria-label="Choose an example product"><span>Try</span><div id="hpick"></div></div></div>
+      <p class="sr">Example demonstration with a fictional product, sped up. You paste a product link, Briefcraft identifies the product facts, writes five hooks, picks the strongest, assembles a timed script and produces a creator phone preview.</p>
     </div>
   </div>
 </header>
@@ -676,52 +746,66 @@ if(!reduce&&fine){const sec2=$('#creator'),w=$('#phwrap');
  hs.addEventListener('pointerleave',()=>{hw.style.removeProperty('--ry');hw.style.removeProperty('--rx')})}
 renderEx();
 
-/* ---------- hero (driven by the example data) ---------- */
+/* ---------- hero demonstration (driven by the example data) ---------- */
 const URLS=['shop.example.com/products/lumen-daily-serum','shop.example.com/products/aero-anc-headphones','shop.example.com/products/marlow-everyday-overshirt'];
 const cnt=(p,k)=>p.facts.filter(f=>f[2]==k).length;
-let hp=0,hstep=0,hauto=!reduce,htimers=[],STG=[];
+const HN=['Paste a link','Product identified','Five hooks','Strongest hook','Timed script','Creator phone preview'];
+const HD=[3200,3900,3100,3000,4400,7500];
+let hp=0,hstep=0,hauto=!reduce,htimers=[];
+if(new URLSearchParams(location.search).get('headline')=='a'){$('#h1t').innerHTML='Give creators a brief they can <mark>actually film.</mark>';$('#hlede').textContent='Paste a product link. Get five hooks, a timed script and a shot list, with every product claim checked against its source.'}
 $('#hpick').innerHTML=P.map((p,i)=>`<button data-i="${i}" aria-pressed="${i==0}">${p.tab}</button>`).join('');
+const it=(c,h)=>`<div class="it ${c||''}">${h}</div>`;
 function heroData(){
- const p=P[hp],h=p.hooks[lead[hp]],b=p.beats,ok=p.claims.filter(c=>c[1]).length,no=p.claims.length-ok;
- STG=[['Reading your product',p.facts.length+' facts found'],['Checking the source',cnt(p,'v')+' verified, '+cnt(p,'n')+' to confirm'],['Finding creative angles',p.idea.split(':')[0]],['Writing hooks','5 hooks, 5 different angles'],['Building the script',p.dur+' seconds, '+(b.length+1)+' beats'],['Checking the claims',p.claims.length+' claims reviewed']];
- $('#stages').innerHTML=STG.map((s,i)=>`<div class="stage" id="sg${i}"><span class="dot">${ic('check',12)}</span><div><b>${s[0]}</b><span>${esc(s[1])}</span></div></div>`).join('');
+ const p=P[hp],h=p.hooks[0],b=p.beats;
  $('#hchips').innerHTML=`<span class="pill">${p.plat}</span><span class="pill">${p.dur} seconds</span><span class="pill">Audience: auto</span><span class="pill">Tone: auto</span>`;
- $('#hs2').innerHTML=`<div class="done-h"><div><h3>${p.name}</h3><small>${p.plat} · ${p.dur}s · 9:16</small></div><span class="pill ok">${ic('check',12)}Brief ready</span></div>
- <div class="leadbox"><div class="lab">Lead hook</div><b>"${esc(h[1])}"</b></div>
- <div class="mini"><span>0–3s</span><div>${esc(h[2])}</div></div>
- <div class="mini"><span>${b[0][0]}–${b[0][1]}s</span><div>"${esc(b[0][2])}"</div></div>
- <div class="mini"><span>${b[1][0]}–${b[1][1]}s</span><div>"${esc(b[1][2])}"</div></div>
- <div class="chips" style="margin:14px 0 14px"><span class="pill">5 hooks</span><span class="pill">${b.length+1} beats</span><span class="pill">${p.shots.length+1} shots</span><span class="pill ok">${ok} claims verified</span>${no?`<span class="pill warn">${no} to confirm</span>`:''}</div>
- <button class="hopen" id="hopen">Open the full brief ${ic('arrow-right',16)}</button>`;
+ const vf=cnt(p,'v'),nf=cnt(p,'n');
+ $('#hs1').innerHTML=it('hid',`<div class="lab">Product identified</div><h3>${p.name}</h3><small>${p.brand} · ${p.plat} · ${p.dur}s</small>`)+p.facts.slice(0,4).map(f=>it('hf',`<span>${f[0]}<small>${f[1]}</small></span><span class="pill ${ST[f[2]][0]}">${ST[f[2]][1]}</span>`)).join('')+it('cap',`${p.facts.length} facts found · ${vf} verified${nf?' · '+nf+' to confirm':''}`);
+ const hooks=p.hooks.map((x,i)=>`<div class="hh it" data-i="${i}"><span class="a">${x[0]}</span><span class="q">"${esc(x[1])}"</span><span class="bd">Strongest</span></div>`).join('');
+ $('#hs2').innerHTML=`<div class="lab">Five hooks, five different angles</div>`+hooks;
+ $('#hs3').innerHTML=`<div class="lab">Choosing the lead hook</div>`+p.hooks.map((x,i)=>`<div class="hh" data-i="${i}"><span class="a">${x[0]}</span><span class="q">"${esc(x[1])}"</span><span class="bd">Strongest</span></div>`).join('')+`<p class="why1">Example reasoning: the footage can show the payoff in the first three seconds.</p>`;
+ const rows=[{s:0,e:3,say:h[1],cam:h[2]},...b.slice(0,4).map(x=>({s:x[0],e:x[1],say:x[2],cam:x[3]}))];
+ const w=[{say:h[1]},...b].reduce((n,x)=>n+words(x.say||x[2]),0);
+ $('#hs4').innerHTML=it('hd',`<div class="mh" style="margin:0 0 4px"><h3 style="font-size:16px;margin:0">Timed script</h3><span class="pill">${w} words · about ${Math.round(w/2.2)}s spoken</span></div>`)+rows.map(r=>it('hr2',`<span>${r.s}–${r.e}s</span><div>"${esc(r.say)}"<em>${esc(r.cam)}</em></div>`)).join('');
+ const L=[h[1],b[0][2],b[1][2]];
+ $('#hs5').innerHTML=`<div class="hph2"><div class="hph it"><div class="sc2"><i class="isl"></i><div class="tt">Prompter · example</div><div class="tl2">${L.map((x,i)=>`<p${i==1?' class="on"':''}>${esc(x)}</p>`).join('')}</div><div class="bt"><i></i>Tap to play</div></div></div>
+ <div class="hco">${it('',`<b>Opening line</b><span>"${esc(h[1])}"</span>`)}${it('',`<b>Teleprompter</b><span>Adjustable speed and text size</span>`)}${it('',`<b>Shot checklist</b><span>${p.check.length} items to tick off on the day</span>`)}${it('',`<button class="hopen" id="hopen">Open the full brief ${ic('arrow-right',16)}</button>`)}</div></div>`;
+ hydrate($('#hbody'));
  $$('#hpick button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i==hp));
 }
-const hclear=()=>{htimers.forEach(clearTimeout);htimers=[];const c=$('#gcur');c.style.opacity='0';const f=$('#hs0 .fbtn');f.classList.remove('press')};
 const later=(f,ms)=>htimers.push(setTimeout(f,ms));
-function hshow(n){hstep=n;$$('#hbody .hs').forEach((e,i)=>e.classList.toggle('on',i==n));$$('#hnav .step').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s==n))}
+function hclear(){htimers.forEach(clearTimeout);htimers=[];$('#gcur').style.opacity='0';$('#hs0 .fbtn').classList.remove('press')}
+function hshow(n){hstep=n;$$('#hbody .hs').forEach((e,i)=>e.classList.toggle('on',i==n));
+ $$('#hnav .step').forEach((b,i)=>{b.classList.toggle('done',i<n);i==n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
+ $('#hstate').textContent='Step '+(n+1)+' of 6 · '+HN[n]}
+function hfinish(n){const s=$('#hs'+n);$$('.it',s).forEach(e=>e.classList.add('in'));
+ if(n==0)$('#typed').textContent=URLS[hp];
+ if(n==3){s.classList.add('pk');$$('.hh',s).forEach(e=>e.classList.toggle('sel',e.dataset.i==0))}}
 function curGo(){const c=$('#gcur'),w=$('#hwin').getBoundingClientRect(),b=$('#hs0 .fbtn').getBoundingClientRect(),x=b.left-w.left+b.width*.62,y=b.top-w.top+b.height*.5;
  c.style.transition='none';c.style.opacity='0';c.style.transform=`translate(${x+120}px,${y+80}px)`;c.offsetWidth;
  c.style.transition='transform .8s cubic-bezier(.2,.7,.2,1),opacity .3s';c.style.opacity='1';c.style.transform=`translate(${x}px,${y}px)`}
-function hrun(n){
- hclear();hshow(n);
- if(n==0){const U=URLS[hp],t=$('#typed');t.textContent='';
-  if(reduce){t.textContent=U;if(hauto)later(()=>hrun(1),2500)}
-  else{[...U].forEach((c,i)=>later(()=>{t.textContent+=c},300+i*30));
-   if(hauto){const e=300+U.length*30+450;later(curGo,e);later(()=>$('#hs0 .fbtn').classList.add('press'),e+900);later(()=>hrun(1),e+1150)}}}
- if(n==1){$$('.stage').forEach(s=>s.className='stage');$('#pfill').style.width='0';
-  const step=reduce?0:650;
-  STG.forEach((_,i)=>{later(()=>{if(i>0)$('#sg'+(i-1)).className='stage done';$('#sg'+i).className='stage now';$('#pfill').style.width=((i+.5)/STG.length*100)+'%'},step*i+200)});
-  later(()=>{$('#sg'+(STG.length-1)).className='stage done';$('#pfill').style.width='100%'},step*STG.length+200);
-  if(hauto)later(()=>hrun(2),step*STG.length+900)}
- if(n==2&&hauto)later(()=>hrun(0),9000)}
-$('#hnav').addEventListener('click',e=>{const b=e.target.closest('.step');if(b){hauto=false;setPP();hrun(+b.dataset.s)}});
-function setPP(){const p=$('#pp');p.innerHTML=ic(hauto?'pause':'play',18);p.setAttribute('aria-label',hauto?'Pause animation':'Play animation')}
-$('#pp').addEventListener('click',()=>{hauto=!hauto;setPP();if(hauto)hrun(hstep==2?0:hstep);else hclear()});
-$('#hpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hp=+b.dataset.i;heroData();hauto=true;setPP();hrun(reduce?2:0)});
-$('#hs2').addEventListener('click',e=>{if(e.target.closest('#hopen')){pi=hp;sec='hooks';ph.stop();renderEx();$('#examples').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+function hrun(n,adv){
+ hclear();hshow(n);const s=$('#hs'+n);
+ if(reduce){hfinish(n);return}
+ $$('.it',s).forEach(e=>e.classList.remove('in'));s.classList.remove('pk');$$('.hh',s).forEach(e=>e.classList.remove('sel'));
+ if(n==0){const U=URLS[hp],t=$('#typed');t.textContent='';[...U].forEach((c,i)=>later(()=>{t.textContent+=c},250+i*30));
+  const e=250+U.length*30+400;later(curGo,e);later(()=>$('#hs0 .fbtn').classList.add('press'),e+900)}
+ else if(n==3){const hh=$$('.hh',s);hh.forEach((x,i)=>x.classList.add('in'));later(()=>{s.classList.add('pk');hh[0].classList.add('sel')},900)}
+ else{const its=$$('.it',s),g=n==5?650:n==4?520:n==2?400:480;its.forEach((e,i)=>later(()=>e.classList.add('in'),150+i*g))}
+ if(n==3)$$('.hh',s).forEach(x=>x.classList.add('in'));
+ if(adv)later(()=>hrun(n==5?0:n+1,true),HD[n])}
+const hgo=(n)=>hrun(n,hauto);
+function setPP(){const p=$('#pp'),r=$('#rp');p.innerHTML=ic(hauto?'pause':'play',18);p.setAttribute('aria-label',hauto?'Pause demonstration':'Play demonstration');r.innerHTML=ic('rotate',18)}
+$('#hnav').addEventListener('click',e=>{const b=e.target.closest('.step');if(b){hauto=false;setPP();hrun(+b.dataset.s,false)}});
+$('#pp').addEventListener('click',()=>{hauto=!hauto;setPP();if(hauto)hrun(hstep==5?0:hstep,true);else{hclear();hfinish(hstep)}});
+$('#rp').addEventListener('click',()=>{hauto=!reduce;setPP();hrun(0,hauto)});
+$('#hpick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hp=+b.dataset.i;heroData();hauto=!reduce;setPP();hrun(reduce?5:0,hauto)});
+$('#hbody').addEventListener('click',e=>{if(e.target.closest('#hopen')){pi=hp;lead[hp]=0;sec='hooks';ph.stop();renderEx();$('#examples').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
 heroData();setPP();
-if(reduce){hrun(2)}else{
- let seen=false;new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!seen){seen=true;hrun(0)}else if(!en.isIntersecting&&hauto){hclear()}else if(en.isIntersecting&&hauto&&seen)hrun(hstep)}),{threshold:.25}).observe($('#hwin'))}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hclear();else if(hauto)hrun(hstep)});
+if(reduce){hrun(5,false)}else{
+ hfinish(0);hshow(0);let started=false,vis=true;
+ const go=()=>{started=true;hrun(hstep,hauto)};
+ new IntersectionObserver(es=>es.forEach(en=>{vis=en.isIntersecting;if(vis&&!started)later(go,700);else if(!vis&&hauto){hclear();hfinish(hstep)}else if(vis&&hauto&&started)hrun(hstep,true)}),{threshold:.3}).observe($('#hwin'));
+ document.addEventListener('visibilitychange',()=>{if(!started)return;if(document.hidden){hclear();hfinish(hstep)}else if(hauto&&vis)hrun(hstep,true)})}
 
 /* ---------- page behaviour: nav state, mobile bar, red-pen reveal ---------- */
 const nv=$('nav'),mbar=$('#mbar'),mb=$('#mbtn'),lk=$$('.links a'),SIDS=['how','examples','creator','pricing','faq'];
