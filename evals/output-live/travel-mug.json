@@ -1,0 +1,511 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T00:30:52.761Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 266,
+    "usage": {
+      "prompt_tokens": 24111,
+      "completion_tokens": 25049
+    },
+    "stages": {
+      "research": {
+        "attempts": 2,
+        "ok": true
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true
+      },
+      "script": {
+        "attempts": 2,
+        "ok": true
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "review: Script has only 57 spoken words; for 35s aim for about 77.",
+      "review: Beat 4 fix changes length by more than 3 words, which breaks the timing.",
+      "review: Beat 5 fix changes length by more than 3 words, which breaks the timing.",
+      "Review flagged the opening hook: Unsupported test result implied by 'Lock test' overlay Consider choosing a different lead hook.",
+      "after review: Script has only 57 spoken words; for 35s aim for about 77."
+    ]
+  },
+  "input": {
+    "product_info": "16oz / 470ml double-wall vacuum insulated stainless steel. Brand says it keeps drinks hot for 6 hours and cold for 12 hours. Leak-proof flip lid with lock. Fits most car cup holders. Dishwasher-safe lid; hand wash the body. Colours: sage, black, sand.",
+    "product_name": "Commuter Steel Travel Mug",
+    "audience": "Commuters who make coffee at home",
+    "category": "Drinkware",
+    "platform": "Instagram Reels",
+    "duration_s": 35,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Commuter Steel Travel Mug",
+    "brand": "",
+    "category": "Drinkware",
+    "summary": "A 16oz double-wall vacuum insulated stainless steel travel mug with a leak-proof flip lid and lock. It fits most car cup holders, has a dishwasher-safe lid, and comes in sage, black, and sand."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Capacity is 16oz / 470ml",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "16oz / 470ml"
+    },
+    {
+      "id": "e2",
+      "fact": "Made of double-wall vacuum insulated stainless steel",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "double-wall vacuum insulated stainless steel"
+    },
+    {
+      "id": "e3",
+      "fact": "Brand says it keeps drinks hot for 6 hours",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "keeps drinks hot for 6 hours"
+    },
+    {
+      "id": "e4",
+      "fact": "Brand says it keeps drinks cold for 12 hours",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "cold for 12 hours"
+    },
+    {
+      "id": "e5",
+      "fact": "Has a leak-proof flip lid with lock",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Leak-proof flip lid with lock"
+    },
+    {
+      "id": "e6",
+      "fact": "Fits most car cup holders",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Fits most car cup holders"
+    },
+    {
+      "id": "e7",
+      "fact": "Lid is dishwasher-safe",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Dishwasher-safe lid"
+    },
+    {
+      "id": "e8",
+      "fact": "Body must be hand washed",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "hand wash the body"
+    },
+    {
+      "id": "e9",
+      "fact": "Available in sage, black, and sand",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Colours: sage, black, sand"
+    },
+    {
+      "id": "e10",
+      "fact": "Target audience is commuters who make coffee at home",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    },
+    {
+      "id": "e11",
+      "fact": "Platform is Instagram Reels with a 35-second duration",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    },
+    {
+      "id": "e12",
+      "fact": "Market is the US",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    }
+  ],
+  "assumptions": [
+    "Price point is unknown",
+    "Exact dimensions are unknown",
+    "Specific leak-proof test conditions are unknown",
+    "Brand name is not provided"
+  ],
+  "audience": {
+    "primary_viewer": "A commuter who makes coffee at home and drives to work",
+    "situation": "Pouring coffee into a travel mug at 7:40am before getting in the car",
+    "pain_point": "Worrying the lid will pop open in the bag or the mug won't fit the cup holder, spilling coffee or leaving it lukewarm",
+    "desired_outcome": "Coffee that stays sealed in the mug and sits steady in the cup holder for the drive",
+    "main_objection": "Will the flip lid actually stay locked, and will it fit my car's cup holder?"
+  },
+  "strategy": {
+    "concept": "The creator fills the mug at home, locks the flip lid, tilts it over a sink to show the seal, then places it in a car cup holder and drives a short route.",
+    "supporting_feature": "leak-proof flip lid with lock (e5) and fits most car cup holders (e6)",
+    "visual_proof": "On camera, the creator pours hot coffee into the mug, closes the flip lid, engages the lock, tilts the mug upside down over a sink, then sets it in a car cup holder and drives.",
+    "emotional_motivation": "Leaving the house without second-guessing the bag or the cup holder.",
+    "angle": "objection handling / product demonstration",
+    "rationale": "The commuter's biggest hesitation is a spill in the car or bag, and the source confirms a lockable flip lid (e5) and cup-holder fit (e6), both of which can be shown in real time. Temperature claims (e3, e4) cannot be proven in a 35-second reel, so the video focuses on the immediate, visible seal and fit instead. Exact leak-proof test conditions are unknown, so the demo shows the action without promising a result.",
+    "cta": "Look for the sage, black, and sand options.",
+    "test_variation": "An everyday-routine angle where the creator brews coffee at home, pours it into the mug, locks the lid, and walks out the door—no sink tilt or car holder, just the pack-and-go moment."
+  },
+  "testing_recommendations": [
+    "Hook A: \"Does your travel mug leak?\" vs Hook B: \"Will it fit my cup holder?\"",
+    "CTA A: \"Look for the sage, black, and sand options\" vs CTA B: \"Search Commuter Steel Travel Mug\"",
+    "Opening shot A: sink tilt test vs Opening shot B: cup holder drop-in",
+    "Caption length: one sentence vs three sentences"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Flip the mug lid and lock it.",
+      "camera": "Close-up of the travel mug on a kitchen counter; the creator closes the flip lid and slides the lock into place.",
+      "on_screen_text": "Lock test",
+      "why_relevant": "Shows the locking action before the sink tilt so the viewer knows what to watch for.",
+      "viewer_motivation": "Confidence the lid stays shut during a commute"
+    },
+    {
+      "angle": "problem",
+      "says": "Does your mug leak in bags?",
+      "camera": "The creator holds a tote bag, pulls out a coffee-stained cloth to imply a spill, then sets the travel mug on the counter.",
+      "on_screen_text": "Bag spill risk",
+      "why_relevant": "Names the exact commuter frustration before showing the mug as the fix.",
+      "viewer_motivation": "Protecting clothes, bag, and car interior from coffee"
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Will this mug fit cup holders?",
+      "camera": "The creator holds the mug next to a car cup holder, then lowers it in to show the fit.",
+      "on_screen_text": "Cup holder check",
+      "why_relevant": "Answers the top fit objection before the driving footage.",
+      "viewer_motivation": "Knowing the mug works in their own car"
+    },
+    {
+      "angle": "comparison",
+      "says": "Open the mug lid, then lock it.",
+      "camera": "Quick cuts show the flip lid standing open, then the same lid clicked shut with the lock engaged.",
+      "on_screen_text": "Two states",
+      "why_relevant": "Contrasts the unlocked and locked lid so the viewer sees what the lock changes.",
+      "viewer_motivation": "Visual proof that the lock does something visible"
+    },
+    {
+      "angle": "curiosity",
+      "says": "What happens when I tilt this mug?",
+      "camera": "The creator holds the locked travel mug over a kitchen sink and begins to tilt it upside down.",
+      "on_screen_text": "Upside-down test",
+      "why_relevant": "Teases the sink tilt so the viewer stays to see if coffee escapes.",
+      "viewer_motivation": "Curiosity about whether the seal actually holds"
+    }
+  ],
+  "script": {
+    "target_seconds": 35,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Flip the mug lid and lock it.",
+        "camera": "Close-up of the travel mug on a kitchen counter; the creator closes the flip lid and slides the lock into place.",
+        "on_screen_text": "Lock test",
+        "broll": "",
+        "delivery_notes": "Calm, deliberate pace; emphasize the click of the lock."
+      },
+      {
+        "start": 3,
+        "end": 9,
+        "delivery": "to_camera",
+        "says": "I pour hot coffee at home, put the lid on, and grab my bag.",
+        "camera": "Medium shot at the kitchen counter; the creator pours coffee into the mug and sets it down.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Casual morning routine tone; no hype."
+      },
+      {
+        "start": 9,
+        "end": 16,
+        "delivery": "to_camera",
+        "says": "Now I tilt it upside down over the sink to check the seal.",
+        "camera": "Close-up over the sink; the creator holds the locked mug upside down for two seconds.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Steady hand; let the viewer watch for drips without promising a result."
+      },
+      {
+        "start": 16,
+        "end": 24,
+        "delivery": "to_camera",
+        "says": "Then it slides into the cup holder.",
+        "camera": "Dashboard view of the car cup holder; the creator sets the mug inside.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact; show fit, not temperature performance."
+      },
+      {
+        "start": 24,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "I can toss it in my bag and drive.",
+        "camera": "Shoulder-level shot in a hallway; the creator places the mug in a tote bag and zips it.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Confident but quiet; answer the spill objection."
+      },
+      {
+        "start": 30,
+        "end": 35,
+        "delivery": "to_camera",
+        "says": "Check the sage, black, and sand colors.",
+        "camera": "Selfie medium shot; the creator holds the mug low at chest level and looks at the camera.",
+        "on_screen_text": "sage, black, sand",
+        "broll": "",
+        "delivery_notes": "Plain next step; no urgency or link claims."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook and lock demonstration",
+      "framing": "Close-up",
+      "angle": "Countertop high angle",
+      "action": "Close-up of the travel mug on a kitchen counter; the creator closes the flip lid and slides the lock into place.",
+      "product_placement": "Center-left on the counter, away from the bottom fifth and right edge",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Commuter Steel Travel Mug",
+        "kitchen counter"
+      ],
+      "movement": "Static",
+      "edit_note": "Cut on the lock click",
+      "audio": "Natural sound of the lid and lock",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-9s",
+      "purpose": "Relatable home coffee situation",
+      "framing": "Medium shot",
+      "angle": "Eye level at counter",
+      "action": "Creator pours coffee into the mug and sets it down.",
+      "product_placement": "Mug on the counter to the left, clear of platform buttons",
+      "lighting": "Bright kitchen light",
+      "props": [
+        "Commuter Steel Travel Mug",
+        "coffee pot",
+        "kitchen counter"
+      ],
+      "movement": "Slight handheld",
+      "edit_note": "Cut on the pour",
+      "audio": "Talk to camera, pour sound",
+      "duration_s": 6
+    },
+    {
+      "n": 3,
+      "timestamp": "9-16s",
+      "purpose": "Visible seal test",
+      "framing": "Close-up over sink",
+      "angle": "Side view above the sink",
+      "action": "Creator holds the locked mug upside down for two seconds.",
+      "product_placement": "Mug centered over the sink, away from the right edge",
+      "lighting": "Natural sink area light",
+      "props": [
+        "Commuter Steel Travel Mug",
+        "sink"
+      ],
+      "movement": "Tilt slowly, then hold",
+      "edit_note": "No cut during the upside-down hold",
+      "audio": "Natural sink sounds",
+      "duration_s": 7
+    },
+    {
+      "n": 4,
+      "timestamp": "16-24s",
+      "purpose": "Cup holder fit payoff",
+      "framing": "Dashboard view",
+      "angle": "Facing the cup holder",
+      "action": "Creator sets the mug inside the car cup holder.",
+      "product_placement": "Mug in the cup holder, left of center",
+      "lighting": "Daylight through the windshield",
+      "props": [
+        "Commuter Steel Travel Mug",
+        "car interior",
+        "cup holder"
+      ],
+      "movement": "Static",
+      "edit_note": "None",
+      "audio": "Car interior ambience, talk to camera",
+      "duration_s": 8
+    },
+    {
+      "n": 5,
+      "timestamp": "24-30s",
+      "purpose": "Bag confidence payoff",
+      "framing": "Shoulder-level medium shot",
+      "angle": "Hallway eye level",
+      "action": "Creator places the mug in a tote bag and zips it.",
+      "product_placement": "Bag center-left, away from the bottom fifth",
+      "lighting": "Indoor hallway light",
+      "props": [
+        "Commuter Steel Travel Mug",
+        "tote bag"
+      ],
+      "movement": "Small walking movement",
+      "edit_note": "None",
+      "audio": "Talk to camera, bag zip",
+      "duration_s": 6
+    },
+    {
+      "n": 6,
+      "timestamp": "30-35s",
+      "purpose": "Single next step CTA",
+      "framing": "Selfie medium shot",
+      "angle": "Eye level",
+      "action": "Creator holds the mug low at chest level and looks at the camera.",
+      "product_placement": "Mug held low, clear of text and platform buttons",
+      "lighting": "Natural indoor light",
+      "props": [
+        "Commuter Steel Travel Mug"
+      ],
+      "movement": "Static",
+      "edit_note": "Add color text overlay",
+      "audio": "Talk to camera",
+      "duration_s": 5
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Flip lid locked before the sink tilt",
+    "Mug label facing camera in shot 1",
+    "Sink cleared for the upside-down hold",
+    "Parked car cup holder accessible for shot 4",
+    "Record the tilt test in one continuous take",
+    "Keep overlays out of the bottom fifth and right edge"
+  ],
+  "applied_fixes": [
+    {
+      "beat_index": 3,
+      "problem": "Unsupported outcome implied by 'stays put while I drive'",
+      "replacement_says": "Then it slides into the cup holder."
+    },
+    {
+      "beat_index": 4,
+      "problem": "Unsupported outcome implied by 'without checking the lid'",
+      "replacement_says": "I can toss it in my bag and drive."
+    },
+    {
+      "beat_index": 5,
+      "problem": "Unsupported destination implied by 'Look for' options",
+      "replacement_says": "Check the sage, black, and sand colors."
+    }
+  ],
+  "claims": [
+    {
+      "wording": "16oz double-wall vacuum insulated stainless steel travel mug with a leak-proof flip lid and lock",
+      "evidence_ids": [
+        "e1",
+        "e2",
+        "e5"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Brand says it keeps drinks hot for 6 hours and cold for 12 hours",
+      "evidence_ids": [
+        "e3",
+        "e4"
+      ],
+      "status": "customer_supplied",
+      "qualification": "Brand claim only"
+    },
+    {
+      "wording": "Fits most car cup holders; lid is dishwasher-safe",
+      "evidence_ids": [
+        "e6",
+        "e7"
+      ],
+      "status": "customer_supplied",
+      "qualification": "Body must be hand washed"
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a kitchen with natural light and a visible countertop.",
+      "Wear a casual top you would wear on a normal morning commute.",
+      "Hold the mug by the body and close the flip lid with one hand.",
+      "Keep the camera steady for the upside-down sink demo so drips are visible.",
+      "Show the mug sliding into a car cup holder from a dashboard angle.",
+      "Place the mug in a tote bag and zip it closed to show the bag test.",
+      "Speak in a calm, matter-of-fact tone without hype.",
+      "Include a clear sponsorship disclosure per FTC guidance."
+    ],
+    "donts": [
+      "Do not claim the mug is leak-proof or spill-proof on camera.",
+      "Do not claim it keeps drinks hot or cold for specific hours unless you can cite the brand.",
+      "Do not tilt the mug over anything other than a sink during the demo.",
+      "Do not show the mug in a bag with books, a laptop, or other valuables.",
+      "Do not include competitor logos or other branded drinkware in the frame.",
+      "Do not say the mug is dishwasher-safe; only the lid is.",
+      "Do not add urgency, discounts, or purchase links not supplied by the brand."
+    ],
+    "can_adapt": [
+      "I pour hot coffee at home, put the lid on, and grab my bag.",
+      "Then it slides into the cup holder.",
+      "I can toss it in my bag and drive.",
+      "Check the sage, black, and sand colors."
+    ],
+    "must_say_exact": [
+      "Flip the mug lid and lock it."
+    ]
+  },
+  "compliance": {
+    "disclosure": "If this is a paid partnership, include a clear and conspicuous disclosure such as #ad or #partner in the caption and verbally at the start of the Reel, consistent with FTC guidance. This is creative guidance, not legal advice.",
+    "flags": [
+      "Beat 0 'Lock test' overlay implies a passed test; replace with neutral text or remove.",
+      "Beat 3 'stays put while I drive' implies a driving test result; verify footage supports fit only.",
+      "Beat 4 'without checking the lid' implies leak-proof performance; verify footage shows no spill or soften language.",
+      "Beat 5 'Look for' implies availability at a specific retailer; confirm where the mug is sold before publishing.",
+      "Exact dimensions and leak-proof test conditions are not provided; avoid specific measurements or guarantees."
+    ]
+  }
+}
