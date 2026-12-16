@@ -64,7 +64,22 @@ export const THIN_INFO_PLAYBOOK = `WHEN THE PRODUCT INFORMATION IS SHORT (it oft
 - a SCENARIO the viewer recognises, shown through the creator's actions today, not a made-up history
 - a VISUAL EXPERIMENT with ordinary props: put it next to a coin, a hand, a mug or a phone for scale; load it with what a person really carries; do the same task two ways; film one continuous take; show the first ten seconds of using it
 - ask the viewer to compare or guess before the reveal, so the proof is the payoff
-Every step must be something the creator can film in one take with what they have. Say what they check, and let them report what they actually see.`;
+Every step must be something the creator can film in one take with what they have. Say what they check, and let them report what they actually see.
+
+STORY WITHOUT INVENTED HISTORY. Natural, conversational and specific, all in the present tense of the shoot:
+- Open a real SITUATION the creator is in right now ("I'm heading out and my bag is already full"), then one honest QUESTION, then the TEST, then the REAL ANSWER the footage shows. Never "I used to...", "I opened my app and stared at...", "I added a receipt and it sorted into Food".
+- Say what the creator DOES ("I fold it flat and press it into the pocket"), and ask or wonder about the result ("Let's see if it stays flat") instead of announcing it ("It fits without bulging").
+- Talk like a friend: contractions, short sentences, one small reaction beat, a clear thing to look for. Never a list of specs or a product description read aloud.
+- A line that states what the product does is only allowed if a supplied fact says it. Everything else is a question, a test or an action.`;
+
+/** Natural next steps that need no destination, offer or urgency the customer didn't supply. */
+export const NATURAL_CTA = `CLOSING NEXT STEP (one, spoken in the creator's own words, matched to the campaign goal and the product):
+- Look-it-up: "Search the name and have a look at the size/the app/the flavours" (name only what the product is, never a store, link, code or page).
+- Try-it-yourself: "Try the same test with your own bag/pan/phone", which fits any physical product and invents nothing.
+- Compare: "Put it next to what you use now and see which wins."
+- Ask or save: "Tell me what you'd test next" or "Save this for when you're shopping" (engagement, not purchase).
+- Software with a free plan or free download that the customer supplied: "Download it and sort your own week" or similar.
+Never "link in bio", "tap to shop", "product page", "use code", a discount, a trial, a sale, "while stocks last" or any urgency unless the customer supplied that exact thing.`;
 
 export const strategyPrompt = (ctx: string, research: unknown) => `${ctx}
 
@@ -142,6 +157,7 @@ SCRIPT
 - Rough arc, adjust to the concept: hook (0-3s), the relatable situation, the product arrives naturally, the product in action, the objection answered or the visible payoff, a natural CTA.
 - Sound like a real person talking to a friend: contractions, short sentences, specific everyday details. First person only for things the creator will actually do on camera.
 - Make beat 1 exactly 0-3s. Match the chosen hook's camera and overlay. Make beat 2 work after any of the five hooks. The middle shows one action and answers the opening. Finish with ONE next step from the strategy. No stray feature or second CTA.
+- ${NATURAL_CTA}
 - CTA: end on ONE plain next step. Use "link in bio", "tap to shop", a code, a discount, a trial or urgency ONLY if the customer supplied that exact destination or offer. Otherwise use a platform-neutral step such as searching the product name, or trying the free plan if one is supplied. Never write "creator to confirm", "TBC" or any note in "says"; put confirmation notes in delivery_notes.
 - Every hook must pay off in the SAME body: its first frame shows an action the creator performs, and a later beat or shot shows the thing it promised. Reject proof the camera cannot capture.
 - Write for THIS product: use its own part, action, setting or fact in most middle beats. If another product's creator could say the line unchanged, rewrite it. No line may restate an earlier line in other words.
@@ -180,12 +196,12 @@ TASK: Act as the compliance reviewer and production lead.
    A claim is customer_supplied if ANY supporting fact is customer_supplied, verified only if ALL citations are verified. An audience description cannot establish a feature.
 2. SCRIPT FIXES: check the final script as one continuous take.
    - An honest question ("Will my books fit?") makes no promise. Visible actions are fine. A scripted test result still needs proof. Where uncertain, describe the test and leave the result to the footage.
-   - Fix invented backstories, offers or links, dropped qualifiers and exaggerated outcomes. Preserve the function of each line. If one phrase is unsupported, edit that phrase. Never replace a CTA with a feature or create duplicate adjacent lines.
+   - Fix invented backstories, offers or links, dropped qualifiers and exaggerated outcomes. Preserve the function of each line. If one phrase is unsupported, edit that phrase. Never replace a CTA with a feature or create duplicate adjacent lines. Honest questions ("Will this bottle fit my bag?"), on-camera tests ("Let's see if...") and supplied facts are fine and must not be flagged; flag only a stated result with no supplied fact ("it fits without bulging"), an invented personal experience, a testimonial, urgency or an unsupplied destination. A plain "search the product name" is an acceptable next step.
    - Check all proposed hooks, overlays and shot actions too. List remaining risks in flags with the relevant hook or shot number. Do not say an edit was applied. Opening-hook fixes go to human review.
    A fix must keep the story moving: same job, same timing, the same closing call to action, no repeated or paraphrased neighbour line, and no note such as "creator to confirm" inside "replacement_says". If a CTA names a destination or offer the customer did not supply, replace it with a plain next step and list the destination in flags.
    HOOK REVIEW: score every hook on the 4 S's. SUBJECT (names what is being tested), STAKES (truthful reason to keep watching), SIMPLE (a 10-year-old's words), SUPER CLEAR (one idea, 8 words or fewer, makes sense with no captions), and on whether the footage can show its payoff. For each hook that fails, add "Hook N fails <S>: <reason>" to flags. Also flag any hook, overlay or shot that invents the creator's past, a result, a testimonial, urgency or scarcity.
    Also fix unsupported numbers, comparisons, testimonials, guarantees, medical or financial outcomes, false urgency and banned phrases.
-   A replacement must sound like the same person talking (contractions, casual, never a list of features), keep the same job in the story, and stay within 3 words of the original length. If nothing needs fixing, return [].
+   A replacement must sound like the same person talking (contractions, casual, never a list of features), keep the same job in the story, and keep the closing next step. You may restructure the sentence or move a few words to a neighbouring line, but a beat must stay about the length that its seconds allow (2.2 words per second). If nothing needs fixing, return [].
 3. CREATOR GUIDANCE specific to THIS product and concept (not generic advice):
    dos: 5-8 items (setting, wardrobe, how to hold or use the product, camera position, speaking style, the key demo, disclosure).
    donts: 5-8 items (claims to avoid, misuse, misleading demos, background distractions, competitor logos, exaggeration, pronunciation if relevant).
@@ -204,7 +220,7 @@ export const repairPrompt = (problems: string[]) =>
   `Your previous reply had these problems:\n${problems.map((p) => `- ${p}`).join("\n")}\n\nFix every problem and reply with the complete corrected JSON object only.`;
 
 /** A targeted rewrite of the spoken lines after the hook, used when the script is outside the word range or has dialogue problems. Beats are numbered from 1. */
-export const polishPrompt = (ctx: string, facts: string[], beats: { start: number; end: number; says: string; camera: string }[], problems: string[], range: { min: number; max: number; target: number }) => `${ctx}
+export const polishPrompt = (ctx: string, facts: string[], beats: { start: number; end: number; says: string; camera: string }[], problems: string[], range: { min: number; max: number; target: number }, restructure = false) => `${ctx}
 
 Supplied product facts (the only product claims allowed): ${JSON.stringify(facts)}
 
@@ -222,7 +238,8 @@ TASK: Rewrite the spoken line of EVERY beat from 2 to ${beats.length}, each insi
 - Use real contractions and short sentences. Every beat must move the story on: no filler, no restating an earlier line in other words, no list of specs.
 - Never invent the creator's past, results, testimonials, urgency or scarcity (no "my old...", "I used to...", "every night", "it works great", "customers love", "before they sell out"). Extra length comes from the creator doing the test step by step.
 - No new product claims beyond the facts above. No invented web address, "link in bio" or "tap to shop", and no notes inside a line.
+${NATURAL_CTA}
 - Keep the closing call to action as one plain next step in the last beat.
-- If you change what the creator does in a beat, update that beat's "camera" to match. Otherwise leave "camera" out.
+${restructure ? `- You may restructure whole sentences and move words, ideas or actions from one beat to a neighbouring one when that fixes a problem. Keep the same story order, keep every beat inside its own word range, and keep the total inside ${range.min}-${range.max} words. Turn any stated result into an action or a question ("Let's see if it stays flat"). Replace any destination or offer with a plain next step from the list above.\n` : ""}- If you change what the creator does in a beat, update that beat's "camera" to match. Otherwise leave "camera" out.
 
 JSON shape: {"beats":[{"beat":2,"says":"","camera":""}]}`;

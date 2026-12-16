@@ -139,7 +139,8 @@ const BLOCKING = new Set([
  * The unresolved list comes from the review stage: fixes that could not be applied safely and claims no fix covered.
  */
 export function computeReadiness(b: Brief, specifics: Specifics, unresolved: string[] = []) {
-  const blockers: string[] = [...unresolved];
+  // Unresolved review items recorded at generation time always count, so a re-check can never be more lenient than generation was.
+  const blockers: string[] = [...unresolved, ...(b.meta.review_blockers ?? [])];
   if (!b.script || !b.hooks || !b.shots) return { creator_ready: false, blockers: ["The brief is incomplete."], recommended_duration_s: undefined };
   const words = scriptWords(b.script.beats);
   const requested = b.script.target_seconds;

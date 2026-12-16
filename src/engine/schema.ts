@@ -192,6 +192,8 @@ export type Brief = {
     /** False while anything that a creator should not say or film is unresolved. Absent on briefs made before this field. */
     creator_ready?: boolean;
     blockers?: string[];
+    /** Problems the review found that a person must resolve. Kept so any later re-check of readiness uses the same criteria as generation did. */
+    review_blockers?: string[];
     /** Set when the script is too short for the requested length and the product information can't honestly fill it. */
     recommended_duration_s?: number;
     script_thinking?: boolean;

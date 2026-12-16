@@ -43,7 +43,11 @@ export function scoreBrief(b: Brief): { checks: [string, boolean, string][] } {
   const vocab = productVocabulary({ name: b.product?.name, brand: b.product?.brand, category: b.product?.category, facts });
   add("Every hook passes the 4 S's (subject, stakes, simple, super clear)", b.hooks ? checkFourS(b.hooks, vocab, facts, b.input) : null);
   const verdict = ready ? computeReadiness(b, { name: b.product?.name, brand: b.product?.brand, category: b.product?.category, facts, proof: b.strategy?.visual_proof }) : null;
-  add("Creator-ready: nothing unsupported or unresolved", verdict ? verdict.blockers.map((m) => ({ code: "blocker", message: m })) : null);
+  // Generation's own verdict always counts: a brief it marked not ready cannot be rescued by a re-check that lacks the review's findings.
+  // (Briefs saved before review blockers were stored carry them only in meta.blockers.)
+  const recorded = b.meta.creator_ready === false ? (b.meta.blockers ?? []) : [];
+  const blockers = verdict ? [...new Set([...verdict.blockers, ...recorded])] : null;
+  add("Creator-ready: nothing unsupported or unresolved", blockers ? blockers.map((m) => ({ code: "blocker", message: m })) : null);
   if (b.claims) {
     const audited = groundClaims(b.claims, b.evidence ?? []);
     const bad = b.claims.filter((c, i) => c.status !== audited.claims[i].status ||

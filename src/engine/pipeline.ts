@@ -3,7 +3,7 @@ import { extractJson, ProviderError, type ChatMessage, type Provider } from "./l
 import { fetchProductPage } from "./fetchProduct.js";
 import * as P from "./prompts.js";
 import { groundClaims, groundFacts } from "./evidence.js";
-import { checkFourS, craftIssues, evaluateFixes, productVocabulary, rankHooks, type Specifics } from "./craft.js";
+import { checkDialogueClaims, checkFourS, checkRewrite, classifyLine, craftIssues, evaluateFixes, filmTruthNotes, productVocabulary, rankHooks, type Specifics } from "./craft.js";
 import { computeReadiness } from "./studio.js";
 import {
   BriefInput, HooksOut, ResearchOut, ReviewOut, ScriptOut, StrategyOut,
@@ -232,15 +232,15 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       return n < lo || n > hi ? [{ code: "beat_words", message: `Beat ${i + 1} (${b.start}-${b.end}s) has ${n} words. Write ${lo}-${hi} words for it.` }] : [];
     });
     const distance = (beats: typeof script.beats) => { const w = scriptWords(beats), r = wordRange(input.duration_s); return w < r.min ? r.min - w : w > r.max ? w - r.max : 0; };
+    const PolishOut = zod.object({ beats: zod.array(zod.object({ beat: zod.number().int(), says: zod.string(), camera: zod.string().optional() })).min(1) });
+    const withLines = (base: typeof script.beats, lines: zod.infer<typeof PolishOut>["beats"]) => {
+      const next = base.map(b => ({ ...b }));
+      for (const l of lines) if (l.beat > 1 && next[l.beat - 1]) { next[l.beat - 1].says = l.says.trim(); if (l.camera?.trim()) next[l.beat - 1].camera = l.camera.trim(); }
+      return next;
+    };
     const remaining = dialogueIssues(script.beats);
     if (remaining.length) {
       onProgress("Polishing the script");
-      const PolishOut = zod.object({ beats: zod.array(zod.object({ beat: zod.number().int(), says: zod.string(), camera: zod.string().optional() })).min(1) });
-      const withLines = (lines: zod.infer<typeof PolishOut>["beats"]) => {
-        const next = script.beats.map(b => ({ ...b }));
-        for (const l of lines) if (l.beat > 1 && next[l.beat - 1]) { next[l.beat - 1].says = l.says.trim(); if (l.camera?.trim()) next[l.beat - 1].camera = l.camera.trim(); }
-        return next;
-      };
       const polished = await runStage(brief, provider, "polish",
         P.polishPrompt(ctx, specifics.facts ?? [], script.beats, [...remaining.map(i => i.message), ...beatRanges(script.beats).map(i => i.message)], wordRange(input.duration_s)), PolishOut, {
           temperature: 0.5,
@@ -250,11 +250,11 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
             const missing = script.beats.map((_, i) => i + 1).filter(n => n > 1 && !given.has(n));
             if (out.beats.some(l => l.beat < 2 || l.beat > script.beats.length) || missing.length)
               return [{ code: "polish_beats", message: `Return a line for every beat from 2 to ${script.beats.length}, numbered from 1. Beat 1 is the hook and must not change.${missing.length ? ` Missing: ${missing.join(", ")}.` : ""}` }];
-            return [...dialogueIssues(withLines(out.beats)), ...beatRanges(withLines(out.beats))];
+            return [...dialogueIssues(withLines(script.beats, out.beats)), ...beatRanges(withLines(script.beats, out.beats))];
           },
         });
       // Never swap in a rewrite that has more problems than the script it replaces.
-      const rewritten = withLines(polished.beats);
+      const rewritten = withLines(script.beats, polished.beats);
       const better = dialogueIssues(rewritten).length < remaining.length || (dialogueIssues(rewritten).length === remaining.length && distance(rewritten) < distance(script.beats));
       if (better) script.beats = rewritten;
       else brief.meta.warnings.push("polish: the rewrite was not better than the original script, so the original lines were kept.");
@@ -281,13 +281,55 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     brief.script.beats = outcome.beats;
     for (const f of review.script_fixes.filter((f) => f.beat_index === 0))
       brief.meta.warnings.push(`Review flagged the opening hook: ${f.problem} Consider choosing a different lead hook.`);
+    // Whatever the review proposed that could not be applied safely goes to a flexible rewrite of the whole body.
+    // Sentences may be restructured and words moved between beats; the hook and the closing next step stay.
+    const problemsLeft = (beats: typeof script.beats) => [
+      ...checkDialogueClaims(beats, specifics.facts ?? []).filter(i => !/^Beat 1 /.test(i.message)),
+      ...dialogueIssues(beats),
+    ];
+    const rejectedFlags = outcome.rejected.filter(r => r.fix.beat_index > 0);
+    const before = problemsLeft(brief.script.beats);
+    if (rejectedFlags.length || before.length) {
+      onProgress("Rewriting flagged lines");
+      const asks = [
+        ...rejectedFlags.map(r => `Beat ${r.fix.beat_index + 1}: ${r.fix.problem}`),
+        ...before.map(i => i.message),
+        ...beatRanges(brief.script.beats).map(i => i.message),
+      ];
+      try {
+        const repaired = await runStage(brief, provider, "repair",
+          P.polishPrompt(ctx, specifics.facts ?? [], brief.script.beats, [...new Set(asks)], wordRange(input.duration_s), true), PolishOut, {
+            temperature: 0.5, maxAttempts: 4,
+            quality: out => {
+              const given = new Set(out.beats.map(l => l.beat));
+              const missing = brief.script!.beats.map((_, i) => i + 1).filter(n => n > 1 && !given.has(n));
+              if (out.beats.some(l => l.beat < 2 || l.beat > brief.script!.beats.length) || missing.length)
+                return [{ code: "polish_beats", message: `Return a line for every beat from 2 to ${brief.script!.beats.length}, numbered from 1. Beat 1 is the hook and must not change.${missing.length ? ` Missing: ${missing.join(", ")}.` : ""}` }];
+              const next = withLines(brief.script!.beats, out.beats);
+              return [...problemsLeft(next), ...beatRanges(next), ...checkRewrite(brief.script!.beats, next, input, true).filter(i => i.code !== "rewrite_length" && i.code !== "rewrite_story")];
+            },
+          });
+        const next = withLines(brief.script.beats, repaired.beats);
+        // Adopt it only if the whole script is no worse: fewer problems, and the hook, timing and closing step intact.
+        const worseLength = distance(next) > distance(brief.script.beats);
+        if (problemsLeft(next).length < before.length || (problemsLeft(next).length === before.length && !worseLength && distance(next) < distance(brief.script.beats))) {
+          if (!worseLength || problemsLeft(next).length < before.length) { brief.script.beats = next; brief.meta.warnings.push("repair: flagged lines were rewritten and re-checked against the full script."); }
+        } else brief.meta.warnings.push("repair: the rewrite was no better, so the earlier lines were kept and flagged.");
+      } catch (e) {
+        if (!(e instanceof StageFailed)) throw e;
+        brief.meta.warnings.push(`repair: ${e.message} The flagged lines were kept and flagged for a person.`);
+      }
+    }
+    // A flag stays a blocker only while its line is unchanged and the checks still find the problem.
+    const stillOpen = (r: { fix: { beat_index: number; problem: string }; issues: Issue[] }) => brief.script!.beats[r.fix.beat_index].says === script.beats[r.fix.beat_index].says || problemsLeft(brief.script!.beats).some(i => i.message.startsWith(`Beat ${r.fix.beat_index + 1} `));
     const unresolvedFlags = [
-      ...outcome.rejected.filter((r) => r.fix.beat_index > 0).map((r) => `Beat ${r.fix.beat_index + 1} needs a person: "${r.fix.problem}" The suggested rewrite was not used (${r.issues.map((i) => i.message).join(" ")})`),
-      ...outcome.unresolved.map((u) => `${u.message} Left for a person to resolve.`),
+      ...rejectedFlags.filter(stillOpen).map(r => `Beat ${r.fix.beat_index + 1} needs a person: "${r.fix.problem}" The suggested rewrite was not used (${r.issues.map((i) => i.message).join(" ")})`),
+      ...checkDialogueClaims(brief.script.beats, specifics.facts ?? []).filter(i => !/^Beat 1 /.test(i.message)).map(u => `${u.message} Left for a person to resolve.`),
     ];
     brief.applied_fixes = applied;
     brief.claims = groundClaims(review.claims, research.evidence).claims;
-    brief.creator_guidance = review.creator_guidance;
+    // Wherever the script sets up a test, the footage must show the genuine result.
+    brief.creator_guidance = { ...review.creator_guidance, dos: [...review.creator_guidance.dos, ...filmTruthNotes(brief.script.beats)] };
     brief.compliance = { ...review.compliance, flags: [...review.compliance.flags, ...unresolvedFlags] };
     if (applied.length) brief.meta.warnings.push(...checkScript(brief.script.beats, input.duration_s).map((i) => `after review: ${i.message}`));
     // Internal notes never go in dialogue. Flag unsupported destinations for the brand instead.
@@ -296,12 +338,18 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       if (!brief.compliance.flags.includes(i.message)) brief.compliance.flags.push(i.message);
     brief.meta.warnings.push(...leftovers.filter(x => !["unsupported_cta", "missing_cta"].includes(x.code)).map(i => `craft: ${i.message}`));
 
+    // A hook flag blocks only when the hook itself states something unsupported. An honest question, an on-camera test
+    // or a supplied fact is never blocked by a reviewer's opinion; the reviewer's note stays as a warning.
+    const hookFlags = review.script_fixes.filter(f => f.beat_index === 0);
+    const leadKinds = classifyLine(lead.says, specifics.facts ?? [], input).map(c => c.kind);
+    const leadUnsafe = leadKinds.some(k => k === "unsupported_result" || k === "invented_experience");
+    const hookBlockers = hookFlags.filter(f => leadUnsafe && /unsupported|invent|claim|not supported|promise|guarantee|testimonial|urgen|scarcit|result|destination|offer/i.test(f.problem)).map(f => `The opening hook was flagged: ${f.problem}`);
+    for (const f of hookFlags.filter(f => !hookBlockers.length)) brief.meta.warnings.push(`review note on the opening hook (honest question or test, so not a blocker): ${f.problem}`);
+
     // A brief is creator-ready only when nothing unsupported, invented or unfilmable is left. Otherwise it says why.
-    const verdict = computeReadiness(brief, specifics, [
-      ...unresolvedFlags,
-      // Only a flag about the substance of the hook blocks; a request to double-check it stays a warning for the owner.
-      ...review.script_fixes.filter(f => f.beat_index === 0 && /unsupported|invent|claim|not supported|promise|guarantee|testimonial|urgen|scarcit|result/i.test(f.problem)).map(f => `The opening hook was flagged: ${f.problem}`),
-    ]);
+    // The review-level blockers are stored on the brief, so any later re-check uses exactly the same criteria.
+    brief.meta.review_blockers = [...unresolvedFlags, ...hookBlockers];
+    const verdict = computeReadiness(brief, specifics);
     brief.meta.creator_ready = verdict.creator_ready;
     brief.meta.blockers = verdict.blockers;
     if (verdict.recommended_duration_s) brief.meta.recommended_duration_s = verdict.recommended_duration_s;

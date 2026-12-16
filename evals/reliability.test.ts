@@ -246,7 +246,8 @@ test("a polish that is worse than the script it replaces is discarded and says s
   assert.ok(b.meta.warnings.some((w) => /polish: the rewrite was not better/.test(w)), JSON.stringify(b.meta.warnings));
   assert.equal(b.script!.beats[4].says, d.script!.beats[4].says, "the original closing line is kept");
   assert.ok(!/link in bio|never slips/i.test(b.script!.beats.map((x) => x.says).join(" ")));
-  assert.equal(calls.length, 12, "3 script + 5 polish attempts, never more");
+  assert.equal(calls.length, 13, "3 script + 5 polish attempts, never more, plus one repair attempt that the mock cannot answer");
+  assert.ok(b.meta.warnings.some((w) => /^repair: /.test(w)), "the failed repair is reported, not hidden");
 });
 
 test("an invented web address is an unsupported CTA, a supplied one is not", () => {

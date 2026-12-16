@@ -133,14 +133,25 @@ export function checkCta(beats: BeatT[], input: Input): Issue[] {
 
 /* ---------- 3. compliance rewrites must keep the read natural ---------- */
 
-export function checkRewrite(before: BeatT[], after: BeatT[], input: Input): Issue[] {
+/** The words a beat can honestly carry: its seconds at 2.2 words per second, with room either side. */
+export const beatWordWindow = (b: { start: number; end: number }) => { const goal = (b.end - b.start) * 2.2; return { min: Math.round(goal * 0.8), max: Math.round(goal * 1.35) }; };
+
+/**
+ * `flexible` lets a fix restructure its sentence and borrow or give words, as long as the beat still fits its
+ * seconds. The caller still checks the whole script's length afterwards.
+ */
+export function checkRewrite(before: BeatT[], after: BeatT[], input: Input, flexible = false): Issue[] {
   const issues: Issue[] = [];
   if (before.length !== after.length) return [{ code: "rewrite_structure", message: "A review fix must not add or remove beats." }];
   after.forEach((b, i) => {
     const o = before[i];
     if (o.start !== b.start || o.end !== b.end) issues.push({ code: "rewrite_timing", message: `Beat ${i + 1} timing changed during review.` });
     if (o.says === b.says) return;
-    if (Math.abs(wordCount(o.says) - wordCount(b.says)) > 3)
+    if (flexible) {
+      const w = beatWordWindow(b), n = wordCount(b.says);
+      if (Math.abs(wordCount(o.says) - n) > 3 && (n < w.min || n > w.max))
+        issues.push({ code: "rewrite_length", message: `Beat ${i + 1} fix has ${n} words; a ${b.end - b.start}s beat carries ${w.min}-${w.max}.` });
+    } else if (Math.abs(wordCount(o.says) - wordCount(b.says)) > 3)
       issues.push({ code: "rewrite_length", message: `Beat ${i + 1} fix changes length by more than 3 words, which breaks the timing.` });
     if (i > 0 && i < after.length - 1 && contentStems(b.says).size > 0) {
       // A fix may swap a claim, but must keep the line's subject so the story still reads.
@@ -300,6 +311,10 @@ const normNums = (t: string) => {
 
 /** Claims in a spoken line that no supplied fact supports. Deliberately conservative and lexical, so it flags for review rather than approving. */
 export function unsupportedClaims(line: string, facts: string[]): string[] {
+  return [...new Set([...unsupportedClaimsBase(line, facts), ...outcomeClaims(line, facts)])];
+}
+
+function unsupportedClaimsBase(line: string, facts: string[]): string[] {
   const factText = normNums(facts.join(" "));
   const factStems = contentStems(facts.join(" "));
   const out = new Set<string>();
@@ -375,7 +390,7 @@ export function evaluateFixes(beats: BeatT[], fixes: Fix[], input: Input, facts:
     const candidate = working.map((b, i) => (i === fix.beat_index ? { ...b, says: fix.replacement_says.trim() } : b));
     const issues = [
       ...checkFixResolves(working[fix.beat_index].says, candidate[fix.beat_index].says, facts, n),
-      ...checkRewrite(working, candidate, input),
+      ...checkRewrite(working, candidate, input, true),
     ];
     const before = scriptWords(working), after = scriptWords(candidate);
     if (distance(after) > 0 && distance(after) >= distance(before) && after !== before)
@@ -390,10 +405,84 @@ export function evaluateFixes(beats: BeatT[], fixes: Fix[], input: Input, facts:
   };
 }
 
+
+/* ---------- outcomes: a question or a test is honest; a stated result needs evidence ---------- */
+
+const SPLIT_SENTENCES = (t: string) => (t.match(/[^.!?]+[.!?]?/g) ?? []).map((x) => x.trim()).filter(Boolean);
+/** Framing that promises a test and leaves the result to the footage. */
+const HONEST_TEST = /^(watch|let'?s (see|find out|check|test|try)|let me (see|check|show|try)|see (if|whether|how)|check (if|whether)|find out|i'?ll (see|check|find out|test|try|show|pull|press|put|slide)|we'?ll see|here'?s (the|my) test)\b|\b(if|whether|i wonder|let'?s see)\b/i;
+const PRESENT_OUTCOME = "fits|slides|stays|sorts|goes|lands|lasts|survives|folds up|packs|carries|pours";
+const PAST_OUTCOME = "fit|slid|stayed|sorted|went|landed|lasted|survived|poured|packed|carried";
+const OUTCOME_SUBJECT = "(?:it|this|that|they|these|those|the [a-z]+)(?: (?:still|also|just|easily|already|perfectly|really|actually|even))?";
+const OUTCOME_PRESENT = new RegExp(`\\b(?:${OUTCOME_SUBJECT}) (?:${PRESENT_OUTCOME})\\b`, "i");
+const OUTCOME_PAST = new RegExp(`\\b(?:${OUTCOME_SUBJECT}) (?:${PAST_OUTCOME})\\b`, "i");
+const OUTCOME_WITHOUT = /\bwithout (bulging|leaking|slipping|sliding|spilling|tangling|bunching|wrinkling|creasing|sticking|lagging|slowing|breaking|cracking|squashing)\b/i;
+const OUTCOME_SIZE = /\btakes? up (half|most|a lot|less|more|barely|hardly)\b|\b(barely|hardly) (takes?|fits?|weighs?|notice)/i;
+
+/**
+ * Sentences that state what the product DID or DOES on camera as a fact the footage hasn't earned yet.
+ * Questions, "let's see if..." and "watch it..." framing are honest tests and are never flagged.
+ * A present-tense outcome is accepted only when a supplied fact mentions that behaviour; a past-tense
+ * result ("it sorted into Food") is a scripted test result and is always flagged.
+ */
+export function outcomeClaims(line: string, facts: string[]): string[] {
+  const factStems = contentStems(facts.join(" "));
+  const supported = (verb: string) => [...factStems].some((f) => f === stem(verb) || f.startsWith(stem(verb).slice(0, 4)));
+  const out: string[] = [];
+  for (const sentence of SPLIT_SENTENCES(line)) {
+    if (sentence.endsWith("?") || HONEST_TEST.test(sentence)) continue;
+    const past = sentence.match(OUTCOME_PAST);
+    // A past-tense result is a scripted test result. It passes only when a fact backs that behaviour and it names no specific outcome.
+    if (past && (!supported(past[0].split(" ").at(-1)!) || /\b[a-z]+ [^.]*\b[A-Z][a-z]+/.test(sentence.slice(sentence.toLowerCase().indexOf(past[0].toLowerCase()) + past[0].length)))) { out.push(past[0].toLowerCase()); continue; }
+    const present = sentence.match(OUTCOME_PRESENT);
+    if (present && !supported(present[0].split(" ").at(-1)!)) { out.push(present[0].toLowerCase()); continue; }
+    const wo = sentence.match(OUTCOME_WITHOUT);
+    if (wo && !supported(wo[1].replace(/ing$/, ""))) { out.push(wo[0].toLowerCase()); continue; }
+    const size = sentence.match(OUTCOME_SIZE);
+    if (size) out.push(size[0].toLowerCase());
+  }
+  return [...new Set(out)];
+}
+
+export type LineKind = "question" | "demonstration" | "verified_fact" | "unsupported_result" | "invented_experience" | "neutral";
+
+/** What kind of statement each sentence of a spoken line is. Only the last two kinds below "neutral" must never reach a creator. */
+export function classifyLine(line: string, facts: string[], input: Input): { sentence: string; kind: LineKind; detail?: string }[] {
+  const known = supplied(input);
+  const factStems = contentStems(facts.join(" "));
+  return SPLIT_SENTENCES(line).map((sentence) => {
+    const exp = sentence.match(EXPERIENCE);
+    if (exp && !known.includes(exp[0].toLowerCase())) return { sentence, kind: "invented_experience" as const, detail: exp[0] };
+    if (sentence.endsWith("?")) return { sentence, kind: "question" as const };
+    for (const re of [TESTIMONIAL, URGENCY, RESULT]) {
+      const m = sentence.match(re);
+      if (m && !known.includes(m[0].toLowerCase())) return { sentence, kind: "unsupported_result" as const, detail: m[0] };
+    }
+    const bad = unsupportedClaims(sentence, facts);
+    if (bad.length) return { sentence, kind: "unsupported_result" as const, detail: bad.join(", ") };
+    if (HONEST_TEST.test(sentence) || (hasAction(sentence) && /^(i|we|watch|now|then|first|next|let)\b/i.test(sentence))) return { sentence, kind: "demonstration" as const };
+    const stems = [...contentStems(sentence)];
+    if (stems.length >= 2 && stems.filter((x) => factStems.has(x)).length / stems.length >= 0.5) return { sentence, kind: "verified_fact" as const };
+    return { sentence, kind: "neutral" as const };
+  });
+}
+
+/** Notes for the creator: wherever the script asks or sets up a test, the footage must show the real result. */
+export function filmTruthNotes(beats: BeatT[]): string[] {
+  const notes: string[] = [];
+  beats.forEach((b, i) => {
+    for (const s of SPLIT_SENTENCES(b.says)) {
+      if (s.endsWith("?") || /\b(see if|whether|let'?s see|watch (it|how|if))\b/i.test(s))
+        notes.push(`Beat ${i + 1} ("${s}") sets up a test. Film the genuine result in one take, and if it doesn't work out, say so honestly instead of reshooting until it does.`);
+    }
+  });
+  return notes.slice(0, 3);
+}
+
 /* ---------- invented experiences, testimonials, urgency and results ---------- */
 
 /** The creator's own past. A brief may only use history the customer supplied; it never invents it. */
-const EXPERIENCE = /\b(my (old|last|previous|usual|favou?rite|current) (\w+)|i used to\b|i('ve| have) (been|always|used|had|tried|owned|worn|carried)\b|i('ve| have) never\b|i always\b|i never\b|every (single )?(day|night|morning|evening|weekend|time|week)\b|most (days|mornings|afternoons|nights|evenings)\b|last (week|month|year|night|summer|winter)\b|for (years|months|weeks)\b|i (love|loved|swear by|can'?t live without)\b|changed my (life|routine|mornings?|mind)|since i (started|got|switched|bought)\b|ever since\b|after (a|\d+|two|three|four|five|six|ten) (days?|weeks?|months?|years?)\b|(a|one) (month|week|year) (ago|later|in)\b|when i (first|bought|got)\b)/i;
+const EXPERIENCE = /\b(i (opened|stared|scrolled|spent|bought|ordered|struggled|wasted|forgot|lost|missed|tried|started|switched|found|noticed|realised|realized|added|dropped|packed|poured|loaded|tested|used|was|were|had|got|went|needed|wanted|kept)\b|my (old|last|previous|usual|favou?rite|current) (\w+)|i used to\b|i('ve| have) (been|always|used|had|tried|owned|worn|carried)\b|i('ve| have) never\b|i always\b|i never\b|every (single )?(day|night|morning|evening|weekend|time|week)\b|most (days|mornings|afternoons|nights|evenings)\b|last (week|month|year|night|summer|winter)\b|for (years|months|weeks)\b|i (love|loved|swear by|can'?t live without)\b|changed my (life|routine|mornings?|mind)|since i (started|got|switched|bought)\b|ever since\b|after (a|\d+|two|three|four|five|six|ten) (days?|weeks?|months?|years?)\b|(a|one) (month|week|year) (ago|later|in)\b|when i (first|bought|got)\b)/i;
 const TESTIMONIAL = /\b((customers?|people|everyone|users?|reviewers?|buyers?|shoppers?|fans) (say|says|love|loves|swear|swears|rave|raves|report|reports|tell|trust)|(5|five)[- ]stars?|rated \d|reviews? (say|show|are)|my (friends?|mum|mom|dad|sister|brother|partner|roommate|boss|wife|husband|coworkers?|colleagues?|followers?) (loves?|swears?|says?|told|recommended|asked|noticed|has|have|use|uses)|best[- ]?sell(ing|er)|award[- ]winning|recommended by|trusted by|thousands of|millions of|#1\b|number one\b|viral|tiktok made me)\b/i;
 const URGENCY = /\b(only \d+ (left|remaining)|\d+ left\b|back in stock|restock(ed)?|sold out|limited (edition|stock|run|supply|time|offer)|while (it|they|stocks?|supplies) lasts?|ends? (soon|tonight|today|tomorrow|sunday)|this week only|today only|last chance|sell(s|ing)? out|selling (out|fast)|running out|almost gone|going fast|don'?t miss|hurry|act now|before (they|it)('s| is| are)? (gone|sold)|grab (yours|one|it) (before|now|today)|dropping (soon|today))\b/i;
 const RESULT = /\b(worked|works) (great|perfectly|beautifully|like a charm|amazingly)|held up (well|great|perfectly)?|lasted (all|through|for)|kept (it|my \w+|the \w+) (hot|cold|dry|safe|clean|fresh)|exactly what i needed|did the job|(never|didn'?t|doesn'?t) (leak(ed)?|slip(ped)?|fail(ed)?|broke|spill(ed)?|stain(ed)?|crack(ed)?)|no (problems|issues|complaints)|(so|really|super|incredibly) (good|easy|comfy|comfortable|soft|light|fast)|blew me away|better than (i|any|my)\b|(huge|big) (difference|upgrade)|game[- ]?chang/i;
