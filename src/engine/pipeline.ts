@@ -197,7 +197,8 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     const beatRanges = (beats: typeof script.beats) => beats.flatMap((b, i): Issue[] => {
       if (i === 0) return [];
       const goal = (b.end - b.start) * 2.2, n = b.says.trim().split(/\s+/).filter(Boolean).length;
-      const lo = Math.round(goal * 0.8), hi = Math.round(goal * 1.25);
+      // The lower bound sits above 85% so that beats which each pass also add up to a script that passes.
+      const lo = Math.round(goal * 0.95), hi = Math.round(goal * 1.2);
       return n < lo || n > hi ? [{ code: "beat_words", message: `Beat ${i + 1} (${b.start}-${b.end}s) has ${n} words. Write ${lo}-${hi} words for it.` }] : [];
     });
     const distance = (beats: typeof script.beats) => { const w = scriptWords(beats), r = wordRange(input.duration_s); return w < r.min ? r.min - w : w > r.max ? w - r.max : 0; };

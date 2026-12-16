@@ -85,7 +85,7 @@ export function checkRepetition(beats: BeatT[]): Issue[] {
 /* ---------- 2. CTA support and internal notes ---------- */
 
 const INTERNAL_NOTE = /creator to confirm|to be confirmed|\btbc\b|\btbd\b|confirm (with|this|the)|needs? (brand )?confirmation|brand to (confirm|approve)|placeholder|\binsert\b|\bnote:|\[[^\]]*\]|\bcheck with\b/i;
-const LINK_CTA = /link in (my )?bio|bio link|tap (to )?(shop|buy)|shop now|buy now|swipe up|link below|link in (the )?(comments|description)|use (the )?code|\bcode\s+[A-Z0-9]{3,}\b|\bdiscount\b|% off|limited time|while (stocks?|supplies) last|today only|sale ends|last chance/i;
+const LINK_CTA = /link in (my |the )?bio|(in|on|from) (my|the|our) bio|bio link|tap (to|the link to) (see|learn|shop|buy|get|find|check|read|view|visit|order)|tap (to )?(shop|buy)|shop now|buy now|swipe up|link below|link in (the )?(comments|description)|use (the )?code|\bcode\s+[A-Z0-9]{3,}\b|\bdiscount\b|% off|limited time|while (stocks?|supplies) last|today only|sale ends|last chance/i;
 const CTA_VERB = /\b(tap|shop|buy|order|use|click|go|book|try|start|check|look|search|see|compare|find|visit|get|pick|grab|send|test|tell|comment|save|watch|join|sign|download|read|ask|choose|open|follow)\b/i;
 
 export function checkInternalNotes(beats: BeatT[]): Issue[] {

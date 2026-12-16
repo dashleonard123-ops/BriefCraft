@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:19:46.437Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 92,
+    "usage": {
+      "prompt_tokens": 28936,
+      "completion_tokens": 7684
+    },
+    "stages": {
+      "research": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 5012,
+        "prompt_tokens": 1816,
+        "completion_tokens": 548,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 11445,
+        "prompt_tokens": 1118,
+        "completion_tokens": 411,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 16183,
+        "prompt_tokens": 1596,
+        "completion_tokens": 477,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 35590,
+        "prompt_tokens": 10670,
+        "completion_tokens": 3858,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 6339,
+        "prompt_tokens": 5057,
+        "completion_tokens": 602,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 17730,
+        "prompt_tokens": 8679,
+        "completion_tokens": 1788,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 44 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 13 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 5/7, beat 2 11/11, beat 3 12/15, beat 4 9/20, beat 5 7/13.",
+      "polish: Script has only 47 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 10 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 5/7, beat 2 11/11, beat 3 12/15, beat 4 12/20, beat 5 7/13.",
+      "polish: Beat 4 (15-24s) has 12 words. Write 16-25 words for it.",
+      "polish: Beat 5 (24-30s) has 7 words. Write 11-17 words for it.",
+      "after review: Script has only 49 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 8 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 5/7, beat 2 11/11, beat 3 12/15, beat 4 12/20, beat 5 9/13."
+    ]
+  },
+  "input": {
+    "product_info": "Bamboo cutting board.",
+    "product_name": "Bamboo cutting board",
+    "platform": "TikTok",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Bamboo cutting board",
+    "brand": "",
+    "category": "Kitchenware",
+    "summary": "A cutting board made of bamboo. No brand, dimensions, care instructions, or other product details were provided."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Product name is Bamboo cutting board.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Bamboo cutting board."
+    },
+    {
+      "id": "e2",
+      "fact": "Platform is TikTok.",
+      "label": "needs_confirmation",
+      "source": "brief settings",
+      "excerpt": ""
+    },
+    {
+      "id": "e3",
+      "fact": "Video duration is 30 seconds.",
+      "label": "needs_confirmation",
+      "source": "brief settings",
+      "excerpt": ""
+    },
+    {
+      "id": "e4",
+      "fact": "Market/jurisdiction is US.",
+      "label": "needs_confirmation",
+      "source": "brief settings",
+      "excerpt": ""
+    }
+  ],
+  "assumptions": [
+    "The board is made primarily of bamboo.",
+    "The intended audience is home cooks or kitchen enthusiasts.",
+    "The board is used for food preparation.",
+    "No specific dimensions, thickness, or care requirements are known."
+  ],
+  "audience": {
+    "primary_viewer": "A home cook making dinner after work",
+    "situation": "Chopping vegetables on a small plate or thin board that slides around the counter",
+    "pain_point": "The cutting surface shifts while chopping, making prep feel unsafe and messy",
+    "desired_outcome": "A stable cutting surface that stays put while they chop",
+    "main_objection": "Uncertainty about whether the board will actually stay in place on their countertop"
+  },
+  "strategy": {
+    "concept": "A creator chops vegetables on the bamboo board on a kitchen counter to show whether it stays in place or slides around during normal use",
+    "supporting_feature": "Bamboo cutting board surface",
+    "visual_proof": "Continuous shot of the creator chopping carrots or onions on the board while the board remains stationary on the counter",
+    "emotional_motivation": "Feeling safe and in control while preparing food instead of worrying about the board slipping",
+    "angle": "product demonstration",
+    "rationale": "The only confirmed fact is that this is a bamboo cutting board (e1), so the creative must stick to what can be physically shown: a board being used for cutting. The assumption is that home cooks care about stability during food prep. This angle tests whether the board stays put without inventing dimensions, grip features, or care benefits not in the source.",
+    "cta": "Tap to see the cutting board",
+    "test_variation": "Objection handling: the creator holds the board up to the camera to show the bamboo texture and thickness close-up, addressing the uncertainty about material quality since no specs were provided"
+  },
+  "testing_recommendations": [
+    "Test hook 1 (chopping action) vs hook 2 (close-up of board texture)",
+    "Test CTA wording: 'Tap to see the cutting board' vs 'Learn more about this board'",
+    "Test opening frame: mid-chop action vs static product shot on counter"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Does this board stay put?",
+      "camera": "Creator chopping carrots on the bamboo board on a kitchen counter; board stays still as knife moves.",
+      "on_screen_text": "Stability test",
+      "why_relevant": "Directly addresses the main objection about sliding during chopping with visible proof.",
+      "viewer_motivation": "Wanting a safe, steady surface for food prep"
+    },
+    {
+      "angle": "problem",
+      "says": "My board slides while I chop.",
+      "camera": "Creator chopping onions on a thin board that shifts across the counter, then cuts to the bamboo board.",
+      "on_screen_text": "Cutting board problem",
+      "why_relevant": "Names the exact frustration before showing the product as the alternative.",
+      "viewer_motivation": "Relief from a messy, unsafe chopping surface"
+    },
+    {
+      "angle": "comparison",
+      "says": "One board slides. One stays still.",
+      "camera": "Split screen: left side shows a board moving during a chop; right side shows the bamboo board staying in place.",
+      "on_screen_text": "Side by side",
+      "why_relevant": "Contrasts two actions without claiming the bamboo board wins by name.",
+      "viewer_motivation": "Seeing proof that this board handles chopping better than their current one"
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "What keeps a board from sliding?",
+      "camera": "Creator holds the bamboo board up to the camera, showing the bottom surface and thickness.",
+      "on_screen_text": "Honest question",
+      "why_relevant": "Asks the viewer's real question about material and grip without inventing testimonials.",
+      "viewer_motivation": "Wondering what actually makes a cutting board stable"
+    },
+    {
+      "angle": "curiosity",
+      "says": "Can bamboo handle chopping?",
+      "camera": "Creator brings the bamboo board into frame and starts chopping carrots on it.",
+      "on_screen_text": "Material test",
+      "why_relevant": "Uses the confirmed material to spark a question the footage answers in real time.",
+      "viewer_motivation": "Curiosity about whether bamboo is tough enough for daily use"
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Does this board stay put?",
+        "camera": "Creator chopping carrots on the bamboo board on a kitchen counter; board stays still as knife moves.",
+        "on_screen_text": "Stability test",
+        "broll": "",
+        "delivery_notes": "Direct, curious tone. Natural kitchen lighting."
+      },
+      {
+        "start": 3,
+        "end": 8,
+        "delivery": "to_camera",
+        "says": "My old board slides across the counter every time I chop.",
+        "camera": "Creator holds the bamboo board up to show the bamboo texture and thickness close-up, then sets it flat on the counter.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Casual, relatable frustration. Hold the board steady so the grain is visible."
+      },
+      {
+        "start": 8,
+        "end": 15,
+        "delivery": "to_camera",
+        "says": "This one is bamboo, and it sits right here while I cut.",
+        "camera": "Creator places the board on the counter and begins chopping onions with a steady rhythm.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact. Let the chopping sound carry."
+      },
+      {
+        "start": 15,
+        "end": 24,
+        "delivery": "to_camera",
+        "says": "No shifting. No chasing the board around the counter while I chop.",
+        "camera": "Continuous shot of the knife moving across the board while the board remains stationary.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Calm, confident. Emphasize 'no shifting'."
+      },
+      {
+        "start": 24,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "Check out the bamboo cutting board in my bio.",
+        "camera": "Creator taps the board once with a flat hand to show it does not move, then looks at the camera.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Plain next step. Friendly close."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: stability demonstration",
+      "framing": "Medium shot, 9:16",
+      "angle": "Eye level, counter height",
+      "action": "Creator chopping carrots on the bamboo board on a kitchen counter; board stays still as knife moves.",
+      "product_placement": "Center of frame, away from bottom fifth and right edge",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Bamboo cutting board",
+        "Carrots",
+        "Chef's knife",
+        "Cutting counter"
+      ],
+      "movement": "Knife moves up and down; board remains stationary",
+      "edit_note": "No cuts during the chopping test",
+      "audio": "Natural chopping sound",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-8s",
+      "purpose": "Relatable situation and board close-up",
+      "framing": "Close-up, 9:16",
+      "angle": "Slightly above counter",
+      "action": "Creator holds the board up to show bamboo texture and thickness, then sets it down.",
+      "product_placement": "Center of frame, held then placed flat",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Bamboo cutting board"
+      ],
+      "movement": "Lift board toward lens, lower to counter",
+      "edit_note": "Keep text and product away from platform buttons",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 5
+    },
+    {
+      "n": 3,
+      "timestamp": "8-15s",
+      "purpose": "Product in action",
+      "framing": "Medium shot, 9:16",
+      "angle": "Eye level, counter height",
+      "action": "Creator places the board and chops onions with a steady rhythm.",
+      "product_placement": "Center of frame on counter",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Bamboo cutting board",
+        "Onions",
+        "Chef's knife"
+      ],
+      "movement": "Knife moves rhythmically; board stays put",
+      "edit_note": "Continuous shot",
+      "audio": "Natural chopping sound",
+      "duration_s": 7
+    },
+    {
+      "n": 4,
+      "timestamp": "15-24s",
+      "purpose": "Visible payoff: no sliding",
+      "framing": "Medium close-up, 9:16",
+      "angle": "Side angle on counter",
+      "action": "Creator continues chopping while the board remains stationary.",
+      "product_placement": "Center-left of frame",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Bamboo cutting board",
+        "Chef's knife",
+        "Vegetables"
+      ],
+      "movement": "Knife moves; board does not shift",
+      "edit_note": "No misleading edits during the test",
+      "audio": "Natural chopping sound",
+      "duration_s": 9
+    },
+    {
+      "n": 5,
+      "timestamp": "24-30s",
+      "purpose": "Final proof and CTA",
+      "framing": "Medium shot, 9:16",
+      "angle": "Eye level",
+      "action": "Creator taps the board flat with one hand to show it does not move, then looks at camera.",
+      "product_placement": "Center of frame",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Bamboo cutting board"
+      ],
+      "movement": "Hand taps board; creator faces lens",
+      "edit_note": "End on creator looking at camera",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 6
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Board label or grain facing camera in shot 2",
+    "Product and text kept away from bottom fifth and right edge",
+    "Natural chopping audio recorded clearly",
+    "Board stays still during the test shot without hidden props"
+  ],
+  "applied_fixes": [
+    {
+      "beat_index": 4,
+      "problem": "CTA names a search destination not supplied by the customer.",
+      "replacement_says": "Check out the bamboo cutting board in my bio."
+    }
+  ],
+  "claims": [
+    {
+      "wording": "A cutting board made of bamboo.",
+      "evidence_ids": [
+        "e1"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a clean kitchen with natural lighting.",
+      "Hold the board flat to show the bamboo grain and thickness.",
+      "Keep the board stationary on the counter while chopping vegetables.",
+      "Use a steady chopping rhythm so the board's stability is visible.",
+      "Tap the board with a flat hand at the end to show it does not move.",
+      "Speak casually and directly to the camera.",
+      "Include a clear sponsorship disclosure if this is a paid partnership.",
+      "If the board moves during the demo, re-film the chopping segment rather than editing it."
+    ],
+    "donts": [
+      "Do not claim the board is non-slip unless proven by the footage.",
+      "Do not mention specific dimensions, thickness, or weight.",
+      "Do not claim the board is antibacterial or knife-friendly.",
+      "Do not compare it to plastic or other wood boards.",
+      "Do not show competitor logos or other branded boards.",
+      "Do not use exaggerated claims like 'best board ever' or 'never slides'.",
+      "Do not invent a backstory about an old board unless it is your own experience."
+    ],
+    "can_adapt": [
+      "Does this board stay put?",
+      "My old board slides across the counter every time I chop.",
+      "This one is bamboo, and it sits right here while I cut.",
+      "No shifting. No chasing the board around the counter while I chop.",
+      "Check out the bamboo cutting board in my bio."
+    ],
+    "must_say_exact": []
+  },
+  "compliance": {
+    "disclosure": "If this video is a sponsored partnership, include a clear and conspicuous disclosure (e.g., #ad or 'Paid partnership') as required by the FTC in the US. This is guidance, not legal advice.",
+    "flags": [
+      "Beat 4 CTA 'Search bamboo cutting board to see it' was changed to 'Check out the bamboo cutting board in my bio' because the customer did not supply a search destination.",
+      "Claim 'board stays still' is a visible test result; ensure the footage actually shows the board remaining stationary without edits.",
+      "No brand name, dimensions, or care instructions were provided; avoid stating these specifics."
+    ]
+  }
+}

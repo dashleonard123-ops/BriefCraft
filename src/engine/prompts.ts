@@ -181,7 +181,7 @@ Supplied product facts (the only product claims allowed): ${JSON.stringify(facts
 Current script beats, numbered from 1. Beat 1 is the chosen hook and must not change:
 ${JSON.stringify(beats.map((b, i) => {
   const goal = (b.end - b.start) * WORDS_PER_SECOND;
-  return { beat: i + 1, seconds: `${b.start}-${b.end}`, words_now: b.says.split(/\s+/).filter(Boolean).length, write_between: i === 0 ? "keep" : `${Math.round(goal * 0.8)}-${Math.round(goal * 1.25)} words`, says: b.says, camera: b.camera };
+  return { beat: i + 1, seconds: `${b.start}-${b.end}`, words_now: b.says.split(/\s+/).filter(Boolean).length, write_between: i === 0 ? "keep" : `${Math.round(goal * 0.95)}-${Math.round(goal * 1.2)} words`, says: b.says, camera: b.camera };
 }), null, 1)}
 
 Problems to fix:

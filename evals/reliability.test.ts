@@ -217,10 +217,10 @@ function replay(extra: { polish?: unknown; polishTimes?: number } = {}) {
 
 test("a short, repetitive script goes through one targeted polish and lands in range with the hook untouched", async () => {
   const polish = { beats: [
-    { beat: 2, says: "I chop carrots and onions on the bamboo board every night." },
+    { beat: 2, says: "I chop carrots and onions on the bamboo board every night, one slice after another." },
     { beat: 3, says: "Now I slice an onion on the same board while you watch the whole counter.", camera: "Creator slices an onion on the board; the phone stays on the counter edge." },
     { beat: 4, says: "I lift the bamboo board with one hand and set it back down, then I wipe the surface clean with a cloth.", camera: "Creator lifts the board, sets it down and wipes it." },
-    { beat: 5, says: "Search bamboo cutting board and compare it with the one you use now.", camera: "Creator holds the board up to the lens." },
+    { beat: 5, says: "Search bamboo cutting board and compare it with the one you use right now.", camera: "Creator holds the board up to the lens." },
   ] };
   const { d, provider, calls } = replay({ polish });
   const b = await generateBrief(BriefInput.parse({ ...d.input }), provider);
@@ -232,7 +232,7 @@ test("a short, repetitive script goes through one targeted polish and lands in r
   assert.equal(calls.length, 8);
   assert.match(calls[6], /Beat 1 is the chosen hook and must not change/);
   assert.match(calls[6], /Add at least 6 words/);
-  assert.match(calls[6], /Beat 4 \(15-24s\) has 13 words\. Write 16-25 words/);
+  assert.match(calls[6], /Beat 4 \(15-24s\) has 13 words\. Write 19-24 words/);
   assert.equal(checkScript(b.script!.beats, 30).filter((i) => i.code === "too_short" || i.code === "too_long").length, 0);
 });
 
@@ -250,5 +250,8 @@ test("an invented web address is an unsupported CTA, a supplied one is not", () 
   const close = (says: string) => [beat(0, 3, "Will it fit?"), beat(3, 8, says)];
   assert.ok(checkCta(close("Sign up for free at tallyo.io"), { product_info: "Invoicing app" }).some((i) => i.code === "unsupported_cta" && /tallyo\.io/.test(i.message)));
   assert.deepEqual(checkCta(close("Sign up for free at tallyo.io"), { product_info: "Invoicing app", url: "https://tallyo.io/" }), []);
+  assert.ok(checkCta(close("Check out the board in my bio."), { product_info: "Board" }).some((i) => i.code === "unsupported_cta"));
+  assert.ok(checkCta(close("Tap to see the headphones."), { product_info: "Headphones" }).some((i) => i.code === "unsupported_cta"));
+  assert.deepEqual(checkCta([beat(0, 3, "x"), beat(3, 6, "I tap the button on the ear cup."), beat(6, 9, "Search the product name.")], { product_info: "Headphones" }), []);
   assert.deepEqual(checkCta(close("Try the free plan today."), { product_info: "Invoicing app with a free plan" }), []);
 });
