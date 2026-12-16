@@ -6,7 +6,8 @@ import type { Brief } from "../src/engine/schema.js";
 import { craftIssues } from "../src/engine/craft.js";
 import { BANNED_PHRASES, checkHooks, checkScript, checkShots, jaccard, scriptWords, type Issue } from "../src/engine/checks.js";
 
-const DIR = "evals/output";
+const DIR = process.env.EVALS_OUT ?? "evals/output";
+const REPORT = process.env.EVALS_OUT ? `${DIR}/REPORT.md` : "evals/REPORT.md";
 
 export function scoreBrief(b: Brief): { checks: [string, boolean, string][] } {
   const checks: [string, boolean, string][] = [];
@@ -87,7 +88,7 @@ export function writeReport() {
   total++; if (!flagged.length) pass++;
   lines.push(flagged.length ? `FAIL: ${flagged.join(", ")}` : "PASS: no pair above 0.35.", "");
   lines.splice(3, 0, `**${pass}/${total} checks passed.** Automated checks can't judge whether a script sounds like a person; read each brief aloud.`, "");
-  writeFileSync("evals/REPORT.md", lines.join("\n"));
+  writeFileSync(REPORT, lines.join("\n"));
   return { pass, total };
 }
 

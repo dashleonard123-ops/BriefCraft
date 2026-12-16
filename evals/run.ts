@@ -9,7 +9,8 @@ const products: { id: string; input: unknown }[] = JSON.parse(readFileSync("eval
 const only = process.argv.slice(2);
 const todo = only.length ? products.filter((p) => only.includes(p.id)) : products;
 const provider = providerFromEnv();
-mkdirSync("evals/output", { recursive: true });
+const OUT = process.env.EVALS_OUT ?? "evals/output";
+mkdirSync(OUT, { recursive: true });
 
 const CONCURRENCY = 3;
 let next = 0;
@@ -19,8 +20,8 @@ async function worker() {
     const t = Date.now();
     try {
       const brief = await generateBrief(p.input, provider, (s) => console.log(`[${p.id}] ${s}`));
-      writeFileSync(`evals/output/${p.id}.json`, JSON.stringify(brief, null, 2));
-      writeFileSync(`evals/output/${p.id}.md`, briefToMarkdown(brief));
+      writeFileSync(`${OUT}/${p.id}.json`, JSON.stringify(brief, null, 2));
+      writeFileSync(`${OUT}/${p.id}.md`, briefToMarkdown(brief));
       console.log(`[${p.id}] saved in ${Math.round((Date.now() - t) / 1000)}s, warnings: ${brief.meta.warnings.length}`);
     } catch (e: any) {
       console.log(`[${p.id}] FAILED: ${e.message}`);
