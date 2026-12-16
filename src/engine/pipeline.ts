@@ -1,4 +1,4 @@
-import { selectLesson, voiceExample } from "./writing.js";
+import { selectLesson, strategyGuidance, voiceExample } from "./writing.js";
 import type { ZodTypeAny, z } from "zod";
 import { extractJson, ProviderError, type ChatMessage, type Provider } from "./llm.js";
 import { fetchProductPage } from "./fetchProduct.js";
@@ -165,7 +165,9 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
 
     onProgress("Researching the audience");
     onProgress("Finding creative angles");
-    const strategy = await runStage(brief, provider, "strategy", P.strategyPrompt(ctx, research), StrategyOut, {
+    const supportedFacts = research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact);
+    const lesson = selectLesson(input.product_name || research.product.name, input.category || research.product.category, supportedFacts, input.duration_s);
+    const strategy = await runStage(brief, provider, "strategy", P.strategyPrompt(ctx, research, strategyGuidance(lesson, input.objective)), StrategyOut, {
       temperature: 0.7,
       // A common slip: the second angle is written next to "strategy" instead of inside it. Move it, then validate as usual.
       normalize: raw => {
@@ -179,10 +181,9 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     Object.assign(brief, strategy);
 
     onProgress("Writing hooks");
-    const supportedFacts = research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact);
     const vocab = productVocabulary({ name: research.product.name, brand: research.product.brand ?? input.brand, category: research.product.category, facts: supportedFacts });
     // Every hook is held to the 4 S's, to the facts and to the no-inventions rule, and is rewritten until it passes.
-    const hooks = await runStage(brief, provider, "hooks", P.hooksPrompt(ctx, research, strategy), HooksOut, {
+    const hooks = await runStage(brief, provider, "hooks", P.hooksPrompt(ctx, research, strategy, lesson.hook.why), HooksOut, {
       temperature: 0.8,
       quality: (h) => [...checkHooks(h.hooks), ...checkFourS(h.hooks, vocab, supportedFacts, input)],
     });
@@ -201,7 +202,6 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       facts: research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact),
       proof: strategy.strategy.visual_proof,
     };
-    const lesson = selectLesson(research.product.name, input.category || research.product.category, supportedFacts);
     const writingPrompt = P.scriptPrompt(ctx, research, strategy, lead, input.duration_s,
       hooks.hooks.slice(1).map(h => h.says), voiceExample(lesson));
     const script = await runStage(brief, provider, "script", writingPrompt, ScriptOut, {

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "software",
+    "lead": "Which booking fits my calendar?",
+    "alternate": "Will this calendar leave time for lunch?",
+    "why": "Show the cut-off and the options together so viewers can choose before the speaker does."
+  },
+  {
+    "id": "pets",
+    "lead": "Cat tunnel or cardboard box?",
+    "alternate": "Which gets the cat's first sniff?",
+    "why": "Set up a fair choice with a familiar alternative and leave time for a guess."
+  },
+  {
+    "id": "food",
+    "lead": "How far will one spoonful of jam go?",
+    "alternate": "Enough jam for all four corners?",
+    "why": "Turn an amount into a challenge with a clear finish line."
+  },
+  {
+    "id": "beauty",
+    "lead": "Will this tint look different outside?",
+    "alternate": "Lip tint in shade or sunlight?",
+    "why": "Give viewers one colour to follow through two lighting conditions."
+  },
+  {
+    "id": "bags",
+    "lead": "Can I reach my passport in this bag?",
+    "alternate": "Will my passport get buried in this bag?",
+    "why": "Name the item needed first and show why the packing order matters."
+  },
+  {
+    "id": "clothing",
+    "lead": "Where will these jacket sleeves end up?",
+    "alternate": "Will my jacket cuffs ride up?",
+    "why": "Give the viewer a reference point before the wearer moves."
+  },
+  {
+    "id": "audio",
+    "lead": "Can I find this dial by touch?",
+    "alternate": "Which hand can reach the headset dial?",
+    "why": "Choose one control the viewer can see instead of a sound only the wearer can hear."
+  },
+  {
+    "id": "attachment",
+    "lead": "Can this drawer clear the stand?",
+    "alternate": "Desk stand or a working drawer?",
+    "why": "Put two competing uses of the same space in frame."
+  },
+  {
+    "id": "drinkware",
+    "lead": "Will my glove fit this mug handle?",
+    "alternate": "How wide is this mug handle?",
+    "why": "Change a familiar grip by adding a realistic extra layer."
+  },
+  {
+    "id": "household",
+    "lead": "Will this rack crowd my bench?",
+    "alternate": "Dish rack or space for lunch?",
+    "why": "Show the space left for the next task, with a familiar object for scale."
+  },
+  {
+    "id": "service",
+    "lead": "Which portrait would you use for work?",
+    "alternate": "Close shot or wide work portrait?",
+    "why": "Give two real samples the same job and compare them at their intended size."
+  },
+  {
+    "id": "hobby",
+    "lead": "Will both lures fit this tray?",
+    "alternate": "Long lure or wide lure for this tray?",
+    "why": "Give the viewer two different shapes and one visible clearance test."
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sales",
+    "terms": ["sales", "sale", "conversion", "conversions", "convert", "purchase", "purchases", "sell", "buy", "orders", "drive revenue"],
+    "guide": "Use a confirmed purchase step if provided. Otherwise make a concrete check someone can do before choosing. Never invent where to buy.",
+    "example": "Measure that gap before you pick a size."
+  },
+  {
+    "id": "enquiry",
+    "terms": ["lead", "leads", "lead generation", "enquiry", "enquiries", "inquiries", "booking", "bookings", "book", "demo request", "sign up", "signup"],
+    "guide": "Name one detail to confirm with the business. Use a specific contact route only if supplied.",
+    "example": "Ask which edits come with your session."
+  },
+  {
+    "id": "engagement",
+    "terms": ["engagement", "comments", "comment", "poll", "discussion", "community", "interaction"],
+    "guide": "Invite a choice about the actual reveal. Avoid unrelated requests for likes or follows.",
+    "example": "Which crop would you use for your profile?"
+  },
+  {
+    "id": "education",
+    "terms": ["education", "educational", "educate", "tutorial", "how to", "demo", "demonstration", "teach", "tips"],
+    "guide": "Invite a repeatable, practical check using the demonstrated technique.",
+    "example": "Try that reach with your own bag packed."
+  },
+  {
+    "id": "awareness",
+    "terms": ["awareness", "launch", "discovery", "reach", "introduce", "brand recall"],
+    "guide": "Return to one recognisable detail the viewer can look for next time.",
+    "example": "Next time you try a jacket, watch the cuff."
+  },
+  {
+    "id": "general",
+    "terms": [],
+    "guide": "Give one useful next step tied to the viewer's decision. Honour the supplied campaign instructions and never guess a destination.",
+    "example": "Check the width against your widest plate."
+  }
+]

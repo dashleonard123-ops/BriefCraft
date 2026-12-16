@@ -1,4 +1,4 @@
-import { copiedExample } from "./writing.js";
+import { copiedExample, copiedOpening } from "./writing.js";
 import type { Beat, BriefInput, Hook, Shot } from "./schema.js";
 import type { z } from "zod";
 import { scriptWords, wordCount, wordRange, type Issue } from "./checks.js";
@@ -262,7 +262,7 @@ export function craftIssues(args: {
   beats: BeatT[]; hooks: HookT[]; shots: ShotT[]; input: Input; specifics: Specifics;
 }): Issue[] {
   return [
-    ...(copiedExample(args.beats.map(b => b.says), args.input.must_say)
+    ...(copiedExample(args.beats.map(b => b.says), args.input.must_say) || args.hooks.some(h => copiedOpening(h.says, args.input.must_say))
       ? [{ code: "example_copy", message: "The take repeats a writing example. Use fresh wording and only this product's evidence." }]
       : []),
     ...checkRepetition(args.beats),
@@ -582,6 +582,7 @@ export const fourSCount = (f: FourS) => [f.subject, f.stakes, f.simple, f.superC
 export function checkFourS(hooks: HookT[], vocab: Set<string>, facts: string[], input: Input): Issue[] {
   const issues: Issue[] = [];
   hooks.forEach((h, i) => {
+    if (copiedOpening(h.says, input.must_say)) issues.push({ code: "example_copy", message: `Hook ${i + 1} repeats a writing example. Rewrite it in fresh words.` });
     const f = fourS(h.says, vocab);
     for (const r of f.reasons) issues.push({ code: "four_s", message: `Hook ${i + 1} ("${h.says}") fails the 4 S's. ${r}. Rewrite it, keeping it to 5-7 words (never more than 8).` });
     const bad = unsupportedClaims(h.says, facts);

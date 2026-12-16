@@ -110,7 +110,7 @@ The CTA brings back the taco. For a conversion campaign, use one approved purcha
 
 ## How to improve the next batch
 
-The runtime selects one example from `src/engine/writing.ts` for the script call. Each example pairs a flat line with a spoken version, a separate picture and the reason for the edit. The prompt instructs the model to use the technique with the current product's facts. Research gets no examples. The check for copied language detects overlapping strings only. It cannot catch every borrowed idea or unsupported detail.
+Start with the [four writing libraries](../src/engine/library/README.md) to preview or add an example. The selector in `src/engine/writing.ts` sends at most one matched script to the script call. Each example pairs a flat line with a spoken version, a separate picture and the reason for the edit. The prompt instructs the model to use the technique with the current product's facts. Research gets no examples. The check for copied language detects overlapping strings only. It cannot catch every borrowed idea or unsupported detail.
 
 Use `/briefcraft coach` in Claude Code with a draft and, when available, the creator's preferred rewrite. This is a manual editorial exercise. It does not call the generation provider or update instructions on its own.
 

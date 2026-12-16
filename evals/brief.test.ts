@@ -7,6 +7,7 @@ import { studioSections, creatorPreview, reviewIssues } from "../src/engine/stud
 import { describeInput } from "../src/engine/prompts.js";
 import { BriefInput, ScriptOut, type Brief } from "../src/engine/schema.js";
 import { ProviderError, type Provider } from "../src/engine/llm.js";
+import { selectLesson, selectCta } from "../src/engine/writing.js";
 import { scoreBrief } from "./check.js";
 
 const input = BriefInput.parse({ product_info: "Yellow canvas tote. Open top.", duration_s: 20 });
@@ -213,6 +214,12 @@ test("the existing script call alone receives a relevant example", async () => {
   assert.equal(isComplete(brief), true);
   assert.equal(calls.length, 5);
   assert.deepEqual(calls.map(c => c.includes("WRITING EXAMPLE ONLY")), [false, false, false, true, false]);
+  const lesson = selectLesson("tote", "", []);
+  assert.ok(calls[1].includes(lesson.structure.steps));
+  assert.ok(calls[1].includes(selectCta(input.objective).guide));
+  assert.ok(calls[2].includes(lesson.hook.why));
+  assert.ok(calls[3].includes(lesson.spoken));
+  assert.equal(calls.some(c => c.includes(lesson.hook.alternate)), false);
   assert.match(calls[3], /passport/);
   assert.ok(!JSON.stringify(brief).includes("passport"));
 });

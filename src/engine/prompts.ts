@@ -69,13 +69,14 @@ export const THIN_INFO_PLAYBOOK = `WHEN FACTS ARE THIN:
 export const NATURAL_CTA = `END ON ONE RELEVANT NEXT STEP. Use a supplied destination or offer when appropriate and preserve its limits. Otherwise give the viewer a concrete comparison to make before choosing, a test to try or a question about their preference when the goal is engagement.
 Avoid a stock "search the name and have a look" ending. Do not invent links, codes, discounts, deadlines, free trials, app stores or buttons. Keep notes for the brand out of dialogue.`;
 
-export const strategyPrompt = (ctx: string, research: unknown) => `${ctx}
+export const strategyPrompt = (ctx: string, research: unknown, guidance = "") => `${ctx}
 
 Product facts already extracted (use the ids when you rely on a fact):
 ${JSON.stringify(research, null, 1)}
 
 TASK: Build the creative strategy. Build the whole video around ONE clear creative idea that a creator can PROVE on camera. Choose the angle that best fits this product and audience: problem/solution, product demonstration, comparison, curiosity, objection handling, everyday routine, educational, honest review, unboxing, discovery, story, unexpected use.
 
+${guidance}
 - Be specific: a real person in a real moment (someone trying to close a full bag). Treat this as a scene to film. A persona is not a fact about the creator.
 ${THIN_INFO_PLAYBOOK}
 
@@ -93,7 +94,7 @@ JSON shape:
  "strategy":{"concept":"","supporting_feature":"","visual_proof":"","emotional_motivation":"","angle":"","test_variation":"","rationale":"","cta":""},
  "testing_recommendations":[""]}`;
 
-export const hooksPrompt = (ctx: string, research: unknown, strategy: unknown) => `${ctx}
+export const hooksPrompt = (ctx: string, research: unknown, strategy: unknown, technique = "") => `${ctx}
 
 Facts: ${JSON.stringify(research)}
 Strategy: ${JSON.stringify(strategy)}
@@ -117,7 +118,7 @@ ORDER: rank by the 4 S's and by how clearly the footage proves the payoff. Weak 
 ${THIN_INFO_PLAYBOOK}
 
 Five openings need different reasons to stay, not five phrasings of one question. Try a decision, a constraint, an obstacle, a visible challenge and a surprising detail. Every one must flow into the same second line. A choice between two approaches needs evidence for both.
-For tone only: "Is this a desk?" names an object. "Can my chair tuck under this desk?" makes a real decision visible. Write fresh lines for this product.
+${technique ? "Optional hook technique if supported by this product: " + technique : ""}
 
 No clickbait, fake urgency, fake testimonials or unsupported promises. Never use: ${BANNED_PHRASES.join(", ")}.
 
