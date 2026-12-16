@@ -5,7 +5,8 @@ import { groundClaims } from "../src/engine/evidence.js";
 import type { Brief } from "../src/engine/schema.js";
 import { craftIssues } from "../src/engine/craft.js";
 import { BANNED_PHRASES, checkHooks, checkScript, checkShots, jaccard, scriptWords, wordRange, type Issue } from "../src/engine/checks.js";
-import { checkDialogueClaims } from "../src/engine/craft.js";
+import { checkDialogueClaims, checkFourS, productVocabulary } from "../src/engine/craft.js";
+import { computeReadiness } from "../src/engine/studio.js";
 
 const DIR = process.env.EVALS_OUT ?? "evals/output";
 const REPORT = process.env.EVALS_OUT ? `${DIR}/REPORT.md` : "evals/REPORT.md";
@@ -38,6 +39,11 @@ export function scoreBrief(b: Brief): { checks: [string, boolean, string][] } {
   add("Every hook can be shown and paid off", by("hook_no_demo", "hook_unfilmable", "hook_unprovable", "hook_no_payoff", "proof_unprovable"));
   add("Script is specific to this product", by("generic_script"));
   add("No unsupported product claims in the dialogue", by("unsupported_claim"));
+  add("No invented experiences, testimonials, urgency or results", by("invented_experience", "invented_testimonial", "invented_urgency", "invented_result"));
+  const vocab = productVocabulary({ name: b.product?.name, brand: b.product?.brand, category: b.product?.category, facts });
+  add("Every hook passes the 4 S's (subject, stakes, simple, super clear)", b.hooks ? checkFourS(b.hooks, vocab, facts, b.input) : null);
+  const verdict = ready ? computeReadiness(b, { name: b.product?.name, brand: b.product?.brand, category: b.product?.category, facts, proof: b.strategy?.visual_proof }) : null;
+  add("Creator-ready: nothing unsupported or unresolved", verdict ? verdict.blockers.map((m) => ({ code: "blocker", message: m })) : null);
   if (b.claims) {
     const audited = groundClaims(b.claims, b.evidence ?? []);
     const bad = b.claims.filter((c, i) => c.status !== audited.claims[i].status ||
@@ -68,6 +74,9 @@ export function metrics(b: Brief) {
     unresolvedJsonFailure: stageErrors.some((e) => /valid JSON/i.test(e)),
     emptyResponseFailure: stageErrors.some((e) => /empty response|cut off/i.test(e)),
     unsupportedClaims: b.script ? checkDialogueClaims(b.script.beats, facts).length : null,
+    creatorReady: b.meta.creator_ready ?? null,
+    blockers: b.meta.blockers ?? [],
+    recommendedDuration: b.meta.recommended_duration_s ?? null,
     seconds: b.meta.elapsed_s,
     promptTokens: b.meta.usage.prompt_tokens,
     completionTokens: b.meta.usage.completion_tokens,

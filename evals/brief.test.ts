@@ -19,8 +19,8 @@ function fixtures() {
   const hooks = [
     ["social_proof_or_question", "Will this tote fit my sketchbook?"],
     ["comparison", "Tall sketchbook or wide tote?"],
-    ["curiosity", "Where will the sketchbook corners land?"],
-    ["demonstration", "Here's my sketchbook and tote test."],
+    ["curiosity", "Where do sketchbook corners land in this tote?"],
+    ["demonstration", "Can this tote carry my sketchbook flat?"],
     ["problem", "Sketchbook sticking out of your bag?"],
   ].map(([angle, says]) => ({ angle, says, camera: "Hold book above tote", on_screen_text: "Sketchbook test",
     why_relevant: "Consider fit", viewer_motivation: "Pack for class" }));

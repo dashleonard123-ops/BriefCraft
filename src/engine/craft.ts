@@ -256,6 +256,7 @@ export function craftIssues(args: {
     ...checkHookPayoffs(args.hooks, args.beats, args.shots, args.specifics.proof ?? ""),
     ...checkGenericScript(args.beats, args.specifics),
     ...checkDialogueClaims(args.beats, args.specifics.facts ?? []),
+    ...checkInventions(args.beats, args.input),
   ];
 }
 
@@ -387,4 +388,99 @@ export function evaluateFixes(beats: BeatT[], fixes: Fix[], input: Input, facts:
     accepted, rejected, unresolved, beats: working,
     issues: [...rejected.flatMap((r) => r.issues), ...unresolved.map((u) => ({ ...u, code: "claim_unfixed", message: `${u.message} Add a fix for it.` }))],
   };
+}
+
+/* ---------- invented experiences, testimonials, urgency and results ---------- */
+
+/** The creator's own past. A brief may only use history the customer supplied; it never invents it. */
+const EXPERIENCE = /\b(my (old|last|previous|usual|favou?rite|current) (\w+)|i used to\b|i('ve| have) (been|always|used|had|tried|owned|worn|carried)\b|i('ve| have) never\b|i always\b|i never\b|every (single )?(day|night|morning|evening|weekend|time|week)\b|most (days|mornings|afternoons|nights|evenings)\b|last (week|month|year|night|summer|winter)\b|for (years|months|weeks)\b|i (love|loved|swear by|can'?t live without)\b|changed my (life|routine|mornings?|mind)|since i (started|got|switched|bought)\b|ever since\b|after (a|\d+|two|three|four|five|six|ten) (days?|weeks?|months?|years?)\b|(a|one) (month|week|year) (ago|later|in)\b|when i (first|bought|got)\b)/i;
+const TESTIMONIAL = /\b((customers?|people|everyone|users?|reviewers?|buyers?|shoppers?|fans) (say|says|love|loves|swear|swears|rave|raves|report|reports|tell|trust)|(5|five)[- ]stars?|rated \d|reviews? (say|show|are)|my (friends?|mum|mom|dad|sister|brother|partner|roommate|boss|wife|husband|coworkers?|colleagues?|followers?) (loves?|swears?|says?|told|recommended|asked|noticed|has|have|use|uses)|best[- ]?sell(ing|er)|award[- ]winning|recommended by|trusted by|thousands of|millions of|#1\b|number one\b|viral|tiktok made me)\b/i;
+const URGENCY = /\b(only \d+ (left|remaining)|\d+ left\b|back in stock|restock(ed)?|sold out|limited (edition|stock|run|supply|time|offer)|while (it|they|stocks?|supplies) lasts?|ends? (soon|tonight|today|tomorrow|sunday)|this week only|today only|last chance|sell(s|ing)? out|selling (out|fast)|running out|almost gone|going fast|don'?t miss|hurry|act now|before (they|it)('s| is| are)? (gone|sold)|grab (yours|one|it) (before|now|today)|dropping (soon|today))\b/i;
+const RESULT = /\b(worked|works) (great|perfectly|beautifully|like a charm|amazingly)|held up (well|great|perfectly)?|lasted (all|through|for)|kept (it|my \w+|the \w+) (hot|cold|dry|safe|clean|fresh)|exactly what i needed|did the job|(never|didn'?t|doesn'?t) (leak(ed)?|slip(ped)?|fail(ed)?|broke|spill(ed)?|stain(ed)?|crack(ed)?)|no (problems|issues|complaints)|(so|really|super|incredibly) (good|easy|comfy|comfortable|soft|light|fast)|blew me away|better than (i|any|my)\b|(huge|big) (difference|upgrade)|game[- ]?chang/i;
+
+const supplied = (input: Input) => [input.product_info, input.offer, input.notes, input.must_say].filter(Boolean).join(" ").toLowerCase();
+
+function scan(beats: { says: string }[], re: RegExp, code: string, what: string, input: Input): Issue[] {
+  const known = supplied(input);
+  return beats.flatMap((b, i) => {
+    const m = b.says.match(re);
+    if (!m || known.includes(m[0].toLowerCase())) return [];
+    return [{ code, message: `Line ${i + 1} ("${b.says}") has ${what} ("${m[0]}") that the customer never supplied. Say what the creator does on camera instead, or ask a question.` }];
+  });
+}
+
+export const checkInventedExperience = (beats: { says: string }[], input: Input) => scan(beats, EXPERIENCE, "invented_experience", "a made-up personal experience", input);
+export const checkInventedTestimonials = (beats: { says: string }[], input: Input) => scan(beats, TESTIMONIAL, "invented_testimonial", "a testimonial or social proof", input);
+export const checkInventedUrgency = (beats: { says: string }[], input: Input) => scan(beats, URGENCY, "invented_urgency", "urgency or scarcity", input);
+export const checkInventedResults = (beats: { says: string }[], input: Input) => scan(beats, RESULT, "invented_result", "a result stated as fact", input);
+
+export function checkInventions(beats: { says: string }[], input: Input): Issue[] {
+  return [
+    ...checkInventedExperience(beats, input), ...checkInventedTestimonials(beats, input),
+    ...checkInventedUrgency(beats, input), ...checkInventedResults(beats, input),
+  ];
+}
+
+/* ---------- the 4 S's: subject, stakes, simple, super clear ---------- */
+
+export type FourS = { subject: boolean; stakes: boolean; simple: boolean; superClear: boolean; reasons: string[] };
+
+const syllables = (w: string) => {
+  const t = w.toLowerCase().replace(/[^a-z]/g, "");
+  if (!t) return 0;
+  const groups = t.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "").replace(/^y/, "").match(/[aeiouy]{1,2}/g);
+  return Math.max(1, groups?.length ?? 1);
+};
+const PRONOUN_SUBJECT = /^(this|it|these|those|that|they|here)\b/i;
+const CONTRAST = /\b(or|vs|versus|instead|without|before|still|but|really|actually|worth|enough|too|why|how|what|which|where|when)\b/i;
+const FOUR_S_PROBLEM = /\b(slide|slip|leak|spill|stick|sticky|drip|break|fall|lose|lost|miss|late|wait|stuck|messy|heavy|bulky|fit|fits|survive|last|hold|stay|cost|worth|price|loud|noise|tangle|forget)\b/i;
+
+/**
+ * Score one hook against the 4 S's with plain, inspectable rules. This is a floor, not a judge of taste:
+ * a hook can pass and still be dull, but a hook that fails one is rewritten.
+ * @param vocab stems of the product's name, category and supported facts
+ */
+export function fourS(says: string, vocab: Set<string>): FourS {
+  const reasons: string[] = [];
+  const words = says.trim().split(/\s+/).filter(Boolean);
+  const stems = contentStems(says);
+  const named = [...stems].some((t) => vocab.has(t));
+  const subject = named || (vocab.size === 0 && !PRONOUN_SUBJECT.test(says.trim()));
+  if (!subject) reasons.push("SUBJECT: never names the product or what is being tested, so the viewer can't tell what the video is about");
+  const question = /\?\s*$/.test(says.trim());
+  const stakes = question || CONTRAST.test(says) || FOUR_S_PROBLEM.test(says);
+  if (!stakes) reasons.push("STAKES: states a flat line with no question, problem or decision to keep the viewer watching");
+  const syl = words.reduce((n, w) => n + syllables(w), 0);
+  const grade = words.length ? 0.39 * words.length + 11.8 * (syl / words.length) - 15.59 : 0;
+  const longWords = words.filter((w) => w.replace(/[^a-z]/gi, "").length >= 11 && ![...contentStems(w)].some((t) => vocab.has(t)));
+  const simple = grade <= 6 && longWords.length === 0;
+  if (!simple) reasons.push(`SIMPLE: reads above a 10-year-old's level (grade ${grade.toFixed(1)}${longWords.length ? `, hard word "${longWords[0]}"` : ""})`);
+  const sentences = says.split(/[.!?]+/).map((x) => x.trim()).filter(Boolean).length;
+  const dangling = PRONOUN_SUBJECT.test(says.trim()) && !named;
+  const oneIdea = sentences <= 1 && (says.match(/[,;:]/g) ?? []).length <= 1 && !/\b(and|but|plus)\b.*\b(and|but|plus)\b/i.test(says) && words.length <= 8;
+  const superClear = oneIdea && !dangling;
+  if (!superClear) reasons.push(dangling ? "SUPER CLEAR: starts with a pronoun that needs the picture to make sense" : "SUPER CLEAR: carries more than one idea or sentence");
+  return { subject, stakes, simple, superClear, reasons };
+}
+
+export const fourSPasses = (f: FourS) => f.subject && f.stakes && f.simple && f.superClear;
+export const fourSCount = (f: FourS) => [f.subject, f.stakes, f.simple, f.superClear].filter(Boolean).length;
+
+/** Every hook must pass all four S's, name a product word, stay short enough for three seconds, and make no invented claim. */
+export function checkFourS(hooks: HookT[], vocab: Set<string>, facts: string[], input: Input): Issue[] {
+  const issues: Issue[] = [];
+  hooks.forEach((h, i) => {
+    const f = fourS(h.says, vocab);
+    for (const r of f.reasons) issues.push({ code: "four_s", message: `Hook ${i + 1} ("${h.says}") fails the 4 S's. ${r}. Rewrite it, keeping it to 5-7 words (never more than 8).` });
+    const bad = unsupportedClaims(h.says, facts);
+    if (bad.length) issues.push({ code: "hook_claim", message: `Hook ${i + 1} ("${h.says}") says ${bad.map((x) => `"${x}"`).join(", ")}, which no supplied fact supports. Ask it as a question or describe the test instead.` });
+    for (const x of checkInventions([{ says: h.says }], input)) issues.push({ code: "hook_invention", message: `Hook ${i + 1}: ${x.message}` });
+  });
+  return issues;
+}
+
+/** Strongest first by the 4 S's, keeping the model's order among equals. The lead hook is always the best-scoring one. */
+export function rankHooks<T extends { says: string }>(hooks: T[], vocab: Set<string>): T[] {
+  return hooks.map((h, i) => ({ h, i, s: fourSCount(fourS(h.says, vocab)) }))
+    .sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.h);
 }

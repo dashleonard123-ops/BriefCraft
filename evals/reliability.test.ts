@@ -195,13 +195,16 @@ test("completion, word range, failures, time and tokens are reported separately 
 
 /* ---- the polish step: a short script is repaired without padding, and never replaced by something worse ---- */
 
+// Hooks that pass the 4 S's for the bamboo board, so these tests exercise the script stage and not the hooks stage.
+const BOARD_HOOKS = ["", "Will this board slip on wet counters?", "Bamboo board or plastic board?", "Can this board handle one onion?", "How big is this bamboo board?"];
+
 function replay(extra: { polish?: unknown; polishTimes?: number } = {}) {
   const d = saved("output-reliability", "minimal");
   const blank = { wording: "", evidence_ids: [], status: "needs_confirmation", qualification: "Check" };
   const replies: unknown[] = [
     { product: d.product, evidence: d.evidence, assumptions: d.assumptions },
     { audience: d.audience, strategy: d.strategy, testing_recommendations: d.testing_recommendations },
-    { hooks: d.hooks },
+    { hooks: d.hooks!.map((h, i) => i === 0 ? h : { ...h, says: BOARD_HOOKS[i] }) },
     ...Array.from({ length: 3 }, () => ({ beats: d.script!.beats, shots: d.shots, filming_checklist: d.filming_checklist })),
     ...(extra.polish ? Array.from({ length: extra.polishTimes ?? 1 }, () => extra.polish) : []),
     { claims: [blank, blank, blank], creator_guidance: d.creator_guidance, compliance: { disclosure: "Confirm with brand", flags: [] }, script_fixes: [] },
@@ -217,7 +220,7 @@ function replay(extra: { polish?: unknown; polishTimes?: number } = {}) {
 
 test("a short, repetitive script goes through one targeted polish and lands in range with the hook untouched", async () => {
   const polish = { beats: [
-    { beat: 2, says: "I chop carrots and onions on the bamboo board every night, one slice after another." },
+    { beat: 2, says: "I chop carrots and onions on the bamboo board, one slice after another, nice and slow." },
     { beat: 3, says: "Now I slice an onion on the same board while you watch the whole counter.", camera: "Creator slices an onion on the board; the phone stays on the counter edge." },
     { beat: 4, says: "I lift the bamboo board with one hand and set it back down, then I wipe the surface clean with a cloth.", camera: "Creator lifts the board, sets it down and wipes it." },
     { beat: 5, says: "Search bamboo cutting board and compare it with the one you use right now.", camera: "Creator holds the board up to the lens." },

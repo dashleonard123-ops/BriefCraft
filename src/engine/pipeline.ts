@@ -3,7 +3,8 @@ import { extractJson, ProviderError, type ChatMessage, type Provider } from "./l
 import { fetchProductPage } from "./fetchProduct.js";
 import * as P from "./prompts.js";
 import { groundClaims, groundFacts } from "./evidence.js";
-import { craftIssues, evaluateFixes, type Specifics } from "./craft.js";
+import { checkFourS, craftIssues, evaluateFixes, productVocabulary, rankHooks, type Specifics } from "./craft.js";
+import { computeReadiness } from "./studio.js";
 import {
   BriefInput, HooksOut, ResearchOut, ReviewOut, ScriptOut, StrategyOut,
   SCHEMA_VERSION, defaultUsageRights, type Brief,
@@ -24,7 +25,7 @@ async function runStage<S extends ZodTypeAny>(
   name: string,
   prompt: string,
   schema: S,
-  opts: { temperature: number; thinking?: boolean; maxAttempts?: number; normalize?: (raw: any) => unknown; quality?: (v: z.infer<S>) => Issue[] },
+  opts: { temperature: number; thinking?: boolean; maxTokens?: number; timeoutMs?: number; maxAttempts?: number; normalize?: (raw: any) => unknown; quality?: (v: z.infer<S>) => Issue[] },
 ): Promise<z.infer<S>> {
   const messages: ChatMessage[] = [
     { role: "system", content: P.CREATIVE_DIRECTOR },
@@ -42,7 +43,7 @@ async function runStage<S extends ZodTypeAny>(
     let reply;
     try {
       // Every stage answers directly: a reasoning model can spend its whole budget thinking and return nothing.
-      reply = await provider.chat(messages, { temperature: opts.temperature, thinking: opts.thinking ?? false, json: true });
+      reply = await provider.chat(messages, { temperature: opts.temperature, thinking: opts.thinking ?? false, json: true, maxTokens: opts.maxTokens, timeoutMs: opts.timeoutMs });
     } catch (e) {
       stage.ms += Date.now() - t;
       if (e instanceof ProviderError) {
@@ -102,7 +103,13 @@ async function runStage<S extends ZodTypeAny>(
   throw new StageFailed(`${name} could not produce a valid result: ${lastError}`);
 }
 
-export async function generateBrief(rawInput: unknown, provider: Provider, onProgress: Progress = () => {}): Promise<Brief> {
+export type GenerateOptions = {
+  /** Let the model reason before writing the script. Only the script stage uses it; every other stage answers directly. */
+  scriptThinking?: boolean;
+};
+
+export async function generateBrief(rawInput: unknown, provider: Provider, onProgress: Progress = () => {}, options: GenerateOptions = {}): Promise<Brief> {
+  const scriptThinking = options.scriptThinking ?? process.env.BRIEFCRAFT_SCRIPT_THINKING === "on";
   const t0 = Date.now();
   const input = BriefInput.parse(rawInput);
   if (!input.url && !input.product_info?.trim() && !input.product_name)
@@ -112,7 +119,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     schema_version: SCHEMA_VERSION,
     meta: {
       provider: provider.name, model: provider.model, generated_at: new Date().toISOString(),
-      sources_mode: "supplied_only", elapsed_s: 0, usage: { prompt_tokens: 0, completion_tokens: 0 }, stages: {}, warnings: [],
+      sources_mode: "supplied_only", elapsed_s: 0, usage: { prompt_tokens: 0, completion_tokens: 0 }, stages: {}, warnings: [], script_thinking: scriptThinking,
     },
     input,
     lead_hook_index: 0,
@@ -171,11 +178,19 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     Object.assign(brief, strategy);
 
     onProgress("Writing hooks");
+    const supportedFacts = research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact);
+    const vocab = productVocabulary({ name: research.product.name, brand: research.product.brand ?? input.brand, category: research.product.category, facts: supportedFacts });
+    // Every hook is held to the 4 S's, to the facts and to the no-inventions rule, and is rewritten until it passes.
     const hooks = await runStage(brief, provider, "hooks", P.hooksPrompt(ctx, research, strategy), HooksOut, {
       temperature: 0.8,
-      quality: (h) => checkHooks(h.hooks),
+      quality: (h) => [...checkHooks(h.hooks), ...checkFourS(h.hooks, vocab, supportedFacts, input)],
     });
+    // Strongest first by the 4 S's, keeping the model's own order among equals.
+    const ranked = rankHooks(hooks.hooks, vocab);
+    if (ranked.some((h, i) => h !== hooks.hooks[i])) brief.meta.warnings.push("hooks: reordered so the hook that passes the most of the 4 S's leads.");
+    hooks.hooks = ranked;
     brief.hooks = hooks.hooks;
+    brief.meta.warnings.push(...checkFourS(hooks.hooks, vocab, supportedFacts, input).map(i => `hooks: ${i.message}`));
 
     onProgress("Building the script");
     onProgress("Planning the shots");
@@ -187,6 +202,8 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     };
     const script = await runStage(brief, provider, "script", P.scriptPrompt(ctx, research, strategy, lead, input.duration_s, hooks.hooks.slice(1).map(h => h.says)), ScriptOut, {
       temperature: 0.7,
+      // The only stage that may think. A larger budget leaves room for the reasoning and the JSON; if it still runs out the provider retries with thinking off.
+      ...(scriptThinking ? { thinking: true, maxTokens: 20000, timeoutMs: 420_000 } : {}),
       quality: (s) => [
         ...(s.beats[0]?.says.trim() !== lead.says.trim() ? [{ code: "hook_mismatch", message: `Beat 1 "says" must be exactly the chosen hook: "${lead.says}".` }] : []),
         ...(s.beats[0]?.end !== 3 || s.beats[0]?.delivery === "silence" || !/^0\s*s?\s*[-–—]\s*3s?$/.test(s.shots[0].timestamp)
@@ -201,7 +218,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     Object.assign(script.beats[0], { says: lead.says, camera: lead.camera, on_screen_text: lead.on_screen_text });
     script.shots[0].action = lead.camera;
     // A bounded, targeted rewrite of the spoken lines when length or dialogue problems survived the script stage.
-    const DIALOGUE_CODES = new Set(["too_short", "too_long", "paraphrase_repeat", "repeated_line", "internal_note_in_dialogue", "unsupported_cta", "missing_cta", "unsupported_claim", "beat_rushed", "banned", "dialogue_direction"]);
+    const DIALOGUE_CODES = new Set(["invented_experience", "invented_testimonial", "invented_urgency", "invented_result", "too_short", "too_long", "paraphrase_repeat", "repeated_line", "internal_note_in_dialogue", "unsupported_cta", "missing_cta", "unsupported_claim", "beat_rushed", "banned", "dialogue_direction"]);
     const dialogueIssues = (beats: typeof script.beats) => [
       ...checkScript(beats, input.duration_s),
       ...craftIssues({ beats, hooks: hooks.hooks, shots: script.shots, input, specifics }),
@@ -278,6 +295,16 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     for (const i of leftovers.filter(x => x.code === "unsupported_cta" || x.code === "missing_cta"))
       if (!brief.compliance.flags.includes(i.message)) brief.compliance.flags.push(i.message);
     brief.meta.warnings.push(...leftovers.filter(x => !["unsupported_cta", "missing_cta"].includes(x.code)).map(i => `craft: ${i.message}`));
+
+    // A brief is creator-ready only when nothing unsupported, invented or unfilmable is left. Otherwise it says why.
+    const verdict = computeReadiness(brief, specifics, [
+      ...unresolvedFlags,
+      // Only a flag about the substance of the hook blocks; a request to double-check it stays a warning for the owner.
+      ...review.script_fixes.filter(f => f.beat_index === 0 && /unsupported|invent|claim|not supported|promise|guarantee|testimonial|urgen|scarcit|result/i.test(f.problem)).map(f => `The opening hook was flagged: ${f.problem}`),
+    ]);
+    brief.meta.creator_ready = verdict.creator_ready;
+    brief.meta.blockers = verdict.blockers;
+    if (verdict.recommended_duration_s) brief.meta.recommended_duration_s = verdict.recommended_duration_s;
 
     onProgress("Preparing your brief");
   } catch (e) {

@@ -108,7 +108,7 @@ test("a URL and a short description are the only inputs needed", () => {
 
 test("a closing CTA the customer never supplied is repaired in the script stage and never left in the dialogue", async () => {
   const mk = (closing: string) => {
-    const hooks = [["demonstration", "Will this tote fit my sketchbook?"], ["problem", "Sketchbook sticking out of my bag?"], ["comparison", "Tall book or wide tote?"], ["curiosity", "Where do the corners land?"], ["social_proof_or_question", "Does an open top help?"]]
+    const hooks = [["demonstration", "Will this tote fit my sketchbook?"], ["problem", "Sketchbook sticking out of my bag?"], ["comparison", "Tall sketchbook or wide tote?"], ["curiosity", "Where do the corners land in the tote?"], ["social_proof_or_question", "Does an open top help?"]]
       .map(([angle, says]) => hook(says, "Hold the sketchbook above the tote and lower it in")).map((h, i) => ({ ...h, angle: ["demonstration", "problem", "comparison", "curiosity", "social_proof_or_question"][i] }));
     const lines = [hooks[0].says, "This is the sketchbook I carry to class.", "I'll lower it straight through the open top of the tote.", "Here's where the corners sit against the canvas edge.", closing];
     const ends = [3, 7, 11, 16, 20];

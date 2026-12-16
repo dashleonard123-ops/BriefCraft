@@ -1,7 +1,7 @@
 import type { Brief } from "./schema.js";
-import { checkHooks, checkScript, checkShots } from "./checks.js";
+import { checkHooks, checkScript, checkShots, recommendDuration, scriptWords, wordRange } from "./checks.js";
 import { groundClaims } from "./evidence.js";
-import { craftIssues } from "./craft.js";
+import { checkFourS, craftIssues, fourS, fourSPasses, productVocabulary, unsupportedClaims, type Specifics } from "./craft.js";
 
 /** Keep the draft visible to its owner. This never grants approval to share it. */
 export function reviewIssues(b: Brief): string[] {
@@ -44,7 +44,7 @@ export function reviewIssues(b: Brief): string[] {
 export function studioSections(b: Brief) {
   const issues = reviewIssues(b);
   const creator_handoff = b.script && b.shots && b.creator_guidance && b.compliance &&
-    ["research", "strategy", "hooks", "script", "review"].every(k => b.meta.stages[k]?.ok)
+    ["research", "strategy", "hooks", "script", "review"].every(k => b.meta.stages[k]?.ok) && b.meta.creator_ready !== false
     ? {
         status: "Draft for brand review",
         product: b.product?.name ?? b.input.product_name ?? "Untitled product",
@@ -68,6 +68,7 @@ export function studioSections(b: Brief) {
       product: b.product, evidence: b.evidence ?? [], assumptions: b.assumptions ?? [],
       source_mode: b.meta.sources_mode, source_url: b.meta.source_url, audience: b.audience,
       strategy: b.strategy, tests: b.testing_recommendations ?? [], claims: b.claims ?? [], review: issues,
+      readiness: { creator_ready: b.meta.creator_ready ?? null, blockers: b.meta.blockers ?? [], recommended_duration_s: b.meta.recommended_duration_s ?? null },
     },
     hooks: { options: b.hooks ?? [], selected: b.lead_hook_index },
     script: b.script ?? null,
@@ -82,7 +83,11 @@ const clean = (text: string) => text.replace(/[\r\n]+/g, " ").replace(/[&]/g, "&
 
 export function creatorPreview(b: Brief): string {
   const h = studioSections(b).creator_handoff;
-  if (!h) return "# Incomplete draft\n\nFinish generation and review before preparing a creator handoff.\n";
+  if (!h) {
+    const blockers = b.meta.blockers ?? [];
+    if (!blockers.length) return "# Incomplete draft\n\nFinish generation and review before preparing a creator handoff.\n";
+    return `# Not creator-ready\n\nResolve these before sharing with a creator:\n\n${blockers.map(x => "- " + clean(x)).join("\n")}\n`;
+  }
   const lines = [
     `# ${clean(h.product)}`, "", `**${h.status} · Check the internal brief before sharing.**`, "",
     `${clean(h.brand)} · ${clean(h.platform)} · ${h.seconds}s · ${clean(h.terms.aspect_ratio)}`,
@@ -120,4 +125,43 @@ export function creatorPreview(b: Brief): string {
   if (pending.length) lines.push("", "Not confirmed — " + pending.join(", ") + ".");
   lines.push("", clean(h.terms.note), "");
   return lines.join("\n");
+}
+
+/** Codes that stop a brief being creator-ready: a creator would have to say or film something unsupported, invented or unfilmable. */
+const BLOCKING = new Set([
+  "unsupported_claim", "unsupported_cta", "missing_cta", "internal_note_in_dialogue", "paraphrase_repeat", "repeated_line",
+  "invented_experience", "invented_testimonial", "invented_urgency", "invented_result",
+  "proof_unprovable", "dialogue_direction", "banned",
+]);
+
+/**
+ * Decide whether a finished brief can be handed to a creator. Anything unresolved blocks it, with the reason.
+ * The unresolved list comes from the review stage: fixes that could not be applied safely and claims no fix covered.
+ */
+export function computeReadiness(b: Brief, specifics: Specifics, unresolved: string[] = []) {
+  const blockers: string[] = [...unresolved];
+  if (!b.script || !b.hooks || !b.shots) return { creator_ready: false, blockers: ["The brief is incomplete."], recommended_duration_s: undefined };
+  const words = scriptWords(b.script.beats);
+  const requested = b.script.target_seconds;
+  const range = wordRange(requested);
+  let recommended: number | undefined;
+  if (words < range.min || words > range.max) {
+    const shorter = words < range.min ? recommendDuration(words, requested) : null;
+    if (shorter) recommended = shorter;
+    blockers.push(`The script has ${words} words; ${requested}s needs ${range.min}-${range.max}. ${words < range.min
+      ? (shorter ? `The product information supports about ${shorter}s of honest dialogue, so a ${shorter}s video is recommended instead of adding filler.` : "There isn't enough supported material for this length, so choose a shorter video or add product detail.")
+      : "Trim the script."}`);
+  }
+  for (const i of craftIssues({ beats: b.script.beats, hooks: b.hooks, shots: b.shots, input: b.input, specifics }))
+    if (BLOCKING.has(i.code)) blockers.push(i.message);
+  const lead = b.hooks[b.lead_hook_index];
+  if (lead) {
+    const vocab = productVocabulary(specifics);
+    const facts = specifics.facts ?? [];
+    for (const m of checkFourS([lead], vocab, facts, b.input)) blockers.push(m.message.replace(/^Hook 1/, "The lead hook"));
+    if (!fourSPasses(fourS(lead.says, vocab))) blockers.push("The lead hook does not pass all four of the 4 S's.");
+    if (unsupportedClaims(lead.says, facts).length) blockers.push("The lead hook makes a claim no supplied fact supports.");
+  }
+  const unique = [...new Set(blockers)];
+  return { creator_ready: unique.length === 0, blockers: unique, recommended_duration_s: recommended };
 }

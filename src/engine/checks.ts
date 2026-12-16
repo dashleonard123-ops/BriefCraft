@@ -118,3 +118,16 @@ export function jaccard(a: string, b: string): number {
   const inter = [...A].filter((x) => B.has(x)).length;
   return inter / Math.max(1, A.size + B.size - inter);
 }
+
+/**
+ * When a script is too short for the requested length and the product information can't honestly fill it,
+ * the answer is a shorter video, not filler. Returns the longest standard length (multiples of 5 seconds,
+ * at least 10) whose word range this script already fits, or null if none does.
+ */
+export function recommendDuration(words: number, requested: number): number | null {
+  for (let d = Math.min(requested - 5, 90); d >= 10; d -= 5) {
+    const r = wordRange(d);
+    if (words >= r.min && words <= r.max) return d;
+  }
+  return null;
+}
