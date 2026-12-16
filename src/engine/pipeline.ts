@@ -1,4 +1,6 @@
 import { selectLesson, strategyGuidance, voiceExample } from "./writing.js";
+import { checkWritingCraft } from "./coach.js";
+import { selectTechniques, techniqueBlock, type Signals } from "./techniques.js";
 import type { ZodTypeAny, z } from "zod";
 import { extractJson, ProviderError, type ChatMessage, type Provider } from "./llm.js";
 import { fetchProductPage } from "./fetchProduct.js";
@@ -167,7 +169,14 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     onProgress("Finding creative angles");
     const supportedFacts = research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact);
     const lesson = selectLesson(input.product_name || research.product.name, input.category || research.product.category, supportedFacts, input.duration_s);
-    const strategy = await runStage(brief, provider, "strategy", P.strategyPrompt(ctx, research, strategyGuidance(lesson, input.objective)), StrategyOut, {
+    // Only the few techniques that fit this product, goal, audience, creator, platform, length and evidence are sent.
+    const signals: Signals = {
+      name: input.product_name || research.product.name, category: input.category || research.product.category, facts: supportedFacts,
+      audience: input.audience, objective: input.objective, creatorStyle: input.creator_style, brandVoice: input.brand_voice,
+      platform: input.platform, seconds: input.duration_s, hasPrice: !!input.price, hasOffer: !!input.offer, hasUrl: !!input.url,
+    };
+    const early = selectTechniques(signals);
+    const strategy = await runStage(brief, provider, "strategy", P.strategyPrompt(ctx, research, `${strategyGuidance(lesson, input.objective)}\n${techniqueBlock("strategy", early)}`), StrategyOut, {
       temperature: 0.7,
       // A common slip: the second angle is written next to "strategy" instead of inside it. Move it, then validate as usual.
       normalize: raw => {
@@ -180,10 +189,13 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     });
     Object.assign(brief, strategy);
 
+    // With the strategy known, the customer's pain points and objection sharpen the choice.
+    const chosen = selectTechniques({ ...signals, painPoints: [strategy.audience.pain_point, strategy.audience.main_objection, strategy.audience.desired_outcome] });
+    brief.meta.warnings.push(`technique: ${chosen.techniques.map(t => t.id).join(", ")}${chosen.fallback ? " (universal fallback)" : ""}; closing ${chosen.cta.id}`);
     onProgress("Writing hooks");
     const vocab = productVocabulary({ name: research.product.name, brand: research.product.brand ?? input.brand, category: research.product.category, facts: supportedFacts });
     // Every hook is held to the 4 S's, to the facts and to the no-inventions rule, and is rewritten until it passes.
-    const hooks = await runStage(brief, provider, "hooks", P.hooksPrompt(ctx, research, strategy, lesson.hook.why), HooksOut, {
+    const hooks = await runStage(brief, provider, "hooks", P.hooksPrompt(ctx, research, strategy, `${lesson.hook.why}\n${techniqueBlock("hooks", chosen)}`), HooksOut, {
       temperature: 0.8,
       quality: (h) => [...checkHooks(h.hooks), ...checkFourS(h.hooks, vocab, supportedFacts, input)],
     });
@@ -203,7 +215,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       proof: strategy.strategy.visual_proof,
     };
     const writingPrompt = P.scriptPrompt(ctx, research, strategy, lead, input.duration_s,
-      hooks.hooks.slice(1).map(h => h.says), voiceExample(lesson));
+      hooks.hooks.slice(1).map(h => h.says), `${voiceExample(lesson)}\n${techniqueBlock("script", chosen)}`);
     const script = await runStage(brief, provider, "script", writingPrompt, ScriptOut, {
       temperature: 0.7,
       // The only stage that may think. A larger budget leaves room for the reasoning and the JSON; if it still runs out the provider retries with thinking off.
@@ -263,6 +275,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       if (better) script.beats = rewritten;
       else brief.meta.warnings.push("polish: the rewrite was not better than the original script, so the original lines were kept.");
     }
+    brief.meta.warnings.push(...checkWritingCraft(script.beats, input.duration_s).map(i => `writing: ${i.message}`));
     brief.script = { target_seconds: input.duration_s, beats: script.beats };
     brief.shots = script.shots;
     brief.filming_checklist = script.filming_checklist;

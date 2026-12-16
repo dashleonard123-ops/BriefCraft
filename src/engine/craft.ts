@@ -87,7 +87,7 @@ export function checkRepetition(beats: BeatT[]): Issue[] {
 
 const INTERNAL_NOTE = /creator to confirm|to be confirmed|\btbc\b|\btbd\b|confirm (with|this|the)|needs? (brand )?confirmation|brand to (confirm|approve)|placeholder|\binsert\b|\bnote:|\[[^\]]*\]|\bcheck with\b/i;
 const LINK_CTA = /link in (my |the )?bio|(in|on|from) (my|the|our) bio|bio link|tap (to|the link to) (see|learn|shop|buy|get|find|check|read|view|visit|order)|tap (to )?(shop|buy)|shop now|buy now|swipe up|link below|link in (the )?(comments|description)|use (the )?code|\bcode\s+[A-Z0-9]{3,}\b|\bdiscount\b|% off|limited time|while (stocks?|supplies) last|today only|sale ends|last chance|sell(s|ing)? out|selling (out|fast)|running out|almost gone|going fast|don'?t miss|hurry|act now|grab (yours|one|it) (before|now|today)/i;
-const CTA_VERB = /\b(tap|shop|buy|order|use|click|go|book|try|start|check|look|search|see|compare|find|visit|get|pick|grab|send|test|tell|comment|save|watch|join|sign|download|read|ask|choose|open|follow)\b/i;
+const CTA_VERB = /\b(measure|mark|bring|weigh|count|match|tap|shop|buy|order|use|click|go|book|try|start|check|look|search|see|compare|find|visit|get|pick|grab|send|test|tell|comment|save|watch|join|sign|download|read|ask|choose|open|follow)\b/i;
 
 export function checkInternalNotes(beats: BeatT[]): Issue[] {
   return beats.flatMap((b, i) => INTERNAL_NOTE.test(b.says)
@@ -415,11 +415,12 @@ export function evaluateFixes(beats: BeatT[], fixes: Fix[], input: Input, facts:
 const SPLIT_SENTENCES = (t: string) => (t.match(/[^.!?]+[.!?]?/g) ?? []).map((x) => x.trim()).filter(Boolean);
 /** Framing that promises a test and leaves the result to the footage. */
 const HONEST_TEST = /^(watch|let'?s (see|find out|check|test|try)|let me (see|check|show|try)|see (if|whether|how)|check (if|whether)|find out|i'?ll (see|check|find out|test|try|show|pull|press|put|slide)|we'?ll see|here'?s (the|my) test)\b|\b(if|whether|i wonder|let'?s see)\b/i;
-const PRESENT_OUTCOME = "fits|slides|stays|sorts|goes|lands|lasts|survives|folds up|packs|carries|pours";
+const PRESENT_OUTCOME = "fits|slides|stays|sorts|lasts|survives|folds up";
 const PAST_OUTCOME = "fit|slid|stayed|sorted|went|landed|lasted|survived|poured|packed|carried";
 const OUTCOME_SUBJECT = "(?:it|this|that|they|these|those|the [a-z]+)(?: (?:still|also|just|easily|already|perfectly|really|actually|even))?";
 const OUTCOME_PRESENT = new RegExp(`\\b(?:${OUTCOME_SUBJECT}) (?:${PRESENT_OUTCOME})\\b`, "i");
-const OUTCOME_PAST = new RegExp(`\\b(?:${OUTCOME_SUBJECT}) (?:${PAST_OUTCOME})\\b`, "i");
+const OUTCOME_PAST_SUBJECT = "(?:it|this|that|they|these|those)(?: (?:still|also|just|easily|already|perfectly|really|actually|even))?";
+const OUTCOME_PAST = new RegExp(`\\b(?:${OUTCOME_PAST_SUBJECT}) (?:${PAST_OUTCOME})\\b`, "i");
 const OUTCOME_WITHOUT = /\bwithout (bulging|leaking|slipping|sliding|spilling|tangling|bunching|wrinkling|creasing|sticking|lagging|slowing|breaking|cracking|squashing)\b/i;
 const OUTCOME_SIZE = /\btakes? up (half|most|a lot|less|more|barely|hardly)\b|\b(barely|hardly) (takes?|fits?|weighs?|notice)/i;
 

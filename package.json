@@ -7,8 +7,9 @@
     "evals": "NODE_USE_ENV_PROXY=1 tsx evals/run.ts",
     "check": "tsx evals/check.ts",
     "library:preview": "tsx evals/library-preview.ts",
-    "library:check": "tsx --test evals/library.test.ts",
-    "test:brief": "tsx --test evals/brief.test.ts evals/craft.test.ts evals/reliability.test.ts evals/creative.test.ts evals/rewrite.test.ts evals/writing.test.ts evals/library.test.ts",
+    "technique:preview": "tsx evals/technique-preview.ts",
+    "library:check": "tsx --test evals/library.test.ts evals/techniques.test.ts",
+    "test:brief": "tsx --test evals/brief.test.ts evals/craft.test.ts evals/reliability.test.ts evals/creative.test.ts evals/rewrite.test.ts evals/writing.test.ts evals/library.test.ts evals/techniques.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "repository": {

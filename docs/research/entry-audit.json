@@ -1,0 +1,1410 @@
+[
+ {
+  "id": 1,
+  "industry": "Skincare & beauty",
+  "platform": "TikTok",
+  "framework": "Answer a buyer",
+  "psychology": "Recognition",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "offer or urgency",
+  "hook": "How much mascara is on this eye?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 2,
+  "industry": "Skincare & beauty",
+  "platform": "TikTok",
+  "framework": "Show the result first",
+  "psychology": "Curiosity",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "offer or urgency",
+  "hook": "What does this shade look like outside?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 3,
+  "industry": "Skincare & beauty",
+  "platform": "TikTok",
+  "framework": "Sensory close-up",
+  "psychology": "Anticipation",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "How thick is this chemist cream?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 4,
+  "industry": "Skincare & beauty",
+  "platform": "TikTok",
+  "framework": "Change one thing",
+  "psychology": "Contrast",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can blue liner pass for everyday?",
+  "flags": [
+   "hook not simple"
+  ],
+  "verdict": "technique and draft: tighten the hook"
+ },
+ {
+  "id": 5,
+  "industry": "Skincare & beauty",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Will this shade match my neck?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 6,
+  "industry": "Skincare & beauty",
+  "platform": "TikTok",
+  "framework": "Start with an occasion",
+  "psychology": "Relevance",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "One lipstick for class and dinner?",
+  "flags": [
+   "hook stakes weak"
+  ],
+  "verdict": "technique and draft: tighten the hook"
+ },
+ {
+  "id": 7,
+  "industry": "Skincare & beauty",
+  "platform": "Instagram",
+  "framework": "Name the situation",
+  "psychology": "Belonging",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What earns space in a gym pouch?",
+  "flags": [
+   "hook stakes weak"
+  ],
+  "verdict": "technique and draft: tighten the hook"
+ },
+ {
+  "id": 8,
+  "industry": "Skincare & beauty",
+  "platform": "Instagram",
+  "framework": "Start with an occasion",
+  "psychology": "Relevance",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "offer or urgency",
+  "hook": "Which kit would you split with friends?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 9,
+  "industry": "Skincare & beauty",
+  "platform": "TikTok",
+  "framework": "Sensory close-up",
+  "psychology": "Anticipation",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "When does the shimmer actually show up?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 10,
+  "industry": "Skincare & beauty",
+  "platform": "TikTok",
+  "framework": "Show the result first",
+  "psychology": "Curiosity",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "unverified",
+  "hook": "Which red would you pick off this shelf?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 11,
+  "industry": "Fashion",
+  "platform": "TikTok",
+  "framework": "One real task",
+  "psychology": "Usefulness",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Where do these jeans sit when seated?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 12,
+  "industry": "Fashion",
+  "platform": "TikTok",
+  "framework": "Keep the creator’s format",
+  "psychology": "Familiarity",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "How would a florist style this shirt?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 13,
+  "industry": "Fashion",
+  "platform": "TikTok",
+  "framework": "Zoom in on one detail",
+  "psychology": "Attention",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "unverified",
+  "hook": "Where does this dress fall in flats?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 14,
+  "industry": "Fashion",
+  "platform": "TikTok",
+  "framework": "Change one thing",
+  "psychology": "Contrast",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Does the bag change the whole outfit?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 15,
+  "industry": "Fashion",
+  "platform": "TikTok",
+  "framework": "Start with an occasion",
+  "psychology": "Relevance",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can this dress do both stops?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 16,
+  "industry": "Fashion",
+  "platform": "TikTok",
+  "framework": "Side by side",
+  "psychology": "Decision relief",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Which colour works with more of this?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 17,
+  "industry": "Fashion",
+  "platform": "TikTok",
+  "framework": "Zoom in on one detail",
+  "psychology": "Attention",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "destination",
+  "hook": "Which piece makes this outfit work?",
+  "flags": [
+   "source ask is a destination: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 18,
+  "industry": "Fashion",
+  "platform": "TikTok",
+  "framework": "Name the situation",
+  "psychology": "Belonging",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What makes this tee sit so wide?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 19,
+  "industry": "Fashion",
+  "platform": "TikTok",
+  "framework": "Change one thing",
+  "psychology": "Contrast",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "One chain or the full stack?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 20,
+  "industry": "Fashion",
+  "platform": "Instagram",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "offer or urgency",
+  "hook": "Will these shorts hold my phone?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 21,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "Side by side",
+  "psychology": "Decision relief",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "What can the next seat see?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 22,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "Side by side",
+  "psychology": "Decision relief",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Wall or sheet for movie night?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 23,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "Answer a buyer",
+  "psychology": "Recognition",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What does the space bar sound like?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 24,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "Test a constraint",
+  "psychology": "Uncertainty",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can I grip this phone one-handed?",
+  "flags": [
+   "draft states: the charger goes",
+   "draft implies a personal history (\"usually\")"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 25,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "Build something",
+  "psychology": "Completion",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "destination",
+  "hook": "What can I make from three photos?",
+  "flags": [
+   "source ask is a destination: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 26,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "destination",
+  "hook": "Can this phone run my daily apps?",
+  "flags": [
+   "source ask is a destination: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 27,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What did these headphones cost delivered?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 28,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "One real task",
+  "psychology": "Usefulness",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can this tablet replace my desk setup?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 29,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "One real task",
+  "psychology": "Usefulness",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Can I finish this edit away from home?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 30,
+  "industry": "Technology",
+  "platform": "TikTok",
+  "framework": "Zoom in on one detail",
+  "psychology": "Attention",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can I read this watch mid-walk?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 31,
+  "industry": "Fitness",
+  "platform": "TikTok",
+  "framework": "Give the viewer a role",
+  "psychology": "Play",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Can you spot the missing gym item?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 32,
+  "industry": "Fitness",
+  "platform": "Instagram",
+  "framework": "Name the situation",
+  "psychology": "Belonging",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Which bedtime routine looks more familiar?",
+  "flags": [
+   "hook not simple"
+  ],
+  "verdict": "technique and draft: tighten the hook"
+ },
+ {
+  "id": 33,
+  "industry": "Fitness",
+  "platform": "Instagram",
+  "framework": "Inside a routine",
+  "psychology": "Familiarity",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What happens after the gym bag lands?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 34,
+  "industry": "Fitness",
+  "platform": "Instagram",
+  "framework": "Test a constraint",
+  "psychology": "Uncertainty",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "How much room does skate training take?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 35,
+  "industry": "Fitness",
+  "platform": "Instagram",
+  "framework": "Give the viewer a role",
+  "psychology": "Play",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Who gets closest with one putt?",
+  "flags": [
+   "hook stakes weak",
+   "draft states: everyone",
+   "absolute in the draft"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 36,
+  "industry": "Fitness",
+  "platform": "TikTok",
+  "framework": "Change one thing",
+  "psychology": "Contrast",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Does this top work under a jacket?",
+  "flags": [
+   "draft states: 10 minutes"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 37,
+  "industry": "Fitness",
+  "platform": "TikTok",
+  "framework": "Use a real location",
+  "psychology": "Context",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "How much sport fits in this backyard?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 38,
+  "industry": "Fitness",
+  "platform": "TikTok",
+  "framework": "Use a real location",
+  "psychology": "Context",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "offer or urgency",
+  "hook": "How far is this gym from the station?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 39,
+  "industry": "Fitness",
+  "platform": "TikTok",
+  "framework": "Inside a routine",
+  "psychology": "Familiarity",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Where does the bottle go between sets?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 40,
+  "industry": "Fitness",
+  "platform": "TikTok",
+  "framework": "Test a constraint",
+  "psychology": "Uncertainty",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Will this flask fit both holders?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 41,
+  "industry": "Food & beverages",
+  "platform": "Instagram",
+  "framework": "Build something",
+  "psychology": "Completion",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "destination",
+  "hook": "Can a biscuit become a birthday card?",
+  "flags": [
+   "source ask is a destination: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 42,
+  "industry": "Food & beverages",
+  "platform": "Instagram",
+  "framework": "Mini story",
+  "psychology": "Emotional investment",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can one meal kit host games night?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 43,
+  "industry": "Food & beverages",
+  "platform": "Instagram",
+  "framework": "Side by side",
+  "psychology": "Decision relief",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Which drink gets the spicy taco?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 44,
+  "industry": "Food & beverages",
+  "platform": "Instagram",
+  "framework": "Start with an occasion",
+  "psychology": "Relevance",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can the snacks match the movie poster?",
+  "flags": [
+   "draft states: the cans sorted"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 45,
+  "industry": "Food & beverages",
+  "platform": "TikTok",
+  "framework": "Mini story",
+  "psychology": "Emotional investment",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Who gets the last cold can?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 46,
+  "industry": "Food & beverages",
+  "platform": "TikTok",
+  "framework": "Inside a routine",
+  "psychology": "Familiarity",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can one shelf hold the weekend drinks?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 47,
+  "industry": "Food & beverages",
+  "platform": "TikTok",
+  "framework": "One real task",
+  "psychology": "Usefulness",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What fits in one lunch bowl?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 48,
+  "industry": "Food & beverages",
+  "platform": "TikTok",
+  "framework": "Side by side",
+  "psychology": "Decision relief",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "offer or urgency",
+  "hook": "Stick or tub for the walk home?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 49,
+  "industry": "Food & beverages",
+  "platform": "TikTok",
+  "framework": "Name the situation",
+  "psychology": "Belonging",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Where does coffee fit on departure day?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 50,
+  "industry": "Food & beverages",
+  "platform": "TikTok",
+  "framework": "Start with an occasion",
+  "psychology": "Relevance",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "engagement",
+  "hook": "What goes in the first holiday mug?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 51,
+  "industry": "Home & lifestyle",
+  "platform": "Instagram",
+  "framework": "Set up a payoff",
+  "psychology": "Curiosity",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "destination",
+  "hook": "Why is there a flower down there?",
+  "flags": [
+   "source ask is a destination: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 52,
+  "industry": "Home & lifestyle",
+  "platform": "Instagram",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "destination",
+  "hook": "What does the mattress edge do?",
+  "flags": [
+   "source ask is a destination: never transferred",
+   "draft implies a personal history (\"normally\")"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 53,
+  "industry": "Home & lifestyle",
+  "platform": "Instagram",
+  "framework": "Count down the steps",
+  "psychology": "Progress",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "engagement",
+  "hook": "Three things I’d check in a double pram.",
+  "flags": [
+   "hook stakes weak"
+  ],
+  "verdict": "technique and draft: tighten the hook"
+ },
+ {
+  "id": 54,
+  "industry": "Home & lifestyle",
+  "platform": "Instagram",
+  "framework": "Zoom in on one detail",
+  "psychology": "Attention",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "offer or urgency",
+  "hook": "Which piece gives the picture away?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 55,
+  "industry": "Home & lifestyle",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "destination",
+  "hook": "Will this rug fit my laundry setup?",
+  "flags": [
+   "source ask is a destination: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 56,
+  "industry": "Home & lifestyle",
+  "platform": "TikTok",
+  "framework": "Invite a prediction",
+  "psychology": "Participation",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "How far will one pomegranate fill this?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 57,
+  "industry": "Home & lifestyle",
+  "platform": "TikTok",
+  "framework": "Count down the steps",
+  "psychology": "Progress",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "engagement",
+  "hook": "What would you do with this spill?",
+  "flags": [
+   "draft states: this goes"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 58,
+  "industry": "Home & lifestyle",
+  "platform": "TikTok",
+  "framework": "One real task",
+  "psychology": "Usefulness",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "How much counter space does hosting take?",
+  "flags": [
+   "draft states: everything"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 59,
+  "industry": "Home & lifestyle",
+  "platform": "TikTok",
+  "framework": "Keep the creator’s format",
+  "psychology": "Familiarity",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Which kitchen spot gets missed on camera?",
+  "flags": [
+   "draft states: everyone",
+   "absolute in the draft"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 60,
+  "industry": "Home & lifestyle",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What can a sheet video actually show?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 61,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Answer a buyer",
+  "psychology": "Recognition",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Where did my maths go wrong?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 62,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Mini story",
+  "psychology": "Emotional investment",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Who’s in charge of tonight’s streak?",
+  "flags": [
+   "hook stakes weak",
+   "draft implies a personal history (\"Apparently\")"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 63,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Mini story",
+  "psychology": "Emotional investment",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can a group chat plan a surprise?",
+  "flags": [
+   "draft states: everyone",
+   "absolute in the draft"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 64,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Set up a payoff",
+  "psychology": "Curiosity",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Why have I got three tabs open?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 65,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Name the situation",
+  "psychology": "Belonging",
+  "evidence": "Post listing",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What would your mate send at lunch?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 66,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "engagement",
+  "hook": "Can this app untangle my timetable?",
+  "flags": [
+   "hook not simple"
+  ],
+  "verdict": "technique and draft: tighten the hook"
+ },
+ {
+  "id": 67,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Side by side",
+  "psychology": "Decision relief",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Which email sounds like a real person?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 68,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Change one thing",
+  "psychology": "Contrast",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "engagement",
+  "hook": "Can you read this name at thumbnail size?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 69,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Build something",
+  "psychology": "Completion",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Can five clips tell one afternoon?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 70,
+  "industry": "Software & apps",
+  "platform": "TikTok",
+  "framework": "Inside a routine",
+  "psychology": "Familiarity",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What’s on your travel setup checklist?",
+  "flags": [
+   "hook stakes weak"
+  ],
+  "verdict": "technique and draft: tighten the hook"
+ },
+ {
+  "id": 71,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Keep the creator’s format",
+  "psychology": "Familiarity",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Where does the takeaway actually go?",
+  "flags": [
+   "hook not simple",
+   "draft implies a personal history (\"I put\")"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 72,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Use a real location",
+  "psychology": "Context",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Can the market haul make it home?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 73,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Keep the creator’s format",
+  "psychology": "Familiarity",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "What fits on a bakery run?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 74,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Name the situation",
+  "psychology": "Belonging",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "destination",
+  "hook": "Does the pram leave room for groceries?",
+  "flags": [
+   "source ask is a destination: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 75,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Set up a payoff",
+  "psychology": "Curiosity",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "engagement",
+  "hook": "Does the inside match the outside?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 76,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Give the viewer a role",
+  "psychology": "Play",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "engagement",
+  "hook": "Which car would you rank first?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 77,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Test a constraint",
+  "psychology": "Uncertainty",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "offer or urgency",
+  "hook": "How far does one towel fold go?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 78,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Change one thing",
+  "psychology": "Contrast",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "destination",
+  "hook": "Does the visor light change this shade?",
+  "flags": [
+   "source ask is a destination: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 79,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "What can this parked camera actually see?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 80,
+  "industry": "Automotive",
+  "platform": "TikTok",
+  "framework": "Sensory close-up",
+  "psychology": "Anticipation",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "unverified",
+  "hook": "Can you hear when the mount clicks?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 81,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Use a real location",
+  "psychology": "Context",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "destination",
+  "hook": "Where does a daycare morning start?",
+  "flags": [
+   "source ask is a destination: never transferred",
+   "draft states: the lead goes"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 82,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Answer a buyer",
+  "psychology": "Recognition",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "What happens when the doorbell goes?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 83,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Inside a routine",
+  "psychology": "Familiarity",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "How much freezer space would I need?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 84,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "offer or urgency",
+  "hook": "Where could this diffuser actually go?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred",
+   "hook not simple"
+  ],
+  "verdict": "technique and draft: tighten the hook"
+ },
+ {
+  "id": 85,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Zoom in on one detail",
+  "psychology": "Attention",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "engagement",
+  "hook": "Can you read the name from here?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 86,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "How much seat space does this take?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 87,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Mini story",
+  "psychology": "Emotional investment",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Which dog spots the other one first?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 88,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Answer a buyer",
+  "psychology": "Recognition",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "How big is this bed beside the sofa?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 89,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Test a constraint",
+  "psychology": "Uncertainty",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "unverified",
+  "hook": "Will one pad cover this tray?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 90,
+  "industry": "Pets",
+  "platform": "TikTok",
+  "framework": "Invite a prediction",
+  "psychology": "Participation",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "offer or urgency",
+  "hook": "Which mat will the dog choose?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred",
+   "draft states: perfectly"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 91,
+  "industry": "Tools & outdoors",
+  "platform": "TikTok",
+  "framework": "One real task",
+  "psychology": "Usefulness",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "offer or urgency",
+  "hook": "Can one wipe get into this groove?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 92,
+  "industry": "Tools & outdoors",
+  "platform": "TikTok",
+  "framework": "Lead with an objection",
+  "psychology": "Risk reduction",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "offer or urgency",
+  "hook": "What’s actually in the workwear bundle?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred",
+   "hook stakes weak",
+   "hook not simple",
+   "draft implies a personal history (\"I brought\")"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 93,
+  "industry": "Tools & outdoors",
+  "platform": "Instagram",
+  "framework": "Build something",
+  "psychology": "Completion",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Can lunch fit on this camp table?",
+  "flags": [
+   "draft body: has a made-up personal experience (\"I forgot\")"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 94,
+  "industry": "Tools & outdoors",
+  "platform": "Both",
+  "framework": "Use a real location",
+  "psychology": "Context",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "destination",
+  "hook": "How much space is left for dinner?",
+  "flags": [
+   "source ask is a destination: never transferred",
+   "draft states: everyone",
+   "absolute in the draft"
+  ],
+  "verdict": "technique only: rewrite the draft"
+ },
+ {
+  "id": 95,
+  "industry": "Tools & outdoors",
+  "platform": "TikTok",
+  "framework": "Show the result first",
+  "psychology": "Curiosity",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "destination",
+  "hook": "Where did that garden path start?",
+  "flags": [
+   "source ask is a destination: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 96,
+  "industry": "Tools & outdoors",
+  "platform": "Instagram",
+  "framework": "Test a constraint",
+  "psychology": "Uncertainty",
+  "evidence": "Frame + breakdown",
+  "evidence_weight": "strong",
+  "source_ask": "offer or urgency",
+  "hook": "Will a folded bike leave boot space?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 97,
+  "industry": "Tools & outdoors",
+  "platform": "TikTok",
+  "framework": "Change one thing",
+  "psychology": "Contrast",
+  "evidence": "Indexed ad",
+  "evidence_weight": "light",
+  "source_ask": "offer or urgency",
+  "hook": "Can I fit the whole tent in shot?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 98,
+  "industry": "Tools & outdoors",
+  "platform": "TikTok",
+  "framework": "One real task",
+  "psychology": "Usefulness",
+  "evidence": "Ad page",
+  "evidence_weight": "light",
+  "source_ask": "offer or urgency",
+  "hook": "Where does the pocket sit when crouched?",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 99,
+  "industry": "Tools & outdoors",
+  "platform": "TikTok",
+  "framework": "Count down the steps",
+  "psychology": "Progress",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "offer or urgency",
+  "hook": "Three things for one messy workbench.",
+  "flags": [
+   "source ask is a offer or urgency: never transferred"
+  ],
+  "verdict": "technique and draft usable as a starting point"
+ },
+ {
+  "id": 100,
+  "industry": "Tools & outdoors",
+  "platform": "Both",
+  "framework": "Inside a routine",
+  "psychology": "Familiarity",
+  "evidence": "Case study",
+  "evidence_weight": "moderate",
+  "source_ask": "unverified",
+  "hook": "Can I reach the charger without unpacking?",
+  "flags": [],
+  "verdict": "technique and draft usable as a starting point"
+ }
+]

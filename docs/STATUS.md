@@ -55,3 +55,6 @@ One controlled OFF/ON run on three fresh products. See docs/THINKING_COMPARISON.
 
 ## Rewrite and claim pass
 See docs/REWRITE_RUN.md. One live run of three new products; thinking off.
+
+## Research technique library (dev branch)
+See docs/research/SYNTHESIS.md, ENTRY_AUDIT.md and EXAMPLES.md. 100 entries audited; techniques.json holds structures only; techniques.ts selects 1-2 per brief. Offline only; no live generation.
