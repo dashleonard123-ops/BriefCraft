@@ -1,0 +1,516 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:45:01.638Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 255,
+    "usage": {
+      "prompt_tokens": 47258,
+      "completion_tokens": 27922
+    },
+    "stages": {
+      "research": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 13594,
+        "prompt_tokens": 1882,
+        "completion_tokens": 652,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 5180,
+        "prompt_tokens": 1619,
+        "completion_tokens": 336,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 25852,
+        "prompt_tokens": 9532,
+        "completion_tokens": 2347,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 176959,
+        "prompt_tokens": 12829,
+        "completion_tokens": 20576,
+        "reasoning_tokens": 15940,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 5,
+        "ok": true,
+        "ms": 15863,
+        "prompt_tokens": 11535,
+        "completion_tokens": 2023,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 17305,
+        "prompt_tokens": 9861,
+        "completion_tokens": 1988,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Beat 6 restates beat 4 in other words (\"Search PocketPlan and download it free.\"). Give it a new job: the next action, the payoff or the CTA.",
+      "polish: Beat 6 (25-30s) has 9 words. Write 10-13 words for it.",
+      "review: Beat 5 fix changes length by more than 3 words, which breaks the timing."
+    ],
+    "script_thinking": true,
+    "creator_ready": false,
+    "blockers": [
+      "Beat 5 needs a person: \"States a specific test result ('sorted into Food', 'went to Groceries') without supplied proof.\" The suggested rewrite was not used (Beat 5 fix changes length by more than 3 words, which breaks the timing.)"
+    ]
+  },
+  "input": {
+    "product_info": "Budgeting app that sorts spending into categories. Free to download.",
+    "product_name": "PocketPlan",
+    "platform": "TikTok",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "PocketPlan",
+    "brand": "",
+    "category": "budgeting app",
+    "summary": "PocketPlan is a budgeting app that sorts spending into categories. It is free to download."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "PocketPlan sorts spending into categories.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Budgeting app that sorts spending into categories."
+    },
+    {
+      "id": "e2",
+      "fact": "PocketPlan is free to download.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Free to download."
+    },
+    {
+      "id": "e3",
+      "fact": "The product is intended for TikTok.",
+      "label": "needs_confirmation",
+      "source": "brief settings",
+      "excerpt": ""
+    },
+    {
+      "id": "e4",
+      "fact": "The video duration is 30 seconds.",
+      "label": "needs_confirmation",
+      "source": "brief settings",
+      "excerpt": ""
+    },
+    {
+      "id": "e5",
+      "fact": "The market/jurisdiction is the US.",
+      "label": "needs_confirmation",
+      "source": "brief settings",
+      "excerpt": ""
+    }
+  ],
+  "assumptions": [
+    "The target audience is US-based mobile users who want to track spending.",
+    "The app is available on iOS and/or Android app stores.",
+    "The app is free to use, not just free to download."
+  ],
+  "audience": {
+    "primary_viewer": "US-based mobile user who downloads budgeting apps to track spending",
+    "situation": "standing in a checkout line or at home opening a banking app to see where money went",
+    "pain_point": "not knowing which spending categories are actually eating the budget",
+    "desired_outcome": "seeing spending automatically sorted into categories without manual entry",
+    "main_objection": "assuming a budgeting app requires paid subscription or complicated setup"
+  },
+  "strategy": {
+    "concept": "A creator opens their phone, downloads PocketPlan, and shows the app sorting a sample transaction into a category on screen.",
+    "supporting_feature": "automatic spending categorization",
+    "visual_proof": "screen recording of a transaction appearing in a labeled category inside the app after download",
+    "emotional_motivation": "relief from not knowing where money goes",
+    "angle": "product demonstration",
+    "rationale": "The product only supplies two facts: categorization and free download (e1, e2), so the video proves those two actions on camera. The assumption is that viewers want visible proof before downloading (assumptions).",
+    "cta": "Download PocketPlan for free",
+    "test_variation": "creator compares two receipts side by side and shows each one sorting into its own category"
+  },
+  "testing_recommendations": [
+    "Hook 1: 'Free budgeting app' vs Hook 2: 'See your spending sort itself'",
+    "CTA wording: 'Download free' vs 'Try it free'",
+    "Visual proof: screen recording vs creator holding phone and talking"
+  ],
+  "hooks": [
+    {
+      "angle": "problem",
+      "says": "Where does my spending go?",
+      "camera": "Creator holds phone and taps their banking app, then looks confused at the screen.",
+      "on_screen_text": "PocketPlan sorts spending",
+      "why_relevant": "Identifies the core frustration of untracked spending that PocketPlan addresses through automatic categorization.",
+      "viewer_motivation": "Relief from financial confusion",
+      "four_s": {
+        "subject": "spending",
+        "stakes": "Viewer wants to know where their money goes and how to track it.",
+        "simple": "Uses basic, everyday words a child would understand.",
+        "super_clear": "One sentence, five words, active voice, sayable in under three seconds."
+      }
+    },
+    {
+      "angle": "demonstration",
+      "says": "Can PocketPlan sort my spending?",
+      "camera": "Creator taps the PocketPlan app icon on their home screen to open it.",
+      "on_screen_text": "Free to download",
+      "why_relevant": "Directly demonstrates the app's main function of sorting transactions into categories as shown on screen.",
+      "viewer_motivation": "Visual proof of functionality",
+      "four_s": {
+        "subject": "PocketPlan",
+        "stakes": "Viewer wants to see if the categorization feature actually works on camera.",
+        "simple": "Simple vocabulary with no jargon.",
+        "super_clear": "One sentence, five words, active voice, sayable in under three seconds."
+      }
+    },
+    {
+      "angle": "comparison",
+      "says": "Does PocketPlan sort both receipts?",
+      "camera": "Creator holds up two different paper receipts side-by-side in front of the phone camera.",
+      "on_screen_text": "Sorts by category",
+      "why_relevant": "Shows the app handling multiple different transactions from separate sources without claiming one is better.",
+      "viewer_motivation": "Curiosity about how multiple transactions are handled",
+      "four_s": {
+        "subject": "PocketPlan",
+        "stakes": "Viewer wants to see if the app can sort multiple different receipts.",
+        "simple": "Uses basic, concrete nouns and numbers.",
+        "super_clear": "One sentence, five words, active voice, sayable in under three seconds."
+      }
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Can a free app track categories?",
+      "camera": "Creator looks directly at the phone camera with a questioning expression while holding their phone.",
+      "on_screen_text": "PocketPlan is free",
+      "why_relevant": "Addresses the common skepticism about free budgeting tools by asking an honest question the viewer likely has.",
+      "viewer_motivation": "Skepticism about free tools",
+      "four_s": {
+        "subject": "free app",
+        "stakes": "Viewer questions whether a free tool can actually perform the task.",
+        "simple": "Everyday language, no complex terms.",
+        "super_clear": "One sentence, six words, active voice, sayable in under three seconds."
+      }
+    },
+    {
+      "angle": "curiosity",
+      "says": "Can this app sort spending?",
+      "camera": "Creator holds up the phone showing the PocketPlan app store page before tapping download.",
+      "on_screen_text": "See it sort",
+      "why_relevant": "Creates a concrete question about the app's primary function that the following footage will answer.",
+      "viewer_motivation": "Desire for a simple answer",
+      "four_s": {
+        "subject": "this app",
+        "stakes": "Viewer wants to know if the app actually performs the sorting function advertised.",
+        "simple": "Basic words, no jargon or fluff.",
+        "super_clear": "One sentence, five words, active voice, sayable in under three seconds."
+      }
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Where does my spending go?",
+        "camera": "Creator holds phone and taps their banking app, then looks confused at the screen.",
+        "on_screen_text": "PocketPlan sorts spending",
+        "broll": "",
+        "delivery_notes": "Speak straight to lens, slightly puzzled tone, not angry."
+      },
+      {
+        "start": 3,
+        "end": 9,
+        "delivery": "voiceover",
+        "says": "I opened my banking app and stared at one long list of charges.",
+        "camera": "Close-up of phone screen scrolling through a banking transaction list, creator's thumb visible.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Flat, matter-of-fact delivery. Let the scroll do the work."
+      },
+      {
+        "start": 9,
+        "end": 13,
+        "delivery": "to_camera",
+        "says": "No labels. No categories. Just a wall of numbers.",
+        "camera": "Creator holds phone up with both hands, gestures at the screen, then looks back at lens.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Dry, slightly exasperated. No shouting."
+      },
+      {
+        "start": 13,
+        "end": 17,
+        "delivery": "voiceover",
+        "says": "So I downloaded PocketPlan. It's free to download.",
+        "camera": "Screen recording of tapping Install or Get, then the PocketPlan app opening.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact. Show the download action, don't narrate it."
+      },
+      {
+        "start": 17,
+        "end": 25,
+        "delivery": "voiceover",
+        "says": "I added a coffee receipt, and it sorted into Food. Then I added a grocery receipt. It went to Groceries.",
+        "camera": "Screen recording of PocketPlan: a coffee charge with the Food label, then a grocery charge with the Groceries label.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Pause slightly between the two examples so each label can be read."
+      },
+      {
+        "start": 25,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "Watch how it labels each one.",
+        "camera": "Creator holds phone, points down toward the caption or search bar, then taps the screen.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Calm, direct. One next step only."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook",
+      "framing": "Close-up",
+      "angle": "Eye-level",
+      "action": "Creator holds phone and taps their banking app, then looks confused at the screen.",
+      "product_placement": "Phone in center, away from bottom fifth and right edge.",
+      "lighting": "Indoor, soft window light.",
+      "props": [
+        "smartphone"
+      ],
+      "movement": "Slight handheld shake.",
+      "edit_note": "Cut on confusion.",
+      "audio": "Talk to camera, quiet room.",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-9s",
+      "purpose": "Show the problem",
+      "framing": "Extreme close-up",
+      "angle": "Top-down on phone",
+      "action": "Thumb scrolls down a list of banking charges with no category labels.",
+      "product_placement": "Phone screen fills frame.",
+      "lighting": "Screen brightness turned up, no glare.",
+      "props": [
+        "smartphone"
+      ],
+      "movement": "Slow vertical scroll.",
+      "edit_note": "Match cut from shot 1.",
+      "audio": "Natural scroll sound, quiet room.",
+      "duration_s": 6
+    },
+    {
+      "n": 3,
+      "timestamp": "9-13s",
+      "purpose": "Name the frustration",
+      "framing": "Medium close-up",
+      "angle": "Eye-level",
+      "action": "Creator holds phone with both hands, gestures at screen, looks at lens.",
+      "product_placement": "Phone held low, out of bottom fifth.",
+      "lighting": "Same as shot 1.",
+      "props": [
+        "smartphone"
+      ],
+      "movement": "Small hand gesture.",
+      "edit_note": "Static tripod or hands-free.",
+      "audio": "Talk to camera, quiet room.",
+      "duration_s": 4
+    },
+    {
+      "n": 4,
+      "timestamp": "13-17s",
+      "purpose": "Product arrives",
+      "framing": "Screen record",
+      "angle": "Direct screen capture",
+      "action": "Finger taps Install or Get, then app opens.",
+      "product_placement": "App Store screen then PocketPlan welcome screen.",
+      "lighting": "Screen capture.",
+      "props": [
+        "smartphone"
+      ],
+      "movement": "None.",
+      "edit_note": "Continuous screen recording, no jump cuts.",
+      "audio": "Natural button tap sounds.",
+      "duration_s": 4
+    },
+    {
+      "n": 5,
+      "timestamp": "17-21s",
+      "purpose": "First proof",
+      "framing": "Screen record",
+      "angle": "Direct screen capture",
+      "action": "Coffee charge appears with category label Food.",
+      "product_placement": "PocketPlan transaction list.",
+      "lighting": "Screen capture.",
+      "props": [
+        "smartphone"
+      ],
+      "movement": "None.",
+      "edit_note": "Hold on label long enough to read.",
+      "audio": "Natural app sounds.",
+      "duration_s": 4
+    },
+    {
+      "n": 6,
+      "timestamp": "21-25s",
+      "purpose": "Second proof",
+      "framing": "Screen record",
+      "angle": "Direct screen capture",
+      "action": "Grocery charge appears with category label Groceries.",
+      "product_placement": "PocketPlan transaction list.",
+      "lighting": "Screen capture.",
+      "props": [
+        "smartphone"
+      ],
+      "movement": "None.",
+      "edit_note": "Hold on label long enough to read.",
+      "audio": "Natural app sounds.",
+      "duration_s": 4
+    },
+    {
+      "n": 7,
+      "timestamp": "25-30s",
+      "purpose": "CTA",
+      "framing": "Medium close-up",
+      "angle": "Eye-level",
+      "action": "Creator points down toward caption or search bar, taps screen.",
+      "product_placement": "Phone held center-left, away from right edge.",
+      "lighting": "Same as shot 1.",
+      "props": [
+        "smartphone"
+      ],
+      "movement": "Pointing gesture.",
+      "edit_note": "End on creator's face.",
+      "audio": "Talk to camera, quiet room.",
+      "duration_s": 5
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Phone brightness turned up, auto-lock disabled",
+    "App Store page open before shot 4",
+    "Coffee and grocery transactions ready to add on camera",
+    "Category labels visible and readable in screen recordings",
+    "Text and product kept away from bottom fifth and right edge",
+    "Quiet room for voiceover",
+    "Each screen recording shot in one continuous take"
+  ],
+  "applied_fixes": [
+    {
+      "beat_index": 5,
+      "problem": "States a specific test result ('Food label', 'Groceries label') without supplied proof.",
+      "replacement_says": "Watch how it labels each one."
+    }
+  ],
+  "claims": [
+    {
+      "wording": "PocketPlan sorts spending into categories.",
+      "evidence_ids": [
+        "e1"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "PocketPlan is free to download.",
+      "evidence_ids": [
+        "e2"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a quiet room with good light on your face and phone screen.",
+      "Hold the phone steady and tap slowly so each screen action is easy to follow.",
+      "Show your banking app transaction list first, then open PocketPlan.",
+      "Speak casually to the camera using contractions, like you're explaining it to a friend.",
+      "Keep the demo focused on PocketPlan sorting spending into categories.",
+      "Include a clear sponsorship disclosure in the video and caption per FTC guidance."
+    ],
+    "donts": [
+      "Don't claim the app is free to use or free forever; only say it's free to download.",
+      "Don't show specific category results like Food or Groceries unless the footage actually displays them.",
+      "Don't invent a backstory about your own spending or debt.",
+      "Don't promise the app will save you money or fix your budget.",
+      "Don't show competitor logos or other budgeting apps by name.",
+      "Don't use urgency phrases like 'download now' or 'limited time'."
+    ],
+    "can_adapt": [
+      "Where does my spending go?",
+      "I opened my banking app and stared at one long list of charges.",
+      "No labels. No categories. Just a wall of numbers.",
+      "So I downloaded PocketPlan. It's free to download.",
+      "Tap download, open PocketPlan, and check your categories now."
+    ],
+    "must_say_exact": []
+  },
+  "compliance": {
+    "disclosure": "Include a clear sponsorship disclosure (such as #ad or a spoken statement) because this is a paid brand partnership on TikTok, per FTC guidance. This is guidance, not legal advice.",
+    "flags": [
+      "Beat 4 and beat 5 claim specific category results (Food, Groceries) that are not supported by supplied facts; script fixes describe the test instead.",
+      "Hooks and shots reference category labels and results not confirmed by supplied evidence.",
+      "CTA mentions 'search bar' which was not supplied as a destination; replace with a plain next step if used.",
+      "e3, e4, e5 are labelled needs_confirmation and should be confirmed before production.",
+      "Beat 5 needs a person: \"States a specific test result ('sorted into Food', 'went to Groceries') without supplied proof.\" The suggested rewrite was not used (Beat 5 fix changes length by more than 3 words, which breaks the timing.)"
+    ]
+  }
+}

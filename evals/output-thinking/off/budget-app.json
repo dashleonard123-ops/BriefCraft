@@ -1,0 +1,468 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:43:27.413Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 94,
+    "usage": {
+      "prompt_tokens": 36073,
+      "completion_tokens": 8341
+    },
+    "stages": {
+      "research": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 6730,
+        "prompt_tokens": 1897,
+        "completion_tokens": 676,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 3469,
+        "prompt_tokens": 1628,
+        "completion_tokens": 338,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 12918,
+        "prompt_tokens": 5242,
+        "completion_tokens": 1415,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 47051,
+        "prompt_tokens": 11935,
+        "completion_tokens": 3578,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 5,
+        "ok": true,
+        "ms": 11549,
+        "prompt_tokens": 9848,
+        "completion_tokens": 862,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 12482,
+        "prompt_tokens": 5523,
+        "completion_tokens": 1472,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 38 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 19 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 5/7, beat 2 12/11, beat 3 5/13, beat 4 11/18, beat 5 5/18.",
+      "polish: Beat 4 (14-22s) has 16 words. Write 17-21 words for it.",
+      "polish: Beat 5 (22-30s) has 11 words. Write 17-21 words for it.",
+      "Review flagged the opening hook: The question 'Can PocketPlan sort my spending?' implies a test result before the footage shows it. Consider choosing a different lead hook."
+    ],
+    "script_thinking": false,
+    "creator_ready": false,
+    "blockers": [
+      "The opening hook was flagged: The question 'Can PocketPlan sort my spending?' implies a test result before the footage shows it."
+    ]
+  },
+  "input": {
+    "product_info": "Budgeting app that sorts spending into categories. Free to download.",
+    "product_name": "PocketPlan",
+    "platform": "TikTok",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "PocketPlan",
+    "brand": "",
+    "category": "budgeting app",
+    "summary": "PocketPlan is a budgeting app that sorts spending into categories. It is free to download."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "PocketPlan is a budgeting app that sorts spending into categories.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Budgeting app that sorts spending into categories."
+    },
+    {
+      "id": "e2",
+      "fact": "PocketPlan is free to download.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Free to download."
+    },
+    {
+      "id": "e3",
+      "fact": "The platform for the video is TikTok.",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    },
+    {
+      "id": "e4",
+      "fact": "The video duration is 30 seconds.",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    },
+    {
+      "id": "e5",
+      "fact": "The market/jurisdiction is the US.",
+      "label": "needs_confirmation",
+      "source": "user input",
+      "excerpt": ""
+    }
+  ],
+  "assumptions": [
+    "The target audience is US-based consumers who want to track spending by category.",
+    "The app is available on iOS and/or Android app stores.",
+    "There may be in-app purchases or subscriptions despite being free to download."
+  ],
+  "audience": {
+    "primary_viewer": "US-based consumers who want to track spending by category",
+    "situation": "checking their phone after a day of spending and wondering where the money went",
+    "pain_point": "spending feels scattered across categories with no clear grouping",
+    "desired_outcome": "see spending sorted into categories so they can understand their habits",
+    "main_objection": "unsure if the app actually sorts spending into categories or requires manual setup"
+  },
+  "strategy": {
+    "concept": "A creator opens their banking app to show unsorted spending, then opens PocketPlan to show category sorting in one continuous screen recording.",
+    "supporting_feature": "sorts spending into categories",
+    "visual_proof": "screen recording of the same transactions displayed first without categories, then inside PocketPlan with categories applied",
+    "emotional_motivation": "relief from not knowing where money went",
+    "angle": "product demonstration",
+    "rationale": "The product is a budgeting app that sorts spending into categories and is free to download (e1, e2). A direct demonstration lets viewers see the core action without inventing results. This is a hypothesis to test, not a performance claim.",
+    "cta": "Download PocketPlan for free",
+    "test_variation": "creator holds their phone and talks through their last five purchases while showing the category sorting in real time"
+  },
+  "testing_recommendations": [
+    "Hook 1: show unsorted spending first vs Hook 2: show PocketPlan categories first",
+    "CTA wording: 'Download PocketPlan for free' vs 'Try PocketPlan for free'"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Can PocketPlan sort my spending?",
+      "camera": "Creator holds phone and taps open PocketPlan while showing the app’s category view on screen.",
+      "on_screen_text": "Spending sorted",
+      "why_relevant": "Directly tests the one confirmed feature: automatic category sorting.",
+      "viewer_motivation": "Want to see if the app groups spending without manual work.",
+      "four_s": {
+        "subject": "Names PocketPlan as the app being tested.",
+        "stakes": "Viewer wants to know if sorting happens or requires setup.",
+        "simple": "Uses short, everyday words.",
+        "super_clear": "One question, five words, active voice."
+      }
+    },
+    {
+      "angle": "problem",
+      "says": "Where did my spending go?",
+      "camera": "Creator scrolls through a bank app showing a long list of unnamed transactions.",
+      "on_screen_text": "Unsorted spending",
+      "why_relevant": "Matches the viewer’s situation of not knowing where money went.",
+      "viewer_motivation": "Frustration over unclear spending and desire for clarity.",
+      "four_s": {
+        "subject": "Spending is the subject, tied to the app’s purpose.",
+        "stakes": "A real frustration viewers feel after spending.",
+        "simple": "Common, simple words.",
+        "super_clear": "Five words, active voice, one idea."
+      }
+    },
+    {
+      "angle": "comparison",
+      "says": "My bank app or PocketPlan?",
+      "camera": "Creator shows bank transactions, then opens PocketPlan to show categories side by side.",
+      "on_screen_text": "Side by side",
+      "why_relevant": "Lets viewers compare how the same spending looks in each view without claiming a winner.",
+      "viewer_motivation": "Curiosity about whether PocketPlan adds value over their bank app.",
+      "four_s": {
+        "subject": "Names both views being compared.",
+        "stakes": "Viewer decides if PocketPlan makes spending easier to read.",
+        "simple": "Plain comparison words.",
+        "super_clear": "Five words, active voice, one idea."
+      }
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Does PocketPlan sort my spending?",
+      "camera": "Creator taps PocketPlan and points to category labels on screen.",
+      "on_screen_text": "Category test",
+      "why_relevant": "An honest question a shopper would ask before downloading.",
+      "viewer_motivation": "Need proof that categories actually appear.",
+      "four_s": {
+        "subject": "Names PocketPlan and category grouping.",
+        "stakes": "A direct buying question answered by the footage.",
+        "simple": "No jargon or long words.",
+        "super_clear": "Six words, active voice, one idea."
+      }
+    },
+    {
+      "angle": "curiosity",
+      "says": "What does PocketPlan do with my spending?",
+      "camera": "Creator opens PocketPlan and shows the category screen.",
+      "on_screen_text": "Inside PocketPlan",
+      "why_relevant": "Concrete subject and visual payoff without clickbait.",
+      "viewer_motivation": "Simple curiosity about what the app actually does.",
+      "four_s": {
+        "subject": "Names PocketPlan and spending.",
+        "stakes": "Viewer wants to see the app in action.",
+        "simple": "Everyday language.",
+        "super_clear": "Eight words, active voice, one idea."
+      }
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Can PocketPlan sort my spending?",
+        "camera": "Creator holds phone and taps open PocketPlan while showing the app’s category view on screen.",
+        "on_screen_text": "Spending sorted",
+        "broll": "",
+        "delivery_notes": "Direct question, natural tone. Pause slightly before opening the app."
+      },
+      {
+        "start": 3,
+        "end": 8,
+        "delivery": "to_camera",
+        "says": "I open my bank app and scroll through one long list of transactions.",
+        "camera": "Creator scrolls through their banking app transactions on screen.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Frustrated but casual. Show actual scrolling motion."
+      },
+      {
+        "start": 8,
+        "end": 14,
+        "delivery": "to_camera",
+        "says": "PocketPlan groups spending into categories so I can see where my money goes.",
+        "camera": "Creator switches to PocketPlan showing category view on screen.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact. Let the screen show the proof."
+      },
+      {
+        "start": 14,
+        "end": 22,
+        "delivery": "to_camera",
+        "says": "It’s free to download, so I tap through each category tab to check my own spending.",
+        "camera": "Creator taps through category tabs in PocketPlan.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Helpful, not pushy. Emphasize 'free' naturally."
+      },
+      {
+        "start": 22,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "Search PocketPlan and download it free to see your own categories.",
+        "camera": "Creator holds phone showing PocketPlan category screen.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Clear next step. Look directly at lens."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: ask if PocketPlan sorts spending",
+      "framing": "9:16 vertical, medium close-up",
+      "angle": "Eye-level, phone screen visible to lens",
+      "action": "Creator holds phone and taps open PocketPlan while showing the app’s category view on screen.",
+      "product_placement": "PocketPlan app open on phone, centered",
+      "lighting": "Indoor, face and screen evenly lit",
+      "props": [
+        "phone"
+      ],
+      "movement": "Slight handheld movement as creator taps",
+      "edit_note": "Start at 0s, no cut before 3s",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-8s",
+      "purpose": "Show unsorted bank app list",
+      "framing": "9:16 vertical, close-up on phone screen",
+      "angle": "Over-the-shoulder or screen-facing",
+      "action": "Creator scrolls through bank app transactions",
+      "product_placement": "Banking app on phone screen",
+      "lighting": "Screen brightness readable",
+      "props": [
+        "phone"
+      ],
+      "movement": "Thumb scrolling up the list",
+      "edit_note": "Continuous from shot 1",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 5
+    },
+    {
+      "n": 3,
+      "timestamp": "8-14s",
+      "purpose": "Show PocketPlan category sorting",
+      "framing": "9:16 vertical, close-up on phone screen",
+      "angle": "Screen-facing, creator’s thumb visible",
+      "action": "Creator switches to PocketPlan showing category view",
+      "product_placement": "PocketPlan category screen centered",
+      "lighting": "Screen brightness readable",
+      "props": [
+        "phone"
+      ],
+      "movement": "Thumb taps between categories",
+      "edit_note": "No misleading edits during the switch",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 6
+    },
+    {
+      "n": 4,
+      "timestamp": "14-22s",
+      "purpose": "Mention free download and tap categories",
+      "framing": "9:16 vertical, medium close-up",
+      "angle": "Eye-level, phone held in one hand",
+      "action": "Creator taps through category tabs in PocketPlan",
+      "product_placement": "PocketPlan app visible",
+      "lighting": "Face and screen lit",
+      "props": [
+        "phone"
+      ],
+      "movement": "Hand moves phone slightly as creator speaks",
+      "edit_note": "Continuous take",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 8
+    },
+    {
+      "n": 5,
+      "timestamp": "22-30s",
+      "purpose": "CTA: search PocketPlan",
+      "framing": "9:16 vertical, medium close-up",
+      "angle": "Eye-level",
+      "action": "Creator holds phone showing PocketPlan, looks at lens",
+      "product_placement": "PocketPlan app on screen",
+      "lighting": "Face lit",
+      "props": [
+        "phone"
+      ],
+      "movement": "Minimal",
+      "edit_note": "End at 30s",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 8
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "PocketPlan installed and open before filming",
+    "Phone screen brightness turned up",
+    "Quiet room for clear voice",
+    "Hands-free setup or steady hand for screen shots",
+    "App label facing camera in category shots"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "PocketPlan sorts spending into categories",
+      "evidence_ids": [
+        "e1"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "PocketPlan is free to download",
+      "evidence_ids": [
+        "e2"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Hold the phone steady and keep the screen in frame",
+      "Open PocketPlan and show the category view clearly",
+      "Tap through category tabs to demonstrate sorting",
+      "Speak casually and directly to the camera",
+      "Record in a quiet room with good lighting",
+      "Include a sponsorship disclosure if this is a paid partnership",
+      "If the demo fails, show the app opening and stop before claiming a result"
+    ],
+    "donts": [
+      "Do not claim the app saves money or improves finances",
+      "Do not show bank login credentials or sensitive data",
+      "Do not claim specific savings amounts or results",
+      "Do not show competitor app logos or names",
+      "Do not imply the app is paid or requires a subscription",
+      "Do not use fake spontaneity or forced slang",
+      "Do not edit the screen switch to look faster than it is"
+    ],
+    "can_adapt": [
+      "Can PocketPlan sort my spending?",
+      "I open my bank app and scroll through one long list of transactions.",
+      "PocketPlan groups spending into categories so I can see where my money goes.",
+      "It’s free to download, so I tap through each category tab to check my own spending.",
+      "Search PocketPlan and download it free to see your own categories."
+    ],
+    "must_say_exact": []
+  },
+  "compliance": {
+    "disclosure": "If this is a sponsored post, include a clear sponsorship disclosure such as #ad or a verbal statement at the start of the video, consistent with FTC guidance for US audiences.",
+    "flags": [
+      "Hook 2 'Where did my spending go?' invents a personal frustration not supported by product facts",
+      "Hook 3 'My bank app or PocketPlan?' implies a comparison not supported by product facts",
+      "Hook 4 'Does PocketPlan sort my spending?' implies a test result before footage shows it",
+      "Hook 5 'What does PocketPlan do with my spending?' is vague and not a clear test",
+      "Shot 2 scrolling through bank app risks showing sensitive financial data",
+      "Beat 0 question implies a result before proof; keep as an honest question only",
+      "Platform, duration and market are labelled needs_confirmation and should be confirmed before production"
+    ]
+  }
+}

@@ -49,3 +49,6 @@ The repo started empty. The engine is TypeScript on Node 20+, so it drops straig
 - Empty, cut-off and invalid replies are recovered in bounded steps. Per-stage time, tokens and recoveries are saved in `meta.stages`.
 - A bounded polish stage repairs script length and dialogue problems; review fixes are applied only when they pass checks.
 - Open: scripts reach the word range in about half of runs, and dialogue is plainer than before. Not done: 100-run testing, regeneration of the six saved fixture briefs.
+
+## Thinking comparison
+One controlled OFF/ON run on three fresh products. See docs/THINKING_COMPARISON.md. Default stays OFF; 0/3 creator-ready in both modes.

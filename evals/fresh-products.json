@@ -1,0 +1,5 @@
+[
+  { "id": "fold-bottle", "input": { "product_name": "FlatSip Collapsible Water Bottle", "product_info": "Collapsible silicone water bottle. Folds flat. 600ml.", "duration_s": 30 } },
+  { "id": "budget-app", "input": { "product_name": "PocketPlan", "product_info": "Budgeting app that sorts spending into categories. Free to download.", "duration_s": 30 } },
+  { "id": "cold-brew", "input": { "product_name": "NightOwl Cold Brew Concentrate", "product_info": "Cold brew coffee concentrate in a 1 litre bottle. Mix with water or milk.", "duration_s": 30 } }
+]
