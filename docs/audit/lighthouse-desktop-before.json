@@ -1,0 +1,29 @@
+{
+ "lighthouse": "13.8.0",
+ "formFactor": "desktop",
+ "url": "http://localhost (static server)",
+ "note": "single run, simulated throttling, headless Chromium in a cloud container",
+ "scores": {
+  "performance": 94,
+  "accessibility": 94,
+  "best-practices": 96,
+  "seo": 90
+ },
+ "metrics": {
+  "first-contentful-paint": "0.5\u00a0s",
+  "largest-contentful-paint": "0.5\u00a0s",
+  "total-blocking-time": "0\u00a0ms",
+  "cumulative-layout-shift": "0.157",
+  "speed-index": "0.5\u00a0s",
+  "interactive": "0.5\u00a0s",
+  "total-byte-weight": "Total size was 149\u00a0KiB"
+ },
+ "failed_audits": [
+  "cumulative-layout-shift",
+  "color-contrast",
+  "heading-order",
+  "landmark-one-main",
+  "errors-in-console",
+  "meta-description"
+ ]
+}
