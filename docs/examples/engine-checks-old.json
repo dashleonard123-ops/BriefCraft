@@ -1,0 +1,231 @@
+{
+ "summary": {
+  "hooks": 30,
+  "pass": 18,
+  "fails": {
+   "SUBJECT": 6,
+   "STAKES": 8,
+   "SIMPLE": 3,
+   "SUPER CLEAR": 0
+  },
+  "invTotal": 4,
+  "linkBio": 4,
+  "gen": 2
+ },
+ "rows": [
+  {
+   "id": "skin",
+   "hooks": [
+    {
+     "angle": "Demonstration",
+     "say": "Does this serum feel sticky?",
+     "n": 4
+    },
+    {
+     "angle": "Problem",
+     "say": "My serum always feels sticky.",
+     "n": 4
+    },
+    {
+     "angle": "Comparison",
+     "say": "Gel serum or cream: which one?",
+     "n": 4
+    },
+    {
+     "angle": "Honest question",
+     "say": "Is a 30ml serum worth $28?",
+     "n": 4
+    },
+    {
+     "angle": "Curiosity",
+     "say": "What does one drop actually do?",
+     "n": 3
+    }
+   ],
+   "inv": [
+    "Line 2 (\"My serum always feels sticky.\") has a made-up personal experience (\"My serum always feels\") that the customer never supplied. Say w"
+   ],
+   "claims": [],
+   "gen": [
+    "The product is never named in the dialogue."
+   ]
+  },
+  {
+   "id": "tech",
+   "hooks": [
+    {
+     "angle": "Demonstration",
+     "say": "Let's test these on a loud train.",
+     "n": 3
+    },
+    {
+     "angle": "Problem",
+     "say": "I can't hear my podcast commuting.",
+     "n": 2
+    },
+    {
+     "angle": "Comparison",
+     "say": "Noise cancelling on, then off.",
+     "n": 4
+    },
+    {
+     "angle": "Honest question",
+     "say": "Can two devices connect at once?",
+     "n": 4
+    },
+    {
+     "angle": "Curiosity",
+     "say": "What does transparency mode do?",
+     "n": 4
+    }
+   ],
+   "inv": [
+    "Line 6 (\"Every morning it's engines, announcements and someone's phone call.\") has a made-up personal experience (\"Every morning\") that the "
+   ],
+   "claims": [
+    "Beat 5 says \"100\", \"49 dollars\", which no supplied fact supports. Say what the creator does or sees instead, o"
+   ],
+   "gen": [
+    "The product is never named in the dialogue."
+   ]
+  },
+  {
+   "id": "cloth",
+   "hooks": [
+    {
+     "angle": "Demonstration",
+     "say": "Can one overshirt do three outfits?",
+     "n": 4
+    },
+    {
+     "angle": "Problem",
+     "say": "I own nothing that layers well.",
+     "n": 2
+    },
+    {
+     "angle": "Comparison",
+     "say": "Jacket or overshirt for spring?",
+     "n": 4
+    },
+    {
+     "angle": "Honest question",
+     "say": "How does relaxed fit really look?",
+     "n": 4
+    },
+    {
+     "angle": "Curiosity",
+     "say": "Will my phone fit this pocket?",
+     "n": 4
+    }
+   ],
+   "inv": [],
+   "claims": [],
+   "gen": []
+  },
+  {
+   "id": "food",
+   "hooks": [
+    {
+     "angle": "Demonstration",
+     "say": "One part coffee, three parts water.",
+     "n": 3
+    },
+    {
+     "angle": "Problem",
+     "say": "My iced coffee is always watery.",
+     "n": 2
+    },
+    {
+     "angle": "Comparison",
+     "say": "Cafe iced coffee or cold brew at home?",
+     "n": 4
+    },
+    {
+     "angle": "Honest question",
+     "say": "Is a fourteen dollar bottle worth it?",
+     "n": 4
+    },
+    {
+     "angle": "Curiosity",
+     "say": "What happens after eighteen hours?",
+     "n": 4
+    }
+   ],
+   "inv": [
+    "Line 6 (\"This is my usual morning. Ice in the glass, then one part concentrate.\") has a made-up personal experience (\"my usual morning\") tha"
+   ],
+   "claims": [
+    "Beat 4 says \"perfect\", which no supplied fact supports. Say what the creator does or sees instead, or ask a qu"
+   ],
+   "gen": []
+  },
+  {
+   "id": "soft",
+   "hooks": [
+    {
+     "angle": "Demonstration",
+     "say": "Let me send an invoice from my phone.",
+     "n": 3
+    },
+    {
+     "angle": "Problem",
+     "say": "I hate chasing late invoices.",
+     "n": 4
+    },
+    {
+     "angle": "Comparison",
+     "say": "Spreadsheet invoice or invoice app?",
+     "n": 3
+    },
+    {
+     "angle": "Honest question",
+     "say": "Is another subscription worth twelve dollars?",
+     "n": 2
+    },
+    {
+     "angle": "Curiosity",
+     "say": "What does your client actually see?",
+     "n": 4
+    }
+   ],
+   "inv": [
+    "Line 6 (\"I used to build invoices in a spreadsheet and email them as PDFs.\") has a made-up personal experience (\"I used\") that the customer "
+   ],
+   "claims": [],
+   "gen": []
+  },
+  {
+   "id": "home",
+   "hooks": [
+    {
+     "angle": "Demonstration",
+     "say": "Watch this bed get dressed in one take.",
+     "n": 2
+    },
+    {
+     "angle": "Problem",
+     "say": "My bedroom feels flat.",
+     "n": 3
+    },
+    {
+     "angle": "Comparison",
+     "say": "Linen or cotton: which would you pick?",
+     "n": 4
+    },
+    {
+     "angle": "Honest question",
+     "say": "Does linen really crease that much?",
+     "n": 4
+    },
+    {
+     "angle": "Curiosity",
+     "say": "What are the ties in the corners for?",
+     "n": 3
+    }
+   ],
+   "inv": [],
+   "claims": [],
+   "gen": []
+  }
+ ]
+}

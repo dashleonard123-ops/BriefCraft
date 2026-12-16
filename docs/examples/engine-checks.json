@@ -1,0 +1,320 @@
+[
+ {
+  "id": "skin0",
+  "chip": "Will it pill?",
+  "hook": "Will this serum pill under my cream?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "skin1",
+  "chip": "Find one word",
+  "hook": "Does your serum say fragrance on the label?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "skin2",
+  "chip": "One dropper, whole face",
+  "hook": "Can one dropper cover my whole face?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "skin3",
+  "chip": "Cream or oil?",
+  "hook": "Is water-gel closer to cream or oil?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "skin4",
+  "chip": "Left hand, right hand",
+  "hook": "Does the serum go on first?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "tech0",
+  "chip": "Catch the announcement",
+  "hook": "Will noise cancelling make me miss my stop?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [
+   "Beat 5 says \"100\", \"49 dollars\", which no supplied fact supports. Say what the creator does or sees instead, or ask a qu"
+  ],
+  "gen": []
+ },
+ {
+  "id": "tech1",
+  "chip": "Can't play you this",
+  "hook": "Video can't show you noise cancelling.",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "tech2",
+  "chip": "Count the taps",
+  "hook": "How many taps to switch devices?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [
+   "Beat 3 says \"zero\", which no supplied fact supports. Say what the creator does or sees instead, or ask a question.",
+   "Beat 5 says \"100\", \"49 dollars\", which no supplied fact supports. Say what the creator does or sees instead, or ask a qu"
+  ],
+  "gen": []
+ },
+ {
+  "id": "tech3",
+  "chip": "Cross off the commutes",
+  "hook": "How many commutes will the battery last?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [
+   "Beat 4 says \"15\", \"20\", which no supplied fact supports. Say what the creator does or sees instead, or ask a question.",
+   "Beat 5 says \"100\", \"49 dollars\", which no supplied fact supports. Say what the creator does or sees instead, or ask a qu"
+  ],
+  "gen": []
+ },
+ {
+  "id": "tech4",
+  "chip": "Jacket pocket test",
+  "hook": "This case needs to fit my jacket pocket.",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [
+   "Beat 5 says \"100\", \"49 dollars\", which no supplied fact supports. Say what the creator does or sees instead, or ask a qu"
+  ],
+  "gen": []
+ },
+ {
+  "id": "cloth0",
+  "chip": "Same layer, three outfits",
+  "hook": "Which outfit wins with one overshirt?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "cloth1",
+  "chip": "What fits the pocket?",
+  "hook": "Which of these fits the chest pocket?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "cloth2",
+  "chip": "What relaxed fit looks like",
+  "hook": "What does relaxed fit look like?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "cloth3",
+  "chip": "Jacket or overshirt today?",
+  "hook": "Can an overshirt do a jacket's job today?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [
+   "Beat 3 says \"1 minute\", which no supplied fact supports. Say what the creator does or sees instead, or ask a question."
+  ],
+  "gen": []
+ },
+ {
+  "id": "cloth4",
+  "chip": "Decode \"brushed twill\"",
+  "hook": "What does brushed cotton twill actually mean?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "food0",
+  "chip": "Guess the pour",
+  "hook": "How much concentrate goes in one glass?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "food1",
+  "chip": "Cost per glass",
+  "hook": "What does one glass of concentrate cost?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "food2",
+  "chip": "Water or milk",
+  "hook": "Water or milk in cold brew concentrate?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "food3",
+  "chip": "Write the date",
+  "hook": "Why write the date on the bottle?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "food4",
+  "chip": "First sip, one take",
+  "hook": "First sip of cold brew, without any cuts.",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "soft0",
+  "chip": "The client's view",
+  "hook": "What does your client see on the invoice?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "soft1",
+  "chip": "Send one invoice, timed",
+  "hook": "How long does one invoice take to send?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "soft2",
+  "chip": "Spreadsheet or $12/month?",
+  "hook": "Is a twelve dollar invoice app worth it?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "soft3",
+  "chip": "The awkward reminder",
+  "hook": "What happens when an invoice is late?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "soft4",
+  "chip": "Trial it safely",
+  "hook": "Test an invoice app without risking a client.",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "home0",
+  "chip": "Bare bed to made bed",
+  "hook": "How hard is a duvet cover to fit?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "home1",
+  "chip": "Linen crease test",
+  "hook": "Does linen really crease that much?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [
+   "Beat 2 says \"10 seconds\", which no supplied fact supports. Say what the creator does or sees instead, or ask a question.",
+   "Beat 4 says \"10 seconds\", which no supplied fact supports. Say what the creator does or sees instead, or ask a question.",
+   "Beat 5 says \"10 seconds\", which no supplied fact supports. Say what the creator does or sees instead, or ask a question."
+  ],
+  "gen": []
+ },
+ {
+  "id": "home2",
+  "chip": "What are the ties for?",
+  "hook": "Why does this duvet cover have corner ties?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ },
+ {
+  "id": "home3",
+  "chip": "Guess the duvet size",
+  "hook": "Can you guess a duvet's size by eye?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": [
+   "Fewer than half of the middle beats mention anything specific to this product. Name the part, settin"
+  ]
+ },
+ {
+  "id": "home4",
+  "chip": "Day vs night colour",
+  "hook": "Does linen look different at night?",
+  "four": 4,
+  "fourReasons": [],
+  "inv": [],
+  "claims": [],
+  "gen": []
+ }
+]
