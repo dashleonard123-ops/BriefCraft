@@ -28,7 +28,7 @@
  6 27–30s “Check the bottle size and dosage on the product page.”
  Creator points down toward the caption area, bottle still in frame. 
 
- Spoken words: original 6 (about 27s at 2.2 words a second), new 72 (about 33s against a 30s target). Beat 2 of the new script is 16 words in 5 seconds (3.2 words a second).
+ Spoken words: original 60 (about 27s at 2.2 words a second), new 72 (about 33s against a 30s target). Beat 2 of the new script is 16 words in 5 seconds (3.2 words a second).
 
  2. Hooks side by side
  # Original New 
