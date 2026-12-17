@@ -57,7 +57,9 @@ export const StrategyOut = z.object({
 });
 
 export const Hook = z.object({
-  angle: z.enum(["problem", "demonstration", "comparison", "social_proof_or_question", "curiosity"]),
+  angle: z.enum(["problem", "demonstration", "comparison", "social_proof_or_question", "curiosity",
+    // v2 creative frameworks (the v1 pipeline never produces these)
+    "curiosity_reveal", "prediction_demo", "honest_test", "everyday_inconvenience", "cost_breakdown", "claim_check", "objection", "educational_discovery", "visual_transformation", "product_exploration", "unexpected_use", "myth_test", "scenario", "measure"]),
   says: str,
   camera: str,
   on_screen_text: str,
@@ -71,7 +73,9 @@ export const HooksOut = z.object({ hooks: z.array(Hook).length(5) });
 export const Beat = z.object({
   start: z.number().min(0),
   end: z.number().positive(),
-  delivery: z.enum(["to_camera", "voiceover", "dialogue", "silence"]),
+  delivery: z.enum(["to_camera", "voiceover", "dialogue", "silence", "creator_observation"]),
+  /** v2: the beat's job in the story (hook, setup, proof, turn, observation, payoff, next_step). */
+  purpose: z.string().optional(),
   says: z.string(), // may be "" only when delivery is silence
   camera: str,
   on_screen_text: z.string().default(""),
@@ -209,10 +213,15 @@ export type Brief = {
     /** Every change made to the review stage's flags and guidance, with the reason. */
     flag_audit?: FlagAudit;
     ledger_problems?: string[];
+    /** Creative engine v2 diagnostics: calls, derived facts, structured flags, critic verdicts. Absent on v1 briefs. */
+    v2?: Record<string, unknown>;
   };
   input: BriefInput;
   /** One record per product fact. The single source of truth for claim status, permitted wording and restrictions. */
   ledger?: ClaimRecord[];
+  /** v2: the creative concept the script follows, and the two alternates kept as test variations. */
+  concept?: Record<string, unknown>;
+  alternates?: Record<string, unknown>[];
 } & Partial<z.infer<typeof ResearchOut>> &
   Partial<z.infer<typeof StrategyOut>> &
   Partial<z.infer<typeof HooksOut>> & {

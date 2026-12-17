@@ -189,7 +189,7 @@ function verbStem(w: string): string {
   else if (w.endsWith("s") && !w.endsWith("ss") && w.length > 3) w = w.slice(0, -1);
   return w;
 }
-const hasAction = (text: string) => (text.toLowerCase().match(/[a-z]+/g) ?? []).some(w => ACTION_VERBS.has(w) || ACTION_VERBS.has(verbStem(w)) || ACTION_VERBS.has(verbStem(w) + "e"));
+export const hasAction = (text: string) => (text.toLowerCase().match(/[a-z]+/g) ?? []).some(w => ACTION_VERBS.has(w) || ACTION_VERBS.has(verbStem(w)) || ACTION_VERBS.has(verbStem(w) + "e"));
 const UNFILMABLE = /\b(imagine|feel(s|ing)? (the|your)|in (my|your|their) (head|mind)|inner|deep down)\b/i;
 const UNPROVABLE: [RegExp, string][] = [
   [/(?=[\s\S]*\b(noise|anc|cancel\w*|ear cups?|ear ?buds?|headphones?)\b)[\s\S]*(\bmic\b|microphone|phone (records|picks up)|recorded? (on|by) (my|the) phone)[\s\S]*/i, "a phone microphone outside the ear cups cannot capture what the wearer hears"],

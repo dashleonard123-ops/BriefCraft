@@ -1,0 +1,93 @@
+{
+  "note": "Transferable writing principles for creator briefs, as cards. Editorial data, never product facts. A card is offered only when the product's own verified facts supply the signal it needs, and a concept may answer 'none'. 'do_not_borrow' lists the surface of the example, which must never reach a script.",
+  "cards": [
+    {
+      "id": "limit", "needs": ["quantity"], "name": "Find the limit",
+      "principle": "Turn an amount into a challenge with a visible finish line.",
+      "works_when": "A measurable quantity or limit is in the verified facts.",
+      "not_when": "No quantity is stated, so the limit would have to be invented.",
+      "move": "Pick one quantity. Give it a visible reference. Leave the result open.",
+      "flat": "Apply the spread evenly to toast.",
+      "spoken": "See that corner with no jam? That's where I'm starting.",
+      "why": "A visible reference point replaces an instruction, and the voice names what to watch.",
+      "do_not_borrow": ["jam", "toast", "spoon", "spoonful", "corner"]
+    },
+    {
+      "id": "prediction", "needs": ["observable_result"], "name": "Make a prediction",
+      "principle": "Invite a guess, show a fair attempt, then leave room to compare.",
+      "works_when": "There is an action with a result the footage can show either way.",
+      "not_when": "The result would need days of use, or only a claim could answer it.",
+      "move": "Ask the viewer to guess. Do the attempt in one take. Compare out loud, including a result that surprises.",
+      "flat": "My cat loves this tunnel.",
+      "spoken": "If you had to bet, which one gets the first sniff? I'm going with the box.",
+      "why": "A stated guess gives the viewer a stake, and an honest comparison replaces a verdict.",
+      "do_not_borrow": ["cat", "tunnel", "box", "sniff"]
+    },
+    {
+      "id": "obstacle", "needs": ["constraint"], "name": "Show the awkward bit",
+      "principle": "Start just before the task gets awkward and let the viewer judge the trade-off.",
+      "works_when": "The facts state a size, capacity or fit constraint.",
+      "not_when": "No constraint is stated.",
+      "move": "Name the constraint. Show the whole attempt. Keep the result honest.",
+      "flat": "The bag has two compartments.",
+      "spoken": "This is the bit that usually gets squashed, so watch where the shoes go.",
+      "why": "Naming the tight spot first makes the demonstration a question.",
+      "do_not_borrow": ["bag", "shoes", "compartment", "squashed"]
+    },
+    {
+      "id": "same-detail", "needs": ["visual"], "name": "Follow one detail",
+      "principle": "Keep one detail in frame while changing one thing.",
+      "works_when": "There is a visible attribute the camera can hold.",
+      "not_when": "The attribute is only a claim.",
+      "move": "Hold one detail. Change one thing. Show both states in the same framing.",
+      "flat": "The colour looks good in different light.",
+      "spoken": "Same swatch, window light, then lamp. Watch the edge.",
+      "why": "A fixed frame lets the viewer do the comparing.",
+      "do_not_borrow": ["swatch", "lamp", "window light", "edge"]
+    },
+    {
+      "id": "choice", "needs": ["price", "variants"], "name": "Two options, one decision",
+      "principle": "Give two real options the same constraint so a choice becomes possible.",
+      "works_when": "The facts state two options, sizes, plans or modes.",
+      "not_when": "The only comparison would be with an unnamed competitor.",
+      "move": "Put both under one constraint. Show the trade-off. Let the viewer pick.",
+      "flat": "There are two plans.",
+      "spoken": "Same week, two plans. Here's what changes on Tuesday.",
+      "why": "A shared constraint turns two lists into one decision.",
+      "do_not_borrow": ["plan", "week", "Tuesday"]
+    },
+    {
+      "id": "space", "needs": ["placement"], "name": "Competing for space",
+      "principle": "Put the product where it will be used and show what space is left.",
+      "works_when": "The facts state where or how the product sits in use.",
+      "not_when": "It has no physical footprint.",
+      "move": "Place it in use. Keep the next task in the same shot.",
+      "flat": "Put the rack on the bench.",
+      "spoken": "This strip is where the plates go. How much room does that leave for lunch?",
+      "why": "Showing the next task makes space a question the viewer can answer.",
+      "do_not_borrow": ["rack", "plates", "bench", "lunch"]
+    },
+    {
+      "id": "claim-check", "needs": ["derivable", "quantity"], "name": "Check the claim yourself",
+      "principle": "Don't ask for trust: show the one calculation or reading that lets the viewer check a figure themselves.",
+      "works_when": "Two or more verified numbers can be combined, or a figure can be read off the product.",
+      "not_when": "The check would need a result claim, or the numbers are unrelated.",
+      "move": "State the source's figure once, attributed. Show the calculation. Say what it does and does not prove. End with the viewer's own check.",
+      "flat": "The tub says thirty servings.",
+      "spoken": "The tub says thirty servings. Let's count the scoops it actually holds. Then you try yours.",
+      "why": "A check the viewer can repeat is more credible than a promise, and it ends in an action.",
+      "do_not_borrow": ["tub", "servings", "scoops", "count"]
+    },
+    {
+      "id": "label-read", "needs": ["condition"], "name": "Read it for the right viewer",
+      "principle": "Speak to one specific situation and read exactly what the label says about it, no more.",
+      "works_when": "A verified fact matters to a particular kind of household or user.",
+      "not_when": "The fact would have to be stretched to fit the situation.",
+      "move": "Name the situation. Put a finger on the words. Say what the label doesn't say.",
+      "flat": "It is free from nuts.",
+      "spoken": "If you're cooking for someone with a nut allergy, this is the line I'd look for. It says what it says, nothing more.",
+      "why": "Reading the exact words, and the limits of them, is what makes the video useful rather than promotional.",
+      "do_not_borrow": ["nut", "allergy", "cooking"]
+    }
+  ]
+}

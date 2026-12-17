@@ -14,6 +14,7 @@ import { reviewIssues } from "../engine/studio.js";
 import type { Brief } from "../engine/schema.js";
 import { Jobs, HttpError, WS, newId, ID, type Job } from "./jobs.js";
 import { mockProvider } from "./mockProvider.js";
+import { mockProviderV2 } from "./mockProviderV2.js";
 import { checkRequest, PLATFORMS, DURATIONS } from "./validate.js";
 import { MARKET_LIST, marketFromUrl } from "../engine/market.js";
 import { applyPatch } from "./edit.js";
@@ -21,13 +22,14 @@ import { applyPatch } from "./edit.js";
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 try { process.loadEnvFile(join(ROOT, ".env")); } catch { /* no .env file is fine */ }
 
-export type AppOptions = { provider?: "mock" | "nvidia"; dataDir?: string; mockDelayMs?: number; makeProvider?: () => Provider };
+export type AppOptions = { provider?: "mock" | "nvidia"; dataDir?: string; mockDelayMs?: number; makeProvider?: () => Provider; /** "v1" (default) is the original engine. "v2" is the creative engine on this branch. */ engine?: "v1" | "v2" };
 
 export function createApp(opts: AppOptions = {}) {
   const mode = opts.provider ?? (process.env.BRIEFCRAFT_PROVIDER === "nvidia" ? "nvidia" : "mock");
   const delay = opts.mockDelayMs ?? Number(process.env.BRIEFCRAFT_MOCK_DELAY_MS ?? 600);
-  const makeProvider = opts.makeProvider ?? (() => (mode === "nvidia" ? providerFromEnv() : mockProvider({ delayMs: delay })));
-  const jobs = new Jobs(opts.dataDir ?? join(ROOT, ".briefcraft-data"), makeProvider);
+  const engine = opts.engine ?? (process.env.BRIEFCRAFT_ENGINE === "v2" ? "v2" : "v1");
+  const makeProvider = opts.makeProvider ?? (() => (mode === "nvidia" ? providerFromEnv() : engine === "v2" ? mockProviderV2({ delayMs: delay }) : mockProvider({ delayMs: delay })));
+  const jobs = new Jobs(opts.dataDir ?? join(ROOT, ".briefcraft-data"), makeProvider, { engine });
   jobs.recover();
   const SITE = join(ROOT, "site");
   let port = 0;

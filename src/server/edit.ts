@@ -39,8 +39,8 @@ export function applyPatch(brief: Brief, patch: unknown): { ok: true; brief: Bri
     const beat = script.beats[e.index];
     const says = text(e.says, 700), ost = text(e.on_screen_text, 200);
     if (says !== undefined) {
-      if (beat.delivery !== "silence" && !says.trim()) return { ok: false, error: `Line ${e.index + 1} can't be empty.` };
-      if (beat.delivery !== "silence") beat.says = says.trim();
+      if (beat.delivery !== "silence" && beat.delivery !== "creator_observation" && !says.trim()) return { ok: false, error: `Line ${e.index + 1} can't be empty.` };
+      if (beat.delivery !== "silence" && beat.delivery !== "creator_observation") beat.says = says.trim();
     }
     if (ost !== undefined) beat.on_screen_text = ost.trim();
     if (e.index === 0) {

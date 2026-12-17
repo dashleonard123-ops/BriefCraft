@@ -63,7 +63,7 @@ export function checkScript(beats: z.infer<typeof Beat>[], targetSeconds: number
     const plain = (line: string) => lc(line).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
     if (i > 0 && plain(b.says) && plain(b.says) === plain(beats[i - 1].says))
       issues.push({ code: "repeated_line", message: `Beat ${i + 1} repeats the previous line. Restore the intended payoff or next action.` });
-    if (b.delivery !== "silence" && !b.says.trim()) issues.push({ code: "empty_line", message: `Beat ${i + 1} has no dialogue but isn't marked as silence.` });
+    if (b.delivery !== "silence" && b.delivery !== "creator_observation" && !b.says.trim()) issues.push({ code: "empty_line", message: `Beat ${i + 1} has no dialogue but isn't marked as silence.` });
     if (STAGE_DIRECTION.test(b.says)) issues.push({ code: "dialogue_direction", message: `Beat ${i + 1} dialogue contains a stage direction, citation or link: "${b.says}". Dialogue must be spoken words only.` });
     const banned = bannedIn(b.says);
     if (banned.length) issues.push({ code: "banned", message: `Beat ${i + 1} uses banned phrase(s): ${banned.join(", ")}.` });

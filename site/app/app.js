@@ -232,7 +232,7 @@ function tabScript(data) {
   const total = spoken.reduce((n, s) => n + words(s), 0);
   const saveBtn = h("button", { class: "btn pri", type: "button", disabled: !Object.keys(state.dirty).length, onclick: saveEdits }, "Save changes");
   const rows = b.script.beats.map((x, i) => {
-    const ta = h("textarea", { id: `says-${i}`, "aria-label": `Spoken line ${i + 1}`, maxlength: "700", disabled: x.delivery === "silence" }, "");
+    const ta = h("textarea", { id: `says-${i}`, "aria-label": `Spoken line ${i + 1}`, maxlength: "700", disabled: x.delivery === "silence" || x.delivery === "creator_observation" }, "");
     ta.value = state.dirty[i]?.says ?? x.says;
     const ost = h("input", { type: "text", id: `ost-${i}`, maxlength: "200" }); ost.value = state.dirty[i]?.on_screen_text ?? x.on_screen_text ?? "";
     const touch = () => { state.dirty[i] = { ...(state.dirty[i] || {}), says: ta.value, on_screen_text: ost.value }; saveBtn.disabled = false; };

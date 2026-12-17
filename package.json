@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit",
     "app": "tsx src/server/index.ts",
     "test:app": "tsx --test evals/app.test.ts",
-    "test:foundations": "tsx --test evals/foundations.test.ts"
+    "test:foundations": "tsx --test evals/foundations.test.ts",
+    "test:v2": "tsx --test evals/v2.test.ts"
   },
   "repository": {
     "type": "git",

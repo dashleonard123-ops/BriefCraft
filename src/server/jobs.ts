@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { generateBrief, isComplete } from "../engine/pipeline.js";
+import { generateBriefV2 } from "../engine/v2/pipeline.js";
 import { ProviderError, type Provider } from "../engine/llm.js";
 import type { Brief, BriefInput } from "../engine/schema.js";
 
@@ -55,7 +56,7 @@ export function redact<T>(value: T): T {
 export class Jobs {
   private active = new Map<string, { id: string; hash: string }>(); // one running job per workspace
   private recent = new Map<string, number[]>();
-  constructor(private dir: string, private makeProvider: () => Provider, private opts: { maxActive?: number; perHour?: number } = {}) {
+  constructor(private dir: string, private makeProvider: () => Provider, private opts: { maxActive?: number; perHour?: number; engine?: "v1" | "v2" } = {}) {
     mkdirSync(dir, { recursive: true });
   }
 
@@ -126,7 +127,7 @@ export class Jobs {
     let lastProviderError: unknown;
     const recorded: Provider = { name: provider.name, model: provider.model, chat: async (m, o) => { try { return await provider.chat(m, o); } catch (e) { lastProviderError = e; throw e; } } };
     try {
-      const brief = await generateBrief(input, recorded, push);
+      const brief = this.opts.engine === "v2" ? await generateBriefV2(input, recorded, push) : await generateBrief(input, recorded, push);
       if (!brief.meta.stages.research?.ok) {
         // Nothing usable came back, so this is a failure rather than a partial draft.
         state.job.status = "failed"; state.job.error = friendly(lastProviderError ?? new Error("Generation failed."));

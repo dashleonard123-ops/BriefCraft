@@ -1,0 +1,445 @@
+{
+ "read": {
+  "product": {
+   "name": "Kin Kin - Ultra Concentrated Laundry Liquid - Eucalyptus (1050ml)",
+   "brand": "Kin Kin",
+   "category": "Laundry liquid",
+   "summary": "Kin Kin Ultra Concentrated Laundry Liquid is a vegan, plant-based laundry liquid in a 1050ml bottle. It is scented with organic eucalyptus and lemon myrtle essential oils, suitable for front and top loaders, grey water safe, septic safe, and contains no phosphorus."
+  },
+  "evidence": [
+   {
+    "id": "e1",
+    "fact": "Product is vegan friendly, all natural and ultra concentrated laundry liquid",
+    "label": "verified",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+    "excerpt": "Kin Kin have created a vegan friendly, all natural and ultra concentrated laundry liquid."
+   },
+   {
+    "id": "e2",
+    "fact": "Bottle size is 1050ml",
+    "label": "verified",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+    "excerpt": "Kin Kin - Ultra Concentrated Laundry Liquid - Eucalyptus (1050ml)"
+   },
+   {
+    "id": "e3",
+    "fact": "Never requires more than 35ml per load",
+    "label": "verified",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+    "excerpt": "never requiring more than 35ml per load"
+   },
+   {
+    "id": "e4",
+    "fact": "Gives approximately 30 washes",
+    "label": "verified",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+    "excerpt": "giving you approximately 30 washes"
+   },
+   {
+    "id": "e5",
+    "fact": "Infused with organic Eucalyptus and Lemon Myrtle essential oils",
+    "label": "verified",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+    "excerpt": "Infused with organic Eucalyptus and Lemon Myrtle essential oils"
+   },
+   {
+    "id": "e6",
+    "fact": "Suitable for both front and top loaders",
+    "label": "verified",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+    "excerpt": "Suitable for both front and top loaders."
+   },
+   {
+    "id": "e7",
+    "fact": "Grey water safe and septic safe",
+    "label": "verified",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+    "excerpt": "It is grey water safe and septic safe."
+   },
+   {
+    "id": "e8",
+    "fact": "Contains no phosphorus",
+    "label": "verified",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+    "excerpt": "Contains no phosphorus"
+   },
+   {
+    "id": "e9",
+    "fact": "Ingredients include coconut-derived surfactants, rain water, potassium coconut soap, potassium citrate, enzymes, organic eucalypt essential oil, organic lemon myrtle essential oil, tangerine essential oil",
+    "label": "verified",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+    "excerpt": "Ingredients:Coconut-derived anionic and nonionic surfactants (no alcohol ethoxylate, LAS or SLS), rain water, potassium coconut soap, potassium citrate, enzymes, organic eucalypt essential oil, organic lemon myrtle essential oil, tangerine essential oil."
+   },
+   {
+    "id": "e11",
+    "fact": "Target audience is Australian households doing regular laundry who want a plant-based option",
+    "label": "needs_confirmation",
+    "source": "",
+    "excerpt": ""
+   },
+   {
+    "id": "e12",
+    "fact": "Campaign objective is Consideration on TikTok, 30 seconds, natural and conversational creator style",
+    "label": "needs_confirmation",
+    "source": "",
+    "excerpt": ""
+   }
+  ],
+  "assumptions": [
+   "Available for purchase in Australia at the listed price"
+  ],
+  "interesting": [
+   "e9"
+  ]
+ },
+ "direct": {
+  "concepts": [
+   {
+    "id": "A",
+    "angle": "claim_check",
+    "viewer": "A household buyer weighing a concentrate who has seen 'number of washes' claims and wonders if they mean anything",
+    "motivation": "Wants to know whether a claim is real before paying",
+    "objection": "Labels like this are only marketing numbers",
+    "basis": [
+     "c2",
+     "c3",
+     "c4",
+     "d1"
+    ],
+    "interesting_because": "The two listed numbers can be checked against each other in one line of arithmetic",
+    "tension": "Does the label's arithmetic hold, and does that dose then do a load?",
+    "technique": "Check the claim yourself: show the sum, not a promise",
+    "opening_visual": "Pours to the 35ml line of a clear jug beside the 1050ml bottle",
+    "hook_promise": "The maths gets checked on camera",
+    "story": [
+     "hook",
+     "setup",
+     "proof",
+     "turn",
+     "observation",
+     "next_step"
+    ],
+    "product_entry": "Beat 2, as the thing being measured",
+    "demo": "Pour 35ml into a clear jug, show a phone calculator, load the dose into the machine and start it",
+    "left_open": "What comes out of the wash; the creator says what they truly see",
+    "payoff": "The listing's numbers are consistent with each other, and the viewer can run the same sum",
+    "cta_reason": "The video asked whether it adds up, so the next step is the viewer's own sum plus the listing",
+    "may_not_claim": [
+     "cleaning performance",
+     "price comparison",
+     "that the dose suits every load"
+    ],
+    "lesson_use": {
+     "lesson": "limit",
+     "principle": "Give a quantity a visible reference point and leave the result open",
+     "applies_as": "the 35ml line on a clear jug",
+     "shown_in_beat": 2
+    }
+   },
+   {
+    "id": "B",
+    "angle": "educational_discovery",
+    "viewer": "Someone whose laundry water goes to a septic system or the garden",
+    "motivation": "Wants to avoid products they can't use",
+    "objection": "Labels hide what matters for my system",
+    "basis": [
+     "c7",
+     "c8",
+     "c9"
+    ],
+    "interesting_because": "The listing says grey water safe and septic safe, no phosphorus, and the ingredient list includes rain water",
+    "tension": "What does the label actually say for my situation?",
+    "technique": "Show the evidence on the label, one line at a time",
+    "opening_visual": "A finger under the grey water and septic line on the back label",
+    "hook_promise": "A label read-through for septic households",
+    "story": [
+     "hook",
+     "setup",
+     "proof",
+     "payoff",
+     "next_step"
+    ],
+    "product_entry": "Beat 2, as the label being read",
+    "demo": "Hold the label to the camera and point to each line",
+    "left_open": "Nothing about performance; the video says what the label does not say",
+    "payoff": "What the listing says on septic, phosphorus and ingredients, and what it does not",
+    "cta_reason": "Read the full ingredient list for your own system",
+    "may_not_claim": [
+     "environmental benefit beyond the listing",
+     "that it is safe for any particular septic system"
+    ],
+    "lesson_use": {
+     "lesson": "none",
+     "principle": "",
+     "applies_as": "no spatial constraint in the facts",
+     "shown_in_beat": 2
+    }
+   },
+   {
+    "id": "C",
+    "angle": "curiosity_reveal",
+    "viewer": "Someone who free-pours laundry liquid and has no idea what 35ml looks like",
+    "motivation": "Curiosity about quantity",
+    "objection": "I'd never measure it",
+    "basis": [
+     "c3",
+     "c2"
+    ],
+    "interesting_because": "The dose line is a physical, visible quantity",
+    "tension": "Which line does 35ml reach?",
+    "technique": "Invite a guess, then pour",
+    "opening_visual": "Three marked glasses, the creator pours to the matching one",
+    "hook_promise": "You'll see what 35ml is",
+    "story": [
+     "hook",
+     "setup",
+     "proof",
+     "payoff",
+     "next_step"
+    ],
+    "product_entry": "Beat 3, next to a full bottle for scale",
+    "demo": "Pour into a clear jug and compare with the bottle",
+    "left_open": "The viewer's guess",
+    "payoff": "35ml in a clear jug beside a 1050ml bottle",
+    "cta_reason": "Pour your own and compare",
+    "may_not_claim": [
+     "cleaning performance"
+    ],
+    "lesson_use": {
+     "lesson": "none",
+     "principle": "",
+     "applies_as": "no signal for it",
+     "shown_in_beat": 2
+    }
+   }
+  ],
+  "recommended": "A",
+  "hooks": [
+   {
+    "angle": "claim_check",
+    "says": "Do Kin Kin's thirty washes add up?",
+    "camera": "Pours to the 35ml line of a clear jug beside the 1050ml bottle, label forward",
+    "on_screen_text": "1050ml ÷ 35ml = ?"
+   },
+   {
+    "angle": "honest_test",
+    "says": "Can 35ml of Kin Kin do a load?",
+    "camera": "Pours to the 35ml line of a clear jug beside the bottle",
+    "on_screen_text": "One dose, one load"
+   },
+   {
+    "angle": "scenario",
+    "says": "Is this laundry liquid septic-tank safe?",
+    "camera": "Finger under the label line",
+    "on_screen_text": "Read the label"
+   },
+   {
+    "angle": "curiosity_reveal",
+    "says": "This laundry liquid lists rain water.",
+    "camera": "Finger on the ingredient list",
+    "on_screen_text": "Ingredient two"
+   },
+   {
+    "angle": "measure",
+    "says": "How much is 35ml of Kin Kin?",
+    "camera": "Marked glasses and a clear jug on the bench",
+    "on_screen_text": "Guess first"
+   }
+  ]
+ },
+ "write": {
+  "beats": [
+   {
+    "id": "B1",
+    "says": "Do Kin Kin's thirty washes add up?",
+    "camera": "x",
+    "on_screen_text": "x"
+   },
+   {
+    "id": "B2",
+    "says": "The listing says never more than 35 millilitres a load. That's this line here.",
+    "camera": "Tight on the jug. Taps the 35ml line; bottle soft in the background.",
+    "on_screen_text": ""
+   },
+   {
+    "id": "B3",
+    "says": "The bottle's 1050 millilitres. Divide by 35 and you get thirty. So on paper, it does.",
+    "camera": "Holds up a phone calculator showing 1050 ÷ 35 = 30, then the 1050ml on the label.",
+    "on_screen_text": "Per the product page"
+   },
+   {
+    "id": "B4",
+    "says": "But sums don't wash clothes. So: one load, one measure. Let's see.",
+    "camera": "Pours the measured dose into the drawer with an ordinary load already in the drum, closes it and presses start.",
+    "on_screen_text": ""
+   },
+   {
+    "id": "B5",
+    "says": "",
+    "camera": "After the cycle: opens the door, clothes visible, no cuts inside the shot.",
+    "on_screen_text": "After the cycle"
+   },
+   {
+    "id": "B6",
+    "says": "Do that sum on your own bottle, then check Kin Kin's listing.",
+    "camera": "To camera with the bottle and jug in frame. Hold still on the last word.",
+    "on_screen_text": ""
+   }
+  ],
+  "shots": [
+   {
+    "covers": [
+     "B1"
+    ],
+    "framing": "Locked-off medium close-up at the machine",
+    "action": "x",
+    "placement": "label forward beside the jug",
+    "props": [
+     "clear 35ml-marked jug",
+     "1050ml bottle"
+    ],
+    "audio": "talk to camera, quiet room"
+   },
+   {
+    "covers": [
+     "B2"
+    ],
+    "framing": "Tight on the jug",
+    "action": "Taps the 35ml line",
+    "placement": "bottle soft in the background",
+    "props": [
+     "jug"
+    ],
+    "audio": "talk to camera"
+   },
+   {
+    "covers": [
+     "B3"
+    ],
+    "framing": "Phone calculator held to camera, then the label",
+    "action": "Shows 1050 ÷ 35 = 30 and the 1050ml on the label",
+    "placement": "label facing camera",
+    "props": [
+     "phone"
+    ],
+    "audio": "talk to camera"
+   },
+   {
+    "covers": [
+     "B4"
+    ],
+    "framing": "Wide at the machine, one continuous take",
+    "action": "Pours the dose into the drawer, closes it, presses start",
+    "placement": "bottle on the side",
+    "props": [
+     "washing machine",
+     "an ordinary load"
+    ],
+    "audio": "natural sound of the pour"
+   },
+   {
+    "covers": [
+     "B5"
+    ],
+    "framing": "Door opening, no cuts",
+    "action": "Opens the door after the cycle",
+    "placement": "",
+    "props": [],
+    "audio": "natural sound"
+   },
+   {
+    "covers": [
+     "B6"
+    ],
+    "framing": "Medium shot to camera",
+    "action": "Holds the bottle beside the jug",
+    "placement": "label facing camera",
+    "props": [
+     "bottle",
+     "jug"
+    ],
+    "audio": "talk to camera"
+   }
+  ],
+  "checklist": [
+   "35ml line readable on camera",
+   "Calculator brightness up, digits readable",
+   "Ordinary load, not staged",
+   "No edits inside the pour or the door-open shot"
+  ]
+ },
+ "edit": {
+  "verdicts": [
+   {
+    "criterion": "hook_curiosity",
+    "verdict": "pass",
+    "quote": "",
+    "reason": "",
+    "fix_hint": ""
+   },
+   {
+    "criterion": "promise_delivered",
+    "verdict": "pass",
+    "quote": "",
+    "reason": "",
+    "fix_hint": ""
+   },
+   {
+    "criterion": "beat_logic",
+    "verdict": "pass",
+    "quote": "",
+    "reason": "",
+    "fix_hint": ""
+   },
+   {
+    "criterion": "sounds_spoken",
+    "verdict": "weak",
+    "quote": "That's this line here.",
+    "reason": "Slightly stiff, says what the camera already shows",
+    "fix_hint": "Name why the line matters"
+   },
+   {
+    "criterion": "product_natural",
+    "verdict": "pass",
+    "quote": "",
+    "reason": "",
+    "fix_hint": ""
+   },
+   {
+    "criterion": "filmable",
+    "verdict": "pass",
+    "quote": "",
+    "reason": "",
+    "fix_hint": ""
+   },
+   {
+    "criterion": "earns_place",
+    "verdict": "weak",
+    "quote": "So on paper, it does.",
+    "reason": "Answers the hook but is flat",
+    "fix_hint": "Add what it does not prove"
+   },
+   {
+    "criterion": "benefits_supported",
+    "verdict": "pass",
+    "quote": "",
+    "reason": "",
+    "fix_hint": ""
+   },
+   {
+    "criterion": "cta_reason",
+    "verdict": "fail",
+    "quote": "Search the product name",
+    "reason": "Stock ending",
+    "fix_hint": "Tie to the sum"
+   },
+   {
+    "criterion": "lesson_applied",
+    "verdict": "pass",
+    "quote": "",
+    "reason": "",
+    "fix_hint": ""
+   }
+  ]
+ }
+}
