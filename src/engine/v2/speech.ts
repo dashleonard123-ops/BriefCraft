@@ -4,6 +4,8 @@ import { wordsIn } from "./timing.js";
 const PAST_EXPERIENCE: RegExp[] = [
   /\bI(?:'ve| have) (?:been|always|never|used|had|tried|owned|worn|carried|loved|switched|bought|tested|washed)\b/i,
   /\bI used to\b/i,
+  /\bevery (?:single )?(?:night|morning|evening|weekend|day|week)\b/i,
+  /\b(?:I|he|she|they|we) (?:usually|normally|typically|often|always|constantly|tends? to|keeps?)\b|\b(?:it|my \w+) (?:usually|normally|typically|often)\b/i,
   /\bI (?:always|never|usually|normally|often|constantly|keep|kept)\b/i,
   /\b(?:ever )?since I (?:started|got|switched|bought|tried|began)\b/i,
   /\bmy (?:old|last|previous|usual|regular) \w+/i,

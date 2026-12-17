@@ -16,6 +16,10 @@ export function reviewIssues(b: Brief): string[] {
   if (!lead || !beats[0] || lead.says !== beats[0].says ||
       lead.camera !== beats[0].camera || lead.on_screen_text !== beats[0].on_screen_text ||
       b.shots[0]?.action !== lead.camera) issues.push("Align the lead hook, first beat and opening shot.");
+  if (b.meta.v2) {
+    // v2 briefs carry their own structured findings; the v1 heuristics below were written for the v1 shape.
+    return [...new Set([...issues, ...b.compliance.flags, ...b.meta.warnings])];
+  }
   const checks = [...checkHooks(b.hooks), ...checkScript(beats, b.script.target_seconds), ...checkShots(b.shots, beats)];
   issues.push(...checks.map(i => i.message));
   issues.push(...craftIssues({

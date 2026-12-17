@@ -85,7 +85,7 @@ export function deriveFacts(ledger: readonly ClaimRecord[]): Derived[] {
       out.push({
         id: `d${out.length + 1}`, kind: "cost_per_use", value: money(each),
         statement: `${money(cents)} ÷ ${usesN} = ${money(each)} (rounded to the nearest cent)`,
-        spoken: `about ${each < 100 ? `${each} cents` : money(each)} a wash at the listed price`,
+        spoken: `about ${each < 100 && /^(AUD|USD|NZD|CAD|EUR)$/.test(cur) ? `${each} cents` : each < 100 && cur === "GBP" ? `${each} pence` : money(each)} a wash at the listed price`,
         inputs: [price.id, ...(uses ? [uses.id] : per ? per.inputs : [])],
         qualifications: ["The listed price can change", `It assumes all ${usesN} uses are achieved, which the listing gives only as approximate`, "It is not a comparison and does not make the product cheap, a deal or better value"],
       });

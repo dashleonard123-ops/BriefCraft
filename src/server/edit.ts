@@ -1,3 +1,4 @@
+import { recheckV2 } from "../engine/v2/recheck.js";
 import type { Brief } from "../engine/schema.js";
 import { computeReadiness } from "../engine/studio.js";
 import type { Specifics } from "../engine/craft.js";
@@ -53,6 +54,14 @@ export function applyPatch(brief: Brief, patch: unknown): { ok: true; brief: Bri
     const list = p.checklist.map((x) => text(x, 200)?.trim() ?? "").filter(Boolean);
     if (list.length < 1) return { ok: false, error: "Keep at least one checklist item." };
     next.filming_checklist = list;
+  }
+  if (next.meta.v2) {
+    // A v2 brief is re-checked with the v2 rules it was generated under.
+    const r = recheckV2(next);
+    next.meta.creator_ready = r.creator_ready; next.meta.blockers = r.blockers;
+    next.compliance = { disclosure: next.compliance?.disclosure ?? "", flags: r.visible };
+    next.meta.v2 = { ...next.meta.v2, flags: r.flags };
+    return { ok: true, brief: next };
   }
   const verdict = computeReadiness(next, specificsOf(next));
   next.meta.creator_ready = verdict.creator_ready;

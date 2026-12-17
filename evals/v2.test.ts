@@ -130,6 +130,10 @@ test("S2 derived arithmetic: exact, qualified, and refused when the inputs don't
   const half = deriveFacts(mk(["Pack size is 1000ml", "Per wash 50ml", "Gives approximately 16 washes", "Listed price: 10.00 AUD"]));
   assert.equal(half.find((x) => x.kind === "cost_per_use")!.value, "0.63 AUD", "10.00 / 16 = 0.625 rounds half up");
   assert.match(half.find((x) => x.kind === "uses_from_size_and_dose")!.qualifications.join(" "), /differs from the listing's own figure of 16/);
+  const gbp = deriveFacts(mk(["Pack size is 1000ml", "Never more than 50ml per wash", "Gives approximately 20 washes", "Listed price: 10.00 GBP"]));
+  assert.equal(gbp.find((x) => x.kind === "cost_per_use")!.spoken, "about 50 pence a wash at the listed price");
+  const nocur = deriveFacts(mk(["Pack size is 1000ml", "Never more than 50ml per wash", "Gives approximately 20 washes", "Listed price: 10.00"]));
+  assert.equal(nocur.find((x) => x.kind === "cost_per_use")!.spoken, "about 0.50 a wash at the listed price", "no currency, no guessing a minor unit");
   assert.deepEqual(deriveFacts(mk(["Pack size is 500g", "Per use 35ml"])), [], "grams and millilitres are never mixed");
   assert.deepEqual(deriveFacts(mk(["Light, small and red"])), []);
   assert.equal(milli("35"), 35000); assert.equal(milli("0.35"), 350); assert.equal(milli("0.3504"), null);
@@ -164,9 +168,9 @@ test("S2 household-unit doses are caught in hooks, on-screen text and shots, and
 });
 
 test("S2 invented history is judged by tense and person, so natural narration passes", () => {
-  for (const bad of ["I used to wash everything on hot.", "I've been using this for months.", "I always measure it.", "I switched last week.", "Ever since I started, laundry is easier.", "My old detergent never worked.", "I love this stuff.", "I poured it yesterday and it worked.", "After two weeks my towels were softer."])
+  for (const bad of ["I used to wash everything on hot.", "I've been using this for months.", "I always measure it.", "I switched last week.", "Ever since I started, laundry is easier.", "My old detergent never worked.", "I love this stuff.", "I poured it yesterday and it worked.", "After two weeks my towels were softer.", "I chop carrots on the board every night.", "It usually goes cold before I get to the office."])
     assert.ok(inventedExperience(bad).length, bad);
-  for (const ok of ["I'm pouring the dose into the drawer.", "I wanted to see how far one measure goes.", "Let's see what comes out.", "If I had to guess, I'd say it's a lot.", "I'm going to check the label.", "Do that sum on your own bottle.", "I needed to check the line first.", "When I pour it, watch the line."])
+  for (const ok of ["I'm pouring the dose into the drawer.", "I wanted to see how far one measure goes.", "Let's see what comes out.", "If I had to guess, I'd say it's a lot.", "I'm going to check the label.", "Do that sum on your own bottle.", "I needed to check the line first.", "When I pour it, watch the line.", "Watch what happens to the line every time I pour.", "It always depends on the load, so check yours."])
     assert.deepEqual(inventedExperience(ok), [], ok);
 });
 
@@ -462,4 +466,22 @@ test("S4 the app runs the v2 engine offline with the mock provider when asked", 
     assert.ok(d.brief.concept, "the v2 brief carries its concept");
     assert.ok(Array.isArray(d.handoff.read_aloud) && d.handoff.read_aloud.length >= 4);
   } finally { await app.close(); }
+});
+
+test("S4 v2 briefs are reviewed and re-checked by the v2 rules, including after a customer edit", async () => {
+  const { brief } = await run();
+  const issues = reviewIssues(brief);
+  assert.ok(!issues.some((i) => /Expected exactly 5 hooks|first frame shows no action/.test(i)), "the v1 heuristics don't second-guess a v2 brief");
+  const { applyPatch } = await import("../src/server/edit.js");
+  const bad = applyPatch(brief, { beats: [{ index: 1, says: "I'm pouring just one cap into the machine for the whole wash." }] });
+  assert.ok(bad.ok);
+  if (bad.ok) { assert.equal(bad.brief.meta.creator_ready, false); assert.match(bad.brief.meta.blockers!.join(" "), /^Beat 2 says "one cap"/); assert.ok(bad.brief.compliance!.flags.length >= 1); }
+  const fixed = applyPatch(brief, { beats: [{ index: 1, says: "The listing says never more than 35 millilitres a load. That's this line here." }] });
+  assert.ok(fixed.ok && fixed.brief.meta.creator_ready === true);
+  const weakStakes = applyPatch(brief, { lead_hook_index: 3 });
+  assert.ok(weakStakes.ok);
+  if (weakStakes.ok) { assert.equal(weakStakes.brief.script!.beats[0].says, brief.hooks![3].says); assert.equal(weakStakes.brief.meta.creator_ready, true, "stakes is the editor's call, not a blocker"); }
+  const slot = applyPatch(brief, { beats: [{ index: 4, says: "A made up line" }] });
+  assert.ok(slot.ok);
+  if (slot.ok) assert.equal(slot.brief.script!.beats[4].says, "", "the observation moment stays the creator's own");
 });
