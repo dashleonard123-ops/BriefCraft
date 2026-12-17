@@ -22,7 +22,7 @@ Labels: **Measured** (read from code or a test), **Judgement** (mine), **Unprove
 
 ### Existing tests I changed, and why
 
-I did not weaken a test to get a pass. Eleven assertions in `v2.test.ts`, `v2-products.test.ts` and the harness encoded the old policy that you explicitly asked me to change. Each is marked in the file with "Changed". None is in the v1 suites.
+I did not weaken a test to get a pass. The assertions listed below, in `v2.test.ts`, `v2-products.test.ts` and the harness, encoded the old policy that you explicitly asked me to change. Each is marked in the file with "Changed". None is in the v1 suites.
 
 | Test | Old expectation | New expectation | Driven by |
 |---|---|---|---|
@@ -57,7 +57,7 @@ I did not weaken a test to get a pass. Eleven assertions in `v2.test.ts`, `v2-pr
 - Passing the 4 S's is **eligibility only**. New eligibility rule: a **title or label is ineligible** ("Ripple Minnow 70mm Sinking Lure facts", "Seven facts about this lure").
 - Eligible hooks are ranked on nine transparent parts (curiosity, viewer interest, emotional relevance, natural speech, visual potential, originality, product relevance, ability to deliver the payoff, evidence), stored in `meta.v2.hook_scores`.
 - **If no hook is eligible, none ships and no script is written** (status "incomplete draft"). Five requested never means five shipped.
-- Judgement: the weights are my best guess and unproven. On the live replies the lead changed for three of four products: Kin Kin now leads with "Check if the bottle's own numbers add up" instead of the weakest of its four hooks. Software now leads with "Is three projects enough for your team?" (viewer-centred; it does not name the product). Whether that beats the live lead is a human call.
+- Judgement: the weights are my best guess and unproven. On the live replies the lead changed for two of four products: Kin Kin now leads with "Check if the bottle's own numbers add up" instead of the weakest of its four hooks. Software now leads with "Is three projects enough for your team?" (viewer-centred; it does not name the product). Whether that beats the live lead is a human call.
 
 ### 3. The editor sees the facts
 
