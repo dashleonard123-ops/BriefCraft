@@ -15,7 +15,7 @@ export const FRAMEWORKS: Framework[] = [
   { id: "cost_breakdown", name: "Cost breakdown", needs: ["price", "derivable"], boosts: ["derivable"], blurb: "a price and a quantity combined by code, with every qualification" },
   { id: "comparison", name: "Comparison and contrast", needs: [], anyOf: ["user_comparison", "variants"], boosts: ["variants", "user_comparison"], blurb: "two options the customer supplied, under the same constraint" },
   { id: "objection", name: "Objection handling", needs: ["quantity"], boosts: ["quantity", "condition"], blurb: "a likely doubt that a verified fact answers, without a performance claim" },
-  { id: "educational_discovery", name: "Educational discovery", needs: [], anyOf: ["ingredients", "condition", "surprising"], boosts: ["ingredients", "condition"], blurb: "several useful facts a viewer may not know, read at the source" },
+  { id: "educational_discovery", name: "Educational discovery", needs: [], anyOf: ["ingredients", "condition", "surprising", "rich_facts"], boosts: ["ingredients", "condition", "rich_facts"], blurb: "several useful facts a viewer may not know, read at the source" },
   { id: "visual_transformation", name: "Visual transformation", needs: ["supplied_before_after"], boosts: [], blurb: "a before and after the customer supplied, never invented" },
   { id: "product_exploration", name: "Product exploration", needs: ["visual"], boosts: ["visual", "variants"], blurb: "a look at two or more visible features" },
   { id: "unexpected_use", name: "Unexpected use cases", needs: ["user_alt_use"], boosts: [], blurb: "a use the customer stated" },
@@ -27,7 +27,9 @@ export const FRAMEWORKS: Framework[] = [
 export type Eligible = { framework: Framework; score: number; reasons: string[] };
 
 /** Hard eligibility first, then affinity. Returns every eligible framework, best first. */
-export function eligibleFrameworks(signals: Signals, recent: readonly string[] = []): Eligible[] {
+export function eligibleFrameworks(all: Signals, recent: readonly string[] = []): Eligible[] {
+  // With one supported fact only what the customer themselves supplied can open a framework (a comparison, a before and after).
+  const signals: Signals = all.thin ? Object.fromEntries(Object.entries(all).filter(([k]) => ["user_comparison", "supplied_before_after", "user_alt_use", "stated_myth"].includes(k))) : all;
   const out: Eligible[] = [];
   for (const f of FRAMEWORKS) {
     const on = (n: string) => (signals[n] ?? 0) >= 2; // a passing mention is not a signal
@@ -72,7 +74,7 @@ export const Concept = z.object({
 export type Concept = z.infer<typeof Concept>;
 
 export const DirectOut = z.object({
-  concepts: z.array(Concept).min(2).max(3),
+  concepts: z.array(Concept).min(1).max(3),
   recommended: str,
   hooks: z.array(z.object({ says: str, camera: str, on_screen_text: z.string().default(""), angle: str })).min(3).max(6),
 });

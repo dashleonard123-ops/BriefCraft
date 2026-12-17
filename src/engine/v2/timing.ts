@@ -1,3 +1,4 @@
+import { recommendDuration } from "../checks.js";
 /**
  * One source of truth for spoken length. The prompt prints these numbers and the checks use the same function,
  * so the writer is never told one window and graded against another.
@@ -64,6 +65,20 @@ export function allocate(seconds: number, purposes: readonly Purpose[]): Slot[] 
     t += seconds_;
     return slot;
   });
+}
+
+/**
+ * When the words that honest facts support fall short of the requested length, a shorter video is the answer, not filler.
+ * Returns the longest standard length (multiples of 5 seconds, at least 10) the script already fits, or null if none does.
+ * A creator-observation moment counts as spoken time, so the words are topped up by what it would carry.
+ */
+export function recommendedDuration(spokenWords: number, requested: number, observationSeconds = 0): number | null {
+  return recommendDuration(spokenWords + Math.round(observationSeconds * WPS), requested);
+}
+
+/** How many seconds of honest dialogue the supported facts can carry. A planning figure, not a limit. */
+export function factCapacity(contentFacts: number, derivedFacts: number): number {
+  return 8 + 4 * contentFacts + 4 * derivedFacts;
 }
 
 export const wordsIn = (s: string) => (s.match(/[A-Za-z0-9'’-]+/g) ?? []).length;

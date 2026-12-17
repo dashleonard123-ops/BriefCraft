@@ -24,7 +24,7 @@ import { cardBlock, pickCards } from "./lessons.js";
 import { SYSTEM, criticPrompt, directPrompt, hookFixPrompt, readPrompt, rewritePrompt, writePrompt } from "./prompts.js";
 import { extractSignals } from "./signals.js";
 import { speechMetrics } from "./speech.js";
-import { allocate, budget, wordsIn, type Purpose, type Slot } from "./timing.js";
+import { allocate, budget, factCapacity, recommendedDuration, wordsIn, type Purpose, type Slot } from "./timing.js";
 import { windowProductText } from "./window.js";
 
 export type V2Options = { fetchPage?: typeof fetchProductPage; maxCalls?: number; recentFrameworks?: string[] };
@@ -122,7 +122,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     if (page) {
       const have = (re: RegExp) => evidence.some((e) => re.test(e.fact) && (e.label === "verified" || e.label === "customer_supplied"));
       let next = evidence.reduce((m, e) => Math.max(m, Number(e.id.replace(/\D/g, "")) || 0), 0);
-      const extra = structuredFacts(page.text).filter((f) => f.kind === "price" ? !have(/price|\$\s?\d|\b(aud|usd|nzd|gbp|cad)\b/i) : !have(/stock|availab/i)).map((f) => ({ id: `e${++next}`, fact: f.fact, label: "verified" as const, source: page.url, excerpt: f.excerpt }));
+      const extra = structuredFacts(page.text).filter((f) => f.kind === "price" ? !have(/price|\$\s?\d|\b(aud|usd|nzd|gbp|cad)\b/i) : !have(/\b(in stock|out of stock|sold out|availability|back in stock|pre-?order|backorder)\b/i)).map((f) => ({ id: `e${++next}`, fact: f.fact, label: "verified" as const, source: page.url, excerpt: f.excerpt }));
       if (extra.length) evidence = groundFacts([...evidence.filter((e) => !(extra.some((x) => /price/i.test(x.fact)) && e.label === "needs_confirmation" && /^price\b/i.test(e.fact))), ...extra], input, page).evidence;
       if (evidence.some((e) => /availability at this shop: (out of stock|sold out|discontinued)/i.test(e.fact))) brief.meta.warnings.push("The product page lists this item as out of stock or unavailable. Check it can be bought before filming.");
     }
@@ -146,6 +146,9 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const supportedIds = new Set<string>([...brief.ledger.filter((c) => c.status === "verified" || c.status === "customer_supplied").map((c) => c.id), ...derived.map((d) => d.id)]);
     const card = factCard(brief.ledger, derived);
     const spokenFacts = brief.ledger.filter((c) => c.status === "verified" || c.status === "customer_supplied").map((c) => c.statement);
+    // Names exempt from the plain-words test: the brand and the distinctive words of the product name, never its category words.
+    const categoryWords = new Set((read.product.category ?? "").toLowerCase().match(/[a-z]+/g) ?? []);
+    const brandWords = [...new Set(`${read.product.brand ?? input.brand ?? ""} ${read.product.name} ${input.product_name ?? ""}`.match(/[A-Za-z][A-Za-z-]{3,}/g) ?? [])].filter((w) => !categoryWords.has(w.toLowerCase()) && (/^[A-Z]/.test(w) || (read.product.brand ?? "").toLowerCase().includes(w.toLowerCase())));
     const vocab = productVocabulary({ name: read.product.name, brand: read.product.brand ?? input.brand, category: read.product.category, facts: spokenFacts });
 
     // ---- 2. DIRECT -----------------------------------------------------------------------------------------------
@@ -159,7 +162,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const alternates = direct.concepts.filter((c) => c.id !== concept.id);
     onProgress("Writing hooks");
     const hookGateFull = (says: string, h?: HookRow) => {
-      const g = hookGate(says, vocab, spokenFacts, input);
+      const g = hookGate(says, vocab, spokenFacts, input, brandWords);
       const extra = interpretationFlags(allStrings([], [{ says, camera: h?.camera ?? "", on_screen_text: h?.on_screen_text ?? "" }], []), [], brief.ledger!, derived);
       return extra.length ? { ...g, pass: false, reasons: [...g.reasons, "says something the product information does not support"] } : g;
     };
@@ -208,7 +211,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     let rows3 = toRows(written);
     const shots = buildShots(written.shots, slots, lead.camera);
     const hookRows: HookRow[] = brief.hooks.map((h) => ({ says: h.says, camera: h.camera, on_screen_text: h.on_screen_text }));
-    const ctx = () => ({ hooks: hookRows, shots: shots.map((s) => ({ n: s.n, action: s.action, edit_note: s.edit_note })), ledger: brief.ledger!, derived, input, seconds: input.duration_s, slots, leadOk, ledgerProblems: brief.meta.ledger_problems });
+    const ctx = () => ({ hooks: hookRows, shots: shots.map((s) => ({ n: s.n, action: s.action, edit_note: s.edit_note, start: Number(s.timestamp.split("-")[0]) })), ledger: brief.ledger!, derived, input, seconds: input.duration_s, slots, leadOk, ledgerProblems: brief.meta.ledger_problems, proof: concept.demo });
     let flags: Flag[] = hardFlags({ beats: rows3, ...ctx() });
 
     // ---- 4. EDIT -------------------------------------------------------------------------------------------------
@@ -250,6 +253,14 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     verdicts = verifyVerdicts(verdicts.kept, texts());
     for (const v of verdicts.kept.filter((x) => x.verdict !== "pass")) flags.push(flag(v.verdict === "fail" ? "critic_fail" : "critic_weak", v.verdict === "fail" ? "review" : "note", (v as { target?: string }).target ?? "brief", `${v.reason} (“${v.quote}”)`, "critic"));
     v2.critic = { ...band(verdicts.kept), verdicts: verdicts.kept, discarded: dropped + verdicts.discarded.length + outOfScope };
+    // Thin information: say so up front, and recommend a shorter video from the words that honest facts actually produced.
+    const contentFacts = brief.ledger.filter((c) => (c.status === "verified" || c.status === "customer_supplied") && !c.kinds.some((k) => k === "price" || k === "availability")).length;
+    const capacity = factCapacity(contentFacts, derived.length);
+    v2.capacity_s = capacity;
+    if (capacity < input.duration_s - 5) flags.push(flag("thin_information", "review", "brief", `the supplied facts carry about ${capacity}s of honest dialogue and ${input.duration_s}s was asked for.`));
+    const obsSeconds = slots.filter((s) => s.purpose === "observation").reduce((a, s) => a + s.seconds, 0);
+    const spokenWords = rows3.reduce((a, b) => a + wordsIn(b.says), 0);
+    if (flags.some((f) => f.code === "timing_short")) { const rec = recommendedDuration(spokenWords, input.duration_s, obsSeconds); if (rec) brief.meta.recommended_duration_s = rec; }
     const speech = metrics();
     v2.speech = speech;
     if (speech.documentPhrases > 1) flags.push(flag("speech_note", "note", "brief", `The script sounds like a document in places ("the listing says" ${speech.documentPhrases} times). Put the source on screen instead.`));
@@ -260,7 +271,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     brief.shots = shots;
     brief.filming_checklist = buildChecklist(written.checklist, shots, slots.some((s) => s.purpose === "observation"));
     const spoken = rows3.map((b) => b.says).join(" ");
-    brief.claims = buildClaims(brief.ledger, spoken);
+    brief.claims = buildClaims(brief.ledger, spoken, concept.basis);
     brief.creator_guidance = buildGuidance({ concept, ledger: brief.ledger, derived, beats: rows3, shots, input, slots });
     brief.concept = concept as unknown as Record<string, unknown>;
     brief.alternates = alternates as unknown as Record<string, unknown>[];

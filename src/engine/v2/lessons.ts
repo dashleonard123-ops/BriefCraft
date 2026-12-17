@@ -11,10 +11,12 @@ export type Pick = { card: Card; score: number; reasons: string[] };
  * Never by category name. Returning nothing is correct for a product the library has nothing to teach.
  */
 export function pickCards(signals: Signals, framework?: string[]): Pick[] {
+  if (signals.thin) return [];
   const picks = CARDS.map((card) => {
     const missing = card.needs.filter((n) => !signals[n]);
     // A card needs at least one of its signals; claim-check and label-read need their specific ones.
     const have = card.needs.filter((n) => signals[n]);
+    if (card.id === "limit" && !signals.quantity && !signals.capacity) return null; // a limit needs an amount that can be poured or counted
     if (!have.length || (card.id === "claim-check" && !signals.derivable) || (card.id === "label-read" && !signals.condition)) return null;
     const score = have.reduce((a, n) => a + signals[n], 0) + (framework?.includes(card.id) ? 1 : 0) - missing.length * 0.5;
     return { card, score, reasons: have.map((n) => `${n} ${signals[n]}`) };

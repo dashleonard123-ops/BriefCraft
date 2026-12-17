@@ -44,7 +44,7 @@ ${c.lessons || "none offered"}
 ANGLES OFFERED FOR THIS PRODUCT (use only these ids)
 ${c.frameworks.map((f) => `- ${f.id}: ${f.blurb}`).join("\n")}
 
-Write THREE concepts, each with a different angle. A concept is a bet, not a fact: "viewer", "motivation" and "objection" are hypotheses about people. Then set "recommended" to the best concept id for these settings, and write 5 hooks for that concept only.
+Write up to THREE concepts (one per offered angle if fewer than three are offered), each with a different angle. A concept is a bet, not a fact: "viewer", "motivation" and "objection" are hypotheses about people. Then set "recommended" to the best concept id for these settings, and write 5 hooks for that concept only.
 - "basis": the fact ids (c.., d..) it stands on. "interesting_because": the specific, surprising detail in those facts.
 - "demo": what the creator DOES on camera. "left_open": what the footage will decide. Never script a result.
 - "story": 4 to 7 steps from hook, setup, proof, turn, observation, payoff, next_step. It must begin with hook and end with next_step. "observation" is a moment where the creator says, in their own words, what they see.

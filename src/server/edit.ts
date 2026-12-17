@@ -58,7 +58,7 @@ export function applyPatch(brief: Brief, patch: unknown): { ok: true; brief: Bri
   if (next.meta.v2) {
     // A v2 brief is re-checked with the v2 rules it was generated under.
     const r = recheckV2(next);
-    next.meta.creator_ready = r.creator_ready; next.meta.blockers = r.blockers;
+    next.meta.creator_ready = r.creator_ready; next.meta.blockers = r.blockers; next.meta.recommended_duration_s = r.recommended_duration_s;
     next.compliance = { disclosure: next.compliance?.disclosure ?? "", flags: r.visible };
     next.meta.v2 = { ...next.meta.v2, flags: r.flags };
     return { ok: true, brief: next };

@@ -21,7 +21,8 @@ export function mockProviderV2(opts: { delayMs?: number } = {}): Provider {
         const ids = [...user.matchAll(/^(c\d+) [VC] /gm)].map((m) => m[1]);
         const angle = user.match(/ANGLES OFFERED FOR THIS PRODUCT[^\n]*\n- (\w+):/)?.[1] ?? "product_exploration";
         const concept = (id: string) => ({ id, angle, viewer: "Someone deciding whether this suits them", motivation: "Wants to see it before choosing", objection: "Will it do what the page says?", basis: ids.slice(0, 2).length ? ids.slice(0, 2) : ["c1"], interesting_because: "One documented detail, shown", tension: `What does ${name} do in use?`, technique: "Show one detail, then ask the question", opening_visual: "Hands hold the product to camera", hook_promise: "A look at one documented detail", story: ["hook", "setup", "proof", "payoff", "next_step"], product_entry: "Beat 2, in hand", demo: "Hold the product up and show the detail on camera", left_open: "", payoff: "What the page says, shown", cta_reason: "The viewer can compare with their own", may_not_claim: ["results"], lesson_use: { lesson: "none", principle: "", applies_as: "", shown_in_beat: 2 } });
-        body = { concepts: [concept("A"), { ...concept("B"), angle: angle }].slice(0, 2), recommended: "A",
+        const offered = [...(user.split("ANGLES OFFERED FOR THIS PRODUCT")[1] ?? "").split("\n\n")[0].matchAll(/^- (\w+):/gm)].map((x) => x[1]);
+        body = { concepts: [concept("A"), { ...concept("B"), angle: offered[1] ?? angle }].slice(0, Math.min(2, Math.max(1, offered.length))), recommended: "A",
           hooks: [`What does ${name} do?`, `Is ${name} worth a look?`, `Let's look at ${name}.`, `What's in ${name}?`, `Does ${name} fit?`].map((s) => ({ angle, says: s, camera: "Hands hold the product to camera", on_screen_text: "A closer look" })) };
       } else if (stage === "write") {
         const rows = [...user.matchAll(/^(B\d+) (\d+)-(\d+)s (\w+):/gm)].map((m) => ({ id: m[1], purpose: m[4] }));

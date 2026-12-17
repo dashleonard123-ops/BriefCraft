@@ -7,7 +7,7 @@ import type { Brief } from "../schema.js";
 import { productVocabulary } from "../craft.js";
 import { hardFlags, hookGate, type BeatRow } from "./checks.js";
 import { flag, readiness, visibleFlags, type Flag } from "./flags.js";
-import { budget, type Purpose, type Slot } from "./timing.js";
+import { budget, recommendedDuration, wordsIn, type Purpose, type Slot } from "./timing.js";
 import type { Derived } from "./derive.js";
 
 export function recheckV2(b: Brief) {
@@ -18,16 +18,18 @@ export function recheckV2(b: Brief) {
   const supported = (b.ledger ?? []).filter((c) => c.status === "verified" || c.status === "customer_supplied").map((c) => c.statement);
   const vocab = productVocabulary({ name: b.product?.name, brand: b.product?.brand, category: b.product?.category, facts: supported });
   const lead = b.hooks![b.lead_hook_index];
-  const leadOk = !!lead && hookGate(lead.says, vocab, supported, b.input).pass;
+  const leadOk = !!lead && hookGate(lead.says, vocab, supported, b.input, [...new Set(`${b.product?.brand ?? ""} ${b.product?.name ?? ""}`.match(/[A-Z][A-Za-z-]{3,}/g) ?? [])].filter((w) => !(b.product?.category ?? "").toLowerCase().includes(w.toLowerCase()))).pass;
   const flags = hardFlags({
-    beats: rows, hooks: b.hooks!.map((h) => ({ says: h.says, camera: h.camera, on_screen_text: h.on_screen_text })), shots: b.shots!.map((s) => ({ n: s.n, action: s.action, edit_note: s.edit_note })),
-    ledger: b.ledger ?? [], derived: v.derived ?? [], input: b.input, seconds: b.script!.target_seconds, slots, leadOk, ledgerProblems: b.meta.ledger_problems,
+    beats: rows, hooks: b.hooks!.map((h) => ({ says: h.says, camera: h.camera, on_screen_text: h.on_screen_text })), shots: b.shots!.map((s) => ({ n: s.n, action: s.action, edit_note: s.edit_note, start: Number(s.timestamp.split("-")[0]) })),
+    ledger: b.ledger ?? [], derived: v.derived ?? [], input: b.input, seconds: b.script!.target_seconds, slots, leadOk, ledgerProblems: b.meta.ledger_problems, proof: (b.concept as { demo?: string } | undefined)?.demo,
   });
   // Editor notes stay only while the words they quoted are still in the script.
   const text = rows.map((r) => `${r.says} ${r.on_screen_text}`).join(" ").toLowerCase();
   const kept = (v.flags ?? []).filter((f) => f.source === "critic" && (f.quote ? text.includes(((f.quote.match(/“([^”]+)”/) ?? [])[1] ?? "").toLowerCase()) : true));
   const all = [...flags, ...kept];
-  return { ...readiness(all), flags: all, visible: visibleFlags(all) };
+  const short = all.some((f) => f.code === "timing_short");
+  const rec = short ? recommendedDuration(rows.reduce((a, r2) => a + wordsIn(r2.says), 0), b.script!.target_seconds, slots.filter((s) => s.purpose === "observation").reduce((a, s) => a + s.seconds, 0)) : null;
+  return { ...readiness(all), flags: all, visible: visibleFlags(all), recommended_duration_s: rec ?? undefined };
 }
 
 export const isV2 = (b: Brief) => !!b.meta.v2;

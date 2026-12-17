@@ -13,6 +13,8 @@ export type Derived = {
   value: string;
   inputs: string[];         // ledger ids
   qualifications: string[]; // must travel with the number
+  /** Words that must appear in the script for this number to be said honestly (a regex source). */
+  qualifier_pattern: string;
   agrees_with?: string;     // ledger id of the source's own figure, when they match
   note?: string;
 };
@@ -44,7 +46,8 @@ const supported = (c: ClaimRecord) => c.status === "verified" || c.status === "c
 export function deriveFacts(ledger: readonly ClaimRecord[]): Derived[] {
   const out: Derived[] = [];
   const ok = ledger.filter(supported);
-  const size = ok.find((c) => /\b(bottle|pack|tub|jar|container)?\s*size\b|\bnet (?:volume|weight)\b|\bcontents?\b|\bvolume\b|\(\s*\d+(?:\.\d+)?\s?(?:ml|l|g|kg)\s*\)/i.test(text(c)) && !c.kinds.includes("dose") && measure(c.statement + " " + c.evidence.quote));
+  // The pack size: a measure with a size word, or a measure that sits next to a container noun ("500ml bottle", "a 1kg tub").
+  const size = ok.find((c) => (/\b(?:bottle|pack|tub|jar|container|can|tube|box|bag|pouch|sachet|carton)?\s*size\b|\bnet (?:volume|weight)\b|\bcontents?\b|\bvolume\b|\(\s*\d+(?:\.\d+)?\s?(?:ml|l|g|kg)\s*\)|\b\d+(?:\.\d+)?\s?(?:ml|l|litres?|liters?|g|kg)\s+(?:bottle|pack|tub|jar|container|can|tube|box|bag|pouch|sachet|carton)\b/i.test(text(c))) && !c.kinds.includes("dose") && !c.kinds.includes("quantity") && measure(c.statement + " " + c.evidence.quote));
   const dose = ok.find((c) => c.kinds.includes("dose") && measure(text(c)));
   const uses = ok.find((c) => c.kinds.includes("quantity") && /(\d+(?:\.\d+)?)\s?(washes|loads|uses|servings|portions)/i.test(text(c)));
   const price = ok.find((c) => c.kinds.includes("price") && /(\d+(?:\.\d{1,2})?)\s*([A-Z]{3})?/.test(c.statement));
@@ -66,6 +69,7 @@ export function deriveFacts(ledger: readonly ClaimRecord[]): Derived[] {
       if (countFromSource !== undefined && !agrees) quals.push(`It differs from the listing's own figure of ${countFromSource}, so do not present it as confirming that figure`);
       out.push({
         id: "d1", kind: "uses_from_size_and_dose", value: String(n),
+        qualifier_pattern: isMax ? "\\b(never more than|no more than|at most|up to|maximum|the most|if every)\\b" : "\\b(per (?:serving|use|wash|load|dose|serve|day)|each|every|a serving|recommended|if every)\\b",
         statement: `${s.shown} ÷ ${d.shown} = ${n}${exact ? "" : " (rounded down)"}`,
         spoken: `${s.shown.replace(/ml$/, "")} divided by ${d.shown.replace(/ml$/, "")} is ${n}`,
         inputs: [size.id, dose.id, ...(agrees && uses ? [uses.id] : [])], qualifications: quals,
@@ -84,6 +88,7 @@ export function deriveFacts(ledger: readonly ClaimRecord[]): Derived[] {
       const money = (c: number) => `${Math.floor(c / 100)}.${String(c % 100).padStart(2, "0")}${cur ? " " + cur : ""}`;
       out.push({
         id: `d${out.length + 1}`, kind: "cost_per_use", value: money(each),
+        qualifier_pattern: "\\b(listed|listing|price today|at the price|if all|if you)\\b",
         statement: `${money(cents)} ÷ ${usesN} = ${money(each)} (rounded to the nearest cent)`,
         spoken: `about ${each < 100 && /^(AUD|USD|NZD|CAD|EUR)$/.test(cur) ? `${each} cents` : each < 100 && cur === "GBP" ? `${each} pence` : money(each)} a wash at the listed price`,
         inputs: [price.id, ...(uses ? [uses.id] : per ? per.inputs : [])],

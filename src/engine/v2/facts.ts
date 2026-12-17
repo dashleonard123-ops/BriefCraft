@@ -4,6 +4,9 @@ import type { Derived } from "./derive.js";
 /** Evidence that is really a campaign setting. It never describes the product, so it is dropped before the ledger. */
 const CAMPAIGN = /^(?:target audience|campaign objective|campaign|video (?:length|duration)|platform|creator style|brand voice|tone|market)\b|\b(?:on tiktok|on instagram|on youtube|\d+ seconds)\b.*\b(?:objective|style|creator)\b/i;
 
+/** Marketing wording on a page: proof words, percentages, superlatives, endorsements. Wording to attribute, never a finding to repeat. */
+export const MARKETING = /\b(clinically|proven|dermatolog\w*|guarantee\w*|#1|number one|best|award[- ]winning|\d+(?:\.\d+)?\s?%|instantly|visibly|transform\w*|reduces?|eliminates?|cures?|heals?|recommended by|(?:vets?|doctors?|experts?|dentists?|dermatologists?) (?:recommend|approved|love|trust)|can'?t resist|irresistible|in (?:its|their) class|unbeatable|powerful enough|any job|fits most|up to \d+ times|times (?:faster|longer|more)|sav(?:e|es|ed|ing) \d|prevents?|boosts?|improves?|increases?|speeds? up|relieves?|soothes?)\b/i;
+
 type Ev = { id: string; fact: string; label: string; source: string; excerpt: string };
 
 /** Drop campaign settings posing as facts, renumber contiguously, and return the id map so references can follow. */
@@ -26,6 +29,7 @@ const RULE: Record<string, string> = {
   ingredient: "R5 list: state ingredients as listed; add no benefits",
   availability: "R6 shop: applies to this shop only",
   performance: "R7 result: describe the action, leave the result to the footage",
+  marketing: "R8 claim: the page's marketing wording, not a finding; if used at all, attribute it (\"the page says\") and never as your own result",
 };
 
 /** The only product facts a creative prompt sees: supported facts, one line each, rules written once. */
@@ -33,7 +37,8 @@ export function factCard(ledger: readonly ClaimRecord[], derived: readonly Deriv
   const ok = ledger.filter((c) => c.status === "verified" || c.status === "customer_supplied");
   const used = new Set<string>();
   const rows = ok.map((c) => {
-    const tags = [...new Set(c.kinds.filter((k) => RULE[k]))].map((k) => { used.add(k); return RULE[k].split(" ")[0]; });
+    const kinds: string[] = [...c.kinds.filter((k) => RULE[k]), ...(MARKETING.test(`${c.statement} ${c.evidence.quote}`) ? ["marketing"] : [])];
+    const tags = [...new Set(kinds)].map((k) => { used.add(k); return RULE[k].split(" ")[0]; });
     const q = c.evidence.quote && c.evidence.quote.length <= 140 ? ` "${c.evidence.quote}"` : "";
     return `${c.id} ${c.status === "verified" ? "V" : "C"} ${c.statement}.${q}${tags.length ? ` [${tags.join(",")}]` : ""}`;
   });

@@ -5,6 +5,7 @@ import type { BriefInput, Hook, Shot } from "../schema.js";
 import type { Concept } from "./concept.js";
 import type { Derived } from "./derive.js";
 import type { BeatRow } from "./checks.js";
+import { digits } from "./checks.js";
 import type { Slot } from "./timing.js";
 
 type ShotOut = { covers: string[]; framing: string; action: string; placement: string; props: string[]; audio: string };
@@ -46,12 +47,13 @@ export function buildHooks(rows: { says: string; camera: string; on_screen_text:
 const tokens = (s: string) => new Set((s.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []));
 
 /** Three claim slots: the supported facts the script actually uses, best matches first. Empty slots say so. */
-export function buildClaims(ledger: readonly ClaimRecord[], spoken: string) {
-  const said = tokens(spoken);
+export function buildClaims(ledger: readonly ClaimRecord[], spoken: string, basis: readonly string[] = []) {
+  const said = tokens(digits(spoken));
   const scored = ledger.filter((c) => c.status === "verified" || c.status === "customer_supplied").map((c) => {
     const t = tokens(`${c.statement} ${c.evidence.quote}`); let n = 0; t.forEach((w) => { if (said.has(w)) n++; });
-    return { c, n };
-  }).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 3);
+    // The facts the story rests on come first, then the facts the script actually says.
+    return { c, n: n + (basis.includes(c.id) ? 100 : 0) };
+  }).filter((x) => x.n >= 2 && !x.c.kinds.some((k) => k === "price" || k === "availability")).sort((a, b) => b.n - a.n).slice(0, 3);
   const claims = scored.map(({ c }) => ({ wording: `The listing says: "${c.evidence.quote || c.statement}"`, evidence_ids: [c.fact_id], status: c.status as "verified" | "customer_supplied", qualification: c.qualifications.length ? `Keep the qualifier: ${c.qualifications.join(", ")}.` : "" }));
   while (claims.length < 3) claims.push({ wording: "", evidence_ids: [], status: "needs_confirmation" as never, qualification: "Not enough supported information. Add a confirmed fact." });
   return claims;
