@@ -59,3 +59,7 @@ Load `.env` first, e.g. `set -a; source .env; set +a`, or run with `node --env-f
 - `src/engine/fetchProduct.ts`: SSRF-safe product page fetching
 - `src/engine/llm.ts`: provider interface (NVIDIA wired up; OpenAI-compatible)
 - `evals/`: test products, runner and report
+
+
+## Local app (working branch)
+`npm run app` starts a local-only web app (marketing site at `/`, app at `/app/`) around the real generation pipeline. Default is an offline sample provider; see `docs/APP_SETUP_WINDOWS.md` and `docs/APP_REPORT.md`. Tests: `npm run test:app`.
