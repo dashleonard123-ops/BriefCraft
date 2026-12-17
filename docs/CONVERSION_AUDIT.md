@@ -44,7 +44,7 @@ Conversion potential was rated 5/10. My estimate is about 6 to 6.5: the journey 
 4. **No outside proof.** No pilot, case study or independent test. None will be invented.
 5. **Output quality is a strong draft, not finished.** The test-run table is honest about it.
 6. **$9.99 unvalidated.** Price versus value perception has not been tested.
-7. **Long page.** Sixteen sections. A visitor who only wants pricing finds it through the nav, but the page has not been tested for length.
+7. **Long page.** Twelve sections. A visitor who only wants pricing finds it through the nav, but the page has not been tested for length.
 
 ## Prioritised next steps
 1. Decide and build the early-access sign-up (`conversion/EARLY_ACCESS_PLAN.md`).
