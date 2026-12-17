@@ -1,0 +1,973 @@
+{
+ "version": 1,
+ "note": "Editorial technique library distilled from 100 reviewed research entries (docs/research). No brand, claim, offer, testimonial or personal experience is stored here. Techniques are structures, never scripts.",
+ "techniques": [
+  {
+   "id": "answer-buyer",
+   "name": "Answer a buyer",
+   "source": "Answer a buyer",
+   "trigger": "recognition",
+   "affords": [
+    "task",
+    "sensory",
+    "learn",
+    "software"
+   ],
+   "objectives": [
+    "consideration",
+    "education",
+    "awareness"
+   ],
+   "seconds": [
+    15,
+    60
+   ],
+   "evidence": "any",
+   "min_facts": 1,
+   "creators": [
+    "curious",
+    "educational",
+    "calm"
+   ],
+   "platforms": [],
+   "steps": "Open with the exact question a shopper asks about this kind of product, say it as a question, then answer it with one visible check.",
+   "hook_shapes": [
+    "decision-question",
+    "what-does-look"
+   ],
+   "speak": "Say the question as a buyer would, then name the one spot you will look at.",
+   "proof": "The one check that answers the question, held on camera.",
+   "limit": "Never answer for the product; only show what the camera shows."
+  },
+  {
+   "id": "lead-objection",
+   "name": "Lead with an objection",
+   "source": "Lead with an objection",
+   "trigger": "risk-reduction",
+   "affords": [
+    "space",
+    "compat",
+    "cost",
+    "body",
+    "software",
+    "care"
+   ],
+   "objectives": [
+    "consideration",
+    "conversion",
+    "lead"
+   ],
+   "seconds": [
+    15,
+    60
+   ],
+   "evidence": "any",
+   "min_facts": 1,
+   "creators": [
+    "calm",
+    "educational",
+    "dry",
+    "honest"
+   ],
+   "platforms": [],
+   "steps": "Name the doubt that stops a purchase, test it on the creator's own item or screen, and hand the verdict to the viewer.",
+   "hook_shapes": [
+    "decision-question",
+    "how-much"
+   ],
+   "speak": "Say 'the thing I'd check before buying is...' then do the check out loud.",
+   "proof": "The creator's own object, doorway, phone or screen next to the product.",
+   "limit": "Never promise it works for everyone or in every case."
+  },
+  {
+   "id": "change-one-thing",
+   "name": "Change one thing",
+   "source": "Change one thing",
+   "trigger": "contrast",
+   "affords": [
+    "display",
+    "sensory",
+    "body",
+    "compare",
+    "task"
+   ],
+   "objectives": [],
+   "seconds": [
+    10,
+    45
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "playful",
+    "calm",
+    "visual"
+   ],
+   "platforms": [],
+   "steps": "Hold everything constant and change exactly one thing (light, distance, layer, size), filming both moments in the same frame.",
+   "hook_shapes": [
+    "contrast-pair",
+    "decision-question"
+   ],
+   "speak": "Name the one thing you are changing, then say what to look at before the change.",
+   "proof": "Two matched shots, same framing, one variable.",
+   "limit": "Do not say which version is better; let the footage show the difference."
+  },
+  {
+   "id": "one-real-task",
+   "name": "One real task",
+   "source": "One real task",
+   "trigger": "usefulness",
+   "affords": [
+    "task",
+    "software",
+    "handling",
+    "care",
+    "space"
+   ],
+   "objectives": [
+    "consideration",
+    "education",
+    "conversion"
+   ],
+   "seconds": [
+    15,
+    60
+   ],
+   "evidence": "any",
+   "min_facts": 1,
+   "creators": [
+    "educational",
+    "practical",
+    "calm"
+   ],
+   "platforms": [],
+   "steps": "Pick one job the buyer actually does with this kind of product, do it start to finish in one take, and say what you check as you go.",
+   "hook_shapes": [
+    "decision-question",
+    "how-much"
+   ],
+   "speak": "Think aloud: say the next small decision before you make it.",
+   "proof": "One unbroken take of the real job.",
+   "limit": "A single task is not a promise about every task."
+  },
+  {
+   "id": "name-situation",
+   "name": "Name the situation",
+   "source": "Name the situation",
+   "trigger": "belonging",
+   "affords": [
+    "routine",
+    "occasion",
+    "group",
+    "body"
+   ],
+   "objectives": [
+    "awareness",
+    "engagement"
+   ],
+   "seconds": [
+    10,
+    40
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "warm",
+    "playful",
+    "relatable"
+   ],
+   "platforms": [
+    "Instagram",
+    "TikTok"
+   ],
+   "steps": "Put the creator in a small, recognisable situation happening now, then show the one choice the product changes.",
+   "hook_shapes": [
+    "decision-question",
+    "which-choice"
+   ],
+   "speak": "Describe what is in front of you right now, not what happened before.",
+   "proof": "The ordinary setting with the product in it.",
+   "limit": "The situation is staged now; it is never the creator's invented past."
+  },
+  {
+   "id": "side-by-side",
+   "name": "Side by side",
+   "source": "Side by side",
+   "trigger": "decision-relief",
+   "affords": [
+    "compare",
+    "cost",
+    "display",
+    "space",
+    "software"
+   ],
+   "objectives": [
+    "consideration",
+    "conversion"
+   ],
+   "seconds": [
+    15,
+    60
+   ],
+   "evidence": "any",
+   "min_facts": 1,
+   "creators": [
+    "calm",
+    "educational",
+    "honest"
+   ],
+   "platforms": [],
+   "steps": "Give two real options the same constraint, one judging criterion, and film both in one frame.",
+   "hook_shapes": [
+    "contrast-pair",
+    "which-choice"
+   ],
+   "speak": "Say the single criterion you will judge by before showing either option.",
+   "proof": "Both options in the same frame, same conditions.",
+   "limit": "Only compare things the customer supplied or the creator really owns; never invent a competitor result."
+  },
+  {
+   "id": "test-constraint",
+   "name": "Test a constraint",
+   "source": "Test a constraint",
+   "trigger": "uncertainty",
+   "affords": [
+    "space",
+    "handling",
+    "compat",
+    "outdoors",
+    "body"
+   ],
+   "objectives": [],
+   "seconds": [
+    10,
+    45
+   ],
+   "evidence": "physical",
+   "min_facts": 0,
+   "creators": [],
+   "platforms": [],
+   "steps": "Choose one physical limit (a gap, a holder, a pocket, a doorway), give it a visible reference point and hold on the real result.",
+   "hook_shapes": [
+    "decision-question",
+    "how-much"
+   ],
+   "speak": "Name the limit and the reference object, then pause on the attempt.",
+   "proof": "The attempt and its real result, including a miss.",
+   "limit": "A miss is a valid result; never reshoot until it passes."
+  },
+  {
+   "id": "inside-routine",
+   "name": "Inside a routine",
+   "source": "Inside a routine",
+   "trigger": "familiarity",
+   "affords": [
+    "routine",
+    "task",
+    "care",
+    "pet",
+    "software"
+   ],
+   "objectives": [
+    "awareness",
+    "consideration"
+   ],
+   "seconds": [
+    15,
+    60
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "warm",
+    "calm",
+    "relatable"
+   ],
+   "platforms": [],
+   "steps": "Stage one moment of an ordinary routine now and show the product in use right when someone would reach for it.",
+   "hook_shapes": [
+    "where-does",
+    "what-happens"
+   ],
+   "speak": "Narrate what your hands are doing, then why that spot matters.",
+   "proof": "The routine moment, with the product in use.",
+   "limit": "Never claim the routine is the creator's habit unless the customer says so."
+  },
+  {
+   "id": "occasion",
+   "name": "Start with an occasion",
+   "source": "Start with an occasion",
+   "trigger": "relevance",
+   "affords": [
+    "occasion",
+    "body",
+    "group",
+    "display"
+   ],
+   "objectives": [
+    "awareness",
+    "consideration"
+   ],
+   "seconds": [
+    15,
+    45
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "warm",
+    "playful"
+   ],
+   "platforms": [],
+   "steps": "Open with a specific occasion and its one practical constraint, then show how the product handles that constraint.",
+   "hook_shapes": [
+    "decision-question",
+    "which-choice"
+   ],
+   "speak": "Say the occasion and the one limit it brings, then show the choice.",
+   "proof": "The two or three items or options the occasion needs.",
+   "limit": "Occasion is a scene, not a promise of how it will go."
+  },
+  {
+   "id": "one-detail",
+   "name": "Zoom in on one detail",
+   "source": "Zoom in on one detail",
+   "trigger": "attention",
+   "affords": [
+    "display",
+    "sensory",
+    "handling",
+    "pet",
+    "software"
+   ],
+   "objectives": [],
+   "seconds": [
+    10,
+    30
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "visual",
+    "calm",
+    "dry"
+   ],
+   "platforms": [],
+   "steps": "Choose a single moving detail and keep it in frame; the voice tells the viewer what to watch.",
+   "hook_shapes": [
+    "decision-question",
+    "what-does-look"
+   ],
+   "speak": "Say 'watch this one spot' and name it.",
+   "proof": "A tight, steady shot of the one detail.",
+   "limit": "Detail shots can mislead if cropped; keep context in frame."
+  },
+  {
+   "id": "real-location",
+   "name": "Use a real location",
+   "source": "Use a real location",
+   "trigger": "context",
+   "affords": [
+    "space",
+    "outdoors",
+    "occasion",
+    "pet",
+    "routine"
+   ],
+   "objectives": [
+    "awareness",
+    "consideration"
+   ],
+   "seconds": [
+    15,
+    45
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "warm",
+    "practical"
+   ],
+   "platforms": [],
+   "steps": "Film in the creator's actual surroundings and let the real constraint of the place set the test.",
+   "hook_shapes": [
+    "how-much",
+    "where-does"
+   ],
+   "speak": "Point out what is actually in the space and what is not.",
+   "proof": "The real place with its real limits visible.",
+   "limit": "Do not describe a place the creator is not standing in."
+  },
+  {
+   "id": "mini-story",
+   "name": "Mini story",
+   "source": "Mini story",
+   "trigger": "emotional-investment",
+   "affords": [
+    "group",
+    "routine",
+    "pet",
+    "occasion",
+    "software"
+   ],
+   "objectives": [
+    "awareness",
+    "engagement"
+   ],
+   "seconds": [
+    20,
+    60
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "warm",
+    "playful",
+    "dramatic"
+   ],
+   "platforms": [],
+   "steps": "Stage a tiny disagreement or problem happening now with a clear first beat, a middle and a payoff the footage supplies.",
+   "hook_shapes": [
+    "which-choice",
+    "what-happens"
+   ],
+   "speak": "Give each beat one line of tension and leave the outcome to the footage.",
+   "proof": "The small problem and whatever really happens next.",
+   "limit": "A story told in the present; never a made-up past, testimonial or result."
+  },
+  {
+   "id": "creator-format",
+   "name": "Keep the creator's format",
+   "source": "Keep the creator’s format",
+   "trigger": "familiarity",
+   "affords": [],
+   "objectives": [
+    "awareness",
+    "engagement"
+   ],
+   "seconds": [
+    10,
+    45
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "playful",
+    "relatable",
+    "dry"
+   ],
+   "platforms": [
+    "TikTok"
+   ],
+   "steps": "Fit the idea into the way this creator already makes videos instead of imposing a new format, and keep the product's role small and real.",
+   "hook_shapes": [
+    "decision-question",
+    "which-choice"
+   ],
+   "speak": "Use the creator's own phrases and pace.",
+   "proof": "The creator's usual setup with one honest product moment.",
+   "limit": "Brand wording that the creator would not say stays out."
+  },
+  {
+   "id": "build-something",
+   "name": "Build something",
+   "source": "Build something",
+   "trigger": "completion",
+   "affords": [
+    "display",
+    "task",
+    "software",
+    "group"
+   ],
+   "objectives": [
+    "engagement",
+    "awareness",
+    "education"
+   ],
+   "seconds": [
+    20,
+    60
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "playful",
+    "visual",
+    "educational"
+   ],
+   "platforms": [],
+   "steps": "Give the viewer a small make-or-arrange assignment and show it coming together in front of the product.",
+   "hook_shapes": [
+    "decision-question",
+    "numbered-list"
+   ],
+   "speak": "Say the assignment, then narrate each piece as it goes in.",
+   "proof": "The finished arrangement beside its starting pieces.",
+   "limit": "The finished result belongs to the creator's craft, not to the product."
+  },
+  {
+   "id": "result-first",
+   "name": "Show the result first",
+   "source": "Show the result first",
+   "trigger": "curiosity",
+   "affords": [
+    "display",
+    "sensory",
+    "outdoors",
+    "care"
+   ],
+   "objectives": [
+    "awareness",
+    "consideration"
+   ],
+   "seconds": [
+    10,
+    30
+   ],
+   "evidence": "physical",
+   "min_facts": 0,
+   "creators": [
+    "visual",
+    "calm"
+   ],
+   "platforms": [],
+   "steps": "Open on a detail the viewer wants to understand, then go back and show how it was reached.",
+   "hook_shapes": [
+    "what-does-look",
+    "why-curiosity"
+   ],
+   "speak": "Say what the viewer is looking at, then rewind to the first step.",
+   "proof": "The final frame, then the real route to it.",
+   "limit": "The early frame must be one the footage genuinely produced; no filter or staged lighting change."
+  },
+  {
+   "id": "sensory-closeup",
+   "name": "Sensory close-up",
+   "source": "Sensory close-up",
+   "trigger": "anticipation",
+   "affords": [
+    "sensory",
+    "display"
+   ],
+   "objectives": [
+    "awareness",
+    "consideration"
+   ],
+   "seconds": [
+    10,
+    25
+   ],
+   "evidence": "physical",
+   "min_facts": 0,
+   "creators": [
+    "visual",
+    "calm"
+   ],
+   "platforms": [],
+   "steps": "Translate an adjective into something the eye or microphone can judge (texture, a click, a colour), then let the viewer judge.",
+   "hook_shapes": [
+    "what-does-look",
+    "decision-question"
+   ],
+   "speak": "Describe only what the camera captures and invite the viewer to judge.",
+   "proof": "A close, honest shot with real audio.",
+   "limit": "Never describe taste, smell or feel as a result; show what is visible or audible."
+  },
+  {
+   "id": "viewer-role",
+   "name": "Give the viewer a role",
+   "source": "Give the viewer a role",
+   "trigger": "play",
+   "affords": [
+    "group",
+    "pet",
+    "task",
+    "display"
+   ],
+   "objectives": [
+    "engagement",
+    "awareness"
+   ],
+   "seconds": [
+    10,
+    40
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "playful",
+    "warm"
+   ],
+   "platforms": [
+    "TikTok"
+   ],
+   "steps": "Make the viewer a judge or player with one clear rule and a pause for their answer.",
+   "hook_shapes": [
+    "which-choice",
+    "role-invite"
+   ],
+   "speak": "State the rule in one line, then leave a beat of silence.",
+   "proof": "The options in frame and the real outcome after the pause.",
+   "limit": "No prize, price or entry unless the customer supplied it."
+  },
+  {
+   "id": "payoff-setup",
+   "name": "Set up a payoff",
+   "source": "Set up a payoff",
+   "trigger": "curiosity",
+   "affords": [
+    "display",
+    "space",
+    "pet",
+    "sensory",
+    "handling"
+   ],
+   "objectives": [
+    "awareness",
+    "consideration"
+   ],
+   "seconds": [
+    15,
+    45
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "playful",
+    "dry",
+    "visual"
+   ],
+   "platforms": [],
+   "steps": "Plant one named detail early, keep the viewer's eyes on it and return to it with the same words near the end.",
+   "hook_shapes": [
+    "why-curiosity",
+    "what-happens"
+   ],
+   "speak": "Say 'keep your eye on...' and name something visible.",
+   "proof": "The detail in the opening frame and again at the close.",
+   "limit": "The payoff must be a real thing on screen, not a tease with nothing behind it."
+  },
+  {
+   "id": "count-steps",
+   "name": "Count down the steps",
+   "source": "Count down the steps",
+   "trigger": "progress",
+   "affords": [
+    "task",
+    "learn",
+    "space",
+    "software",
+    "care"
+   ],
+   "objectives": [
+    "education",
+    "consideration"
+   ],
+   "seconds": [
+    20,
+    60
+   ],
+   "evidence": "any",
+   "min_facts": 1,
+   "creators": [
+    "educational",
+    "practical",
+    "calm"
+   ],
+   "platforms": [],
+   "steps": "Name two or three checks up front, then do each one in order so the viewer can follow progress.",
+   "hook_shapes": [
+    "numbered-list",
+    "decision-question"
+   ],
+   "speak": "Say the count once, then mark each step as you reach it.",
+   "proof": "Each check on camera in the order promised.",
+   "limit": "Every counted step must really be shown."
+  },
+  {
+   "id": "prediction",
+   "name": "Invite a prediction",
+   "source": "Invite a prediction",
+   "trigger": "participation",
+   "affords": [
+    "pet",
+    "food",
+    "handling",
+    "display",
+    "group"
+   ],
+   "objectives": [
+    "engagement",
+    "awareness"
+   ],
+   "seconds": [
+    10,
+    40
+   ],
+   "evidence": "any",
+   "min_facts": 0,
+   "creators": [
+    "playful",
+    "warm",
+    "dry"
+   ],
+   "platforms": [],
+   "steps": "Ask for a guess, mark your own guess, run a fair attempt and compare the guess with what happened.",
+   "hook_shapes": [
+    "which-choice",
+    "role-invite"
+   ],
+   "speak": "Say your guess out loud and commit to it before the reveal.",
+   "proof": "The guess marked, the attempt, and the honest comparison.",
+   "limit": "You may be wrong; keep the real outcome."
+  }
+ ],
+ "triggers": [
+  {
+   "id": "recognition",
+   "emotion": "Seeing your own question answered",
+   "move": "Say the exact doubt in plain words before any feature.",
+   "limit": "Do not claim the doubt is common unless supplied."
+  },
+  {
+   "id": "curiosity",
+   "emotion": "A named detail not yet explained",
+   "move": "Point at something visible and promise only to come back to it.",
+   "limit": "Never bait with a mystery the footage cannot resolve."
+  },
+  {
+   "id": "contrast",
+   "emotion": "Two things set against each other",
+   "move": "Hold all but one variable fixed and let the difference show.",
+   "limit": "No winner is declared before the footage."
+  },
+  {
+   "id": "risk-reduction",
+   "emotion": "Fear of a costly mistake",
+   "move": "Test the worst case first on the creator's own item.",
+   "limit": "No guarantees, no 'works for everyone'."
+  },
+  {
+   "id": "familiarity",
+   "emotion": "Being in a known setting",
+   "move": "Use ordinary props and the creator's own words.",
+   "limit": "Familiar is a scene, not a made-up routine."
+  },
+  {
+   "id": "usefulness",
+   "emotion": "A job getting done",
+   "move": "Do one real task start to finish.",
+   "limit": "One task is not every task."
+  },
+  {
+   "id": "belonging",
+   "emotion": "'That's me'",
+   "move": "Name a small shared situation happening now.",
+   "limit": "No claim about what 'everyone' does."
+  },
+  {
+   "id": "decision-relief",
+   "emotion": "Relief at a choice made easier",
+   "move": "Give one criterion and two options under one constraint.",
+   "limit": "Do not invent a competitor result."
+  },
+  {
+   "id": "uncertainty",
+   "emotion": "Not knowing the answer yet",
+   "move": "Set a limit and hold on the attempt, whichever way it goes.",
+   "limit": "A miss stays in the video."
+  },
+  {
+   "id": "relevance",
+   "emotion": "'This is for my moment'",
+   "move": "Open with one specific occasion and its practical limit.",
+   "limit": "Occasion is a scene, not a promise."
+  },
+  {
+   "id": "attention",
+   "emotion": "Eyes held on one spot",
+   "move": "Tell the viewer where to look and keep it steady.",
+   "limit": "Do not crop away the context."
+  },
+  {
+   "id": "context",
+   "emotion": "A real place with real limits",
+   "move": "Let the creator's surroundings set the test.",
+   "limit": "Only describe the place that is on screen."
+  },
+  {
+   "id": "emotional-investment",
+   "emotion": "Caring how a small problem ends",
+   "move": "Stage a tiny problem now and leave the outcome to the footage.",
+   "limit": "Never an invented past or testimonial."
+  },
+  {
+   "id": "completion",
+   "emotion": "Satisfaction in a thing coming together",
+   "move": "Show pieces becoming a finished arrangement.",
+   "limit": "The result is the creator's craft."
+  },
+  {
+   "id": "anticipation",
+   "emotion": "Waiting for the reveal",
+   "move": "Give a pause and one thing to look for.",
+   "limit": "Never script a taste, smell or feel as a result."
+  },
+  {
+   "id": "play",
+   "emotion": "Fun of a rule",
+   "move": "State one clear rule and leave a silent beat.",
+   "limit": "No prize unless supplied."
+  },
+  {
+   "id": "progress",
+   "emotion": "A sense of moving through steps",
+   "move": "Count the checks and tick each one off.",
+   "limit": "Every counted step must be shown."
+  },
+  {
+   "id": "participation",
+   "emotion": "Wanting to be right",
+   "move": "Mark a guess before the attempt, compare after.",
+   "limit": "The guess may be wrong; keep it."
+  }
+ ],
+ "hook_shapes": [
+  {
+   "id": "decision-question",
+   "pattern": "Will / Can / Does + [named thing] + [one concrete action or place]?"
+  },
+  {
+   "id": "contrast-pair",
+   "pattern": "[Option A] or [Option B] for [one task]?"
+  },
+  {
+   "id": "which-choice",
+   "pattern": "Which [of these] + [one decision]?"
+  },
+  {
+   "id": "how-much",
+   "pattern": "How much / far / big + [one measurable thing]?"
+  },
+  {
+   "id": "where-does",
+   "pattern": "Where does [the thing] + [sit / go / end up] + [in a setting]?"
+  },
+  {
+   "id": "what-does-look",
+   "pattern": "What does [the property] look / sound like + [a setting]?"
+  },
+  {
+   "id": "numbered-list",
+   "pattern": "[Number] things I'd check in [the thing]."
+  },
+  {
+   "id": "why-curiosity",
+   "pattern": "Why is there [a concrete visible oddity]?"
+  },
+  {
+   "id": "what-happens",
+   "pattern": "What happens when / after [one specific moment]?"
+  },
+  {
+   "id": "role-invite",
+   "pattern": "Can you [spot / guess / pick] [one visible thing]?"
+  }
+ ],
+ "cta_moves": [
+  {
+   "id": "check-your-own",
+   "pattern": "Check [the one measurement] against your own [thing] before you decide.",
+   "objectives": [
+    "conversion",
+    "consideration",
+    "education"
+   ],
+   "needs": "any"
+  },
+  {
+   "id": "try-before",
+   "pattern": "Try the same test with your own [thing].",
+   "objectives": [
+    "consideration",
+    "education",
+    "awareness"
+   ],
+   "needs": "physical"
+  },
+  {
+   "id": "pick-a-side",
+   "pattern": "Which would you [choose / take / try first]?",
+   "objectives": [
+    "engagement",
+    "awareness"
+   ],
+   "needs": "any"
+  },
+  {
+   "id": "measure-first",
+   "pattern": "Measure [the one gap] before you order.",
+   "objectives": [
+    "conversion",
+    "consideration"
+   ],
+   "needs": "physical"
+  },
+  {
+   "id": "guess-compare",
+   "pattern": "Compare your guess with what actually happened.",
+   "objectives": [
+    "engagement"
+   ],
+   "needs": "any"
+  },
+  {
+   "id": "save-for-later",
+   "pattern": "Save this for when you're [choosing / packing / setting up].",
+   "objectives": [
+    "engagement",
+    "awareness"
+   ],
+   "needs": "any"
+  },
+  {
+   "id": "ask-the-business",
+   "pattern": "Ask what [the one detail] includes.",
+   "objectives": [
+    "lead",
+    "consideration"
+   ],
+   "needs": "service"
+  },
+  {
+   "id": "confirmed-step",
+   "pattern": "Use the step the customer supplied, exactly as given.",
+   "objectives": [
+    "conversion",
+    "lead"
+   ],
+   "needs": "supplied"
+  }
+ ],
+ "affordances": {
+  "space": "fit|size|space|room|capacity|compact|fold|storage|gap|boot|drawer|shelf|pocket|carry|pack|bag|slim|wide|narrow",
+  "body": "wear|worn|sleeve|waist|hem|neck|skin|shade|lip|hair|shoe|jacket|dress|shirt|top|jeans|strap|fit|mask|glove",
+  "sensory": "colour|color|texture|sound|click|loud|quiet|shade|finish|scent|taste|flavou?r|look|bright|shine|soft|thick|creamy",
+  "handling": "grip|handle|hold|reach|one-handed|lift|open|close|clip|lid|zip|pour|tap|press|twist|dial|button",
+  "compare": "vs|versus|or|compare|alternative|instead|switch|option|brand|which|better|choice",
+  "task": "use|clean|cut|wipe|make|cook|plan|edit|track|measure|install|assemble|repair|sew|write|learn",
+  "software": "app|software|saas|platform|dashboard|online|account|login|template|subscription|download|ai|prompt|calendar",
+  "routine": "daily|morning|night|week|routine|habit|commute|between|after work|bedtime|every",
+  "cost": "price|cost|\\$|£|€|deliver|shipping|value|worth|plan|pack of|bundle|free",
+  "compat": "compatible|works with|pairs|mount|case|charger|adapter|model|version|socket|fits most|cup holder",
+  "occasion": "wedding|birthday|party|holiday|gift|dinner|trip|travel|festival|date|christmas|class|work",
+  "group": "friends|family|kids|group|team|share|game|party|roommate|everyone",
+  "learn": "learn|teach|guide|tutorial|how to|beginner|course|lesson|study|education",
+  "care": "wash|clean|stain|care|label|spill|dishwasher|wipe|dust|fabric|maintenance",
+  "pet": "dog|cat|pet|puppy|kitten|kibble|leash|lead|bird|fish tank",
+  "outdoors": "tent|camp|hike|garden|trail|bike|boat|beach|garage|yard|outdoor|trip|boot",
+  "food": "taste|flavou?r|sauce|snack|drink|coffee|tea|recipe|meal|bottle|can",
+  "display": "photo|picture|colour|color|video|screen|display|shade|lighting|light|outfit|style|look"
+ }
+}

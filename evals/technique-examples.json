@@ -1,0 +1,469 @@
+[
+ {
+  "id": "cleansing-balm",
+  "industry": "Skincare",
+  "duration": 20,
+  "input": {
+   "product_name": "MeltMe Cleansing Balm",
+   "product_info": "Solid cleansing balm in a tin.",
+   "objective": "awareness",
+   "platform": "TikTok",
+   "creator_style": "calm, visual"
+  },
+  "pain": "Does a solid balm really turn soft?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Does this balm melt in my palm?",
+    "camera": "Palm up in frame, closed tin beside it."
+   },
+   {
+    "start": 3,
+    "end": 8,
+    "says": "Solid balm in a tin. One scoop, pressed into my palm.",
+    "camera": "Scoop with one fingertip, press it into the palm."
+   },
+   {
+    "start": 8,
+    "end": 14,
+    "says": "Watch the scoop's edge. Block, or oil? I'll hold still and film it.",
+    "camera": "Macro on the pressed balm. Hold the real result."
+   },
+   {
+    "start": 14,
+    "end": 20,
+    "says": "Try it on your own palm and tell me what happens.",
+    "camera": "Creator to camera, palm open."
+   }
+  ]
+ },
+ {
+  "id": "rain-jacket",
+  "industry": "Fashion",
+  "duration": 30,
+  "input": {
+   "product_name": "RainRoll Packable Rain Jacket",
+   "product_info": "Packable rain jacket. Packs into its own pocket.",
+   "objective": "consideration",
+   "platform": "TikTok",
+   "audience": "commuters with small bags"
+  },
+  "pain": "Will it really pack small enough for my bag?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Can this jacket pack into its pocket?",
+    "camera": "Jacket on a hanger, pocket zipped, creator pointing at it."
+   },
+   {
+    "start": 3,
+    "end": 9,
+    "says": "It's a packable rain jacket, so the pocket is the whole test.",
+    "camera": "Show the jacket front and the pocket."
+   },
+   {
+    "start": 9,
+    "end": 15,
+    "says": "Hood first, then the arms. Keep your eye on the zip.",
+    "camera": "Fold in the hood and arms, zip in frame."
+   },
+   {
+    "start": 15,
+    "end": 21,
+    "says": "Tuck, roll, and into the pocket. Let's see if the zip closes.",
+    "camera": "One continuous tuck-and-roll, then the zip."
+   },
+   {
+    "start": 21,
+    "end": 26,
+    "says": "Here it is from the side. Lump or flat? You decide.",
+    "camera": "Side view next to a coin or a hand for scale."
+   },
+   {
+    "start": 26,
+    "end": 30,
+    "says": "Try the pocket test with your own jacket.",
+    "camera": "Creator to camera, folded jacket in hand."
+   }
+  ]
+ },
+ {
+  "id": "cable-dock",
+  "industry": "Technology",
+  "duration": 20,
+  "input": {
+   "product_name": "SnapDock Desk Cable Organiser",
+   "product_info": "Silicone desk cable organiser with six slots.",
+   "objective": "engagement",
+   "platform": "Instagram"
+  },
+  "pain": "Will thick and thin cables both sit in it?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Can six cables share this dock?",
+    "camera": "Six cables laid out beside the dock."
+   },
+   {
+    "start": 3,
+    "end": 8,
+    "says": "Six cables, all different thicknesses. I'll press them in one by one.",
+    "camera": "Press each cable into a slot in turn."
+   },
+   {
+    "start": 8,
+    "end": 12,
+    "says": "Thickest first. Watch the slot, not my fingers.",
+    "camera": "Close on the thickest cable entering its slot."
+   },
+   {
+    "start": 12,
+    "end": 16,
+    "says": "Now the thin ones. Do they stay put or slide out?",
+    "camera": "Close on a thin cable, give it a light tug."
+   },
+   {
+    "start": 16,
+    "end": 20,
+    "says": "Try your thickest cable in one and see.",
+    "camera": "Creator holds up a cable to camera."
+   }
+  ]
+ },
+ {
+  "id": "band-set",
+  "industry": "Fitness",
+  "duration": 30,
+  "input": {
+   "product_name": "LoopBand Resistance Band Set",
+   "product_info": "Set of three fabric resistance bands in three strengths.",
+   "objective": "engagement",
+   "platform": "TikTok",
+   "creator_style": "playful"
+  },
+  "pain": "Which strength should a beginner start with?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Which band for my first set?",
+    "camera": "Three bands fanned out on the floor."
+   },
+   {
+    "start": 3,
+    "end": 9,
+    "says": "Three bands, three strengths. Guess with me: which one gets me through ten squats?",
+    "camera": "Point at each band in turn, then pause for the guess."
+   },
+   {
+    "start": 9,
+    "end": 15,
+    "says": "I'm going with the middle one. Band above the knees, feet wide, here we go.",
+    "camera": "Pull the middle band on above the knees."
+   },
+   {
+    "start": 15,
+    "end": 21,
+    "says": "Squat down, slow. Watch the band, not my face. Does it roll up my leg?",
+    "camera": "Fixed side-on camera, ten slow squats."
+   },
+   {
+    "start": 21,
+    "end": 26,
+    "says": "Now the lightest one, same ten. Compare how the band sits.",
+    "camera": "Repeat with the lightest band, same framing."
+   },
+   {
+    "start": 26,
+    "end": 30,
+    "says": "Which would you pick for your first set? Tell me.",
+    "camera": "Creator to camera holding two bands."
+   }
+  ]
+ },
+ {
+  "id": "tea-sampler",
+  "industry": "Food & drink",
+  "duration": 20,
+  "input": {
+   "product_name": "Brewbox Tea Sampler",
+   "product_info": "Tea sampler box. Twelve teabags in six flavours.",
+   "objective": "engagement",
+   "platform": "Instagram",
+   "creator_style": "warm"
+  },
+  "pain": "How do I pick from so many flavours?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Which tea gets the first cup?",
+    "camera": "Open box, six flavours fanned out."
+   },
+   {
+    "start": 3,
+    "end": 8,
+    "says": "Six flavours in one box. I'm covering the names with my thumb.",
+    "camera": "Thumb over the flavour names on the teabag tags."
+   },
+   {
+    "start": 8,
+    "end": 14,
+    "says": "Pick the one you'd brew first, and mine is the second one from the left.",
+    "camera": "Point to the second teabag, hold the pause."
+   },
+   {
+    "start": 14,
+    "end": 20,
+    "says": "Which one did you pick? I'll make mine and show you.",
+    "camera": "Pour hot water on the chosen bag."
+   }
+  ]
+ },
+ {
+  "id": "drain-catcher",
+  "industry": "Home",
+  "duration": 30,
+  "input": {
+   "product_name": "DrainBloom Shower Hair Catcher",
+   "product_info": "Silicone shower drain hair catcher. Fits drains up to 7 cm wide.",
+   "objective": "conversion",
+   "platform": "TikTok",
+   "price": "Not supplied"
+  },
+  "pain": "Will it fit my drain?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Will this catcher fit my drain?",
+    "camera": "Catcher in hand over a shower drain."
+   },
+   {
+    "start": 3,
+    "end": 9,
+    "says": "The label says it fits drains up to 7 centimetres. My tape measure says what?",
+    "camera": "Show the label, then lay a tape measure across the drain."
+   },
+   {
+    "start": 9,
+    "end": 15,
+    "says": "Tape across the drain, edge to edge. Keep your eye on the number.",
+    "camera": "Close on the tape and the number."
+   },
+   {
+    "start": 15,
+    "end": 21,
+    "says": "Okay, the number. Now I'm setting the catcher over the drain.",
+    "camera": "Place the catcher, keep the tape in frame."
+   },
+   {
+    "start": 21,
+    "end": 26,
+    "says": "Is there a gap at the edge? Let's look from above.",
+    "camera": "Top-down shot of the edge. Keep the real result."
+   },
+   {
+    "start": 26,
+    "end": 30,
+    "says": "Measure your drain before you decide.",
+    "camera": "Creator to camera, tape measure in hand."
+   }
+  ]
+ },
+ {
+  "id": "tab-extension",
+  "industry": "Software",
+  "duration": 30,
+  "input": {
+   "product_name": "TabTidy Browser Extension",
+   "product_info": "Browser extension that groups open tabs. Free to install.",
+   "objective": "consideration",
+   "platform": "TikTok",
+   "creator_style": "practical"
+  },
+  "pain": "Will it work on a messy browser?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Can this tidy twelve open tabs?",
+    "camera": "Screen recording, twelve tabs open, demo data."
+   },
+   {
+    "start": 3,
+    "end": 9,
+    "says": "Scroll along the strip with me. I need these in one window for the project.",
+    "camera": "Slow scroll across the tab strip."
+   },
+   {
+    "start": 9,
+    "end": 15,
+    "says": "TabTidy is free to install, so I'm adding it now. Then I click the icon.",
+    "camera": "Install and click the icon on screen."
+   },
+   {
+    "start": 15,
+    "end": 21,
+    "says": "Where do my tabs go? I'm not touching anything, so you see every step.",
+    "camera": "Hands off the mouse, whole screen in frame."
+   },
+   {
+    "start": 21,
+    "end": 26,
+    "says": "Here are the groups. Do they match the way I'd sort them?",
+    "camera": "Pause on the finished groups."
+   },
+   {
+    "start": 26,
+    "end": 30,
+    "says": "Try it on your own tabs and compare.",
+    "camera": "Creator to camera, laptop behind."
+   }
+  ]
+ },
+ {
+  "id": "boot-organiser",
+  "industry": "Automotive",
+  "duration": 30,
+  "input": {
+   "product_name": "BackSeat Boot Organiser",
+   "product_info": "Collapsible boot organiser. Three compartments.",
+   "objective": "consideration",
+   "platform": "TikTok",
+   "audience": "parents with a hatchback"
+  },
+  "pain": "Will it fit in my boot?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Will this organiser fit my boot?",
+    "camera": "Open boot, organiser folded on the bumper."
+   },
+   {
+    "start": 3,
+    "end": 9,
+    "says": "It's collapsible, so I'm unfolding it in the boot first. Corner to corner.",
+    "camera": "Unfold into the boot, keep the corners in frame."
+   },
+   {
+    "start": 9,
+    "end": 15,
+    "says": "Three compartments. Bottle, tin, book, one each. Watch the middle one.",
+    "camera": "Load one item per compartment."
+   },
+   {
+    "start": 15,
+    "end": 21,
+    "says": "Now the real question. Does the boot lid still close over it?",
+    "camera": "Hand on the lid, organiser visible."
+   },
+   {
+    "start": 21,
+    "end": 26,
+    "says": "Closing it now. Keep your eye on the lid edge.",
+    "camera": "Close the lid slowly. Keep the real result."
+   },
+   {
+    "start": 26,
+    "end": 30,
+    "says": "Measure your boot width before you compare.",
+    "camera": "Creator to camera, tape measure in hand."
+   }
+  ]
+ },
+ {
+  "id": "window-feeder",
+  "industry": "Pets & wildlife",
+  "duration": 20,
+  "input": {
+   "product_name": "FlutterFeed Window Bird Feeder",
+   "product_info": "Window bird feeder with suction cups.",
+   "objective": "engagement",
+   "platform": "Instagram",
+   "creator_style": "warm"
+  },
+  "pain": "Will it stay on a window?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Will this feeder hold on glass?",
+    "camera": "Feeder in hand against a window."
+   },
+   {
+    "start": 3,
+    "end": 8,
+    "says": "Window feeder, suction cups. I'm pressing each one onto the glass.",
+    "camera": "Press each cup, wipe-free glass in frame."
+   },
+   {
+    "start": 8,
+    "end": 14,
+    "says": "Press, wait, then I'll tug it gently. Watch the top two cups.",
+    "camera": "Close on the top cups during a light tug."
+   },
+   {
+    "start": 14,
+    "end": 20,
+    "says": "Does it hold? Tell me if you'd try it on your window.",
+    "camera": "Creator to camera beside the window."
+   }
+  ]
+ },
+ {
+  "id": "clip-tuner",
+  "industry": "Music (outside the library)",
+  "duration": 30,
+  "input": {
+   "product_name": "TuneClip Ukulele Tuner",
+   "product_info": "Clip-on ukulele tuner with a screen.",
+   "objective": "education",
+   "platform": "TikTok",
+   "creator_style": "curious"
+  },
+  "pain": "Is a clip tuner easy to read while I pluck?",
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "says": "Can this clip tuner read my ukulele?",
+    "camera": "Ukulele in frame, tuner in hand."
+   },
+   {
+    "start": 3,
+    "end": 9,
+    "says": "It's a clip-on tuner with a screen. I'm clipping it onto the headstock.",
+    "camera": "Clip it on and show the screen."
+   },
+   {
+    "start": 9,
+    "end": 15,
+    "says": "Pluck the first string. Watch the screen, not my hand. Here we go.",
+    "camera": "Close on the screen during the first pluck."
+   },
+   {
+    "start": 15,
+    "end": 21,
+    "says": "Now the second string. Does the screen move when I pluck?",
+    "camera": "Same framing, second string."
+   },
+   {
+    "start": 21,
+    "end": 26,
+    "says": "Third string, same spot. Is the screen showing the same kind of thing?",
+    "camera": "Same framing, third string."
+   },
+   {
+    "start": 26,
+    "end": 30,
+    "says": "Clip it onto your own ukulele and tell me.",
+    "camera": "Creator to camera, ukulele on lap."
+   }
+  ]
+ }
+]

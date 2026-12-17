@@ -1,7 +1,7 @@
 # Brief engine eval report
 
-Generated 2026-12-15T12:35:05.910Z · 6 products · model nvidia/nemotron-3.5-super-vl-120b-a12b
-**48/49 checks passed.** Automated checks can't judge whether a script sounds like a person; read each brief aloud.
+Generated 2026-12-16T00:21:10.000Z · 6 products · model nvidia/nemotron-3.5-super-vl-120b-a12b
+**53/73 checks passed.** Automated checks can't judge whether a script sounds like a person; read each brief aloud.
 
 
 ## Side by side
@@ -23,8 +23,12 @@ Generated 2026-12-15T12:35:05.910Z · 6 products · model nvidia/nemotron-3.5-su
 - PASS 5 distinct hooks, short, no directions
 - FAIL Script timing and length: Script has only 69 spoken words; for 45s aim for about 99.
 - PASS Opening beat = lead hook
-- PASS Every beat has a shot
-- PASS Claims cite evidence
+- PASS Continuous shot coverage and matching durations
+- FAIL No repeated or paraphrased dialogue: Beat 6 restates beat 5 in other words ("Thirty hours with ANC on."). Give it a new job: the next action, the payoff or the CTA.
+- FAIL Closing CTA is supported and clean: The closing beat ("Thirty hours with ANC on.") gives the viewer no next step. End on one plain action the viewer can take.
+- FAIL Every hook can be shown and paid off: Hook 1: a phone microphone outside the ear cups cannot capture what the wearer hears. Narrow the promise to what the camera can show. Hook 3: a phone microphone outside the ear cups cannot capture what the wearer hears. Narrow the promise to what the camera can show. Visual proof: a phone microphone outside the ear cups cannot capture what the wearer hears. Show the creator's reaction and the control being used, and state what the footage cannot prove.
+- FAIL Script is specific to this product: Stock phrase in the dialogue ("couldn't focus at all"). Replace it with a detail only this creator and product would have.
+- FAIL Claims cite supported evidence with accurate labels: Active noise cancelling and transparency mode; Up to 40 hours battery with ANC off; up to 30 hours with ANC on; 10-minute charge gives about 4 hours of playback
 - PASS No 'verified' facts without a source page
 - PASS No banned phrases anywhere
 - Warnings: Web research is not enabled. This draft is built from the information supplied only. / after review: Script has only 69 spoken words; for 45s aim for about 99.
@@ -35,8 +39,12 @@ Generated 2026-12-15T12:35:05.910Z · 6 products · model nvidia/nemotron-3.5-su
 - PASS 5 distinct hooks, short, no directions
 - PASS Script timing and length
 - PASS Opening beat = lead hook
-- PASS Every beat has a shot
-- PASS Claims cite evidence
+- PASS Continuous shot coverage and matching durations
+- FAIL No repeated or paraphrased dialogue: Beat 4 restates beat 3 in other words ("So I switched to this bamboo board on my counter."). Give it a new job: the next action, the payoff or the CTA.
+- FAIL Closing CTA is supported and clean: The closing beat ("It dries fast for weeknight dinners.") gives the viewer no next step. End on one plain action the viewer can take.
+- PASS Every hook can be shown and paid off
+- PASS Script is specific to this product
+- FAIL Claims cite supported evidence with accurate labels: It is a cutting board made from bamboo used as a surface for food preparation.
 - PASS No 'verified' facts without a source page
 - PASS No banned phrases anywhere
 - Warnings: Web research is not enabled. This draft is built from the information supplied only.
@@ -47,8 +55,12 @@ Generated 2026-12-15T12:35:05.910Z · 6 products · model nvidia/nemotron-3.5-su
 - PASS 5 distinct hooks, short, no directions
 - PASS Script timing and length
 - PASS Opening beat = lead hook
-- PASS Every beat has a shot
-- PASS Claims cite evidence
+- PASS Continuous shot coverage and matching durations
+- PASS No repeated or paraphrased dialogue
+- FAIL Closing CTA is supported and clean: Beat 6 says "link in bio", but no such destination, code or offer was supplied. Use a plain next step (for example "Search the product name") and flag the destination for the brand.
+- FAIL Every hook can be shown and paid off: Hook 4's first frame shows no action the creator can perform ("Quick shot of a messy desk with a notebook, spreadsheet printout, and sticky notes."). Describe what the hands or body do.
+- PASS Script is specific to this product
+- FAIL Claims cite supported evidence with accurate labels: Free for up to 3 clients; Pro plan is $12/month for unlimited clients; Sends automatic payment reminder emails
 - PASS No 'verified' facts without a source page
 - PASS No banned phrases anywhere
 - Note: stages needing repair attempts: script x2
@@ -60,8 +72,12 @@ Generated 2026-12-15T12:35:05.910Z · 6 products · model nvidia/nemotron-3.5-su
 - PASS 5 distinct hooks, short, no directions
 - PASS Script timing and length
 - PASS Opening beat = lead hook
-- PASS Every beat has a shot
-- PASS Claims cite evidence
+- PASS Continuous shot coverage and matching durations
+- PASS No repeated or paraphrased dialogue
+- FAIL Closing CTA is supported and clean: Beat 6 says "link in bio", but no such destination, code or offer was supplied. Use a plain next step (for example "Search the product name") and flag the destination for the brand.
+- PASS Every hook can be shown and paid off
+- PASS Script is specific to this product
+- FAIL Claims cite supported evidence with accurate labels: Contains hyaluronic acid and 4% niacinamide; Fragrance-free; Suitable for all skin types
 - PASS No 'verified' facts without a source page
 - PASS No banned phrases anywhere
 - Note: stages needing repair attempts: script x2
@@ -71,10 +87,14 @@ Generated 2026-12-15T12:35:05.910Z · 6 products · model nvidia/nemotron-3.5-su
 
 - PASS All stages completed
 - PASS 5 distinct hooks, short, no directions
-- PASS Script timing and length
+- FAIL Script timing and length: Script has only 67 spoken words; for 40s aim for about 88.
 - PASS Opening beat = lead hook
-- PASS Every beat has a shot
-- PASS Claims cite evidence
+- PASS Continuous shot coverage and matching durations
+- PASS No repeated or paraphrased dialogue
+- FAIL Closing CTA is supported and clean: Beat 6 says "Tap to shop", but no such destination, code or offer was supplied. Use a plain next step (for example "Search the product name") and flag the destination for the brand.
+- PASS Every hook can be shown and paid off
+- PASS Script is specific to this product
+- FAIL Claims cite supported evidence with accurate labels: Yellow canvas tote bag with an open top and two shoulder straps; Designed for carrying everyday essentials
 - PASS No 'verified' facts without a source page
 - PASS No banned phrases anywhere
 - Note: stages needing repair attempts: script x2
@@ -84,10 +104,14 @@ Generated 2026-12-15T12:35:05.910Z · 6 products · model nvidia/nemotron-3.5-su
 
 - PASS All stages completed
 - PASS 5 distinct hooks, short, no directions
-- PASS Script timing and length
+- FAIL Script timing and length: Script has only 61 spoken words; for 35s aim for about 77.
 - PASS Opening beat = lead hook
-- PASS Every beat has a shot
-- PASS Claims cite evidence
+- PASS Continuous shot coverage and matching durations
+- PASS No repeated or paraphrased dialogue
+- FAIL Closing CTA is supported and clean: The closing beat ("Available in sage, black, and sand.") gives the viewer no next step. End on one plain action the viewer can take.
+- PASS Every hook can be shown and paid off
+- PASS Script is specific to this product
+- FAIL Claims cite supported evidence with accurate labels: 16oz / 470ml double-wall vacuum insulated stainless steel travel mug; Brand states it keeps drinks hot for 6 hours and cold for 12 hours; Leak-proof flip lid with lock; fits most car cup holders
 - PASS No 'verified' facts without a source page
 - PASS No banned phrases anywhere
 - Note: stages needing repair attempts: script x3, review x2

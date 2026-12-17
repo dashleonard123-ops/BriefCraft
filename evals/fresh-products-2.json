@@ -1,0 +1,5 @@
+[
+  { "id": "book-light", "input": { "product_name": "ClipLight Book Light", "product_info": "Clip-on LED reading light. USB rechargeable.", "duration_s": 30 } },
+  { "id": "slow-feeder", "input": { "product_name": "PawPal Slow Feeder Bowl", "product_info": "Slow feeder dog bowl with a raised maze pattern. Dishwasher safe.", "duration_s": 30 } },
+  { "id": "hot-sauce", "input": { "product_name": "Spiceberry Hot Sauce", "product_info": "Small-batch habanero hot sauce in a 150ml bottle.", "duration_s": 30 } }
+]

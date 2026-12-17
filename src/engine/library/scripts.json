@@ -1,0 +1,122 @@
+[
+  {
+    "id": "software",
+    "product": "Calendar app",
+    "tags": ["app", "apps", "software", "saas", "dashboard", "invoice", "invoicing", "budgeting", "browser extension", "subscription platform", "web tool", "calendar"],
+    "framework": "choice",
+    "seconds": 20,
+    "flat": "Open the calendar and select a time.",
+    "body": "I've got a train at six. These are the two lunch slots I can book, and this block here is the walk back to the station. Looking at the gap, which time would you pick?",
+    "picture": "Use dummy bookings and a real calendar with a travel block. Pause with both options and departure visible."
+  },
+  {
+    "id": "pets",
+    "product": "Cat tunnel",
+    "tags": ["pet", "pets", "dog", "dog food", "cat food", "dogs", "cat", "cats", "puppy", "kitten", "kibble", "feeder", "canine", "feline", "cat tunnel"],
+    "framework": "prediction",
+    "seconds": 20,
+    "flat": "My cat loves this tunnel.",
+    "body": "I've put the tunnel right next to the box it came in. If you had to bet, which one's getting the first sniff? I'm going with the box. And if the cat walks straight past both, who wins?",
+    "picture": "Use a wide shot. Give the cat space and keep the real outcome, including no choice."
+  },
+  {
+    "id": "food",
+    "product": "Strawberry jam",
+    "tags": ["jam", "sauce", "sauces", "condiment", "chilli", "chili", "coffee", "tea", "syrup", "juice", "snack", "snacks", "beverage", "flavour", "flavor", "seasoning", "honey", "spice", "spread", "cold brew", "dressing", "food"],
+    "framework": "limit",
+    "seconds": 20,
+    "flat": "Apply the spread evenly to toast.",
+    "body": "See that corner with no jam? That's where I'm starting. I want to see how far one spoonful goes before I go back for more. Here's the last corner. Would you reach for the jar again?",
+    "picture": "Keep the slice, spoon and jar in frame. Show how much toast is actually covered."
+  },
+  {
+    "id": "beauty",
+    "product": "Lip tint",
+    "tags": ["lip tint", "skincare", "skin care", "moisturiser", "moisturizer", "serum", "lipstick", "makeup", "cosmetics", "balm", "foundation", "haircare", "cleanser", "beauty"],
+    "framework": "same-detail",
+    "seconds": 20,
+    "flat": "This shade looks perfect on everyone.",
+    "body": "Here's one swipe on my hand. Over here I'm in the shade, and this is the same hand out in the sun. Picking a tint for an outdoor wedding? Check the shade in the light you'll actually be in.",
+    "picture": "Use the same swatch in shade and daylight. Disable filters, lock white balance and show the real difference, if any."
+  },
+  {
+    "id": "bags",
+    "product": "Travel bag",
+    "tags": ["travel bag", "tote", "totes", "backpack", "backpacks", "handbag", "handbags", "bag", "bags", "duffel", "wallet", "wallets", "pouch", "pouches", "luggage", "suitcase", "suitcases"],
+    "framework": "obstacle",
+    "seconds": 20,
+    "flat": "There's plenty of room in here.",
+    "body": "The passport's in first. Bit of a problem if I have to unpack all this at the gate. Jumper, book, headphones. Now imagine they call my flight. Try that reach before you pack for real.",
+    "picture": "Use a blank passport prop. Pack in one take and show the entire retrieval, even if the bag must be emptied."
+  },
+  {
+    "id": "clothing",
+    "product": "Denim jacket",
+    "tags": ["shirt", "shirts", "trousers", "jeans", "shorts", "leggings", "shoe", "shoes", "jacket", "jackets", "sock", "socks", "hoodie", "hoodies", "clothing", "apparel", "footwear", "skirt", "skirts", "dress"],
+    "framework": "same-detail",
+    "seconds": 20,
+    "flat": "This jacket gives you freedom of movement.",
+    "body": "Standing still is the easy bit. I want to know where the sleeves end up when I reach for that top shelf. See my watch? Keep an eye on it. Give that a go in the fitting room.",
+    "picture": "Frame the cuff and wrist at rest and during the reach. Use an accessible shelf."
+  },
+  {
+    "id": "audio",
+    "product": "Headset volume dial",
+    "tags": ["headphone", "headphones", "headset", "headsets", "earbud", "earbuds", "speaker", "earphones", "audio", "microphone", "soundbar"],
+    "framework": "obstacle",
+    "seconds": 20,
+    "flat": "You can hear how quiet everything gets.",
+    "body": "My eyes are on the screen and this hand's staying on the mouse. I want the volume down. Here's where my thumb lands on the headset. Would you put that dial on the other side?",
+    "picture": "Choose a headset that has a dial. Show the real attempt in close-up. No simulated change to the audio."
+  },
+  {
+    "id": "attachment",
+    "product": "Clamp stand",
+    "tags": ["clip", "clamp", "mount", "holder", "stand", "bracket", "tripod", "magnetic", "attach", "attachment", "reading light", "book light"],
+    "framework": "space",
+    "seconds": 20,
+    "flat": "Attach the stand and open the drawer.",
+    "body": "This is the only spot I can spare for a stand. There's a catch, though. My desk drawer opens right underneath it. Here's the gap with the clamp in place. Check that gap before you pick your spot.",
+    "picture": "Open the drawer slowly with the clamp in place. Show the clearance or the point of contact."
+  },
+  {
+    "id": "drinkware",
+    "product": "Travel mug",
+    "tags": ["coffee mug", "tea cup", "coffee cup", "travel mug", "mug", "mugs", "tumbler", "tumblers", "drinkware", "water bottle", "water bottles", "flask", "flasks", "drink bottle", "drink bottles", "cup", "cups", "thermos"],
+    "framework": "limit",
+    "seconds": 20,
+    "flat": "The handle is easy to grip.",
+    "body": "I've got a glove on because that's when the handle size matters. How many fingers can I get through here? Here's the same grip with the glove off. Take your thickest pair along when you try a mug.",
+    "picture": "Use an empty mug. Hold the camera still so the viewer can compare both grips."
+  },
+  {
+    "id": "household",
+    "product": "Dish rack",
+    "tags": ["dish rack", "storage", "kitchen", "desk", "board", "pan", "utensil", "organiser", "organizer", "tray", "shelf", "furniture", "furnishings", "frying", "homeware", "drawer", "tools"],
+    "framework": "space",
+    "seconds": 20,
+    "flat": "Put the rack on the bench.",
+    "body": "This strip beside the sink is where the plates go. The question is how much space that leaves for the chopping board. Here's the board I want to use for lunch. Which way would you turn the rack?",
+    "picture": "Frame the entire bench. Place the rack and board together in both orientations. Keep any overhang visible."
+  },
+  {
+    "id": "service",
+    "product": "Portrait photo session",
+    "tags": ["photography", "photo session", "photographer", "portrait session", "headshots", "photoshoot"],
+    "framework": "choice",
+    "seconds": 20,
+    "flat": "Book your next photo shoot today.",
+    "body": "Here's the close crop from this shoot. Now here's the wider shot with the workshop in it. At full size, I want all that detail. At the size of a profile picture, which one would you use?",
+    "picture": "Use two approved portraits. Compare them in the same profile mock-up. Do not suggest that both edits come with a booking."
+  },
+  {
+    "id": "hobby",
+    "product": "Fishing tackle tray",
+    "tags": ["fishing", "tackle tray", "fishing tackle", "tackle box", "lure", "lures", "angler", "tackle"],
+    "framework": "prediction",
+    "seconds": 20,
+    "flat": "Put the lures in the tray.",
+    "body": "One's long and skinny. The other one's short with a big lip on the front. I'm more worried about that lip. Here's the tray from the side as the lid comes down. Did you call that right?",
+    "picture": "Use two hookless samples with separate compartments. Keep the actual fit visible and stop if the lid meets resistance."
+  }
+]

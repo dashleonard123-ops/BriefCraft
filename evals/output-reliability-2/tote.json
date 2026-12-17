@@ -1,0 +1,513 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:10:09.983Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 93,
+    "usage": {
+      "prompt_tokens": 34708,
+      "completion_tokens": 10303
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 3340,
+        "prompt_tokens": 742,
+        "completion_tokens": 457,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 8609,
+        "prompt_tokens": 3096,
+        "completion_tokens": 770,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 5280,
+        "prompt_tokens": 1728,
+        "completion_tokens": 545,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 35846,
+        "prompt_tokens": 12546,
+        "completion_tokens": 5014,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 6624,
+        "prompt_tokens": 5115,
+        "completion_tokens": 816,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 32870,
+        "prompt_tokens": 11481,
+        "completion_tokens": 2701,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 70 spoken words; for 40s it must be 75-101 (aim for 88). Add at least 5 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 7/7, beat 2 11/13, beat 3 16/18, beat 4 14/20, beat 5 11/15, beat 6 11/15.",
+      "script: Beat 6 restates beat 1 in other words (\"Search Everyday Canvas Tote to see if it fits your day.\"). Give it a new job: the next action, the payoff or the CTA.",
+      "polish: Beat 6 restates beat 1 in other words (\"Search Everyday Canvas Tote to see if it fits your day.\"). Give it a new job: the next action, the payoff or the CTA.",
+      "review: Beat 2 fix changes length by more than 3 words, which breaks the timing.",
+      "review: Beat 2 fix leaves the script at 71 spoken words; it must stay within 75-101. Keep the replacement close to the original length.",
+      "review: Beat 3 fix doesn't change the wording that was flagged.",
+      "review: Beat 3 fix leaves the script at 73 spoken words; it must stay within 75-101. Keep the replacement close to the original length.",
+      "review: Beat 4 fix leaves the script at 73 spoken words; it must stay within 75-101. Keep the replacement close to the original length.",
+      "review: Beat 5 fix changes length by more than 3 words, which breaks the timing.",
+      "review: Beat 5 fix leaves the script at 72 spoken words; it must stay within 75-101. Keep the replacement close to the original length.",
+      "review: Beat 6 fix changes length by more than 3 words, which breaks the timing.",
+      "review: Beat 6 fix leaves the script at 71 spoken words; it must stay within 75-101. Keep the replacement close to the original length.",
+      "Review flagged the opening hook: The question 'Can all this fit in one tote?' implies a result that cannot be proven without footage confirmation. Consider choosing a different lead hook.",
+      "craft: Beat 6 restates beat 1 in other words (\"Search Everyday Canvas Tote to see if it fits your day.\"). Give it a new job: the next action, the payoff or the CTA."
+    ]
+  },
+  "input": {
+    "product_info": "Yellow canvas tote bag. Open top. Two shoulder straps.",
+    "product_name": "Everyday Canvas Tote",
+    "audience": "Students and commuters carrying everyday essentials",
+    "category": "Bags",
+    "platform": "TikTok",
+    "duration_s": 40,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Everyday Canvas Tote",
+    "brand": "",
+    "category": "Bags",
+    "summary": "A yellow canvas tote bag with an open top and two shoulder straps. Designed for carrying everyday essentials."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "The tote bag is yellow.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Yellow canvas tote bag."
+    },
+    {
+      "id": "e2",
+      "fact": "The tote bag is made of canvas.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Yellow canvas tote bag."
+    },
+    {
+      "id": "e3",
+      "fact": "The tote bag has an open top.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Open top."
+    },
+    {
+      "id": "e4",
+      "fact": "The tote bag has two shoulder straps.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Two shoulder straps."
+    },
+    {
+      "id": "e5",
+      "fact": "The target audience is students and commuters carrying everyday essentials.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e6",
+      "fact": "The video is intended for TikTok.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e7",
+      "fact": "The video duration is 40 seconds.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e8",
+      "fact": "The market is the US.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    }
+  ],
+  "assumptions": [
+    "Exact dimensions and weight capacity are not provided.",
+    "Price point is not provided.",
+    "Specific contents of 'everyday essentials' are not defined."
+  ],
+  "audience": {
+    "primary_viewer": "A college student heading to class",
+    "situation": "Packing their bag before leaving their apartment",
+    "pain_point": "A small bag cannot fit a laptop, notebook, water bottle, and keys together",
+    "desired_outcome": "One bag that carries all daily essentials in a single trip",
+    "main_objection": "Unsure if the tote is large enough to hold everything they need for the day"
+  },
+  "strategy": {
+    "concept": "A student packs their daily essentials into the yellow canvas tote to show everything fits in one bag",
+    "supporting_feature": "Open top and canvas material",
+    "visual_proof": "The creator places a laptop, notebook, water bottle, and keys into the tote one by one, then lifts it by the two shoulder straps",
+    "emotional_motivation": "Relief of carrying everything needed without multiple bags",
+    "angle": "product demonstration",
+    "rationale": "The audience is students and commuters carrying everyday essentials (e5), and the product is a canvas tote with an open top and two shoulder straps (e1, e2, e3, e4). Since dimensions and weight capacity are not provided, the visual proof demonstrates capacity without inventing specs.",
+    "cta": "Check the product page to see if this tote fits your daily essentials",
+    "test_variation": "A commuter shows how quickly they can grab items from the open top while moving through a transit station"
+  },
+  "testing_recommendations": [
+    "Test hook 1 (packing the bag at home) vs hook 2 (grabbing items on the go)",
+    "Test CTA wording: 'Check the product page' vs 'See if it fits your essentials'",
+    "Test opening frame: yellow tote close-up vs creator packing the bag"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Can all this fit in one tote?",
+      "camera": "The yellow canvas tote sits open on a table. A creator’s hands place a laptop, notebook, water bottle, and keys beside it, then begin dropping them inside one by one.",
+      "on_screen_text": "One bag, all essentials",
+      "why_relevant": "The packing demo directly answers whether the tote can hold daily essentials without inventing size or capacity claims.",
+      "viewer_motivation": "Relief of carrying everything in a single trip"
+    },
+    {
+      "angle": "problem",
+      "says": "Why do I need three bags for class?",
+      "camera": "The creator stands by the door holding three different small bags, looking frustrated, then reaches for the yellow tote.",
+      "on_screen_text": "One tote instead",
+      "why_relevant": "It states a real student frustration and shows the tote as the simpler alternative without promising it will solve everything.",
+      "viewer_motivation": "Tired of juggling multiple bags"
+    },
+    {
+      "angle": "comparison",
+      "says": "Dump items versus grab them fast.",
+      "camera": "The creator dumps the tote contents onto a bed, then reaches into the open top to pull out keys while walking toward the door.",
+      "on_screen_text": "Open top access",
+      "why_relevant": "It contrasts two ways to use the bag without claiming one bag beats another, staying within the known open-top fact.",
+      "viewer_motivation": "Wanting quick access while on the move"
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Is this tote big enough for my day?",
+      "camera": "The creator holds the yellow tote up to the camera, then pans to their laptop, notebook, water bottle, and keys lined up on a desk.",
+      "on_screen_text": "Will it all fit?",
+      "why_relevant": "It asks the honest question a buyer has when dimensions are unknown, and the following footage tests it visibly.",
+      "viewer_motivation": "Uncertainty about daily capacity"
+    },
+    {
+      "angle": "curiosity",
+      "says": "What fits inside this yellow tote?",
+      "camera": "A close-up of the yellow canvas tote fills the frame, then the creator lifts it by the two shoulder straps and walks out the door.",
+      "on_screen_text": "Watch what goes in",
+      "why_relevant": "It names the concrete subject and promises a visible packing test without claiming a specific result.",
+      "viewer_motivation": "Curiosity about real-world capacity"
+    }
+  ],
+  "script": {
+    "target_seconds": 40,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Can all this fit in one tote?",
+        "camera": "The yellow canvas tote sits open on a table. A creator’s hands place a laptop, notebook, water bottle, and keys beside it, then begin dropping them inside one by one.",
+        "on_screen_text": "One bag, all essentials",
+        "broll": "",
+        "delivery_notes": "Direct question to camera, neutral tone, no hype."
+      },
+      {
+        "start": 3,
+        "end": 9,
+        "delivery": "to_camera",
+        "says": "My day starts with too much stuff and not enough hands.",
+        "camera": "Creator stands in an apartment holding the open yellow canvas tote by its two shoulder straps, ready to pack.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Casual, relatable complaint, spoken quickly."
+      },
+      {
+        "start": 9,
+        "end": 17,
+        "delivery": "to_camera",
+        "says": "I slide the laptop in, then the notebook, water bottle, and keys through the open top.",
+        "camera": "Creator drops each item into the tote one at a time, showing the open top makes it easy to slide things in.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact delivery, one item per sentence rhythm."
+      },
+      {
+        "start": 17,
+        "end": 26,
+        "delivery": "to_camera",
+        "says": "I lift the canvas tote by both shoulder straps and walk out the door.",
+        "camera": "Creator hoists the loaded tote onto their shoulder using both canvas straps and walks toward the door.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Confident but not exaggerated, natural movement."
+      },
+      {
+        "start": 26,
+        "end": 33,
+        "delivery": "to_camera",
+        "says": "I set it down on the bench and reach into the open top to grab my keys.",
+        "camera": "Creator sets the tote down on a bench or table and reaches into the open top to pull out the keys.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Calm payoff, no promise of weight capacity."
+      },
+      {
+        "start": 33,
+        "end": 40,
+        "delivery": "to_camera",
+        "says": "Search Everyday Canvas Tote to see if it fits your day.",
+        "camera": "Creator holds the yellow canvas tote up close to the lens, then sets it down on the table.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Plain next step, friendly close."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: show all items beside tote then packing begins",
+      "framing": "9:16 vertical, medium close-up of tabletop",
+      "angle": "High angle looking down at table",
+      "action": "The yellow canvas tote sits open on a table. A creator’s hands place a laptop, notebook, water bottle, and keys beside it, then begin dropping them inside one by one.",
+      "product_placement": "Center frame, open top facing camera, away from bottom fifth and right edge",
+      "lighting": "Soft natural light from a window, no harsh shadows on yellow canvas",
+      "props": [
+        "yellow canvas tote",
+        "laptop",
+        "notebook",
+        "water bottle",
+        "keys",
+        "table"
+      ],
+      "movement": "Static camera, hands enter frame",
+      "edit_note": "Match chosen hook exactly; no cuts during packing",
+      "audio": "Natural sound of items landing in canvas",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-9s",
+      "purpose": "Relatable situation: too much stuff, not enough hands",
+      "framing": "9:16 vertical, medium shot waist up",
+      "angle": "Eye-level, selfie style or tripod",
+      "action": "Creator stands in apartment holding tote by both straps, gestures to items",
+      "product_placement": "Tote held in left hand, center-left frame",
+      "lighting": "Room light, face evenly lit",
+      "props": [
+        "yellow canvas tote"
+      ],
+      "movement": "Creator shifts weight, slight handheld movement",
+      "edit_note": "Continuous take, no jump cuts",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 6
+    },
+    {
+      "n": 3,
+      "timestamp": "9-17s",
+      "purpose": "Product in action: loading everyday essentials",
+      "framing": "9:16 vertical, close-up of tote opening",
+      "angle": "High angle over tote",
+      "action": "Creator drops laptop, notebook, water bottle, and keys into tote one at a time",
+      "product_placement": "Tote centered, open top away from bottom edge",
+      "lighting": "Same window light as shot 1",
+      "props": [
+        "yellow canvas tote",
+        "laptop",
+        "notebook",
+        "water bottle",
+        "keys"
+      ],
+      "movement": "Hands move items into frame",
+      "edit_note": "No misleading edits; show each item entering the bag",
+      "audio": "Natural canvas rustle",
+      "duration_s": 8
+    },
+    {
+      "n": 4,
+      "timestamp": "17-26s",
+      "purpose": "Visible payoff: lifting and carrying the loaded tote",
+      "framing": "9:16 vertical, full body or knees-up",
+      "angle": "Eye-level, tripod or hands-free",
+      "action": "Creator lifts tote by both shoulder straps and walks toward door",
+      "product_placement": "Tote on creator's shoulder, visible in lower center",
+      "lighting": "Consistent indoor lighting",
+      "props": [
+        "yellow canvas tote"
+      ],
+      "movement": "Creator walks forward, camera static",
+      "edit_note": "One continuous shot of the carry",
+      "audio": "Footsteps and strap movement",
+      "duration_s": 9
+    },
+    {
+      "n": 5,
+      "timestamp": "26-33s",
+      "purpose": "Objection answered: items still inside one bag",
+      "framing": "9:16 vertical, medium close-up",
+      "angle": "Eye-level",
+      "action": "Creator sets tote down and reaches into open top to show items are still inside",
+      "product_placement": "Tote on table, center frame",
+      "lighting": "Soft natural light",
+      "props": [
+        "yellow canvas tote",
+        "laptop",
+        "notebook",
+        "water bottle",
+        "keys",
+        "table"
+      ],
+      "movement": "Creator's arm reaches into tote",
+      "edit_note": "No cuts that hide the bag's contents",
+      "audio": "Talk to camera",
+      "duration_s": 7
+    },
+    {
+      "n": 6,
+      "timestamp": "33-40s",
+      "purpose": "CTA: plain next step",
+      "framing": "9:16 vertical, close-up of product",
+      "angle": "Slight high angle",
+      "action": "Creator holds yellow tote up to lens, then sets it down",
+      "product_placement": "Tote fills center frame, away from bottom fifth and right edge",
+      "lighting": "Even, flattering light on yellow canvas",
+      "props": [
+        "yellow canvas tote"
+      ],
+      "movement": "Creator brings tote closer, then places it down",
+      "edit_note": "Hold final frame on product for one second",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 7
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Yellow tote label facing camera in shot 6",
+    "All four props within reach before shot 1",
+    "Open top visible in every shot",
+    "Both shoulder straps shown in shot 4",
+    "Record room tone for 10 seconds"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "Yellow canvas tote bag with an open top and two shoulder straps.",
+      "evidence_ids": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Designed for carrying everyday essentials.",
+      "evidence_ids": [
+        "e5"
+      ],
+      "status": "needs_confirmation",
+      "qualification": "Audience description needs confirmation."
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a quiet apartment or hallway with natural light.",
+      "Wear casual, everyday clothing like a hoodie or t-shirt.",
+      "Hold the yellow canvas tote by both shoulder straps during the carry demo.",
+      "Keep the camera steady at chest level for to-camera segments.",
+      "Speak casually and quickly, using contractions.",
+      "Show the laptop, notebook, water bottle, and keys entering the bag one by one.",
+      "Demonstrate reaching into the open top to retrieve keys.",
+      "Include a clear sponsorship disclosure if this is a paid partnership."
+    ],
+    "donts": [
+      "Do not claim a specific weight capacity or dimensions.",
+      "Do not guarantee that all items will fit; show the test and let the footage speak.",
+      "Do not invent a personal backstory or daily routine.",
+      "Do not mention a price, sale, or link to purchase.",
+      "Do not show competitor bags or logos in the background.",
+      "Do not exaggerate the ease of carrying or the bag's durability.",
+      "Do not use jump cuts that hide whether items actually fit inside."
+    ],
+    "can_adapt": [
+      "Too much stuff, not enough hands.",
+      "I slide the laptop, notebook, water bottle, and keys through the open top.",
+      "I lift the tote by both shoulder straps and head out.",
+      "I set it down and reach into the open top for my keys.",
+      "Check out the yellow canvas tote."
+    ],
+    "must_say_exact": []
+  },
+  "compliance": {
+    "disclosure": "If this video is a paid partnership, include a clear and conspicuous disclosure such as #ad or #sponsored in the caption and/or verbally at the start of the video, per FTC guidance for the US market.",
+    "flags": [
+      "Beat 0 hook is an opening-hook fix and goes to human review.",
+      "The claim 'Designed for carrying everyday essentials' is based on an audience description and needs confirmation.",
+      "No price, dimensions, or weight capacity were provided; avoid mentioning these in the video.",
+      "Beat 2 needs a person: \"The line 'My day starts with too much stuff and not enough hands' invents a personal backstory for a stranger.\" The suggested rewrite was not used (Beat 2 fix changes length by more than 3 words, which breaks the timing. Beat 2 fix leaves the script at 71 spoken words; it must stay within 75-101. Keep the replacement close to the original length.)",
+      "Beat 3 needs a person: \"The line 'I slide the laptop in, then the notebook, water bottle, and keys through the open top' states a test result as fact.\" The suggested rewrite was not used (Beat 3 fix doesn't change the wording that was flagged. Beat 3 fix leaves the script at 73 spoken words; it must stay within 75-101. Keep the replacement close to the original length.)",
+      "Beat 4 needs a person: \"The line 'I lift the canvas tote by both shoulder straps and walk out the door' states an action as a guaranteed outcome.\" The suggested rewrite was not used (Beat 4 fix leaves the script at 73 spoken words; it must stay within 75-101. Keep the replacement close to the original length.)",
+      "Beat 5 needs a person: \"The line 'I set it down on the bench and reach into the open top to grab my keys' states a successful retrieval as fact.\" The suggested rewrite was not used (Beat 5 fix changes length by more than 3 words, which breaks the timing. Beat 5 fix leaves the script at 72 spoken words; it must stay within 75-101. Keep the replacement close to the original length.)",
+      "Beat 6 needs a person: \"The CTA 'Search Everyday Canvas Tote to see if it fits your day' invents a search destination not supplied by the customer.\" The suggested rewrite was not used (Beat 6 fix changes length by more than 3 words, which breaks the timing. Beat 6 fix leaves the script at 71 spoken words; it must stay within 75-101. Keep the replacement close to the original length.)"
+    ]
+  }
+}

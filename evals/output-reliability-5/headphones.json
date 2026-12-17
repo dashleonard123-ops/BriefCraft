@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:23:22.338Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 24,
+    "usage": {
+      "prompt_tokens": 7949,
+      "completion_tokens": 2508
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 5675,
+        "prompt_tokens": 800,
+        "completion_tokens": 747,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 3,
+        "ok": false,
+        "ms": 18299,
+        "prompt_tokens": 7149,
+        "completion_tokens": 1761,
+        "reasoning_tokens": 0,
+        "recovered": [],
+        "error": "strategy.test_variation is missing. Add it to the object with a real, non-empty value and keep every other field."
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "Generation stopped early: strategy could not produce a valid result: strategy.test_variation is missing. Add it to the object with a real, non-empty value and keep every other field. Completed sections are kept; retry to finish the rest."
+    ]
+  },
+  "input": {
+    "product_info": "Over-ear wireless headphones with active noise cancelling and a transparency mode. Brand-stated battery life up to 40 hours with ANC off, 30 hours with ANC on. USB-C charging; 10-minute charge gives about 4 hours. Foldable with a hard case. Multipoint Bluetooth connects two devices at once. Colours: cream, black, sage. $149.",
+    "product_name": "Aero ANC Wireless Headphones",
+    "category": "Audio",
+    "platform": "TikTok",
+    "duration_s": 45,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Aero ANC Wireless Headphones",
+    "brand": "",
+    "category": "Audio",
+    "summary": "Aero ANC Wireless Headphones are over-ear wireless headphones with active noise cancelling and a transparency mode. They offer up to 40 hours of battery life with ANC off and 30 hours with ANC on, charge via USB-C, fold for storage with a hard case, and support multipoint Bluetooth to connect two devices at once."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Over-ear wireless headphones with active noise cancelling and transparency mode.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Over-ear wireless headphones with active noise cancelling and a transparency mode."
+    },
+    {
+      "id": "e2",
+      "fact": "Brand-stated battery life up to 40 hours with ANC off.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Brand-stated battery life up to 40 hours with ANC off"
+    },
+    {
+      "id": "e3",
+      "fact": "Brand-stated battery life up to 30 hours with ANC on.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "30 hours with ANC on"
+    },
+    {
+      "id": "e4",
+      "fact": "USB-C charging.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "USB-C charging"
+    },
+    {
+      "id": "e5",
+      "fact": "10-minute charge gives about 4 hours of playback.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "10-minute charge gives about 4 hours"
+    },
+    {
+      "id": "e6",
+      "fact": "Foldable design with a hard case included.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Foldable with a hard case"
+    },
+    {
+      "id": "e7",
+      "fact": "Multipoint Bluetooth connects two devices at once.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Multipoint Bluetooth connects two devices at once"
+    },
+    {
+      "id": "e8",
+      "fact": "Available in cream, black, and sage.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Colours: cream, black, sage"
+    },
+    {
+      "id": "e9",
+      "fact": "Price is $149.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "$149"
+    },
+    {
+      "id": "e10",
+      "fact": "Video duration is 45 seconds for TikTok.",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e11",
+      "fact": "Market/jurisdiction is US.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "US"
+    }
+  ],
+  "assumptions": [
+    "The target buyer is a US consumer shopping for wireless headphones under $150 who values noise cancelling and long battery life.",
+    "The primary use cases are commuting, travel, remote work, and multitasking across two Bluetooth devices.",
+    "No official product page or brand name was provided; all product facts come from the user-supplied description."
+  ]
+}

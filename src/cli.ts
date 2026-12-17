@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { generateBrief, isComplete } from "./engine/pipeline.js";
 import { providerFromEnv } from "./engine/llm.js";
+import { creatorPreview, reviewIssues } from "./engine/studio.js";
 import { briefToMarkdown } from "./engine/markdown.js";
 
 const args = process.argv.slice(2);
@@ -25,4 +26,9 @@ mkdirSync(outDir, { recursive: true });
 const slug = (brief.product?.name ?? "brief").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40);
 writeFileSync(`${outDir}/${slug}.json`, JSON.stringify(brief, null, 2));
 writeFileSync(`${outDir}/${slug}.md`, briefToMarkdown(brief));
+if (get("--preview") === "yes") {
+  const preview = `${outDir}/${slug}.preview.md`;
+  writeFileSync(preview, creatorPreview(brief));
+  console.error(`Brand review draft: ${preview} (${reviewIssues(brief).length} review notes)`);
+}
 console.error(`${isComplete(brief) ? "Done" : "Partial draft"}: ${outDir}/${slug}.md (${brief.meta.elapsed_s}s)`);

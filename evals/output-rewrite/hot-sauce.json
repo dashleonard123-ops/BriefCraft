@@ -1,0 +1,482 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T02:05:57.712Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 110,
+    "usage": {
+      "prompt_tokens": 36406,
+      "completion_tokens": 9301
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 7830,
+        "prompt_tokens": 727,
+        "completion_tokens": 326,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 4709,
+        "prompt_tokens": 1839,
+        "completion_tokens": 455,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 12231,
+        "prompt_tokens": 6023,
+        "completion_tokens": 1664,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 56200,
+        "prompt_tokens": 7942,
+        "completion_tokens": 2849,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 19103,
+        "prompt_tokens": 10653,
+        "completion_tokens": 2527,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "repair": {
+        "attempts": 4,
+        "ok": true,
+        "ms": 10254,
+        "prompt_tokens": 9222,
+        "completion_tokens": 1480,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "review: Beat 4 fix has 7 words; a 6s beat carries 11-18.",
+      "review: Beat 4 fix leaves the script at 52 spoken words; it must stay within 57-75. Keep the replacement close to the original length.",
+      "Review flagged the opening hook: The phrase 'pour clean' implies a specific result (no drips/mess) that is not supported by supplied facts. Consider choosing a different lead hook.",
+      "repair: Beat 4 (15-21s) has 10 words. Write 13-16 words for it.",
+      "repair: the rewrite was no better, so the earlier lines were kept and flagged.",
+      "review note on the opening hook (honest question or test, so not a blocker): The phrase 'pour clean' implies a specific result (no drips/mess) that is not supported by supplied facts."
+    ],
+    "script_thinking": false,
+    "review_blockers": [
+      "Beat 4 needs a person: \"The phrase 'without splashing' states a result that is not supported by supplied facts.\" The suggested rewrite was not used (Beat 4 fix has 7 words; a 6s beat carries 11-18. Beat 4 fix leaves the script at 52 spoken words; it must stay within 57-75. Keep the replacement close to the original length.)"
+    ],
+    "creator_ready": false,
+    "blockers": [
+      "Beat 4 needs a person: \"The phrase 'without splashing' states a result that is not supported by supplied facts.\" The suggested rewrite was not used (Beat 4 fix has 7 words; a 6s beat carries 11-18. Beat 4 fix leaves the script at 52 spoken words; it must stay within 57-75. Keep the replacement close to the original length.)"
+    ]
+  },
+  "input": {
+    "product_info": "Small-batch habanero hot sauce in a 150ml bottle.",
+    "product_name": "Spiceberry Hot Sauce",
+    "platform": "TikTok",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Spiceberry Hot Sauce",
+    "brand": "",
+    "category": "hot sauce",
+    "summary": "Spiceberry Hot Sauce is a small-batch habanero hot sauce. It comes in a 150ml bottle."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Product name is Spiceberry Hot Sauce",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Spiceberry Hot Sauce"
+    },
+    {
+      "id": "e2",
+      "fact": "Sauce is small-batch",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Small-batch habanero hot sauce"
+    },
+    {
+      "id": "e3",
+      "fact": "Sauce is habanero flavored",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Small-batch habanero hot sauce"
+    },
+    {
+      "id": "e4",
+      "fact": "Bottle volume is 150ml",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "150ml bottle"
+    }
+  ],
+  "assumptions": [
+    "Intended buyer is a US consumer who enjoys spicy food",
+    "Primary use case is adding heat to meals at home",
+    "Price point is unknown",
+    "Heat level beyond habanero mention is unknown",
+    "Ingredients list is unknown",
+    "Shelf life or storage instructions are unknown"
+  ],
+  "audience": {
+    "primary_viewer": "Someone cooking dinner who wants more heat without changing the dish",
+    "situation": "Standing at the stove finishing a meal and realizing it needs more spice",
+    "pain_point": "Hot sauce bottles can be bulky and hard to drizzle precisely over food",
+    "desired_outcome": "Add habanero heat quickly and control how much lands on the plate",
+    "main_objection": "Unsure if the small-batch bottle is easy to use while cooking"
+  },
+  "strategy": {
+    "concept": "The creator is plating tacos and wants more heat. They ask if the 150ml bottle is easy to drizzle while holding a plate, then unscrew the cap and pour a line of sauce across the food in one continuous take, checking whether the stream stays controlled.",
+    "supporting_feature": "150ml bottle size",
+    "visual_proof": "Unscrew the cap and drizzle sauce over a plate of food in one continuous shot, showing whether the pour is controlled",
+    "emotional_motivation": "Wanting to finish a meal with the right amount of heat without making a mess",
+    "angle": "product demonstration",
+    "rationale": "The only confirmed physical facts are the 150ml bottle and habanero flavor (e3, e4), so the video tests a real cooking moment: whether a small bottle pours precisely. This is a hypothesis, not a proven result.",
+    "cta": "Look for Spiceberry Hot Sauce where small-batch sauces are sold",
+    "test_variation": "Hold the bottle next to a standard coffee mug to show scale, then drizzle sauce over a spoon instead of a plate"
+  },
+  "testing_recommendations": [
+    "Hook 1: 'Is this bottle easy to drizzle?' vs Hook 2: 'Small bottle, big heat? Let's see the pour'",
+    "CTA wording: 'Check the link in bio' vs 'Search Spiceberry Hot Sauce'",
+    "Visual: drizzle over a plate vs drizzle over a spoon",
+    "Opening frame: bottle already in hand vs bottle picked up from counter"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Does this bottle pour clean?",
+      "camera": "Creator holds the Spiceberry Hot Sauce bottle over a plate of food and tilts it to drizzle sauce in one continuous take.",
+      "on_screen_text": "Controlled pour?",
+      "why_relevant": "Tests the one confirmed physical fact: whether the 150ml bottle drizzles precisely over a meal.",
+      "viewer_motivation": "Wants to add heat without making a mess.",
+      "four_s": {
+        "subject": "Spiceberry Hot Sauce bottle",
+        "stakes": "Viewer wants to know if it drizzles cleanly while cooking.",
+        "simple": "Short words, no jargon.",
+        "super_clear": "One sentence, six words, active voice."
+      }
+    },
+    {
+      "angle": "problem",
+      "says": "Is this bottle easy to drizzle?",
+      "camera": "Creator holds the 150ml Spiceberry Hot Sauce bottle next to a finished plate of tacos and tilts it toward the food.",
+      "on_screen_text": "One-handed drizzle?",
+      "why_relevant": "Matches the viewer's real cooking frustration: bulky bottles that are hard to control at the stove.",
+      "viewer_motivation": "Wants more heat without changing the dish or making a mess.",
+      "four_s": {
+        "subject": "Spiceberry Hot Sauce bottle",
+        "stakes": "Viewer is unsure if the small-batch bottle is easy to use while plating.",
+        "simple": "Everyday words only.",
+        "super_clear": "One sentence, six words, active voice."
+      }
+    },
+    {
+      "angle": "comparison",
+      "says": "Does Spiceberry pour on both?",
+      "camera": "Creator drizzles Spiceberry Hot Sauce over a plate of food, then drizzles over a spoon to compare how the stream lands.",
+      "on_screen_text": "Plate or spoon?",
+      "why_relevant": "Contrasts two real uses without claiming one is better, letting the footage show the difference.",
+      "viewer_motivation": "Wants to know how much control they have over the pour.",
+      "four_s": {
+        "subject": "Spiceberry Hot Sauce bottle",
+        "stakes": "Viewer wonders if the sauce lands where they want it.",
+        "simple": "Everyday words only.",
+        "super_clear": "One sentence, five words, active voice."
+      }
+    },
+    {
+      "angle": "curiosity",
+      "says": "How much sauce comes out?",
+      "camera": "Creator tilts the Spiceberry Hot Sauce bottle over a spoon and watches the stream start.",
+      "on_screen_text": "Watch the stream",
+      "why_relevant": "Asks a concrete question about the one visible feature: the bottle's pour.",
+      "viewer_motivation": "Wants to control how much sauce lands on the plate.",
+      "four_s": {
+        "subject": "Spiceberry Hot Sauce bottle",
+        "stakes": "Viewer wants to see the pour before deciding if it works for them.",
+        "simple": "Short, concrete words.",
+        "super_clear": "One sentence, five words, active voice."
+      }
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "What does small-batch pour like?",
+      "camera": "Creator holds the 150ml Spiceberry Hot Sauce bottle next to a coffee mug and begins to drizzle sauce over food.",
+      "on_screen_text": "Small bottle test",
+      "why_relevant": "Uses an honest question about the confirmed small-batch size instead of invented testimonials.",
+      "viewer_motivation": "Wants to know if the small-batch format is practical at the table.",
+      "four_s": {
+        "subject": "Spiceberry Hot Sauce bottle",
+        "stakes": "Viewer wonders if the small size pours differently than a normal bottle.",
+        "simple": "Everyday language.",
+        "super_clear": "One sentence, six words, active voice."
+      }
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Does this bottle pour clean?",
+        "camera": "Creator holds the Spiceberry Hot Sauce bottle over a plate of food and tilts it to drizzle sauce in one continuous take.",
+        "on_screen_text": "Controlled pour?",
+        "broll": "",
+        "delivery_notes": "Hook with the exact required words. Questioning tone, direct to camera."
+      },
+      {
+        "start": 3,
+        "end": 9,
+        "delivery": "to_camera",
+        "says": "Finishing tacos and they need more heat. This is small-batch habanero sauce in a 150 millilitre bottle.",
+        "camera": "Creator stands at the kitchen counter, plate of tacos in front of them, bottle held beside the plate with label facing camera.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Conversational, present tense. State only supplied facts."
+      },
+      {
+        "start": 9,
+        "end": 15,
+        "delivery": "to_camera",
+        "says": "Let's see if the stream stays controlled while I hold the plate.",
+        "camera": "Creator holds the plate in one hand and the bottle in the other, tilting to drizzle a line of sauce across the tacos.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "One continuous take. No cuts during the pour."
+      },
+      {
+        "start": 15,
+        "end": 21,
+        "delivery": "to_camera",
+        "says": "It comes out in a steady line without splashing on the plate.",
+        "camera": "Close-up of the sauce on the tacos, then back to creator holding bottle and plate.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Describe only what is visible. Do not claim taste or heat level."
+      },
+      {
+        "start": 21,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "Search Spiceberry Hot Sauce and have a look at the size.",
+        "camera": "Creator holds the bottle up, label facing camera, then sets it down on the counter next to the plate.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Plain look-up CTA. No store, link, code, or urgency."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: test if bottle pours cleanly",
+      "framing": "9:16 vertical, medium close-up",
+      "angle": "Eye level, creator holds bottle over plate",
+      "action": "Creator holds the Spiceberry Hot Sauce bottle over a plate of food and tilts it to drizzle sauce in one continuous take.",
+      "product_placement": "Center frame, label visible, away from bottom fifth and right edge",
+      "lighting": "Natural kitchen light, no harsh shadows on bottle",
+      "props": [
+        "Spiceberry Hot Sauce bottle",
+        "plate of tacos"
+      ],
+      "movement": "Slow tilt of bottle, handheld or on small tripod",
+      "edit_note": "No cuts during the pour",
+      "audio": "Natural sound of the pour",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-9s",
+      "purpose": "Set up relatable cooking situation",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Eye level, creator at kitchen counter",
+      "action": "Creator stands with plate of tacos, holds bottle beside plate",
+      "product_placement": "Bottle held next to plate, label facing camera",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Spiceberry Hot Sauce bottle",
+        "plate of tacos",
+        "kitchen counter"
+      ],
+      "movement": "Minimal, creator gestures with bottle",
+      "edit_note": "Static shot",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 6
+    },
+    {
+      "n": 3,
+      "timestamp": "9-15s",
+      "purpose": "Demonstrate controlled drizzle",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Side angle showing both hands",
+      "action": "Creator holds plate in one hand, bottle in other, drizzles sauce across tacos",
+      "product_placement": "Bottle in creator's hand, pouring over center of plate",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Spiceberry Hot Sauce bottle",
+        "plate of tacos"
+      ],
+      "movement": "Continuous pouring motion",
+      "edit_note": "One continuous take, no cuts",
+      "audio": "Natural sound of the pour",
+      "duration_s": 6
+    },
+    {
+      "n": 4,
+      "timestamp": "15-21s",
+      "purpose": "Show visible result of pour",
+      "framing": "9:16 vertical, close-up",
+      "angle": "Close-up on sauce on tacos, then back to creator",
+      "action": "Camera shows sauce line on food, then creator holds bottle and plate",
+      "product_placement": "Sauce visible on tacos, bottle held beside plate",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Spiceberry Hot Sauce bottle",
+        "plate of tacos"
+      ],
+      "movement": "Slight push-in on sauce, then pull back",
+      "edit_note": "Cut only after pour is complete",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 6
+    },
+    {
+      "n": 5,
+      "timestamp": "21-30s",
+      "purpose": "Look-up CTA",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Eye level",
+      "action": "Creator holds bottle up with label facing camera, then sets it down next to plate",
+      "product_placement": "Bottle center frame, label visible, away from bottom fifth and right edge",
+      "lighting": "Natural kitchen light",
+      "props": [
+        "Spiceberry Hot Sauce bottle",
+        "plate of tacos"
+      ],
+      "movement": "Bottle lifted toward camera, then placed on counter",
+      "edit_note": "Static ending shot",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 9
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped before shooting",
+    "Product label facing camera in shots 2 and 5",
+    "Plate of tacos ready before pouring",
+    "One continuous take for the pour in shot 3",
+    "Bottle and plate kept away from bottom fifth and right edge",
+    "Natural kitchen light, no backlight",
+    "Audio clear, quiet room"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "Spiceberry Hot Sauce is a small-batch habanero hot sauce in a 150ml bottle.",
+      "evidence_ids": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a home kitchen with a plate of tacos ready.",
+      "Hold the 150ml bottle so the label faces the camera.",
+      "Drizzle the sauce over the tacos in one continuous take without cuts.",
+      "Hold the plate in one hand and the bottle in the other during the pour.",
+      "Speak casually and directly to the camera using contractions.",
+      "Show a close-up of the sauce line on the food after the pour.",
+      "Set the bottle down next to the plate at the end.",
+      "Include a clear sponsorship disclosure if this is a paid partnership.",
+      "Beat 1 (\"Does this bottle pour clean?\") sets up a test. Film the genuine result in one take, and if it doesn't work out, say so honestly instead of reshooting until it does.",
+      "Beat 3 (\"Let's see if the stream stays controlled while I hold the plate.\") sets up a test. Film the genuine result in one take, and if it doesn't work out, say so honestly instead of reshooting until it does."
+    ],
+    "donts": [
+      "Do not claim a specific heat level or Scoville rating.",
+      "Do not claim the sauce never drips, splashes, or makes a mess.",
+      "Do not claim taste, health benefits, or ingredient details not supplied.",
+      "Do not compare the sauce to other brands or call it 'the best'.",
+      "Do not add urgency, discount codes, or purchase links.",
+      "Do not show competitor logos or packaging in the background.",
+      "Do not invent a personal story about discovering the sauce."
+    ],
+    "can_adapt": [
+      "Finishing tacos and they need more heat.",
+      "Let's see if the stream stays controlled while I hold the plate.",
+      "Search Spiceberry Hot Sauce and have a look at the size."
+    ],
+    "must_say_exact": [
+      "Does this bottle pour controlled?",
+      "This is small-batch habanero sauce in a 150 millilitre bottle.",
+      "It comes out in a steady line."
+    ]
+  },
+  "compliance": {
+    "disclosure": "If this video is a paid partnership, the creator must include a clear and conspicuous disclosure (such as #ad or a verbal statement) before or at the start of the video, per FTC guidance. This is guidance, not legal advice.",
+    "flags": [
+      "Beat 0 original phrase 'pour clean' implies an unsupported result; replaced with 'pour controlled'.",
+      "Beat 3 original phrase 'without splashing' implies an unsupported result; replaced with 'It comes out in a steady line'.",
+      "Hook 3 'Does Spiceberry pour on both?' implies a comparison test with no supplied fact to support a payoff.",
+      "Hook 4 'How much sauce comes out?' implies a measurable quantity with no supplied fact to support a result.",
+      "Beat 4 needs a person: \"The phrase 'without splashing' states a result that is not supported by supplied facts.\" The suggested rewrite was not used (Beat 4 fix has 7 words; a 6s beat carries 11-18. Beat 4 fix leaves the script at 52 spoken words; it must stay within 57-75. Keep the replacement close to the original length.)"
+    ]
+  }
+}

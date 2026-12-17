@@ -62,6 +62,8 @@ export const Hook = z.object({
   on_screen_text: str,
   why_relevant: str,
   viewer_motivation: str,
+  /** The model's own 4 S's self-check, one short reason per principle. Optional so older briefs still load. */
+  four_s: z.object({ subject: str, stakes: str, simple: str, super_clear: str }).optional(),
 });
 export const HooksOut = z.object({ hooks: z.array(Hook).length(5) });
 
@@ -180,8 +182,21 @@ export type Brief = {
     source_url?: string;
     elapsed_s: number;
     usage: { prompt_tokens: number; completion_tokens: number };
-    stages: Record<string, { attempts: number; ok: boolean; error?: string }>;
+    stages: Record<string, {
+      attempts: number; ok: boolean; error?: string;
+      /** Wall time, tokens and provider diagnostics summed over every call in this stage. */
+      ms?: number; prompt_tokens?: number; completion_tokens?: number; reasoning_tokens?: number;
+      recovered?: string[];
+    }>;
     warnings: string[];
+    /** False while anything that a creator should not say or film is unresolved. Absent on briefs made before this field. */
+    creator_ready?: boolean;
+    blockers?: string[];
+    /** Problems the review found that a person must resolve. Kept so any later re-check of readiness uses the same criteria as generation did. */
+    review_blockers?: string[];
+    /** Set when the script is too short for the requested length and the product information can't honestly fill it. */
+    recommended_duration_s?: number;
+    script_thinking?: boolean;
   };
   input: BriefInput;
 } & Partial<z.infer<typeof ResearchOut>> &

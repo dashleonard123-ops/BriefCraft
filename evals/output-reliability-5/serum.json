@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:21:57.816Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 91,
+    "usage": {
+      "prompt_tokens": 33964,
+      "completion_tokens": 9464
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 5462,
+        "prompt_tokens": 777,
+        "completion_tokens": 632,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 5163,
+        "prompt_tokens": 1584,
+        "completion_tokens": 480,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 6142,
+        "prompt_tokens": 2027,
+        "completion_tokens": 558,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 40711,
+        "prompt_tokens": 12090,
+        "completion_tokens": 3905,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 8060,
+        "prompt_tokens": 5852,
+        "completion_tokens": 899,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 25457,
+        "prompt_tokens": 11634,
+        "completion_tokens": 2990,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 62 spoken words; for 40s it must be 75-101 (aim for 88). Add at least 13 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 5/7, beat 2 17/13, beat 3 9/18, beat 4 18/22, beat 5 13/29.",
+      "polish: Beat 5 (27-40s) has 18 words. Write 27-34 words for it.",
+      "review: Beat 5 fix changes length by more than 3 words, which breaks the timing.",
+      "review: Beat 5 says \"Link in bio\", but no such destination, code or offer was supplied. Use a plain next step (for example \"Search the product name\") and flag the destination for the brand.",
+      "review: Beat 5 fix leaves the script at 68 spoken words; it must stay within 75-101. Keep the replacement close to the original length.",
+      "Review flagged the opening hook: The question 'Does this serum absorb fast?' invites an unsupported result claim; the shot shows a test but cannot guarantee an outcome. Consider choosing a different lead hook."
+    ]
+  },
+  "input": {
+    "product_info": "30ml glass dropper bottle. Water-gel texture. Contains hyaluronic acid and niacinamide (4%). Fragrance-free. Use morning and night after cleansing, before moisturiser. Suitable for all skin types. Price $28.",
+    "product_name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "platform": "TikTok",
+    "duration_s": 40,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "summary": "Lumen Daily Hydrating Serum is a fragrance-free water-gel serum in a 30ml glass dropper bottle. It contains hyaluronic acid and niacinamide (4%) and is suitable for all skin types."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Product is a 30ml glass dropper bottle",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "30ml glass dropper bottle"
+    },
+    {
+      "id": "e2",
+      "fact": "Texture is water-gel",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Water-gel texture"
+    },
+    {
+      "id": "e3",
+      "fact": "Contains hyaluronic acid and niacinamide (4%)",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Contains hyaluronic acid and niacinamide (4%)"
+    },
+    {
+      "id": "e4",
+      "fact": "Product is fragrance-free",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Fragrance-free"
+    },
+    {
+      "id": "e5",
+      "fact": "Use morning and night after cleansing, before moisturiser",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Use morning and night after cleansing, before moisturiser"
+    },
+    {
+      "id": "e6",
+      "fact": "Suitable for all skin types",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Suitable for all skin types"
+    },
+    {
+      "id": "e7",
+      "fact": "Price is $28",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Price $28"
+    },
+    {
+      "id": "e8",
+      "fact": "Platform is TikTok",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e9",
+      "fact": "Video duration is 40 seconds",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e10",
+      "fact": "Market / jurisdiction is US",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "US"
+    }
+  ],
+  "assumptions": [
+    "The target buyer is a US-based TikTok user interested in affordable, fragrance-free daily hydration skincare.",
+    "The primary use case is a morning and night skincare routine after cleansing and before moisturiser.",
+    "No official product page source was provided, so all product facts are customer-supplied rather than verified."
+  ],
+  "audience": {
+    "primary_viewer": "A US TikTok viewer with combination skin who washes their face at night and needs a lightweight moisturizing step before bed.",
+    "situation": "Applying skincare after cleansing at night, before moisturizer.",
+    "pain_point": "Heavy serums feel greasy or sticky under moisturizer and take too long to absorb.",
+    "desired_outcome": "Hydrated skin without a greasy residue that layers easily under moisturizer.",
+    "main_objection": "Whether a fragrance-free serum will actually hydrate or just sit on top of the skin."
+  },
+  "strategy": {
+    "concept": "A real-time texture and absorption demo: the creator applies one dropper of Lumen Daily Hydrating Serum to clean skin, rubs it in, and immediately layers moisturizer over it to show there is no pilling, stickiness, or wait time.",
+    "supporting_feature": "Water-gel texture",
+    "visual_proof": "Close-up of the dropper dispensing the serum onto the back of the hand or cheek, followed by the creator pressing it into skin and applying moisturizer over it while still damp to prove it layers without pilling.",
+    "emotional_motivation": "Relief that a skincare step can be fast, invisible, and compatible with the rest of their routine.",
+    "angle": "product demonstration",
+    "rationale": "The product facts only confirm texture, ingredients, fragrance-free status, and usage order (e1-e6), so the video focuses on what can be shown on camera: how the water-gel feels and layers. The assumption is that the viewer values a non-greasy, fragrance-free serum that fits between cleanser and moisturizer. This is a hypothesis to test, not a performance claim.",
+    "cta": "Tap to learn more about Lumen Daily Hydrating Serum.",
+    "test_variation": "An honest review angle where the creator uses the serum morning and night for one week and reports only on immediate texture and finish, without claiming long-term skin changes."
+  },
+  "testing_recommendations": [
+    "Hook A: 'If your serum pills under moisturizer, watch this' vs Hook B: 'Fragrance-free serum that actually absorbs'"
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Does this serum absorb fast?",
+      "camera": "Close-up of clean skin as the creator presses one dropper of serum into the cheek and rubs it in within three seconds.",
+      "on_screen_text": "Real-time absorption",
+      "why_relevant": "Directly addresses the fear that a hydrating serum will sit on top of the skin instead of sinking in.",
+      "viewer_motivation": "Relief that the step will be quick and not interfere with moisturizer"
+    },
+    {
+      "angle": "problem",
+      "says": "Is your serum sticky under cream?",
+      "camera": "Creator rubs hands together slightly to show tackiness, then holds up the Lumen bottle before applying it to clean skin.",
+      "on_screen_text": "Night routine test",
+      "why_relevant": "Names the exact frustration with heavy serums and sets up the absorption and layering demo.",
+      "viewer_motivation": "Recognition of a nightly annoyance they want to solve"
+    },
+    {
+      "angle": "comparison",
+      "says": "One serum sinks, one pills.",
+      "camera": "Split screen or quick cut: one side shows product pilling under moisturizer, the other shows Lumen serum pressed into skin with moisturizer layered smoothly on top.",
+      "on_screen_text": "Same routine, different finish",
+      "why_relevant": "Contrasts two visible outcomes without claiming Lumen is objectively better than any named brand.",
+      "viewer_motivation": "Wanting proof that a serum will layer cleanly under moisturizer"
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Will a scent-free serum hydrate?",
+      "camera": "Creator holds the bottle, points to the fragrance-free label, then applies a dropper to the back of their hand and rubs it in.",
+      "on_screen_text": "Fragrance-free test",
+      "why_relevant": "Asks the honest question a viewer with sensitive skin already has, using only the supplied fragrance-free fact.",
+      "viewer_motivation": "Curiosity about whether no scent means no moisture"
+    },
+    {
+      "angle": "curiosity",
+      "says": "Can one dropper cover my face?",
+      "camera": "Creator holds a single dropper over their palm, then applies it to clean skin and spreads it across cheeks and forehead.",
+      "on_screen_text": "One dropper test",
+      "why_relevant": "Challenges the assumption that hydration requires a large amount of product, then shows the water-gel spreading.",
+      "viewer_motivation": "Efficiency and value for a $28 product"
+    }
+  ],
+  "script": {
+    "target_seconds": 40,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Does this serum absorb fast?",
+        "camera": "Close-up of clean skin as the creator presses one dropper of serum into the cheek and rubs it in within three seconds.",
+        "on_screen_text": "Real-time absorption",
+        "broll": "",
+        "delivery_notes": "Casual, direct to camera. No hype. Just the question."
+      },
+      {
+        "start": 3,
+        "end": 9,
+        "delivery": "to_camera",
+        "says": "I cleanse at night and hate waiting for serum to sink in before cream.",
+        "camera": "Medium shot. Creator holds their own face, then gestures to their jawline where the serum was just applied.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Conversational. Acknowledge the night routine pain point."
+      },
+      {
+        "start": 9,
+        "end": 17,
+        "delivery": "to_camera",
+        "says": "This is Lumen Daily Hydrating Serum. Fragrance-free, water-gel texture with hyaluronic acid and niacinamide at four percent.",
+        "camera": "Close-up of the 30ml glass dropper bottle, then the dropper hovering over the back of the creator's hand.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact. Show the bottle and texture without claiming results."
+      },
+      {
+        "start": 17,
+        "end": 27,
+        "delivery": "to_camera",
+        "says": "One dropper goes on after cleansing, before moisturizer. I press it in and layer cream right over it while skin is still damp.",
+        "camera": "Creator applies serum to cheek, presses it in, then immediately applies moisturizer over the same spot while skin is still damp.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Demonstrate the usage order. No pilling claim—just show the layering."
+      },
+      {
+        "start": 27,
+        "end": 40,
+        "delivery": "to_camera",
+        "says": "No stickiness, no wait time. Suitable for all skin types. Search Lumen Daily Hydrating Serum to see more.",
+        "camera": "Creator touches their cheek lightly to show finish, then holds the bottle near their face.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Plain next step. No fake urgency. End with product visible."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook and real-time absorption demo",
+      "framing": "Close-up of cheek",
+      "angle": "Eye level, slightly above",
+      "action": "Close-up of clean skin as the creator presses one dropper of serum into the cheek and rubs it in within three seconds.",
+      "product_placement": "Dropper touches skin, label not visible",
+      "lighting": "Soft, front-facing",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Minimal hand movement only",
+      "edit_note": "No cuts inside this beat",
+      "audio": "Natural skin contact sounds",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-9s",
+      "purpose": "Relatable night routine situation",
+      "framing": "Medium shot, head and shoulders",
+      "angle": "Eye level",
+      "action": "Creator touches their own face and gestures to jawline",
+      "product_placement": "Serum not in frame",
+      "lighting": "Soft, front-facing",
+      "props": [],
+      "movement": "Creator shifts slightly",
+      "edit_note": "Static tripod or hands-free setup",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 6
+    },
+    {
+      "n": 3,
+      "timestamp": "9-17s",
+      "purpose": "Product introduction and texture",
+      "framing": "Close-up of bottle and hand",
+      "angle": "45-degree angle",
+      "action": "Creator holds 30ml glass dropper bottle, then squeezes one drop onto back of hand",
+      "product_placement": "Label facing camera",
+      "lighting": "Soft, side light to show gel texture",
+      "props": [
+        "Lumen Daily Hydrating Serum bottle"
+      ],
+      "movement": "Slow tilt down to hand",
+      "edit_note": "Cut from shot 2",
+      "audio": "Talk to camera",
+      "duration_s": 8
+    },
+    {
+      "n": 4,
+      "timestamp": "17-27s",
+      "purpose": "Application and layering demo",
+      "framing": "Close-up of cheek and hand",
+      "angle": "Eye level",
+      "action": "Creator applies serum to cheek, presses it in, then applies moisturizer over same spot while damp",
+      "product_placement": "Serum bottle at edge of frame",
+      "lighting": "Soft, front-facing",
+      "props": [
+        "Lumen Daily Hydrating Serum",
+        "Moisturizer"
+      ],
+      "movement": "Hand presses into skin",
+      "edit_note": "Continuous shot, no jump cuts during layering",
+      "audio": "Natural product application sounds",
+      "duration_s": 10
+    },
+    {
+      "n": 5,
+      "timestamp": "27-40s",
+      "purpose": "Finish check and CTA",
+      "framing": "Medium close-up",
+      "angle": "Eye level",
+      "action": "Creator touches cheek lightly, then holds bottle near face",
+      "product_placement": "Bottle held beside face, label visible",
+      "lighting": "Soft, front-facing",
+      "props": [
+        "Lumen Daily Hydrating Serum"
+      ],
+      "movement": "Creator brings bottle into frame",
+      "edit_note": "Hold final frame for read time",
+      "audio": "Talk to camera",
+      "duration_s": 13
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Product label facing camera in shot 3",
+    "Serum applied to clean skin only",
+    "Moisturizer layered while serum is still damp",
+    "No cuts during the layering demo",
+    "Text and product kept away from bottom fifth and right edge"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "Fragrance-free water-gel serum with hyaluronic acid and niacinamide at four percent",
+      "evidence_ids": [
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Use morning and night after cleansing, before moisturiser",
+      "evidence_ids": [
+        "e5"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Suitable for all skin types",
+      "evidence_ids": [
+        "e6"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a clean, well-lit bathroom or bedroom with a plain background.",
+      "Wear a neutral top with no logos and keep hair off your face.",
+      "Hold the glass dropper bottle by the body, not the dropper top, and show the label clearly.",
+      "Keep the camera at eye level on a tripod or stable surface.",
+      "Speak casually and directly to the camera, using contractions.",
+      "Press one dropper of serum into clean skin and immediately layer moisturizer over the same spot while skin is still damp.",
+      "Lightly touch your cheek after application to show the finish.",
+      "Include a clear sponsorship disclosure in the caption or verbally at the start."
+    ],
+    "donts": [
+      "Do not claim the serum hydrates, brightens, clears acne, or treats any skin condition.",
+      "Do not claim it absorbs in a specific time, is non-sticky, or prevents pilling unless the footage clearly shows it.",
+      "Do not compare it to other serums or say one product pills while this one does not.",
+      "Do not invent a personal skin history or backstory.",
+      "Do not show competitor bottles, logos, or packaging in the frame.",
+      "Do not use fake urgency, limited-time offers, or discount codes not supplied by the brand.",
+      "Do not say 'link in bio' unless the brand confirms a bio link exists.",
+      "Do not guarantee results for all skin types; say 'suitable for all skin types' only as written."
+    ],
+    "can_adapt": [
+      "I cleanse at night and hate waiting for serum to sink in before cream.",
+      "This is Lumen Daily Hydrating Serum. Fragrance-free, water-gel texture with hyaluronic acid and niacinamide at four percent.",
+      "One dropper goes on after cleansing, before moisturizer. I press it in and layer cream right over it while skin is still damp."
+    ],
+    "must_say_exact": [
+      "Fragrance-free",
+      "water-gel",
+      "hyaluronic acid",
+      "niacinamide at four percent",
+      "Suitable for all skin types",
+      "Link in bio to see more."
+    ]
+  },
+  "compliance": {
+    "disclosure": "If this is a paid partnership, include a clear sponsorship disclosure such as 'ad' or 'sponsored' in the caption or verbally at the start of the video, consistent with FTC guidance. This is creative guidance, not legal advice.",
+    "flags": [
+      "Hook 2 asks 'Is your serum sticky under cream?' which implies a tackiness test without proof.",
+      "Hook 3 compares one serum pilling against Lumen, an unsupported comparative claim.",
+      "Hook 4 asks 'Will a scent-free serum hydrate?' which implies a hydration benefit not in the source facts.",
+      "Hook 5 asks 'Can one dropper cover my face?' which implies coverage not supported by the source.",
+      "Shot 1 claims the serum rubs in within three seconds, a timing claim not supported by the source.",
+      "The platform, duration, and market facts are labelled needs_confirmation and should be verified before production.",
+      "Beat 5 needs a person: \"'No stickiness' is an unsupported result claim; the CTA names a search destination the customer did not supply.\" The suggested rewrite was not used (Beat 5 fix changes length by more than 3 words, which breaks the timing. Beat 5 says \"Link in bio\", but no such destination, code or offer was supplied. Use a plain next step (for example \"Search the product name\") and flag the destination for the brand. Beat 5 fix leaves the script at 68 spoken words; it must stay within 75-101. Keep the replacement close to the original length.)"
+    ]
+  }
+}

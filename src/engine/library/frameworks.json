@@ -1,0 +1,37 @@
+[
+  {
+    "id": "choice",
+    "name": "Two options, one decision",
+    "steps": "Give two real options the same constraint. Make it possible to choose by showing both under that constraint."
+  },
+  {
+    "id": "prediction",
+    "name": "Make a prediction",
+    "steps": "Invite a guess, show a fair attempt, then leave space to compare the guess with what actually happened. An inconclusive result is valid."
+  },
+  {
+    "id": "limit",
+    "name": "Find the limit",
+    "steps": "Pick one quantity or physical limit. Give it a visible reference point. Hold on the actual result, even if the attempt falls short."
+  },
+  {
+    "id": "same-detail",
+    "name": "Follow one detail",
+    "steps": "Keep one detail in frame while changing just one thing. Show both moments in the same framing so the audience can compare."
+  },
+  {
+    "id": "obstacle",
+    "name": "Show the awkward bit",
+    "steps": "Start just before a small task gets awkward. Name the constraint, show the whole attempt and let the viewer judge the trade-off."
+  },
+  {
+    "id": "space",
+    "name": "Competing for space",
+    "steps": "Put the product where it will be used. Keep the next task in the same shot so the viewer sees what space is left."
+  },
+  {
+    "id": "general",
+    "name": "One buying question",
+    "steps": "Pick one documented detail. Explain which decision it affects. Show the available evidence and close with a useful next step. When a test is impossible, stick to what is known."
+  }
+]

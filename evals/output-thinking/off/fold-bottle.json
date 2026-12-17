@@ -1,0 +1,458 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:43:27.402Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 74,
+    "usage": {
+      "prompt_tokens": 32712,
+      "completion_tokens": 7761
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 3336,
+        "prompt_tokens": 730,
+        "completion_tokens": 275,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 4566,
+        "prompt_tokens": 1563,
+        "completion_tokens": 411,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 2,
+        "ok": true,
+        "ms": 13099,
+        "prompt_tokens": 5223,
+        "completion_tokens": 1320,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 34114,
+        "prompt_tokens": 12339,
+        "completion_tokens": 3952,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 5,
+        "ok": true,
+        "ms": 12275,
+        "prompt_tokens": 10494,
+        "completion_tokens": 1216,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 6738,
+        "prompt_tokens": 2363,
+        "completion_tokens": 587,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 40 spoken words; for 30s it must be 57-75 (aim for 66). Add at least 17 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 7/7, beat 2 9/13, beat 3 9/13, beat 4 7/20, beat 5 8/13.",
+      "polish: Beat 4 (15-24s) has 16 words. Write 19-24 words for it.",
+      "polish: Beat 5 (24-30s) has 8 words. Write 13-16 words for it.",
+      "Review flagged the opening hook: Unsupported destination in CTA Consider choosing a different lead hook."
+    ],
+    "script_thinking": false,
+    "creator_ready": false,
+    "blockers": [
+      "The opening hook was flagged: Unsupported destination in CTA"
+    ]
+  },
+  "input": {
+    "product_info": "Collapsible silicone water bottle. Folds flat. 600ml.",
+    "product_name": "FlatSip Collapsible Water Bottle",
+    "platform": "TikTok",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "FlatSip Collapsible Water Bottle",
+    "brand": "",
+    "category": "Collapsible silicone water bottle",
+    "summary": "FlatSip Collapsible Water Bottle is a collapsible silicone water bottle that folds flat. It holds 600ml."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "The product is a collapsible silicone water bottle.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Collapsible silicone water bottle."
+    },
+    {
+      "id": "e2",
+      "fact": "The bottle folds flat.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Folds flat."
+    },
+    {
+      "id": "e3",
+      "fact": "The bottle capacity is 600ml.",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "600ml."
+    }
+  ],
+  "assumptions": [
+    "The intended buyer is someone who wants a portable water bottle that takes up minimal space when empty.",
+    "The primary use case is travel, commuting, or gym use where storage space is limited.",
+    "The price point is unknown.",
+    "The exact folded dimensions are unknown."
+  ],
+  "audience": {
+    "primary_viewer": "A commuter carrying a bag on public transit",
+    "situation": "Packing a bag before leaving home and realizing there is no room for a water bottle",
+    "pain_point": "A full-size empty bottle takes up too much space in a bag",
+    "desired_outcome": "A bottle that holds enough water but lies flat when empty",
+    "main_objection": "Will it actually fold flat enough to fit in a tight space?"
+  },
+  "strategy": {
+    "concept": "A creator shows an empty standard water bottle taking up space in their bag, then collapses the FlatSip bottle flat and slides it into the same pocket to demonstrate the difference in size.",
+    "supporting_feature": "The bottle folds flat and holds 600ml",
+    "visual_proof": "The creator places an empty rigid bottle into a bag pocket, removes it, collapses the FlatSip bottle flat, and slides it into the same pocket to show how much space remains.",
+    "emotional_motivation": "Relief from carrying bulky items and the convenience of a bag that closes easily.",
+    "angle": "problem/solution",
+    "rationale": "The product folds flat (e2) and holds 600ml (e3), which directly addresses the commuter's objection about space. This is a hypothesis to test whether a visual size comparison drives purchase intent.",
+    "cta": "Tap to see the FlatSip Collapsible Water Bottle",
+    "test_variation": "The creator fills the collapsed bottle with 600ml of water at a sink and drinks from it to prove it functions as a bottle after being stored flat."
+  },
+  "testing_recommendations": [
+    "Test hook 1 (bag packing struggle) vs hook 3 (flat fold demonstration)",
+    "Test CTA wording 'Tap to see' vs 'Learn more'",
+    "Test visual proof with a rigid bottle vs visual proof with no comparison object"
+  ],
+  "hooks": [
+    {
+      "angle": "problem",
+      "says": "Will this bottle fit in my bag?",
+      "camera": "Creator stands at an open bag, holding the FlatSip bottle upright in one hand.",
+      "on_screen_text": "Bag space check",
+      "why_relevant": "Directly addresses the commuter's frustration of a bulky empty bottle taking up bag space.",
+      "viewer_motivation": "Relief from bulky items",
+      "four_s": {
+        "subject": "bottle",
+        "stakes": "Question about fitting in a tight bag",
+        "simple": "Everyday words",
+        "super_clear": "One sentence, six words"
+      }
+    },
+    {
+      "angle": "demonstration",
+      "says": "Can it fold flat enough?",
+      "camera": "Creator holds the FlatSip bottle and collapses it flat in their hand.",
+      "on_screen_text": "Fold test",
+      "why_relevant": "Visually proves the core feature of the product folding flat.",
+      "viewer_motivation": "Convenience and space-saving",
+      "four_s": {
+        "subject": "bottle",
+        "stakes": "Question if it actually folds flat",
+        "simple": "Everyday words",
+        "super_clear": "One sentence, five words"
+      }
+    },
+    {
+      "angle": "comparison",
+      "says": "Rigid bottle or flat bottle?",
+      "camera": "Creator holds an empty rigid bottle in one hand and the FlatSip bottle in the other.",
+      "on_screen_text": "Size comparison",
+      "why_relevant": "Contrasts a standard bottle with the collapsible one to highlight space differences.",
+      "viewer_motivation": "Desire for a more compact bag",
+      "four_s": {
+        "subject": "bottles",
+        "stakes": "Choosing which bottle takes less space",
+        "simple": "Everyday words",
+        "super_clear": "One sentence, five words"
+      }
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Does it actually stay flat?",
+      "camera": "Creator places the collapsed FlatSip bottle on a flat surface.",
+      "on_screen_text": "Flat check",
+      "why_relevant": "Addresses the main objection about whether the bottle truly lies flat enough to fit.",
+      "viewer_motivation": "Verification of a product claim",
+      "four_s": {
+        "subject": "bottle",
+        "stakes": "Honest question about product behavior",
+        "simple": "Everyday words",
+        "super_clear": "One sentence, five words"
+      }
+    },
+    {
+      "angle": "curiosity",
+      "says": "Can 600ml fold this flat?",
+      "camera": "Creator holds the FlatSip bottle upright and then collapses it flat.",
+      "on_screen_text": "Capacity vs size",
+      "why_relevant": "Teases the relationship between the 600ml capacity and the flat fold.",
+      "viewer_motivation": "Surprise at capacity",
+      "four_s": {
+        "subject": "600ml bottle",
+        "stakes": "Question about capacity vs size",
+        "simple": "Everyday words",
+        "super_clear": "One sentence, six words"
+      }
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Will this bottle fit in my bag?",
+        "camera": "Creator stands at an open bag, holding the FlatSip bottle upright in one hand.",
+        "on_screen_text": "Bag space check",
+        "broll": "",
+        "delivery_notes": "Casual, direct to camera, like asking a friend"
+      },
+      {
+        "start": 3,
+        "end": 9,
+        "delivery": "to_camera",
+        "says": "This empty bottle already takes up half the pocket. I pull it out to show.",
+        "camera": "Creator places an empty rigid bottle into the bag pocket, then removes it.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact, showing the tight fit"
+      },
+      {
+        "start": 9,
+        "end": 15,
+        "delivery": "to_camera",
+        "says": "This one collapses flat and still holds 600 milliliters. I press it down.",
+        "camera": "Creator collapses the FlatSip bottle flat with both hands.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Calm, showing the collapse action clearly"
+      },
+      {
+        "start": 15,
+        "end": 24,
+        "delivery": "to_camera",
+        "says": "Watch it slide into the same pocket. It fits beside my keys and wallet without bulging.",
+        "camera": "Creator slides the collapsed FlatSip bottle into the bag pocket next to other items.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Emphasize the ease of sliding it in"
+      },
+      {
+        "start": 24,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "Search FlatSip Collapsible Water Bottle to see more.",
+        "camera": "Creator holds the collapsed bottle up to the camera, bag zipped behind them.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Friendly, direct CTA, no urgency"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: pose the bag fit question",
+      "framing": "9:16 vertical, medium shot from waist up",
+      "angle": "Eye level, creator facing camera with open bag to the side",
+      "action": "Creator stands at an open bag, holding the FlatSip bottle upright in one hand.",
+      "product_placement": "Held upright in creator's hand, left of center",
+      "lighting": "Natural daylight, soft",
+      "props": [
+        "FlatSip Collapsible Water Bottle",
+        "open bag"
+      ],
+      "movement": "Minimal, handheld or tripod",
+      "edit_note": "Start at 0s, no cut before 3s",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-9s",
+      "purpose": "Show the space problem with a rigid bottle",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Eye level, bag pocket in frame",
+      "action": "Creator places empty rigid bottle into bag pocket, then removes it",
+      "product_placement": "Rigid bottle shown, then FlatSip held nearby",
+      "lighting": "Natural daylight, soft",
+      "props": [
+        "FlatSip Collapsible Water Bottle",
+        "empty rigid bottle",
+        "bag"
+      ],
+      "movement": "Hand places bottle in and out of pocket",
+      "edit_note": "Continuous take, no jump cuts during the demo",
+      "audio": "Natural sound of bottle moving in bag",
+      "duration_s": 6
+    },
+    {
+      "n": 3,
+      "timestamp": "9-15s",
+      "purpose": "Demonstrate the flat collapse",
+      "framing": "9:16 vertical, close-up on hands and bottle",
+      "angle": "Eye level or slightly high, focused on bottle collapse",
+      "action": "Creator collapses FlatSip bottle flat with both hands",
+      "product_placement": "Center frame, hands flattening the bottle",
+      "lighting": "Natural daylight, soft",
+      "props": [
+        "FlatSip Collapsible Water Bottle"
+      ],
+      "movement": "Hands press bottle flat",
+      "edit_note": "One continuous take of the collapse",
+      "audio": "Talk to camera",
+      "duration_s": 6
+    },
+    {
+      "n": 4,
+      "timestamp": "15-24s",
+      "purpose": "Prove it fits in the same pocket",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Eye level, bag pocket in frame",
+      "action": "Creator slides collapsed FlatSip into the same bag pocket",
+      "product_placement": "Collapsed bottle sliding into pocket",
+      "lighting": "Natural daylight, soft",
+      "props": [
+        "FlatSip Collapsible Water Bottle",
+        "bag"
+      ],
+      "movement": "Hand slides bottle into pocket",
+      "edit_note": "Continuous take, show space remaining",
+      "audio": "Natural sound of fabric and bottle",
+      "duration_s": 9
+    },
+    {
+      "n": 5,
+      "timestamp": "24-30s",
+      "purpose": "CTA and product hold",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Eye level, creator facing camera",
+      "action": "Creator holds collapsed FlatSip up and delivers CTA",
+      "product_placement": "Held in hand, left of center, away from bottom fifth",
+      "lighting": "Natural daylight, soft",
+      "props": [
+        "FlatSip Collapsible Water Bottle"
+      ],
+      "movement": "Slight lift toward camera",
+      "edit_note": "End at 30s",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 6
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Product label facing camera in shot 3",
+    "Bag pocket clearly visible in shots 2 and 4",
+    "Collapsed bottle stays flat when placed in pocket",
+    "Text kept away from bottom fifth and right edge",
+    "One continuous take for the collapse demo"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "Collapsible silicone water bottle that folds flat",
+      "evidence_ids": [
+        "e1",
+        "e2"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Holds 600ml",
+      "evidence_ids": [
+        "e3"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film in a quiet room with natural light",
+      "Wear a casual top and keep the bag and bottle in frame",
+      "Hold the bottle upright at the start, then collapse it flat with both hands",
+      "Slide the collapsed bottle into the same bag pocket next to keys or wallet",
+      "Speak casually, like asking a friend, using contractions",
+      "Show the bag zipped behind you at the end",
+      "Include a clear sponsorship disclosure in the caption or verbally"
+    ],
+    "donts": [
+      "Do not claim it is leakproof unless the brand confirms it",
+      "Do not state exact folded dimensions or weight",
+      "Do not compare it to a specific competitor bottle by name",
+      "Do not show it fitting in a specific bag model unless you own that bag",
+      "Do not add urgency like 'limited stock' or 'sale ends soon'",
+      "Do not use competitor logos or branding in the background",
+      "Do not exaggerate how small it gets or guarantee a specific result"
+    ],
+    "can_adapt": [
+      "Will this bottle fit in my bag?",
+      "This empty bottle already takes up half the pocket.",
+      "This one collapses flat and still holds 600 milliliters.",
+      "Watch it slide into the same pocket."
+    ],
+    "must_say_exact": [
+      "Search FlatSip Collapsible Water Bottle to see more."
+    ]
+  },
+  "compliance": {
+    "disclosure": "In the US, clearly disclose the sponsorship (e.g., #ad or 'paid partnership with FlatSip') in the caption or verbally at the start of the video. This is guidance, not legal advice.",
+    "flags": [
+      "Beat 0 CTA originally named a search destination not supplied by the customer; replaced with plain next step.",
+      "Hook 'Can 600ml fold this flat?' implies a capacity-to-size proof that footage may not support; flag for brand review.",
+      "Shot 2 uses an empty rigid bottle not supplied as a product fact; ensure footage does not imply a brand comparison."
+    ]
+  }
+}

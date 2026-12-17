@@ -1,0 +1,3010 @@
+{
+  "as_of": "2026-12-16",
+  "purpose": "BriefCraft editorial research. Do not feed the source notes, named brands, claims or metrics into customer prompts. Human review required.",
+  "coverage": "81 individual ads or partnership posts, 18 campaign reports and one organic business case. Ten sectors with ten references each. Global English-language analysis of public sources. No exhaustive platform ranking.",
+  "method": "Public TikTok Creative Center records and indexed snapshots, published campaign results, Instagram partnership listings and selected frame analyses. The 15 frame entries were checked against published stills and editorial breakdowns. Full videos were not independently played. UGC-style includes brand creative and creator work. Creator authorship and paid delivery are not implied unless documented.",
+  "metrics": "Popularity shown within like-for-like groups only. Counts are public snapshots and may be rounded. Paid distribution may contribute. CTR top percentage is a comparative band, never the actual click rate. No sales inference. Instagram Reel counts are third-party August 2026 observations. Tagged TikTok partnership counts are from the UGC Agent sample dated 9 November 2026.",
+  "use": "Study the technique. Rebuild from the current brief using verified facts. Check the CTA, timing, permissions, voice and what the creator can reproduce. Original takes are untimed concepts, not endorsements, transcripts or tested production outputs.",
+  "entries": [
+    {
+      "id": 1,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "L’Oréal Paris · Extensionist mascara",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7551681745370562561",
+        "context_url": "https://www.upadz.io/guides/ugc-examples",
+        "reported_metric": "67K likes",
+        "ctr_top_percent_band": 9,
+        "documented_angle": "A close-up replies to a lash comment and mentions coat count.",
+        "source_call_to_action": "A time-limited TikTok Shop offer with shipping."
+      },
+      "analysis": {
+        "framework": "Answer a buyer",
+        "psychology": "Recognition",
+        "hypothesis": "A specific doubt gives the viewer a reason to stay for the answer.",
+        "lesson": "Use a genuine question or ask it yourself. Keep the comparison visible."
+      },
+      "original_draft": {
+        "hook": "How much mascara is on this eye?",
+        "body": "I’m leaving this side bare. Same window, same camera. The bit I’d zoom in on is the outside corner.",
+        "filming_direction": "Keep both eyes in frame. Film the actual application and hold on both sides without filters.",
+        "cta": "Which side would you wear to work?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 2,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "Colorlomo · Purple shampoo",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7495682495757926408",
+        "context_url": "https://www.upadz.io/guides/ugc-examples",
+        "reported_metric": "46K likes",
+        "ctr_top_percent_band": 9,
+        "documented_angle": "A music-led routine opens and ends on hair colour.",
+        "source_call_to_action": "A product trial invitation appears on screen."
+      },
+      "analysis": {
+        "framework": "Show the result first",
+        "psychology": "Curiosity",
+        "hypothesis": "Seeing the end creates a reason to find out how it happened.",
+        "lesson": "Show the desired detail early. A lighting change cannot establish product efficacy."
+      },
+      "original_draft": {
+        "hook": "What does this shade look like outside?",
+        "body": "This is the colour by the mirror. I’m going to the front door, because that’s where I want a second look.",
+        "filming_direction": "Show the same section in both places. Label lighting changes. No treatment claim.",
+        "cta": "Check your shade in daylight too."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 3,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "L’Oréal Paris · Drugstore cream",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7439828696997871617/pc/en?countryCode=US&period=180",
+        "context_url": null,
+        "reported_metric": "938K likes",
+        "ctr_top_percent_band": 29,
+        "documented_angle": "A provocative superlative pairs luxury language with a chemist price category.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Sensory close-up",
+        "psychology": "Anticipation",
+        "hypothesis": "A detail someone can hear or see makes an abstract description tangible.",
+        "lesson": "Translate a loaded adjective into a visible property the viewer can judge."
+      },
+      "original_draft": {
+        "hook": "How thick is this chemist cream?",
+        "body": "See that little peak on the back of my hand? I’m turning it sideways for a second. Now here’s one swipe.",
+        "filming_direction": "Use a small sample and one unbroken close-up. Keep the real texture.",
+        "cta": "Look for that texture when you try a sample."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 4,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "Kosas · Blue eyeliner",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7397647933321707521/pc/en",
+        "context_url": null,
+        "reported_metric": "84K likes",
+        "ctr_top_percent_band": 8,
+        "documented_angle": "The caption imagines wearing an unexpected colour every day.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Change one thing",
+        "psychology": "Contrast",
+        "hypothesis": "Keeping the rest constant makes a change easier to judge.",
+        "lesson": "Test an objection at the distance that matters to the buyer."
+      },
+      "original_draft": {
+        "hook": "Can blue liner pass for everyday?",
+        "body": "I’m leaving the rest of my makeup alone. First, the line right up close. Now here’s the view from across the table.",
+        "filming_direction": "Use the same lens and light. Move back to a normal talking distance.",
+        "cta": "Would you swap your black liner for blue?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 5,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "Armani Beauty · Luminous Silk",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7605549126059655175/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "13K likes",
+        "ctr_top_percent_band": 34,
+        "documented_angle": "The creator frames a foundation launch as a personal shade match.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "Focus the buying decision on one boundary. Avoid universal shade promises."
+      },
+      "original_draft": {
+        "hook": "Will this shade match my neck?",
+        "body": "I’m putting one stripe right across the join. Keep an eye on both ends while I blend the middle.",
+        "filming_direction": "Film a single unblended stripe across the jaw and then blend in consistent light.",
+        "cta": "Which spot do you check first?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 6,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "O.TWO.O · One lipstick, three occasions",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7561637501422616592/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "10K likes",
+        "ctr_top_percent_band": 34,
+        "documented_angle": "The caption gives one lipstick three jobs across study, work and dinner.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Start with an occasion",
+        "psychology": "Relevance",
+        "hypothesis": "A particular event gives the customer a reason to consider the product.",
+        "lesson": "Give each occasion a different styling decision without inventing longevity."
+      },
+      "original_draft": {
+        "hook": "One lipstick for class and dinner?",
+        "body": "This is a single dab with a jumper. Now I’m changing the top and putting on a full coat of the same shade.",
+        "filming_direction": "Show both applications and label any reapplication. This is styling, not a wear test.",
+        "cta": "Which version would you take out tonight?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 7,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "Hero Cosmetics · Mighty Patch",
+        "platform": "Instagram",
+        "creator": "@jordanchiles",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/DOPJROokrtn/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "7.4M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The Reel listing puts a breakout patch in a student athlete’s daily routine.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Name the situation",
+        "psychology": "Belonging",
+        "hypothesis": "People can recognise themselves in the situation before hearing a pitch.",
+        "lesson": "An ordinary packing choice can show convenience without a medical promise."
+      },
+      "original_draft": {
+        "hook": "What earns space in a gym pouch?",
+        "body": "My keys and headphones get most of it. This is the little pocket I’ve got left for a sheet of patches.",
+        "filming_direction": "Pack a real pouch. Show the actual packet beside the pocket without making treatment claims.",
+        "cta": "What gets that last pocket in yours?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 8,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "Glossier · Holiday kits",
+        "platform": "Instagram",
+        "creator": "@verogiraldezz",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/DPNIYrukUw3/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "1.9M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A gift-set caption uses seasonal shopping and a named retailer.",
+        "source_call_to_action": "The caption flags retailer early access. No spoken CTA verified."
+      },
+      "analysis": {
+        "framework": "Start with an occasion",
+        "psychology": "Relevance",
+        "hypothesis": "A particular event gives the customer a reason to consider the product.",
+        "lesson": "Make the shopper’s problem more specific than finding a gift."
+      },
+      "original_draft": {
+        "hook": "Which kit would you split with friends?",
+        "body": "There are three names on my list. I’m laying the contents out by who’d actually use each piece, including the awkward leftover.",
+        "filming_direction": "Show the labelled contents and three blank gift tags. Never imply extras are included.",
+        "cta": "Count the pieces you’d actually give away."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 9,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "e.l.f. · Invisi-Stick",
+        "platform": "TikTok",
+        "creator": "@laniatheartist",
+        "scope": "Tagged partnership",
+        "evidence": "Post listing",
+        "source_url": "https://www.tiktok.com/@laniatheartist/video/7668122304789908769",
+        "context_url": "https://ugcagent.app/ugc-ads/examples/tiktok/",
+        "reported_metric": "1.7M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A tagged creator demo connects a returning shimmer product to sunlight.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Sensory close-up",
+        "psychology": "Anticipation",
+        "hypothesis": "A detail someone can hear or see makes an abstract description tangible.",
+        "lesson": "Reveal an optical effect by moving one variable."
+      },
+      "original_draft": {
+        "hook": "When does the shimmer actually show up?",
+        "body": "I’m holding my hand still. Watch this little stripe while I move the lamp round to the side.",
+        "filming_direction": "Keep one swatch and pan the light. No added sparkle effect.",
+        "cta": "Where would you wear that finish?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 10,
+      "industry": "Skincare & beauty",
+      "reference": {
+        "title": "Sally Beauty · Red hair colour",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7483213180081537040",
+        "context_url": "https://www.upadz.io/guides/tiktok-ad-examples",
+        "reported_metric": "28K likes",
+        "ctr_top_percent_band": 46,
+        "documented_angle": "A named red shade leads into an aisle search and product boxes.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Show the result first",
+        "psychology": "Curiosity",
+        "hypothesis": "Seeing the end creates a reason to find out how it happened.",
+        "lesson": "Start with the shopper’s vocabulary for the look, then show the options."
+      },
+      "original_draft": {
+        "hook": "Which red would you pick off this shelf?",
+        "body": "The photo I saved looks almost brown in the shade. I’ve got two colour cards here, and the ends are where they differ.",
+        "filming_direction": "Compare authorised hair swatches against a neutral card. Box art alone cannot prove the final colour.",
+        "cta": "Take a reference photo when you choose."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 11,
+      "industry": "Fashion",
+      "reference": {
+        "title": "FITJEANS · Try-on campaign",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en-GB/inspiration/globalist-x-fitjeans?redirected=1",
+        "context_url": null,
+        "reported_metric": "87% rise in conversions",
+        "ctr_top_percent_band": null,
+        "documented_angle": "Campaign creators paired everyday styling with try-ons amplified through Spark Ads.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "One real task",
+        "psychology": "Usefulness",
+        "hypothesis": "A practical job gives the audience a standard for judging the product.",
+        "lesson": "Move from showroom posture to a real use case."
+      },
+      "original_draft": {
+        "hook": "Where do these jeans sit when seated?",
+        "body": "Standing up, I’m looking at the hem. Sitting down, all I care about is where this button ends up.",
+        "filming_direction": "Film standing and sitting in one side view. Keep the waistband visible.",
+        "cta": "Try the chair test before you decide."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 12,
+      "industry": "Fashion",
+      "reference": {
+        "title": "Hand Over · Creator styling",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en/inspiration/hand-over-enterprise-sl-tiktok-success-stories?redirected=1",
+        "context_url": null,
+        "reported_metric": "2.4M+ people reached by Spark Ads",
+        "ctr_top_percent_band": null,
+        "documented_angle": "Several creators filmed the label in their own everyday settings.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Keep the creator’s format",
+        "psychology": "Familiarity",
+        "hypothesis": "An audience can follow a familiar format even when the subject changes.",
+        "lesson": "Cast for a specific routine and give the person control over styling."
+      },
+      "original_draft": {
+        "hook": "How would a florist style this shirt?",
+        "body": "Apron on, sleeves up. The bit I’m watching is the cuff when I reach into this bucket for the last stem.",
+        "filming_direction": "Use a real florist or identify a staged styling exercise. Frame the cuff and bucket.",
+        "cta": "Try the cuff check in your work clothes."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 13,
+      "industry": "Fashion",
+      "reference": {
+        "title": "Baltic Born · Summer dress",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7204658044075655170",
+        "context_url": "https://www.upadz.io/guides/tiktok-ad-examples",
+        "reported_metric": "5K likes",
+        "ctr_top_percent_band": 25,
+        "documented_angle": "A floral dress fills a short seasonal clip with minimal copy.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Zoom in on one detail",
+        "psychology": "Attention",
+        "hypothesis": "Isolating a small feature makes it easier to see what matters.",
+        "lesson": "One moving detail can carry a short fashion clip."
+      },
+      "original_draft": {
+        "hook": "Where does this dress fall in flats?",
+        "body": "I’m skipping the heels. That seam in the pavement is my marker, so you can see the hem when I turn.",
+        "filming_direction": "Lock a full-length shot and keep the shoes visible throughout.",
+        "cta": "Would you wear flats or heels?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 14,
+      "industry": "Fashion",
+      "reference": {
+        "title": "Charles & Keith · Seasonal bag",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7610278619592851464/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "130K likes",
+        "ctr_top_percent_band": 36,
+        "documented_angle": "A short outfit caption gives the bag the starring role.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Change one thing",
+        "psychology": "Contrast",
+        "hypothesis": "Keeping the rest constant makes a change easier to judge.",
+        "lesson": "Use a matched shot so the accessory gets the credit."
+      },
+      "original_draft": {
+        "hook": "Does the bag change the whole outfit?",
+        "body": "White tee, dark jeans, same shoes. Here’s the look with my hands in my pockets. Now here’s the bag on my shoulder.",
+        "filming_direction": "Show the outfit with and without the bag. Keep framing, posture and lighting as similar as possible.",
+        "cta": "Which version looks more like you?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 15,
+      "industry": "Fashion",
+      "reference": {
+        "title": "Summer dress · Beach to city",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7380698314562535441/pc/en?rid=uayhs0o0dss",
+        "context_url": null,
+        "reported_metric": "41K likes",
+        "ctr_top_percent_band": 9,
+        "documented_angle": "The ad positions one dress for two different destinations.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Start with an occasion",
+        "psychology": "Relevance",
+        "hypothesis": "A particular event gives the customer a reason to consider the product.",
+        "lesson": "A packing constraint gives a transition a reason."
+      },
+      "original_draft": {
+        "hook": "Can this dress do both stops?",
+        "body": "Lunch by the water, dinner in town. I’ve only got room for one extra pair of shoes and a belt.",
+        "filming_direction": "Keep the dress fixed across two locations. Show every item added.",
+        "cta": "What would you pack for the second look?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 16,
+      "industry": "Fashion",
+      "reference": {
+        "title": "Garage · Colour haul",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7598255764024623105/pad/pt?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "19K likes",
+        "ctr_top_percent_band": 24,
+        "documented_angle": "A partner caption hints at wanting more colours.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Side by side",
+        "psychology": "Decision relief",
+        "hypothesis": "One visible difference makes a choice easier to judge.",
+        "lesson": "Let wardrobe compatibility guide the choice instead of hype."
+      },
+      "original_draft": {
+        "hook": "Which colour works with more of this?",
+        "body": "I’ve pulled out the three things I’d actually wear with it. I’m starting with the loudest pair of trousers.",
+        "filming_direction": "Lay each colour next to the same three garments in daylight.",
+        "cta": "Line it up with the colours you already own."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 17,
+      "industry": "Fashion",
+      "reference": {
+        "title": "Shop33 · Menswear affiliate",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7614559336832548882/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "6K likes",
+        "ctr_top_percent_band": 18,
+        "documented_angle": "The post points people interested in the outfit to an affiliate destination.",
+        "source_call_to_action": "The caption directs viewers to the creator’s bio link."
+      },
+      "analysis": {
+        "framework": "Zoom in on one detail",
+        "psychology": "Attention",
+        "hypothesis": "Isolating a small feature makes it easier to see what matters.",
+        "lesson": "Help people identify one item before asking them to act."
+      },
+      "original_draft": {
+        "hook": "Which piece makes this outfit work?",
+        "body": "I’d start with the trousers. Here’s the same shirt tucked in, then loose, so you can see where the proportions change.",
+        "filming_direction": "Show the waistband and hem in both takes. Keep item names on screen.",
+        "cta": "Save the version you’d wear."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 18,
+      "industry": "Fashion",
+      "reference": {
+        "title": "GODS BRAND · Outfit of the day",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7623377852411510792/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "1K likes",
+        "ctr_top_percent_band": 23,
+        "documented_angle": "A tagged daily outfit locates the style in a streetwear context.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Name the situation",
+        "psychology": "Belonging",
+        "hypothesis": "People can recognise themselves in the situation before hearing a pitch.",
+        "lesson": "Turn a style label into a feature people can recognise."
+      },
+      "original_draft": {
+        "hook": "What makes this tee sit so wide?",
+        "body": "I’d start with the trousers. Here’s the same shirt tucked in, then loose. Watch where the waistband disappears.",
+        "filming_direction": "Shoot seam placement, then layer the jacket in a continuous take.",
+        "cta": "Compare that seam with your favourite tee."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 19,
+      "industry": "Fashion",
+      "reference": {
+        "title": "Ask & Embla · Silver jewellery",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7610696108096667649/mobile/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "569 likes",
+        "ctr_top_percent_band": 36,
+        "documented_angle": "The caption proposes accessories as a small wardrobe upgrade.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Change one thing",
+        "psychology": "Contrast",
+        "hypothesis": "Keeping the rest constant makes a change easier to judge.",
+        "lesson": "Let viewers separate the impact of each layer."
+      },
+      "original_draft": {
+        "hook": "One chain or the full stack?",
+        "body": "I’m keeping the neckline plain. First the short one, then the longer one. Look at where the two meet when I lean forward.",
+        "filming_direction": "Use a locked crop on the neckline and show the actual overlap.",
+        "cta": "Which length would you wear on its own?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 20,
+      "industry": "Fashion",
+      "reference": {
+        "title": "Gymshark · Partner post",
+        "platform": "Instagram",
+        "creator": "@mariagutx",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/DYmvCLht1ao/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "1.9M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The Reel listing pairs brand handles with a creator discount code. Its footage is unconfirmed.",
+        "source_call_to_action": "A discount and code appear in the listing. Current validity unknown."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "A discount can close a sale. It cannot explain the fit."
+      },
+      "original_draft": {
+        "hook": "Will these shorts hold my phone?",
+        "body": "This is the pocket I’d use between sets. Phone in, sit down, stand up. I want to know where the top edge lands.",
+        "filming_direction": "Show a stationary bench and a real phone. Do not claim security beyond this take.",
+        "cta": "Check the depth against your phone."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 21,
+      "industry": "Technology",
+      "reference": {
+        "title": "Samsung · Galaxy privacy display",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en/inspiration/samsung-galaxy-circle-season?redirected=1",
+        "context_url": null,
+        "reported_metric": "22.3M views in 48 hours",
+        "ctr_top_percent_band": null,
+        "documented_angle": "Creators demonstrated a phone display feature to their own audiences in a coordinated launch.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Side by side",
+        "psychology": "Decision relief",
+        "hypothesis": "One visible difference makes a choice easier to judge.",
+        "lesson": "Turn an invisible feature into a change of perspective. Never promise privacy."
+      },
+      "original_draft": {
+        "hook": "What can the next seat see?",
+        "body": "Here’s a dummy boarding pass from my seat. Now you’re sitting beside me. Try to read the gate number from there.",
+        "filming_direction": "Use invented travel details only. Keep brightness fixed and change only the viewing angle.",
+        "cta": "Which angle would you test next?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 22,
+      "industry": "Technology",
+      "reference": {
+        "title": "VOPLLS · Projector",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7514788812432195600/pc/en",
+        "context_url": null,
+        "reported_metric": "13K likes",
+        "ctr_top_percent_band": 1,
+        "documented_angle": "The caption asks viewers to choose between options for movie night.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Side by side",
+        "psychology": "Decision relief",
+        "hypothesis": "One visible difference makes a choice easier to judge.",
+        "lesson": "Give a broad comparison a single judging criterion."
+      },
+      "original_draft": {
+        "hook": "Wall or sheet for movie night?",
+        "body": "Same projector, same distance. I’ve picked a scene with small subtitles because that’s the bit I need to read from the sofa.",
+        "filming_direction": "Use original footage. Lock focus and exposure, change surfaces and show equal crops.",
+        "cta": "Which one would you set up?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 23,
+      "industry": "Technology",
+      "reference": {
+        "title": "LOFREE · Mechanical keyboard",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7518628909803421712/pc/en",
+        "context_url": null,
+        "reported_metric": "661 likes",
+        "ctr_top_percent_band": 1,
+        "documented_angle": "A reply caption combines a specific keyboard with sound-test and ASMR tags.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Answer a buyer",
+        "psychology": "Recognition",
+        "hypothesis": "A specific doubt gives the viewer a reason to stay for the answer.",
+        "lesson": "Use real audio where the microphone can capture the property."
+      },
+      "original_draft": {
+        "hook": "What does the space bar sound like?",
+        "body": "Headphones on if you like. First the letters, then the space bar, then I’ll type one whole sentence at normal speed.",
+        "filming_direction": "Use an unchanged mic position and gain. Remove backing music. Retain real keystrokes.",
+        "cta": "Would you share a desk with that sound?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 24,
+      "industry": "Technology",
+      "reference": {
+        "title": "Anker · Magnetic charger",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7330949247426314241/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "68K likes",
+        "ctr_top_percent_band": 16,
+        "documented_angle": "A product-led caption identifies a portable magnetic phone charger.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Test a constraint",
+        "psychology": "Uncertainty",
+        "hypothesis": "A boundary gives the attempt a clear pass or fail condition.",
+        "lesson": "Physical handling is easier to establish on camera than battery performance."
+      },
+      "original_draft": {
+        "hook": "Can I grip this phone one-handed?",
+        "body": "The charger goes on the back. My little finger usually sits right here, and this is the corner I’m trying to reach.",
+        "filming_direction": "Use a compatible device over a desk. Show the full hand from the side.",
+        "cta": "Check where your fingers land on your own case."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 25,
+      "industry": "Technology",
+      "reference": {
+        "title": "OPPO · Reno phone upgrade",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7603287947131502609/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "19K likes",
+        "ctr_top_percent_band": 93,
+        "documented_angle": "An ambassador marks a phone change and names a collage feature they want to try.",
+        "source_call_to_action": "The caption invites viewers to follow for more desk content."
+      },
+      "analysis": {
+        "framework": "Build something",
+        "psychology": "Completion",
+        "hypothesis": "A transformation gives the viewer a natural reason to stay for the final shot.",
+        "lesson": "Give an upgrade a creative assignment people can follow."
+      },
+      "original_draft": {
+        "hook": "What can I make from three photos?",
+        "body": "One wide shot of the desk, one close-up of the keys and one of the lamp. Here’s the edit beside the originals.",
+        "filming_direction": "Use owned photos and record the real supported editor. Show any manual steps.",
+        "cta": "Which photo would you make the centrepiece?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 26,
+      "industry": "Technology",
+      "reference": {
+        "title": "Huawei · App availability",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7628924638119444498/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "6K likes",
+        "ctr_top_percent_band": 45,
+        "documented_angle": "The caption names two locally relevant apps and suggests checking availability.",
+        "source_call_to_action": "The caption proposes an immediate download."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "A compatibility question matters more than an abstract specification."
+      },
+      "original_draft": {
+        "hook": "Can this phone run my daily apps?",
+        "body": "These are the two names I’d check before switching. I’m searching for each one on this exact device, in this region.",
+        "filming_direction": "Use public app listings. Distinguish finding, installing and successfully using the app.",
+        "cta": "Check your own two essentials before switching."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 27,
+      "industry": "Technology",
+      "reference": {
+        "title": "Headphones · Price reveal",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7574747565885407233/pc/en",
+        "context_url": null,
+        "reported_metric": "5K likes",
+        "ctr_top_percent_band": 1,
+        "documented_angle": "An informal caption includes a personal delivered price and jokes about the exit.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "Keep a personal price example separate from a universal offer."
+      },
+      "original_draft": {
+        "hook": "What did these headphones cost delivered?",
+        "body": "The number on the listing is one thing. I’ve got the basket open, and this is where postage comes into it.",
+        "filming_direction": "Only show a real approved price with region and date. Hide all personal details.",
+        "cta": "Check the total for your postcode."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 28,
+      "industry": "Technology",
+      "reference": {
+        "title": "Powmus · Tablet bundle",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7549797261304578049/pc/en",
+        "context_url": null,
+        "reported_metric": "607 likes",
+        "ctr_top_percent_band": 1,
+        "documented_angle": "The listing combines tablet specifications with bundled accessories.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "One real task",
+        "psychology": "Usefulness",
+        "hypothesis": "A practical job gives the audience a standard for judging the product.",
+        "lesson": "Translate bundle contents into a space decision."
+      },
+      "original_draft": {
+        "hook": "Can this tablet replace my desk setup?",
+        "body": "I’ve got one café table and a coffee taking up half of it. Here’s the keyboard, the tablet and the space left for a mouse.",
+        "filming_direction": "Show verified accessories and distinguish any extras. Demonstrate a sample document.",
+        "cta": "Lay out your daily kit before you choose."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 29,
+      "industry": "Technology",
+      "reference": {
+        "title": "HP Spectre · Laptop launch",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en/inspiration/hp-ai-pc-launch-case-study",
+        "context_url": null,
+        "reported_metric": "1.7× intent lift in Thailand",
+        "ctr_top_percent_band": null,
+        "documented_angle": "HP partnered with creators for a multi-stage campaign in Thailand and Vietnam.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "One real task",
+        "psychology": "Usefulness",
+        "hypothesis": "A practical job gives the audience a standard for judging the product.",
+        "lesson": "A single credible workflow makes a broad technology pitch concrete."
+      },
+      "original_draft": {
+        "hook": "Can I finish this edit away from home?",
+        "body": "There’s one change left on this poster. I need to move the date, export it and see what the small print looks like.",
+        "filming_direction": "Record an actual supported workflow with your own poster. Label any time cuts.",
+        "cta": "Test the task you do most often."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 30,
+      "industry": "Technology",
+      "reference": {
+        "title": "Watch7 listing · Notifications",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7625168204939542535/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "2K likes",
+        "ctr_top_percent_band": 21,
+        "documented_angle": "The listing leads with wrist-based calling and notification features.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Zoom in on one detail",
+        "psychology": "Attention",
+        "hypothesis": "Isolating a small feature makes it easier to see what matters.",
+        "lesson": "Show the limit of a display with an ordinary message."
+      },
+      "original_draft": {
+        "hook": "Can I read this watch mid-walk?",
+        "body": "Here’s a made-up message with a time and a meeting spot. I’m stopping at the corner to see how much fits on one screen.",
+        "filming_direction": "Show a dummy notification outdoors while stationary. Avoid personal or health data.",
+        "cta": "Which bit would you want visible first?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 31,
+      "industry": "Fitness",
+      "reference": {
+        "title": "SmartWorkout · Resistance band challenge",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en/inspiration/smartworkout-tiktok-success-stories",
+        "context_url": null,
+        "reported_metric": "30M video views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "TikTok documents a street challenge alongside tutorials and product-care clips.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Give the viewer a role",
+        "psychology": "Play",
+        "hypothesis": "A rule, a choice and a finish invite viewers to take part.",
+        "lesson": "Borrow the clear game rule. A prize or demanding exercise is optional."
+      },
+      "original_draft": {
+        "hook": "Can you spot the missing gym item?",
+        "body": "I’ve packed my bands, a towel and my bottle. There’s one empty outline on the mat. Here’s what goes there.",
+        "filming_direction": "Make a genuine packing puzzle from confirmed kit contents. Reveal the last accessory without suggesting it comes free.",
+        "cta": "Play it back and see what you missed."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 32,
+      "industry": "Fitness",
+      "reference": {
+        "title": "WHOOP · Mixed bedtime habits",
+        "platform": "Instagram",
+        "creator": "@alieurquhart",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/DaBJsZ2JKX6/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "3.8M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The Reel caption admits that both tidy routines and late-night scrolling can happen.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Name the situation",
+        "psychology": "Belonging",
+        "hypothesis": "People can recognise themselves in the situation before hearing a pitch.",
+        "lesson": "A small contradiction can be more relatable than a perfect routine."
+      },
+      "original_draft": {
+        "hook": "Which bedtime routine looks more familiar?",
+        "body": "On this side, a book and a glass of water. On this side, a phone on two per cent. Same person, different Tuesdays.",
+        "filming_direction": "Stage both scenes. Include a real wearable without claiming it changed sleep.",
+        "cta": "Which bedside table looks like yours?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 33,
+      "industry": "Fitness",
+      "reference": {
+        "title": "WHOOP · Training and recovery",
+        "platform": "Instagram",
+        "creator": "@baileyobrien_",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/DVsnXtpkt7t/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "3.2M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The listing connects today’s effort with tomorrow’s recovery.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Inside a routine",
+        "psychology": "Familiarity",
+        "hypothesis": "A recognisable moment helps someone picture the product in their own day.",
+        "lesson": "Look at the transition out of the activity as well as the activity itself."
+      },
+      "original_draft": {
+        "hook": "What happens after the gym bag lands?",
+        "body": "The shoes are by the door. Before I plan tomorrow, I want to put this session beside the rest of the week.",
+        "filming_direction": "Show only a real, consented or demo activity log. Do not invent a readiness score.",
+        "cta": "What do you record after a session?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 34,
+      "industry": "Fitness",
+      "reference": {
+        "title": "Ketone-IQ · Skater challenge",
+        "platform": "Instagram",
+        "creator": "@thorupviktor",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/C7EThibK-34/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "2.8M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A skater frames a timed dry-land challenge. The caption cannot establish supplement effects.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Test a constraint",
+        "psychology": "Uncertainty",
+        "hypothesis": "A boundary gives the attempt a clear pass or fail condition.",
+        "lesson": "Create clear boundaries while separating sport footage from supplement claims."
+      },
+      "original_draft": {
+        "hook": "How much room does skate training take?",
+        "body": "I’ve marked out the space with tape. Watch the outside edge of each shoe when I go from one side to the other.",
+        "filming_direction": "Film a qualified athlete doing their familiar routine. No product performance inference.",
+        "cta": "Would that space fit in your garage?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 35,
+      "industry": "Fitness",
+      "reference": {
+        "title": "WHOOP × Golf Digest · Sibling contest",
+        "platform": "Instagram",
+        "creator": "@golfdigest",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/DSnGBxZjjBQ/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "815K views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The listing sets up several siblings competing across multiple challenges.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Give the viewer a role",
+        "psychology": "Play",
+        "hypothesis": "A rule, a choice and a finish invite viewers to take part.",
+        "lesson": "An easy-to-follow score lets the audience judge the result."
+      },
+      "original_draft": {
+        "hook": "Who gets closest with one putt?",
+        "body": "Same ball, same mark. Everyone gets one go. I’m marking that first putt so you can see what the others have to beat.",
+        "filming_direction": "Mark the resting positions. Show each attempt and measure from the same point.",
+        "cta": "Who would you put up first?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 36,
+      "industry": "Fitness",
+      "reference": {
+        "title": "Leelo Active · Australian activewear",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en/inspiration/leelo-active-megaphone",
+        "context_url": null,
+        "reported_metric": "4.5× average ROAS over a year",
+        "ctr_top_percent_band": null,
+        "documented_angle": "An Australian label combined native posts and in-feed creative with targeted distribution.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Change one thing",
+        "psychology": "Contrast",
+        "hypothesis": "Keeping the rest constant makes a change easier to judge.",
+        "lesson": "A plausible transition can make a fit check feel like a story."
+      },
+      "original_draft": {
+        "hook": "Does this top work under a jacket?",
+        "body": "I’ve got ten minutes between class and coffee. The bit I’d check is where these straps sit when I add the jacket.",
+        "filming_direction": "Show both looks from the same angle. Keep the actual seams and straps visible.",
+        "cta": "Try the second layer before you buy."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 37,
+      "industry": "Fitness",
+      "reference": {
+        "title": "Decathlon · Sport in everyday life",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en/inspiration/decathlon-tiktok-creator-marketplace?redirected=1",
+        "context_url": null,
+        "reported_metric": "71% lift in view-through rate",
+        "ctr_top_percent_band": null,
+        "documented_angle": "One creator showed family activity outside, while another explored the retailer’s range.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Use a real location",
+        "psychology": "Context",
+        "hypothesis": "Real surroundings help the viewer estimate how something will fit their life.",
+        "lesson": "Fit the concept to the creator’s actual surroundings."
+      },
+      "original_draft": {
+        "hook": "How much sport fits in this backyard?",
+        "body": "It’s a short patch of grass. I’m using two cones for a goal and this soft ball. That garden chair is out of bounds.",
+        "filming_direction": "Show a clear play area and a short game with permission from participants.",
+        "cta": "What would you play in that space?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 38,
+      "industry": "Fitness",
+      "reference": {
+        "title": "True Fitness · Local gym",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7596228415469961217/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "271 likes",
+        "ctr_top_percent_band": 28,
+        "documented_angle": "The ad leads with proximity, then names training zones and studios.",
+        "source_call_to_action": "The caption invites a direct message for a trial. Availability unverified."
+      },
+      "analysis": {
+        "framework": "Use a real location",
+        "psychology": "Context",
+        "hypothesis": "Real surroundings help the viewer estimate how something will fit their life.",
+        "lesson": "Show a local practical barrier before listing amenities."
+      },
+      "original_draft": {
+        "hook": "How far is this gym from the station?",
+        "body": "I’m starting at the exit I’d use after work. Here’s the front door, then the space I’d head to for a class.",
+        "filming_direction": "Record the real route. Label edits and avoid filming other members without consent.",
+        "cta": "Check the route from your usual stop."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 39,
+      "industry": "Fitness",
+      "reference": {
+        "title": "Drink Love · Day in the life",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7622331014942097409/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "5K likes",
+        "ctr_top_percent_band": 14,
+        "documented_angle": "A workout-day caption positions a drink inside an active routine.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Inside a routine",
+        "psychology": "Familiarity",
+        "hypothesis": "A recognisable moment helps someone picture the product in their own day.",
+        "lesson": "Place the product at the exact moment someone reaches for it."
+      },
+      "original_draft": {
+        "hook": "Where does the bottle go between sets?",
+        "body": "Towel here, keys in the locker. I want this within reach without leaving it on the floor where people walk.",
+        "filming_direction": "Frame the bottle in an approved storage spot. Make no physiological claims.",
+        "cta": "Where do you keep yours?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 40,
+      "industry": "Fitness",
+      "reference": {
+        "title": "Joinet · Gym flask",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7623807843158474772/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "481 likes",
+        "ctr_top_percent_band": 52,
+        "documented_angle": "The ad names multiple uses for a flask, including the gym and work.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Test a constraint",
+        "psychology": "Uncertainty",
+        "hypothesis": "A boundary gives the attempt a clear pass or fail condition.",
+        "lesson": "Two real use cases can answer one shared purchase question."
+      },
+      "original_draft": {
+        "hook": "Will this flask fit both holders?",
+        "body": "This narrow side pocket is the first test. The bike at the gym has a completely different shape, so that gets a turn too.",
+        "filming_direction": "Use a stationary exercise bike. Show both insertions without forcing either.",
+        "cta": "Measure the narrower holder before you buy."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 41,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "Marinela · Sponch craft crossover",
+        "platform": "Instagram",
+        "creator": null,
+        "scope": "Meta ad on IG",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://www.facebook.com/ads/library/?id=2965177743832604",
+        "context_url": "https://www.upadz.io/guides/ugc-examples",
+        "reported_metric": "Counts unavailable",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A maker recreates a snack in yarn and compares the pair.",
+        "source_call_to_action": "A pattern link plus a shop button."
+      },
+      "analysis": {
+        "framework": "Build something",
+        "psychology": "Completion",
+        "hypothesis": "A transformation gives the viewer a natural reason to stay for the final shot.",
+        "lesson": "Let a creator use their actual craft. The product can be the reference object."
+      },
+      "original_draft": {
+        "hook": "Can a biscuit become a birthday card?",
+        "body": "I’m using the scalloped edge for the outline. The little dots are easy. It’s that wobbly line of filling I want to get right.",
+        "filming_direction": "Film an original drawing with the biscuit alongside it. Reveal the finished card next to the snack.",
+        "cta": "Which snack should I draw next?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 42,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "HelloFresh · Dinner party",
+        "platform": "Instagram",
+        "creator": "@neeniesteenie",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/DQaJIljEgg8/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "4M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The caption connects a meal kit with a themed dinner party and an unexpectedly good evening.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Mini story",
+        "psychology": "Emotional investment",
+        "hypothesis": "A small problem and a person with a goal give the ending meaning.",
+        "lesson": "Give the recipe a social problem to solve."
+      },
+      "original_draft": {
+        "hook": "Can one meal kit host games night?",
+        "body": "One person’s running late. I’ve got a table full of cards and exactly this much room for dinner. Here’s how I’m plating it.",
+        "filming_direction": "Use the pack’s actual serving count. Show plated portions beside the table layout.",
+        "cta": "Would you serve it on plates or share it?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 43,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "OLIPOP · Taco pairing",
+        "platform": "Instagram",
+        "creator": "@juixxe",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/DbL8XiXvatN/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "1M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The creator pairs a branded drink with tacos from a named vendor.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Side by side",
+        "psychology": "Decision relief",
+        "hypothesis": "One visible difference makes a choice easier to judge.",
+        "lesson": "A familiar food gives a drink comparison a clear setting."
+      },
+      "original_draft": {
+        "hook": "Which drink gets the spicy taco?",
+        "body": "I’ve got two flavours and one plate. I’m splitting the taco so I can try the same filling with both.",
+        "filming_direction": "Film real tasting reactions. Leave the verdict open and keep flavours visible.",
+        "cta": "What would you pair with this one?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 44,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "Poppi · Movie night",
+        "platform": "Instagram",
+        "creator": "@sydneymcardoso",
+        "scope": "Partnership Reel",
+        "evidence": "Post listing",
+        "source_url": "https://www.instagram.com/reel/DayIJuNMIS9/",
+        "context_url": "https://adsranked.com/instagram-partnership-ads/",
+        "reported_metric": "2M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The Reel caption ties preparation for a movie night to a specific theme.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Start with an occasion",
+        "psychology": "Relevance",
+        "hypothesis": "A particular event gives the customer a reason to consider the product.",
+        "lesson": "A simple visual rule gives the viewer a job."
+      },
+      "original_draft": {
+        "hook": "Can the snacks match the movie poster?",
+        "body": "There’s red, blue and a tiny bit of yellow. I’ve got the cans sorted. It’s the yellow snack I’m stuck on.",
+        "filming_direction": "Use an original colour card, arrange real snacks and reveal the tray.",
+        "cta": "What would you put in the yellow spot?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 45,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "Poppi · After a date",
+        "platform": "TikTok",
+        "creator": "@cassidy.blog",
+        "scope": "Tagged partnership",
+        "evidence": "Post listing",
+        "source_url": "https://www.tiktok.com/@cassidy.blog/video/7689829471876107533",
+        "context_url": "https://ugcagent.app/ugc-ads/examples/tiktok/",
+        "reported_metric": "3.4M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A tagged two-person skit is framed around the moment after date night.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Mini story",
+        "psychology": "Emotional investment",
+        "hypothesis": "A small problem and a person with a goal give the ending meaning.",
+        "lesson": "A tiny disagreement can make the product essential to the scene."
+      },
+      "original_draft": {
+        "hook": "Who gets the last cold can?",
+        "body": "We’ve both just looked in the fridge. There’s one can, two glasses, and someone’s already brought out the measuring jug.",
+        "filming_direction": "Stage the scene as a skit. Keep the actual split and both reactions in shot.",
+        "cta": "How would you split it?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 46,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "OLIPOP · Autumn restock",
+        "platform": "TikTok",
+        "creator": "@victoria_lightfoot",
+        "scope": "Tagged partnership",
+        "evidence": "Post listing",
+        "source_url": "https://www.tiktok.com/@victoria_lightfoot/video/7690701146515688735",
+        "context_url": "https://ugcagent.app/ugc-ads/examples/tiktok/",
+        "reported_metric": "530K views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A voiceover post uses a seasonal home restock without showing a face.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Inside a routine",
+        "psychology": "Familiarity",
+        "hypothesis": "A recognisable moment helps someone picture the product in their own day.",
+        "lesson": "A restock becomes a story when space runs out."
+      },
+      "original_draft": {
+        "hook": "Can one shelf hold the weekend drinks?",
+        "body": "I’m leaving space for the leftovers first. The tall bottles have to stand up, so the cans get whatever’s left.",
+        "filming_direction": "Use overhead fridge footage. Keep the starting quantity and any overflow visible.",
+        "cta": "Save this layout for your next restock."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 47,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "Tilda · Rice bowl",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7623702584751226887/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "12K likes",
+        "ctr_top_percent_band": 36,
+        "documented_angle": "The caption supplies a single-portion bowl recipe built around packaged rice.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "One real task",
+        "psychology": "Usefulness",
+        "hypothesis": "A practical job gives the audience a standard for judging the product.",
+        "lesson": "Give people a reusable arrangement alongside the product."
+      },
+      "original_draft": {
+        "hook": "What fits in one lunch bowl?",
+        "body": "Rice is the base. I’ve got cucumber, avocado and the last of the carrots. I’m leaving this corner for the dressing.",
+        "filming_direction": "Use prepared ingredients and follow packet directions. Show actual quantities from above.",
+        "cta": "Save the layout for your next lunch."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 48,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "Pistachio ice cream · Two formats",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7602711864274927634/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "7K likes",
+        "ctr_top_percent_band": 22,
+        "documented_angle": "The ad introduces a new flavour with stick and tub options at stated prices.",
+        "source_call_to_action": "The caption invites a trial and lists two prices."
+      },
+      "analysis": {
+        "framework": "Side by side",
+        "psychology": "Decision relief",
+        "hypothesis": "One visible difference makes a choice easier to judge.",
+        "lesson": "Make a format decision depend on where the customer is going."
+      },
+      "original_draft": {
+        "hook": "Stick or tub for the walk home?",
+        "body": "One hand’s got the shopping. The other’s got to manage dessert. I’ve brought a spoon, but I’m starting to question that decision.",
+        "filming_direction": "Show the two formats and the one-handed constraint. Do not infer value from pack size alone.",
+        "cta": "Which one are you taking?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 49,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "Manila coffee · Busy day",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7615930277400903698/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "460K likes",
+        "ctr_top_percent_band": 21,
+        "documented_angle": "The caption groups coffee with travel and ambition in a city identity.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Name the situation",
+        "psychology": "Belonging",
+        "hypothesis": "People can recognise themselves in the situation before hearing a pitch.",
+        "lesson": "Give the audience one recognisable detail about their day."
+      },
+      "original_draft": {
+        "hook": "Where does coffee fit on departure day?",
+        "body": "My bag’s packed. My boarding pass is on my phone. Now I’ve got one free hand and a cup with nowhere to go.",
+        "filming_direction": "Use a staged travel setup and dummy pass. Show the cup beside the actual bag.",
+        "cta": "Are you a sit-down or takeaway person?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 50,
+      "industry": "Food & beverages",
+      "reference": {
+        "title": "Apple cider · Holiday recipe",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7585719468916080657/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "11K likes",
+        "ctr_top_percent_band": 42,
+        "documented_angle": "A festive recipe caption links hot cider with family gatherings and the smell of spices.",
+        "source_call_to_action": "The caption points to the recipe below."
+      },
+      "analysis": {
+        "framework": "Start with an occasion",
+        "psychology": "Relevance",
+        "hypothesis": "A particular event gives the customer a reason to consider the product.",
+        "lesson": "Use details viewers can see to suggest a sense the camera cannot capture."
+      },
+      "original_draft": {
+        "hook": "What goes in the first holiday mug?",
+        "body": "There’s a strip of orange peel here and a cinnamon stick over there. Before I pour, I’m putting a different garnish in each cup.",
+        "filming_direction": "Frame two mugs and a real prepared drink. Describe only aromas the creator experiences.",
+        "cta": "Which garnish would you choose?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 51,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Drain hair catcher · Silent reveal",
+        "platform": "Instagram",
+        "creator": null,
+        "scope": "Meta ad on IG",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://www.facebook.com/ads/library/?id=687157490751502",
+        "context_url": "https://www.upadz.io/guides/ugc-examples",
+        "reported_metric": "Counts unavailable",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A flower-shaped tool lifts debris in a silent shower demo.",
+        "source_call_to_action": "Comment keyword, storefront or shop button."
+      },
+      "analysis": {
+        "framework": "Set up a payoff",
+        "psychology": "Curiosity",
+        "hypothesis": "An unfinished question invites viewers to wait for the missing detail.",
+        "lesson": "Let the object create the question. Give the reveal enough time to register."
+      },
+      "original_draft": {
+        "hook": "Why is there a flower down there?",
+        "body": "From above, all you see is the top. Underneath is the bit I’d want to check before putting this in my shower.",
+        "filming_direction": "Film a gloved removal over a tray. Keep the real result. Also test a silent cut.",
+        "cta": "Check your drain shape before choosing one."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 52,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Amerisleep · AS6 review",
+        "platform": "Instagram",
+        "creator": null,
+        "scope": "Meta ad on IG",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://www.facebook.com/ads/library/?id=3397061010469742",
+        "context_url": "https://www.upadz.io/guides/ugc-examples",
+        "reported_metric": "Counts unavailable",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A bedroom review discusses setup and feel.",
+        "source_call_to_action": "Comment keyword for a link, plus shopping button."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "Turn an opinion about comfort into a visible action. Only genuine users can testify."
+      },
+      "original_draft": {
+        "hook": "What does the mattress edge do?",
+        "body": "I’m sitting where I’d normally tie my shoes. Watch this corner while I sit down and stand back up.",
+        "filming_direction": "Keep the edge in profile. Show the actual response without making a support claim.",
+        "cta": "Try sitting on the edge when you compare."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 53,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Strolee · Double stroller",
+        "platform": "Instagram",
+        "creator": null,
+        "scope": "Meta ad on IG",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://www.facebook.com/ads/library/?id=1401128741431807",
+        "context_url": "https://www.upadz.io/guides/ugc-examples",
+        "reported_metric": "Counts unavailable",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A speaker lists three reasons and shows the stroller outdoors.",
+        "source_call_to_action": "Spoken and written prompt to tap through."
+      },
+      "analysis": {
+        "framework": "Count down the steps",
+        "psychology": "Progress",
+        "hypothesis": "A known number of steps makes the remaining commitment clear.",
+        "lesson": "Make every list item earn its own shot."
+      },
+      "original_draft": {
+        "hook": "Three things I’d check in a double pram.",
+        "body": "First the doorway. Then the folded size. Last up, the spot where my bag would go when both seats are taken.",
+        "filming_direction": "Use an empty pram, ordinary doorway and parked car. Follow the manual. Show actual storage.",
+        "cta": "Measure your narrowest doorway first."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 54,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Craft Hub · Puzzle packing",
+        "platform": "Instagram",
+        "creator": null,
+        "scope": "Meta ad on IG",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://www.facebook.com/ads/library/?id=2964228103920751",
+        "context_url": "https://www.upadz.io/guides/ugc-examples",
+        "reported_metric": "Counts unavailable",
+        "ctr_top_percent_band": null,
+        "documented_angle": "Packing footage leads to detailed puzzle pieces and a sales card.",
+        "source_call_to_action": "Shopping prompt with unverified urgency."
+      },
+      "analysis": {
+        "framework": "Zoom in on one detail",
+        "psychology": "Attention",
+        "hypothesis": "Isolating a small feature makes it easier to see what matters.",
+        "lesson": "Replace a vague promise of surprise with a fair clue."
+      },
+      "original_draft": {
+        "hook": "Which piece gives the picture away?",
+        "body": "I’ve covered the box. You get one corner, this tiny piece and a section of the border before I turn it over.",
+        "filming_direction": "Use a real puzzle and keep the final image hidden until the reveal.",
+        "cta": "When did you work it out?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 55,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Plush rug · Care question",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7501874395150041104/pc/en",
+        "context_url": null,
+        "reported_metric": "1K likes",
+        "ctr_top_percent_band": 1,
+        "documented_angle": "The creator caption combines excitement about texture with a washing claim.",
+        "source_call_to_action": "The caption points to the in-app cart."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "Turn a desirable feature into a practical condition."
+      },
+      "original_draft": {
+        "hook": "Will this rug fit my laundry setup?",
+        "body": "It looks small in the photo. Folded up, this is what I’m working with. The care label is the part I’d check next.",
+        "filming_direction": "Show size and the real care label. Do not place it in a machine without confirmed compatibility.",
+        "cta": "Check your machine limits against the label."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 56,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Pomegranate juicer · Yield",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7634803440136585224/pc/vi?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "2K likes",
+        "ctr_top_percent_band": 7,
+        "documented_angle": "A quoted customer describes how much juice came from one fruit.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Invite a prediction",
+        "psychology": "Participation",
+        "hypothesis": "A guess gives the viewer a personal stake in the reveal.",
+        "lesson": "Replace somebody else’s testimonial with a repeatable live attempt."
+      },
+      "original_draft": {
+        "hook": "How far will one pomegranate fill this?",
+        "body": "Here’s the glass. I’m putting a band around where I think the juice will stop. One fruit, one pour.",
+        "filming_direction": "Film the actual amount in a clear marked glass. Avoid typical-yield promises.",
+        "cta": "Was your guess above or below mine?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 57,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Dr. Beckmann · Stain routine",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7600723186410307600/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "4K likes",
+        "ctr_top_percent_band": 42,
+        "documented_angle": "The caption frames seasonal stains as a short sequence of actions.",
+        "source_call_to_action": "The caption gives a sequence of product-use instructions."
+      },
+      "analysis": {
+        "framework": "Count down the steps",
+        "psychology": "Progress",
+        "hypothesis": "A known number of steps makes the remaining commitment clear.",
+        "lesson": "An honest small test is more useful than a guaranteed time claim."
+      },
+      "original_draft": {
+        "hook": "What would you do with this spill?",
+        "body": "I’ve got a scrap of the same fabric. Before this goes near the shirt, here’s the label and the patch I’m checking.",
+        "filming_direction": "Use a compatible scrap, follow the actual label and keep both lighting and drying state comparable.",
+        "cta": "Read the care tag before trying it."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 58,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Bartesian · Countertop appliance",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7600443969302970386/pc/en",
+        "context_url": null,
+        "reported_metric": "1K likes",
+        "ctr_top_percent_band": 1,
+        "documented_angle": "The ad compares a drinks machine to having help at home.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "One real task",
+        "psychology": "Usefulness",
+        "hypothesis": "A practical job gives the audience a standard for judging the product.",
+        "lesson": "Test the overlooked cost of convenience in a real room."
+      },
+      "original_draft": {
+        "hook": "How much counter space does hosting take?",
+        "body": "I’ve got two glasses here and a tray that still needs somewhere to land. Let’s see how much bench is left once everything’s out.",
+        "filming_direction": "Stage a non-alcoholic setup. Frame the real appliance and remaining space without making performance claims.",
+        "cta": "Where would the tray go in your kitchen?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 59,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Domex · Event recap",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7603007377835737104/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "2K likes",
+        "ctr_top_percent_band": 38,
+        "documented_angle": "A parent’s event recap connects the brand demonstration to household routines.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Keep the creator’s format",
+        "psychology": "Familiarity",
+        "hypothesis": "An audience can follow a familiar format even when the subject changes.",
+        "lesson": "Use the creator’s viewpoint to notice something easy to overlook."
+      },
+      "original_draft": {
+        "hook": "Which kitchen spot gets missed on camera?",
+        "body": "Everyone sees the shiny bench. I’m turning the camera around because this handle is what I touch with messy hands.",
+        "filming_direction": "Show visible marks only. Follow applicable product directions and never infer disinfection from shine.",
+        "cta": "What’s the first handle you’d check?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 60,
+      "industry": "Home & lifestyle",
+      "reference": {
+        "title": "Cooling sheets · Product label",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7187146317822590977/pc/en?countryCode=ALL&period=7",
+        "context_url": null,
+        "reported_metric": "39K likes",
+        "ctr_top_percent_band": 14,
+        "documented_angle": "The entire ad caption centres on a cooling claim. It provides no filmed evidence of temperature.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "When the headline cannot be filmed, change the question to something that can."
+      },
+      "original_draft": {
+        "hook": "What can a sheet video actually show?",
+        "body": "I can’t show you how cool this feels through a phone. I can show you the weave, the label and how it sits over this corner.",
+        "filming_direction": "Shoot the actual material label, close weave and corner fit. Avoid a temperature verdict.",
+        "cta": "Check the fabric and pocket depth first."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 61,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "Photomath · Creator demonstrations",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en-US/inspiration/photomath-lowers-campaign-costs",
+        "context_url": null,
+        "reported_metric": "76.7K+ iOS installs",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The app campaign used creator videos with text and green-screen effects.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Answer a buyer",
+        "psychology": "Recognition",
+        "hypothesis": "A specific doubt gives the viewer a reason to stay for the answer.",
+        "lesson": "A specific point of confusion gives the screen recording a purpose."
+      },
+      "original_draft": {
+        "hook": "Where did my maths go wrong?",
+        "body": "I’ve put my working beside the example. See that minus sign on line two? That’s the exact bit I want to check.",
+        "filming_direction": "Use an original practice problem. Show real supported steps and verify the maths independently.",
+        "cta": "Find the first line where yours changes."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 62,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "Duolingo · Streak storyline",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en-US/inspiration/ad-awards-duolingo-case-study",
+        "context_url": null,
+        "reported_metric": "34.83M impressions",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The campaign turned a streak mechanic into a recurring fictional ritual using POV clips.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Mini story",
+        "psychology": "Emotional investment",
+        "hypothesis": "A small problem and a person with a goal give the ending meaning.",
+        "lesson": "Turn a real feature into a clear sketch using the creator’s own props."
+      },
+      "original_draft": {
+        "hook": "Who’s in charge of tonight’s streak?",
+        "body": "There’s a sticky note on my kettle, one on the remote, and one last reminder on the fridge. Apparently the kitchen’s invested.",
+        "filming_direction": "Stage an obviously comic scene. End on the real practice screen. Never invent app notifications.",
+        "cta": "Where would you put the last reminder?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 63,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "Cantina · Birthday skit",
+        "platform": "TikTok",
+        "creator": "@shellyyy0707",
+        "scope": "Tagged partnership",
+        "evidence": "Post listing",
+        "source_url": "https://www.tiktok.com/@shellyyy0707/video/7656903394216463646",
+        "context_url": "https://ugcagent.app/ugc-ads/examples/tiktok/",
+        "reported_metric": "17.6M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A tagged 23-second comedy post uses a birthday greeting. The listing gives no detailed product walkthrough.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Mini story",
+        "psychology": "Emotional investment",
+        "hypothesis": "A small problem and a person with a goal give the ending meaning.",
+        "lesson": "Lead with a social situation the audience understands in one sentence."
+      },
+      "original_draft": {
+        "hook": "Can a group chat plan a surprise?",
+        "body": "I’ve given everyone one job. Candles, cake, music. The person I’m worried about is the one who’s meant to keep it quiet.",
+        "filming_direction": "Use fictional names and an authorised mock conversation. Do not claim a feature unless shown in the real app.",
+        "cta": "Who would you trust with the secret?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 64,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "Composio · POV post",
+        "platform": "TikTok",
+        "creator": "@alessio.hackss",
+        "scope": "Tagged partnership",
+        "evidence": "Post listing",
+        "source_url": "https://www.tiktok.com/@alessio.hackss/video/7681522595824422165",
+        "context_url": "https://ugcagent.app/ugc-ads/examples/tiktok/",
+        "reported_metric": "2.8M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A tagged point-of-view clip uses an ambiguous question about someone’s idea.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Set up a payoff",
+        "psychology": "Curiosity",
+        "hypothesis": "An unfinished question invites viewers to wait for the missing detail.",
+        "lesson": "Give technical intrigue a visible input and an observable end state."
+      },
+      "original_draft": {
+        "hook": "Why have I got three tabs open?",
+        "body": "I’m moving one date from this sample request into a calendar. Before I close anything, I want to see where that date actually lands.",
+        "filming_direction": "Use a sandbox with dummy data and a supported integration. Show the real result including any manual work.",
+        "cta": "Pick one step you’d still check by hand."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 65,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "Locket · Friends post",
+        "platform": "TikTok",
+        "creator": "@lauren_journals",
+        "scope": "Tagged partnership",
+        "evidence": "Post listing",
+        "source_url": "https://www.tiktok.com/@lauren_journals/video/7673276222641589535",
+        "context_url": "https://ugcagent.app/ugc-ads/examples/tiktok/",
+        "reported_metric": "1.3M views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A short tagged clip introduces something friends have started doing together.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Name the situation",
+        "psychology": "Belonging",
+        "hypothesis": "People can recognise themselves in the situation before hearing a pitch.",
+        "lesson": "Show a ritual friends can repeat before explaining menus."
+      },
+      "original_draft": {
+        "hook": "What would your mate send at lunch?",
+        "body": "We’ve both got the same prompt. Send a photo of the weirdest thing on your desk. I’m going with this tiny chair.",
+        "filming_direction": "Use consenting participants. Show the real exchange without private information or a scripted friend reaction.",
+        "cta": "What would your photo be?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 66,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "Cici · University questions",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7623613312413040647/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "1K likes",
+        "ctr_top_percent_band": 26,
+        "documented_angle": "The caption suggests asking the assistant about university instead of guessing.",
+        "source_call_to_action": "The caption prompts viewers to ask a university question in the app."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "Teach viewers how to verify a software answer."
+      },
+      "original_draft": {
+        "hook": "Can this app untangle my timetable?",
+        "body": "Two classes, one building change and a very short gap. I’m pasting in a pretend timetable, then checking the answer against the times.",
+        "filming_direction": "Use dummy classes and show the calculation beside the output. Reveal any error.",
+        "cta": "Double-check the gap before trusting the plan."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 67,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "Writing tool · Robotic copy",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7634276754312429586/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "403 likes",
+        "ctr_top_percent_band": 66,
+        "documented_angle": "The caption names stiff writing as the problem and promises a quick fix.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Side by side",
+        "psychology": "Decision relief",
+        "hypothesis": "One visible difference makes a choice easier to judge.",
+        "lesson": "A blind comparison can expose a preference without claiming universal quality."
+      },
+      "original_draft": {
+        "hook": "Which email sounds like a real person?",
+        "body": "I’ve covered the labels. One version came from the editor and one’s mine. Listen to how each of them asks for Friday off.",
+        "filming_direction": "Use an invented email and the actual tool output. Reveal the labels after reading both.",
+        "cta": "Which one would you send?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 68,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "Fonts Keyboard · Custom type",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/6987437438600986625/pc/en?rid=iywrr2icq6m",
+        "context_url": null,
+        "reported_metric": "8K likes",
+        "ctr_top_percent_band": 9,
+        "documented_angle": "A German caption proposes using decorative type in messages and profiles.",
+        "source_call_to_action": "The caption encourages using the named keyboard app."
+      },
+      "analysis": {
+        "framework": "Change one thing",
+        "psychology": "Contrast",
+        "hypothesis": "Keeping the rest constant makes a change easier to judge.",
+        "lesson": "Judge visual customisation at the size people actually encounter it."
+      },
+      "original_draft": {
+        "hook": "Can you read this name at thumbnail size?",
+        "body": "Same name, three styles. They’re all big on this screen. Here’s what happens when I shrink them to profile size.",
+        "filming_direction": "Use the same placeholder name and compare the actual render on two supported screens.",
+        "cta": "Which one did you read first?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 69,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "CapCut · Memory edit",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/6986381978191233025/pc/en",
+        "context_url": null,
+        "reported_metric": "691K likes",
+        "ctr_top_percent_band": 68,
+        "documented_angle": "A TikTok listing presents the editor as a way to preserve moments.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Build something",
+        "psychology": "Completion",
+        "hypothesis": "A transformation gives the viewer a natural reason to stay for the final shot.",
+        "lesson": "Give the viewer a creative decision instead of touring every feature."
+      },
+      "original_draft": {
+        "hook": "Can five clips tell one afternoon?",
+        "body": "Here’s the train door, the two coffees, the beach, the rain and the ride back. I want to hear where the cut feels right.",
+        "filming_direction": "Edit five original clips, retain ambient sound and show the actual timeline before playback.",
+        "cta": "Where would you put the first cut?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 70,
+      "industry": "Software & apps",
+      "reference": {
+        "title": "McAfee · Travel partnership",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7572223455505973264/mobile/zh?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "85K likes",
+        "ctr_top_percent_band": 19,
+        "documented_angle": "The caption uses an extended trip and repeated public Wi-Fi situations as context.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Inside a routine",
+        "psychology": "Familiarity",
+        "hypothesis": "A recognisable moment helps someone picture the product in their own day.",
+        "lesson": "Use a repeated situation to frame a software habit without inventing a travel history."
+      },
+      "original_draft": {
+        "hook": "What’s on your travel setup checklist?",
+        "body": "Passport, charger, adapter. The thing I’d forget is on my phone. I’m checking the connection status before the bag gets zipped.",
+        "filming_direction": "Show only a demonstration status screen. Hide device details and make no security guarantees.",
+        "cta": "Save the checklist for your next trip."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 71,
+      "industry": "Automotive",
+      "reference": {
+        "title": "Hyundai · Keith Lee’s Palisade",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en-US/inspiration/hyundai-keith-lee-case-study?redirected=1",
+        "context_url": null,
+        "reported_metric": "53.5M impressions · 2.8M engagements",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A food reviewer turns his usual in-car review setup into a review of the car itself.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Keep the creator’s format",
+        "psychology": "Familiarity",
+        "hypothesis": "An audience can follow a familiar format even when the subject changes.",
+        "lesson": "Look for the background object in a creator’s usual format that could become the star."
+      },
+      "original_draft": {
+        "hook": "Where does the takeaway actually go?",
+        "body": "I’ve got the drink, the bag and this little tub of sauce. It’s the sauce I’m worried about. Where can I put it down while I eat?",
+        "filming_direction": "Park safely and stay parked. Show the actual console with the three containers.",
+        "cta": "What would you put in the cup holder first?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 72,
+      "industry": "Automotive",
+      "reference": {
+        "title": "Volkswagen · ID series",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en/inspiration/volkswagen-cross-media-case-study",
+        "context_url": null,
+        "reported_metric": "260M+ total views · 9.2M organic",
+        "ctr_top_percent_band": null,
+        "documented_angle": "Creators borrowed vehicles for local outings after a launch event. One example was a market visit.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Use a real location",
+        "psychology": "Context",
+        "hypothesis": "Real surroundings help the viewer estimate how something will fit their life.",
+        "lesson": "A destination explains why the product is being tested."
+      },
+      "original_draft": {
+        "hook": "Can the market haul make it home?",
+        "body": "There’s a plant, two shopping bags and this very awkward frame. The plant’s the one thing I want to keep upright.",
+        "filming_direction": "Film a parked boot with the real load. Show any rearranging and secure everything before travel.",
+        "cta": "Which item would you pack first?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 73,
+      "industry": "Automotive",
+      "reference": {
+        "title": "SEAT · Chef collaboration",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en-US/inspiration/seat-504?redirected=1",
+        "context_url": null,
+        "reported_metric": "18.7M+ video views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A chef paired three mobility products with three recipes made on camera.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Keep the creator’s format",
+        "psychology": "Familiarity",
+        "hypothesis": "An audience can follow a familiar format even when the subject changes.",
+        "lesson": "Keep the creator’s normal payoff even when the sponsor comes from another industry."
+      },
+      "original_draft": {
+        "hook": "What fits on a bakery run?",
+        "body": "I’m picking up bread for lunch. The loaf is nearly as long as this bag, so here’s the part of the trip I’d plan first.",
+        "filming_direction": "Film off-road while parked. Show the shopping bag and actual storage. Finish at the lunch table.",
+        "cta": "Measure the longest thing you usually bring home."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 74,
+      "industry": "Automotive",
+      "reference": {
+        "title": "Dongfeng · Family EV",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7625474713397231632/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "1K likes",
+        "ctr_top_percent_band": 49,
+        "documented_angle": "A parent frames the car around a new passenger and names bulky baby gear.",
+        "source_call_to_action": "The caption requests a test-drive booking and supplies a contact route."
+      },
+      "analysis": {
+        "framework": "Name the situation",
+        "psychology": "Belonging",
+        "hypothesis": "People can recognise themselves in the situation before hearing a pitch.",
+        "lesson": "Replace an abstract roominess claim with a household packing list."
+      },
+      "original_draft": {
+        "hook": "Does the pram leave room for groceries?",
+        "body": "The folded pram gets first go. Then the nappy bag. I’ve still got two shopping bags here and I’d rather leave the back seat clear.",
+        "filming_direction": "Film a parked vehicle and real items from one fixed angle. Leave any overflow visible.",
+        "cta": "Bring your own pram to the test drive."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 75,
+      "industry": "Automotive",
+      "reference": {
+        "title": "Toyota · Interior versus exterior",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7608541799086522385/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "33K likes",
+        "ctr_top_percent_band": 23,
+        "documented_angle": "The German caption teases both sides of a car tour and invites viewers to stay.",
+        "source_call_to_action": "The caption asks viewers to watch through the end."
+      },
+      "analysis": {
+        "framework": "Set up a payoff",
+        "psychology": "Curiosity",
+        "hypothesis": "An unfinished question invites viewers to wait for the missing detail.",
+        "lesson": "Give the second half of a tour a specific visual promise."
+      },
+      "original_draft": {
+        "hook": "Does the inside match the outside?",
+        "body": "See that thin line running along the door? I’m curious whether it carries on through the cabin. Here’s the same spot from inside.",
+        "filming_direction": "Keep the car parked. Align the exterior and interior shots and preserve any mismatch.",
+        "cta": "Which detail caught your eye first?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 76,
+      "industry": "Automotive",
+      "reference": {
+        "title": "Car collection · Blind ranking",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7627127279680569352/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "956 likes",
+        "ctr_top_percent_band": 98,
+        "documented_angle": "The caption sets up a ranking game and asks viewers to challenge the order.",
+        "source_call_to_action": "Viewers are invited to comment with their own rankings."
+      },
+      "analysis": {
+        "framework": "Give the viewer a role",
+        "psychology": "Play",
+        "hypothesis": "A rule, a choice and a finish invite viewers to take part.",
+        "lesson": "An irreversible choice gives a simple list tension."
+      },
+      "original_draft": {
+        "hook": "Which car would you rank first?",
+        "body": "I’ve got three spaces. Once a car goes in, I can’t move it. I’m saving first place, and that might be a mistake.",
+        "filming_direction": "Use authorised images or parked cars. Show the board and every choice.",
+        "cta": "Give me your top three in order."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 77,
+      "industry": "Automotive",
+      "reference": {
+        "title": "Car detailing · Drying towel",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7604359929017450513/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "532 likes",
+        "ctr_top_percent_band": 60,
+        "documented_angle": "The caption names a post-wash frustration and provides towel dimensions and an offer.",
+        "source_call_to_action": "The listing advertises a quantity promotion."
+      },
+      "analysis": {
+        "framework": "Test a constraint",
+        "psychology": "Uncertainty",
+        "hypothesis": "A boundary gives the attempt a clear pass or fail condition.",
+        "lesson": "Measure a practical action instead of repeating a specification."
+      },
+      "original_draft": {
+        "hook": "How far does one towel fold go?",
+        "body": "I’m folding it once. This strip of glass is the starting line and that corner is the finish. Watch the edge behind my hand.",
+        "filming_direction": "Film one pass on a parked car in consistent light. Report only what viewers can see.",
+        "cta": "How would you fold yours?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 78,
+      "industry": "Automotive",
+      "reference": {
+        "title": "Trendly · Passenger mirror",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7542849878864674834/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "2K likes",
+        "ctr_top_percent_band": 25,
+        "documented_angle": "The ad presents passenger lighting as an everyday frustration.",
+        "source_call_to_action": "The caption names the seller’s website and encourages an order."
+      },
+      "analysis": {
+        "framework": "Change one thing",
+        "psychology": "Contrast",
+        "hypothesis": "Keeping the rest constant makes a change easier to judge.",
+        "lesson": "Hold the camera settings steady for a meaningful lighting comparison."
+      },
+      "original_draft": {
+        "hook": "Does the visor light change this shade?",
+        "body": "We’re parked in the shade. Here’s the colour card with the mirror light off. I’m keeping the camera right here as it comes on.",
+        "filming_direction": "Use a parked car. Lock exposure and white balance. Keep the card position constant.",
+        "cta": "Would you check it again in daylight?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 79,
+      "industry": "Automotive",
+      "reference": {
+        "title": "Botslab · Car camera",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7521054698390175760/pc/en",
+        "context_url": null,
+        "reported_metric": "2K likes",
+        "ctr_top_percent_band": 2,
+        "documented_angle": "The caption tags the recorder and an angle claim without describing a full test.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "Replace a broad coverage claim with a bounded visual test."
+      },
+      "original_draft": {
+        "hook": "What can this parked camera actually see?",
+        "body": "I’ve put three numbered cards around the car. One straight ahead and one on either side. Let’s check the recording for each number.",
+        "filming_direction": "Use a private stationary setup and the actual recorded file. Avoid plates and faces. Make no safety claim.",
+        "cta": "Which edge would you check next?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 80,
+      "industry": "Automotive",
+      "reference": {
+        "title": "SP Connect · Phone mount",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7625960671771328530",
+        "context_url": "https://www.upadz.io/guides/tiktok-ad-examples",
+        "reported_metric": "2K likes",
+        "ctr_top_percent_band": 28,
+        "documented_angle": "A bike and box set the scene. The mounting click supplies the payoff.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Sensory close-up",
+        "psychology": "Anticipation",
+        "hypothesis": "A detail someone can hear or see makes an abstract description tangible.",
+        "lesson": "A meaningful sound can replace several lines of explanation."
+      },
+      "original_draft": {
+        "hook": "Can you hear when the mount clicks?",
+        "body": "I’m cutting the music for this bit. Here’s the phone case from the side. Listen as the two pieces meet.",
+        "filming_direction": "Stationary bike only. Capture the real attachment sound and visible fit. A click alone cannot prove road safety.",
+        "cta": "Check the exact case and mount pairing."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 81,
+      "industry": "Pets",
+      "reference": {
+        "title": "Camp Bow Wow · Dog daycare",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en-US/inspiration/camp-bow-wow-reach-traffic?redirected=1",
+        "context_url": null,
+        "reported_metric": "7.3M+ video views · 23K landing page views",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The campaign used dogs in actual daycare settings and directed visitors to a landing page.",
+        "source_call_to_action": "The case study identifies a Learn More action."
+      },
+      "analysis": {
+        "framework": "Use a real location",
+        "psychology": "Context",
+        "hypothesis": "Real surroundings help the viewer estimate how something will fit their life.",
+        "lesson": "Show the moment a customer is most uncertain about."
+      },
+      "original_draft": {
+        "hook": "Where does a daycare morning start?",
+        "body": "Before the play area, there’s this doorway. I want to see the handover, where the lead goes and who greets the dog.",
+        "filming_direction": "Film an authorised arrival without disrupting the dog. Show only consenting people and pets.",
+        "cta": "Ask what a first visit looks like."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 82,
+      "industry": "Pets",
+      "reference": {
+        "title": "Woofz · Creator challenge",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en/inspiration/woofz-app-creative-challenge?redirected=1",
+        "context_url": null,
+        "reported_metric": "800+ entries · 70% revenue lift vs 2022 campaigns",
+        "ctr_top_percent_band": null,
+        "documented_angle": "Creators tackled specific dog-training questions. Successful concepts fed later briefs.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Answer a buyer",
+        "psychology": "Recognition",
+        "hypothesis": "A specific doubt gives the viewer a reason to stay for the answer.",
+        "lesson": "Brief creators around one user problem and retain the edits people actually preferred."
+      },
+      "original_draft": {
+        "hook": "What happens when the doorbell goes?",
+        "body": "Here’s the question I’d put into this app. I want to see the first exercise it suggests and what I’d need to have ready.",
+        "filming_direction": "Use a genuine demo account and show a real result. Do not startle an animal or promise behaviour change.",
+        "cta": "What situation would you search for first?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 83,
+      "industry": "Pets",
+      "reference": {
+        "title": "The Farmer’s Dog · Delivered meals",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en-US/inspiration/farmer%27s-dog-503",
+        "context_url": null,
+        "reported_metric": "62% lower acquisition cost",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The campaign used creator videos to highlight the convenience of home delivery.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Inside a routine",
+        "psychology": "Familiarity",
+        "hypothesis": "A recognisable moment helps someone picture the product in their own day.",
+        "lesson": "Show the operational side of a subscription, including trade-offs."
+      },
+      "original_draft": {
+        "hook": "How much freezer space would I need?",
+        "body": "I’ve left one drawer empty. Here’s the actual delivery, and these are the packs I need to fit around what’s already in there.",
+        "filming_direction": "Use a real order. Show the dated pack count and storage guidance. Avoid health claims.",
+        "cta": "Check your drawer before picking a delivery size."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 84,
+      "industry": "Pets",
+      "reference": {
+        "title": "TheraPetMD · Dog diffuser",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7499217255370178567",
+        "context_url": "https://www.upadz.io/guides/ugc-examples",
+        "reported_metric": "6K likes",
+        "ctr_top_percent_band": 14,
+        "documented_angle": "A kitchen reaction introduces an odour concern before the diffuser appears.",
+        "source_call_to_action": "Limited discount and buying prompt. Terms unverified."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "A reaction is a hook, not evidence of efficacy."
+      },
+      "original_draft": {
+        "hook": "Where could this diffuser actually go?",
+        "body": "That socket’s behind the sofa. This one’s open, but there’s a shelf above it. I want to check the instructions before I choose.",
+        "filming_direction": "Show the placement instructions. Verify the location before use. Never imply a behaviour or scent result.",
+        "cta": "Check the placement guide for your room."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 85,
+      "industry": "Pets",
+      "reference": {
+        "title": "Tactipup · Personalised collar",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7172587525965332482",
+        "context_url": "https://www.upadz.io/guides/tiktok-ad-examples",
+        "reported_metric": "71K likes",
+        "ctr_top_percent_band": 23,
+        "documented_angle": "A close-up of the dog and collar carries short feature overlays.",
+        "source_call_to_action": "The caption invites a gear upgrade without a specified destination."
+      },
+      "analysis": {
+        "framework": "Zoom in on one detail",
+        "psychology": "Attention",
+        "hypothesis": "Isolating a small feature makes it easier to see what matters.",
+        "lesson": "Show one visible feature per frame. A close-up cannot establish strength."
+      },
+      "original_draft": {
+        "hook": "Can you read the name from here?",
+        "body": "This is the lettering up close. Now I’m stepping back to the other side of the room. Try to make out the last letter.",
+        "filming_direction": "Use sample lettering with no phone number. Keep the camera lens fixed and allow normal movement.",
+        "cta": "Try reading the name from across the room."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 86,
+      "industry": "Pets",
+      "reference": {
+        "title": "K&H · Pet car seat",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7221178265504153602/pc/en",
+        "context_url": null,
+        "reported_metric": "18K likes",
+        "ctr_top_percent_band": 8,
+        "documented_angle": "The ad leads with a safety promise for a pet travel accessory.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "Separate a visible fit question from an unproven safety outcome."
+      },
+      "original_draft": {
+        "hook": "How much seat space does this take?",
+        "body": "Here’s the empty back seat. This is the footprint I’m checking, especially the gap beside the door.",
+        "filming_direction": "Use the approved empty seat setup in a parked car. Do not imply crash protection from a fit check.",
+        "cta": "Check the maker’s vehicle compatibility list."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 87,
+      "industry": "Pets",
+      "reference": {
+        "title": "SpotOn · Neighbouring dogs",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7389739843343237137/pc/en?from=001110&period=180",
+        "context_url": null,
+        "reported_metric": "4K likes",
+        "ctr_top_percent_band": 12,
+        "documented_angle": "The caption frames outdoor play around two dogs who live near each other.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Mini story",
+        "psychology": "Emotional investment",
+        "hypothesis": "A small problem and a person with a goal give the ending meaning.",
+        "lesson": "A relationship can supply the story without implying a product guarantees safety."
+      },
+      "original_draft": {
+        "hook": "Which dog spots the other one first?",
+        "body": "They’re on opposite sides of the garden. I’m watching the ears. That tiny head turn is what I’d bet on.",
+        "filming_direction": "Use a secure supervised location. Avoid boundary tests and leave the real response intact.",
+        "cta": "Who did you pick?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 88,
+      "industry": "Pets",
+      "reference": {
+        "title": "Dog bed · Viewer reply",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7527059804369305607/pc/en",
+        "context_url": null,
+        "reported_metric": "2K likes",
+        "ctr_top_percent_band": 5,
+        "documented_angle": "The caption is a reply tagged with a dog bed. The original question is unavailable.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Answer a buyer",
+        "psychology": "Recognition",
+        "hypothesis": "A specific doubt gives the viewer a reason to stay for the answer.",
+        "lesson": "Supply an honest buyer question when the original comment cannot be verified."
+      },
+      "original_draft": {
+        "hook": "How big is this bed beside the sofa?",
+        "body": "I’ve marked the walkway with tape. The product shot doesn’t have my coffee table in it, so here’s the gap I’d be checking.",
+        "filming_direction": "Film a real floor outline from above and show the remaining walking space.",
+        "cta": "Mark out the corners in your room first."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 89,
+      "industry": "Pets",
+      "reference": {
+        "title": "PetsWorld · Pad size",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7554067354546077712/pc/en",
+        "context_url": null,
+        "reported_metric": "294 likes",
+        "ctr_top_percent_band": 2,
+        "documented_angle": "The caption pairs a specific length with the creator’s own enclosure.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Test a constraint",
+        "psychology": "Uncertainty",
+        "hypothesis": "A boundary gives the attempt a clear pass or fail condition.",
+        "lesson": "Make a fit claim local to the measured setup."
+      },
+      "original_draft": {
+        "hook": "Will one pad cover this tray?",
+        "body": "The packet gives me the length. I’m checking the width too, because this little raised edge is where I’d expect a gap.",
+        "filming_direction": "Use a clean empty tray. Show the real pad and all corners from above.",
+        "cta": "Measure both sides before you order."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 90,
+      "industry": "Pets",
+      "reference": {
+        "title": "Pet cooling mat · Comment reply",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7505179973889474576/pc/en",
+        "context_url": null,
+        "reported_metric": "1K likes",
+        "ctr_top_percent_band": 4,
+        "documented_angle": "The caption gives a numerical cooling claim that a resting dog alone cannot substantiate.",
+        "source_call_to_action": "The copy encourages purchase before summer."
+      },
+      "analysis": {
+        "framework": "Invite a prediction",
+        "psychology": "Participation",
+        "hypothesis": "A guess gives the viewer a personal stake in the reveal.",
+        "lesson": "An animal’s choice can be interesting without establishing a cooling effect."
+      },
+      "original_draft": {
+        "hook": "Which mat will the dog choose?",
+        "body": "There’s a mat on each side. I’ve left the middle clear, so there’s a perfectly good third option here too.",
+        "filming_direction": "Film in a comfortable environment with no coaxing. Allow the dog to leave. Never infer temperature from its choice.",
+        "cta": "Did your guess match the clip?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 91,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "Crocodile Cloth · Trade wipes",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7335941518195556353",
+        "context_url": "https://www.upadz.io/guides/tiktok-ad-examples",
+        "reported_metric": "4K likes",
+        "ctr_top_percent_band": 50,
+        "documented_angle": "An in-store cleanup ends in a tattoo joke. The mess is visible immediately.",
+        "source_call_to_action": "The breakdown reports no spoken sales ask. The caption poses a cleanup question."
+      },
+      "analysis": {
+        "framework": "One real task",
+        "psychology": "Usefulness",
+        "hypothesis": "A practical job gives the audience a standard for judging the product.",
+        "lesson": "Open on the awkward part of a job. Give the viewer an uninterrupted look."
+      },
+      "original_draft": {
+        "hook": "Can one wipe get into this groove?",
+        "body": "The flat bit’s easy to reach. I’m more interested in this little line around the edge. Here’s the clean side of the wipe before I start.",
+        "filming_direction": "Use an approved work surface and compatible residue. Film one continuous pass and show what remains.",
+        "cta": "Check the edges before you call it clean."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 92,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "BRUNT · Workwear bundle",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7540768541164978192",
+        "context_url": "https://www.upadz.io/guides/tiktok-ad-examples",
+        "reported_metric": "3K likes",
+        "ctr_top_percent_band": 23,
+        "documented_angle": "Boots in a box sit under a question about a bundle price.",
+        "source_call_to_action": "The caption proposes a work trial, mentions returns and promotes a bundle. Verify all terms."
+      },
+      "analysis": {
+        "framework": "Lead with an objection",
+        "psychology": "Risk reduction",
+        "hypothesis": "Addressing a reason to hesitate can be more useful than another feature.",
+        "lesson": "Make the conditions of a tempting offer easy to inspect."
+      },
+      "original_draft": {
+        "hook": "What’s actually in the workwear bundle?",
+        "body": "The photo has a few things in it. I’ve put the order list beside the box. Let’s separate what’s included from what I brought myself.",
+        "filming_direction": "Use an approved order and hide personal details. Label extras and show the exact variant.",
+        "cta": "Check your size against the included items."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 93,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "Gerber · ComplEAT camp kitchen",
+        "platform": "Instagram",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://www.backbone.media/work/backbones-influencer-strategy-helped-sell-out-gerbers-new-compleat-camp-cook-collection",
+        "context_url": null,
+        "reported_metric": "2M+ impressions across 60 posts",
+        "ctr_top_percent_band": null,
+        "documented_angle": "The campaign recruited outdoor cooks to tell real camp-meal stories and promoted Instagram posts.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Build something",
+        "psychology": "Completion",
+        "hypothesis": "A transformation gives the viewer a natural reason to stay for the final shot.",
+        "lesson": "Give a gear review a destination, such as a finished meal."
+      },
+      "original_draft": {
+        "hook": "Can lunch fit on this camp table?",
+        "body": "Chopping board first. Now the bowls. I still need somewhere to put the lid, and that’s the piece I forgot about.",
+        "filming_direction": "Prepare a simple cold lunch on a stable table. Show the complete kit and any extra tools.",
+        "cta": "Which piece would you leave at home?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 94,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "Murphy’s Naturals · Outdoor gathering",
+        "platform": "Both",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://markerly.com/case-studies/murphys-naturals",
+        "context_url": null,
+        "reported_metric": "4.86M combined views and impressions · 13,766 retail clicks",
+        "ctr_top_percent_band": null,
+        "documented_angle": "Five creators placed the products in camping, garden or patio scenes across ten posts.",
+        "source_call_to_action": "The campaign directed traffic to Costco and Amazon. Individual spoken CTAs were not verified."
+      },
+      "analysis": {
+        "framework": "Use a real location",
+        "psychology": "Context",
+        "hypothesis": "Real surroundings help the viewer estimate how something will fit their life.",
+        "lesson": "A real gathering can show where something fits without proving performance."
+      },
+      "original_draft": {
+        "hook": "How much space is left for dinner?",
+        "body": "Plates for four, the big salad bowl, and this tabletop unit. I’m trying to leave enough room for everyone to reach the bread.",
+        "filming_direction": "Stage an inactive unit according to placement guidance. Do not portray a repellent effect as tested.",
+        "cta": "What would you move off the table?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 95,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "Yard Maintenance Geelong · Garden transformations",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Organic account",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en-AU/inspiration/yard-maintenance-geelong",
+        "context_url": null,
+        "reported_metric": "1.6M+ views on the top video",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A local operator edited job footage into transformations, paired with trending audio and location pins.",
+        "source_call_to_action": "Location pins helped local discovery. A specific spoken close is unverified."
+      },
+      "analysis": {
+        "framework": "Show the result first",
+        "psychology": "Curiosity",
+        "hypothesis": "Seeing the end creates a reason to find out how it happened.",
+        "lesson": "Use a fixed landmark to make before and after footage comparable."
+      },
+      "original_draft": {
+        "hook": "Where did that garden path start?",
+        "body": "See the edge by the letterbox? That was the first clue. I’ve lined the camera up with the same fence post so you can see the whole strip.",
+        "filming_direction": "Use approved before and after footage from the same job. Hide addresses and disclose elapsed work time.",
+        "cta": "Look for that same post in both shots."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 96,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "Jasion · Folding bike",
+        "platform": "Instagram",
+        "creator": null,
+        "scope": "Meta ad on IG",
+        "evidence": "Frame + breakdown",
+        "source_url": "https://www.facebook.com/ads/library/?id=27726362706963541",
+        "context_url": "https://www.upadz.io/guides/ugc-examples",
+        "reported_metric": "Counts unavailable",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A riding introduction leads to an unboxing and folding demonstration.",
+        "source_call_to_action": "Caption code and bio link alongside a shop button."
+      },
+      "analysis": {
+        "framework": "Test a constraint",
+        "psychology": "Uncertainty",
+        "hypothesis": "A boundary gives the attempt a clear pass or fail condition.",
+        "lesson": "Split a long unboxing into a single decision the audience can see."
+      },
+      "original_draft": {
+        "hook": "Will a folded bike leave boot space?",
+        "body": "I’ve got a helmet and a weekend bag that also need a lift. This is the corner I’m hoping to keep clear.",
+        "filming_direction": "Film a parked car and a correctly folded bike. Show the real fit without speed claims.",
+        "cta": "Take your boot measurements when you compare."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 97,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "AOCHUAN · Extension gimbal",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Indexed ad",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7484558278300090385/pc/en",
+        "context_url": null,
+        "reported_metric": "920 likes",
+        "ctr_top_percent_band": 1,
+        "documented_angle": "The caption highlights an extension rod and a sale.",
+        "source_call_to_action": "The caption flags a sale. Terms are unconfirmed."
+      },
+      "analysis": {
+        "framework": "Change one thing",
+        "psychology": "Contrast",
+        "hypothesis": "Keeping the rest constant makes a change easier to judge.",
+        "lesson": "Hold the starting position constant to isolate the feature."
+      },
+      "original_draft": {
+        "hook": "Can I fit the whole tent in shot?",
+        "body": "I’ve marked where I’m standing. First the camera at arm’s length, then the same lens with the rod extended.",
+        "filming_direction": "Stand on level ground. Keep zoom fixed and show the frame edges in both clips.",
+        "cta": "Try both angles before you hit record."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 98,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "Golf shorts · Pocket test",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Top Ads",
+        "evidence": "Ad page",
+        "source_url": "https://ads.tiktok.com/business/creativecenter/topads/7622892642599501844/pc/en?countryCode=US&period=30",
+        "context_url": null,
+        "reported_metric": "304 likes",
+        "ctr_top_percent_band": 7,
+        "documented_angle": "The listing calls out stretch and everyday use. No pocket test is documented.",
+        "source_call_to_action": "The listing mentions a sale without enough detail to reproduce it."
+      },
+      "analysis": {
+        "framework": "One real task",
+        "psychology": "Usefulness",
+        "hypothesis": "A practical job gives the audience a standard for judging the product.",
+        "lesson": "Translate an abstract fabric benefit into a task the viewer recognises."
+      },
+      "original_draft": {
+        "hook": "Where does the pocket sit when crouched?",
+        "body": "I’ve got a ball marker here. Standing up it’s right by my fingertips. I’m checking the same spot down at grass level.",
+        "filming_direction": "Use a garment with a confirmed pocket. Film a comfortable stationary reach from the side.",
+        "cta": "Do a pocket check before your next round."
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 99,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "MR.DIY · In-store shopping run",
+        "platform": "TikTok",
+        "creator": null,
+        "scope": "Spark Ad",
+        "evidence": "Case study",
+        "source_url": "https://ads.tiktok.com/business/en-US/inspiration/mr-diy-747",
+        "context_url": null,
+        "reported_metric": "9M+ views in 5 days",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A creator tours selected store items, explains value and finishes with a contest invitation.",
+        "source_call_to_action": "The creator invites eligible shoppers to enter the in-store contest."
+      },
+      "analysis": {
+        "framework": "Count down the steps",
+        "psychology": "Progress",
+        "hypothesis": "A known number of steps makes the remaining commitment clear.",
+        "lesson": "Give a store tour a mission. The shopper should know what counts as a useful find."
+      },
+      "original_draft": {
+        "hook": "Three things for one messy workbench.",
+        "body": "The pencils roll away. The screws disappear. And this tape measure needs a home. I’m looking for one spot for each before I leave the aisle.",
+        "filming_direction": "Match each real item to one problem. Show approved shelf labels and the finished bench.",
+        "cta": "Which problem would you sort out first?"
+      },
+      "approved_for_production": false
+    },
+    {
+      "id": 100,
+      "industry": "Tools & outdoors",
+      "reference": {
+        "title": "INIU · Outdoor charging",
+        "platform": "Both",
+        "creator": null,
+        "scope": "Campaign",
+        "evidence": "Case study",
+        "source_url": "https://www.encoreinfluence.com/en/cases/iniu-black-friday-2026",
+        "context_url": null,
+        "reported_metric": "40M+ views across 500+ videos including YouTube",
+        "ctr_top_percent_band": null,
+        "documented_angle": "A creator campaign used everyday and trail settings across TikTok, Instagram and YouTube.",
+        "source_call_to_action": "Unverified in the available source."
+      },
+      "analysis": {
+        "framework": "Inside a routine",
+        "psychology": "Familiarity",
+        "hypothesis": "A recognisable moment helps someone picture the product in their own day.",
+        "lesson": "A product can earn its place in the bag before anyone discusses specifications."
+      },
+      "original_draft": {
+        "hook": "Can I reach the charger without unpacking?",
+        "body": "The rain jacket’s on top and I’d like to keep it there. My cable’s in this side pocket. Here’s where I’m trying the power bank.",
+        "filming_direction": "Stop on level ground. Show the actual pocket, cable reach and connection. Do not predict charge time.",
+        "cta": "Try the reach before your next walk."
+      },
+      "approved_for_production": false
+    }
+  ]
+}

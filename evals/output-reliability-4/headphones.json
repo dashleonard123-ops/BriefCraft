@@ -1,0 +1,555 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:19:23.078Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 90,
+    "usage": {
+      "prompt_tokens": 35841,
+      "completion_tokens": 9690
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 5525,
+        "prompt_tokens": 800,
+        "completion_tokens": 747,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 6759,
+        "prompt_tokens": 1739,
+        "completion_tokens": 486,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 4778,
+        "prompt_tokens": 2148,
+        "completion_tokens": 464,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 43520,
+        "prompt_tokens": 13338,
+        "completion_tokens": 4863,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "polish": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 5967,
+        "prompt_tokens": 6385,
+        "completion_tokens": 575,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 23622,
+        "prompt_tokens": 11431,
+        "completion_tokens": 2555,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "script: Script has only 58 spoken words; for 45s it must be 85-113 (aim for 99). Add at least 27 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 4/7, beat 2 8/11, beat 3 9/13, beat 4 12/20, beat 5 11/20, beat 6 6/20, beat 7 8/9.",
+      "polish: Script has only 72 spoken words; for 45s it must be 85-113 (aim for 99). Add at least 13 words by giving the thinnest beats a concrete on-camera action or a fact from the supplied details. Do not repeat a line or add filler. Words per beat now vs about: beat 1 4/7, beat 2 11/11, beat 3 12/13, beat 4 14/20, beat 5 12/20, beat 6 11/20, beat 7 8/9.",
+      "polish: Beat 4 (14-23s) has 14 words. Write 16-25 words for it.",
+      "polish: Beat 5 (23-32s) has 12 words. Write 16-25 words for it.",
+      "polish: Beat 6 (32-41s) has 11 words. Write 16-25 words for it.",
+      "review: Beat 3 fix leaves the script at 71 spoken words; it must stay within 85-113. Keep the replacement close to the original length.",
+      "review: Beat 5 fix doesn't change the wording that was flagged.",
+      "review: Beat 5 fix leaves the script at 71 spoken words; it must stay within 85-113. Keep the replacement close to the original length.",
+      "review: Use a real zero-based beat index and at most one fix per beat.",
+      "Review flagged the opening hook: Unsupported comparative claim 'Quiet headphones' implies a guaranteed noise-blocking result that cannot be proven on camera. Consider choosing a different lead hook."
+    ]
+  },
+  "input": {
+    "product_info": "Over-ear wireless headphones with active noise cancelling and a transparency mode. Brand-stated battery life up to 40 hours with ANC off, 30 hours with ANC on. USB-C charging; 10-minute charge gives about 4 hours. Foldable with a hard case. Multipoint Bluetooth connects two devices at once. Colours: cream, black, sage. $149.",
+    "product_name": "Aero ANC Wireless Headphones",
+    "category": "Audio",
+    "platform": "TikTok",
+    "duration_s": 45,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Aero ANC Wireless Headphones",
+    "brand": "",
+    "category": "Audio",
+    "summary": "Over-ear wireless headphones with active noise cancelling and transparency mode. Battery life is up to 40 hours with ANC off and 30 hours with ANC on, with USB-C charging and a 10-minute charge providing about 4 hours of playback."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Over-ear wireless headphones with active noise cancelling and transparency mode",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Over-ear wireless headphones with active noise cancelling and a transparency mode."
+    },
+    {
+      "id": "e2",
+      "fact": "Battery life up to 40 hours with ANC off",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "up to 40 hours with ANC off"
+    },
+    {
+      "id": "e3",
+      "fact": "Battery life up to 30 hours with ANC on",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "30 hours with ANC on"
+    },
+    {
+      "id": "e4",
+      "fact": "USB-C charging",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "USB-C charging"
+    },
+    {
+      "id": "e5",
+      "fact": "10-minute charge gives about 4 hours",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "10-minute charge gives about 4 hours"
+    },
+    {
+      "id": "e6",
+      "fact": "Foldable with a hard case",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Foldable with a hard case"
+    },
+    {
+      "id": "e7",
+      "fact": "Multipoint Bluetooth connects two devices at once",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Multipoint Bluetooth connects two devices at once"
+    },
+    {
+      "id": "e8",
+      "fact": "Available in cream, black, and sage",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Colours: cream, black, sage"
+    },
+    {
+      "id": "e9",
+      "fact": "Price is $149",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "$149"
+    },
+    {
+      "id": "e10",
+      "fact": "Platform is TikTok",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e11",
+      "fact": "Video duration is 45 seconds",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e12",
+      "fact": "Market/jurisdiction is US",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "US"
+    }
+  ],
+  "assumptions": [
+    "The target buyer is a US consumer looking for mid-range ANC headphones under $150.",
+    "The primary use cases are commuting, travel, and multitasking between two Bluetooth devices.",
+    "No official product page URL was provided, so all product facts are labeled customer_supplied rather than verified."
+  ],
+  "audience": {
+    "primary_viewer": "US commuter who rides the subway or bus to work",
+    "situation": "packing their bag at 7:40am on a weekday and wanting to block out train noise before boarding",
+    "pain_point": "loud commute makes it hard to focus on music or calls, and they worry headphones will die mid-trip",
+    "desired_outcome": "a quiet commute with enough battery to last the whole week without charging",
+    "main_objection": "at $149 they might not cancel noise well enough or last long enough compared to pricier brands"
+  },
+  "strategy": {
+    "concept": "A creator films their real morning commute, toggling ANC on and off on the platform to show the difference, then shows the headphones folded into the hard case before boarding.",
+    "supporting_feature": "active noise cancelling with transparency mode",
+    "visual_proof": "continuous handheld shot of the creator on a loud subway platform turning ANC on and off while wearing the headphones, then folding them and snapping the hard case shut",
+    "emotional_motivation": "relief from a chaotic commute and confidence the battery won't die",
+    "angle": "problem/solution",
+    "rationale": "The commuter moment is specific and filmable, and ANC plus battery facts e1/e2/e3 directly answer the viewer's worry about noise and runtime. The $149 price e9 is the main objection e12 assumption, so the video positions it as mid-range without claiming it beats competitors. This is a hypothesis to test, not a performance guarantee.",
+    "cta": "Tap to see the headphones and full details.",
+    "test_variation": "Honest review angle where the creator unboxes all three colors, demonstrates multipoint switching between phone and laptop e7, and times a 10-minute USB-C charge e4/e5 to show about 4 hours of playback."
+  },
+  "testing_recommendations": [
+    "Hook A: creator on noisy platform vs Hook B: creator holding folded case with price on screen.",
+    "CTA wording: \"Tap to see details\" vs \"Tap to learn more\".",
+    "Color lead: cream thumbnail vs black thumbnail.",
+    "60-second cut vs 45-second cut to test retention."
+  ],
+  "hooks": [
+    {
+      "angle": "demonstration",
+      "says": "Loud train. Quiet headphones.",
+      "camera": "Creator stands on a noisy subway platform wearing the headphones, hand reaching to toggle ANC on.",
+      "on_screen_text": "ANC on vs off",
+      "why_relevant": "Shows the exact platform footage from the strategy and proves the noise difference visibly.",
+      "viewer_motivation": "Relief from a noisy commute"
+    },
+    {
+      "angle": "problem",
+      "says": "Battery dies mid-trip?",
+      "camera": "Creator looks at the headphones with a low battery icon, then at the subway train arriving.",
+      "on_screen_text": "30 hours with ANC",
+      "why_relevant": "Taps the commuter's fear of losing audio mid-commute and answers it with the stated battery fact.",
+      "viewer_motivation": "Confidence the battery won't die"
+    },
+    {
+      "angle": "comparison",
+      "says": "Music up. World off.",
+      "camera": "Creator taps ANC on while standing on the platform; background noise visibly drops.",
+      "on_screen_text": "Transparency mode too",
+      "why_relevant": "Contrasts two states the headphones can switch between without claiming superiority over other brands.",
+      "viewer_motivation": "Control over their sound environment"
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "Can ANC block train noise?",
+      "camera": "Creator faces the camera on the platform as a train rushes past behind them.",
+      "on_screen_text": "Real commute test",
+      "why_relevant": "Asks an honest question a commuter already wonders instead of inventing a testimonial.",
+      "viewer_motivation": "Honest proof before buying"
+    },
+    {
+      "angle": "curiosity",
+      "says": "Ten minutes. Four hours.",
+      "camera": "Creator plugs the USB-C cable into the headphones and glances at a phone timer.",
+      "on_screen_text": "Quick charge test",
+      "why_relevant": "Teases the fast-charge fact with concrete numbers and pays off in the body footage.",
+      "viewer_motivation": "Curiosity about real charging speed"
+    }
+  ],
+  "script": {
+    "target_seconds": 45,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "Loud train. Quiet headphones.",
+        "camera": "Creator stands on a noisy subway platform wearing the headphones, hand reaching to toggle ANC on.",
+        "on_screen_text": "ANC on vs off",
+        "broll": "",
+        "delivery_notes": "Dry, matter-of-fact. Say it before the train passes."
+      },
+      {
+        "start": 3,
+        "end": 8,
+        "delivery": "to_camera",
+        "says": "This is my 7:40 a.m. commute on the platform.",
+        "camera": "Medium shot on the platform. Creator keeps headphones on, looks at the approaching train.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Conversational, no energy spike."
+      },
+      {
+        "start": 8,
+        "end": 14,
+        "delivery": "to_camera",
+        "says": "I press ANC on the ear cup and the train drops back.",
+        "camera": "Creator presses the ANC button on the ear cup while the train arrives.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Show the finger press clearly."
+      },
+      {
+        "start": 14,
+        "end": 23,
+        "delivery": "to_camera",
+        "says": "I fold them up, snap the case shut, and toss them in my bag.",
+        "camera": "Creator folds the headphones and places them into the hard case.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Natural, unhurried motion."
+      },
+      {
+        "start": 23,
+        "end": 32,
+        "delivery": "to_camera",
+        "says": "Up to 40 hours with ANC off, 30 hours with it on.",
+        "camera": "Creator holds the closed case, then puts it in a bag.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "State the battery fact plainly."
+      },
+      {
+        "start": 32,
+        "end": 41,
+        "delivery": "to_camera",
+        "says": "I plug in USB-C, and ten minutes gets about four hours.",
+        "camera": "Creator plugs the USB-C cable into the headphones.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Show the cable click in."
+      },
+      {
+        "start": 41,
+        "end": 45,
+        "delivery": "to_camera",
+        "says": "Tap to see the headphones and full details.",
+        "camera": "Creator looks directly at the lens, headphones in the case on the table beside them.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Flat, direct CTA."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: demonstrate ANC toggle on a loud platform",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Eye-level, handheld",
+      "action": "Creator stands on a noisy subway platform wearing the headphones, hand reaching to toggle ANC on.",
+      "product_placement": "Headphones on creator's ears, centered",
+      "lighting": "Natural platform light",
+      "props": [
+        "Aero ANC headphones"
+      ],
+      "movement": "Slight handheld shake",
+      "edit_note": "Cut on the toggle",
+      "audio": "Natural platform noise",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-8s",
+      "purpose": "Set the relatable commute situation",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Eye-level",
+      "action": "Creator keeps headphones on, looks toward arriving train",
+      "product_placement": "Headphones on ears",
+      "lighting": "Natural platform light",
+      "props": [
+        "Aero ANC headphones"
+      ],
+      "movement": "Static",
+      "edit_note": "None",
+      "audio": "Platform ambience, distant train",
+      "duration_s": 5
+    },
+    {
+      "n": 3,
+      "timestamp": "8-14s",
+      "purpose": "Show ANC in action and answer the hook",
+      "framing": "9:16 vertical, close-up on hand",
+      "angle": "Over-shoulder",
+      "action": "Creator presses ANC button on ear cup while train arrives",
+      "product_placement": "Headphones on ears, button visible",
+      "lighting": "Natural platform light",
+      "props": [
+        "Aero ANC headphones"
+      ],
+      "movement": "Hand enters frame to press button",
+      "edit_note": "No jump cuts during the press",
+      "audio": "Train noise, button click",
+      "duration_s": 6
+    },
+    {
+      "n": 4,
+      "timestamp": "14-23s",
+      "purpose": "Demonstrate foldable design and hard case",
+      "framing": "9:16 vertical, tabletop",
+      "angle": "Eye-level",
+      "action": "Creator folds headphones and snaps the hard case shut",
+      "product_placement": "Headphones and case on table",
+      "lighting": "Soft indoor light",
+      "props": [
+        "Aero ANC headphones",
+        "hard case"
+      ],
+      "movement": "Hands move product into case",
+      "edit_note": "Continuous shot",
+      "audio": "Case snap",
+      "duration_s": 9
+    },
+    {
+      "n": 5,
+      "timestamp": "23-32s",
+      "purpose": "State battery life facts",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Eye-level",
+      "action": "Creator holds the closed case, then places it in a bag",
+      "product_placement": "Case in hand, then bag",
+      "lighting": "Soft indoor light",
+      "props": [
+        "Aero ANC headphones",
+        "hard case",
+        "bag"
+      ],
+      "movement": "Creator lifts case, drops into bag",
+      "edit_note": "None",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 9
+    },
+    {
+      "n": 6,
+      "timestamp": "32-41s",
+      "purpose": "Show quick-charge via USB-C",
+      "framing": "9:16 vertical, close-up",
+      "angle": "Tabletop",
+      "action": "Creator plugs USB-C cable into headphones",
+      "product_placement": "Headphones on table, cable entering frame",
+      "lighting": "Soft indoor light",
+      "props": [
+        "Aero ANC headphones",
+        "USB-C cable"
+      ],
+      "movement": "Cable plugs in",
+      "edit_note": "Show the connection clearly",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 9
+    },
+    {
+      "n": 7,
+      "timestamp": "41-45s",
+      "purpose": "Final CTA",
+      "framing": "9:16 vertical, medium shot",
+      "angle": "Eye-level",
+      "action": "Creator looks at lens, case beside them",
+      "product_placement": "Headphones in case on table",
+      "lighting": "Soft indoor light",
+      "props": [
+        "Aero ANC headphones",
+        "hard case"
+      ],
+      "movement": "Static",
+      "edit_note": "Hold for read time",
+      "audio": "Talk to camera, quiet room",
+      "duration_s": 4
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped",
+    "Headphones charged before shoot",
+    "Product label facing camera in shot 4",
+    "Case snap audible in shot 4",
+    "USB-C port visible in shot 6",
+    "Keep text and product away from bottom fifth and right edge"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "Active noise cancelling and transparency mode",
+      "evidence_ids": [
+        "e1"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Up to 40 hours battery life with ANC off, 30 hours with ANC on",
+      "evidence_ids": [
+        "e2",
+        "e3"
+      ],
+      "status": "customer_supplied",
+      "qualification": "Brand-stated battery life; actual usage may vary"
+    },
+    {
+      "wording": "10-minute USB-C charge gives about 4 hours of playback",
+      "evidence_ids": [
+        "e4",
+        "e5"
+      ],
+      "status": "customer_supplied",
+      "qualification": "Approximate quick-charge figure"
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Film on a real subway or train platform with ambient background noise",
+      "Wear the headphones over-ear and show the ANC button press clearly on the ear cup",
+      "Fold the headphones and snap the hard case shut in one continuous motion",
+      "Hold the closed case and place it in a bag to show portability",
+      "Plug the USB-C cable into the headphones and show the connection clearly",
+      "Speak casually and matter-of-factly to the camera, using contractions",
+      "Include a clear sponsorship disclosure in the caption or video per FTC guidance"
+    ],
+    "donts": [
+      "Do not claim the headphones block all noise or guarantee silence",
+      "Do not state a specific decibel reduction or noise-cancelling percentage",
+      "Do not imply the headphones are medical hearing protection",
+      "Do not show competitor logos or compare to other brands by name",
+      "Do not exaggerate battery life beyond the stated 'up to' figures",
+      "Do not film in a silent room and claim it is a noisy commute",
+      "Do not invent a personal commute story or backstory"
+    ],
+    "can_adapt": [
+      "Loud train. ANC on.",
+      "This is my 7:40 a.m. commute on the platform.",
+      "I press ANC on the ear cup as the train arrives.",
+      "I fold them up, snap the case shut, and toss them in my bag.",
+      "Up to 40 hours with ANC off, 30 with it on.",
+      "I plug in USB-C, and ten minutes gets about four hours.",
+      "Link in bio for details."
+    ],
+    "must_say_exact": []
+  },
+  "compliance": {
+    "disclosure": "Include a clear and conspicuous sponsorship disclosure (e.g., #ad or #sponsored) in the TikTok caption or video, consistent with FTC guidance for the US market.",
+    "flags": [
+      "Beat 0 hook 'Loud train. Quiet headphones.' was revised to remove an unsupported result claim; brand should approve the revised hook.",
+      "Beat 7 CTA was changed from 'Tap to see the headphones and full details' to 'Link in bio for details' because no destination was supplied.",
+      "All battery and ANC claims are customer_supplied and not independently verified; brand should confirm before publishing.",
+      "Beat 3 needs a person: \"Scripted result 'the train drops back' promises a specific noise-reduction outcome without proof.\" The suggested rewrite was not used (Beat 3 fix leaves the script at 71 spoken words; it must stay within 85-113. Keep the replacement close to the original length.)",
+      "Beat 5 needs a person: \"Battery figures are brand-stated customer-supplied claims and should be qualified as 'up to'.\" The suggested rewrite was not used (Beat 5 fix doesn't change the wording that was flagged. Beat 5 fix leaves the script at 71 spoken words; it must stay within 85-113. Keep the replacement close to the original length.)",
+      "Beat 8 needs a person: \"CTA names a destination 'Tap to see...' that was not supplied by the customer.\" The suggested rewrite was not used (Use a real zero-based beat index and at most one fix per beat.)"
+    ]
+  }
+}

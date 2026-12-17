@@ -1,0 +1,477 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:45:01.638Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 136,
+    "usage": {
+      "prompt_tokens": 24687,
+      "completion_tokens": 16077
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 2606,
+        "prompt_tokens": 730,
+        "completion_tokens": 266,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 4056,
+        "prompt_tokens": 1556,
+        "completion_tokens": 401,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "hooks": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 22375,
+        "prompt_tokens": 9269,
+        "completion_tokens": 2166,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "script": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 87487,
+        "prompt_tokens": 2637,
+        "completion_tokens": 10587,
+        "reasoning_tokens": 8872,
+        "recovered": []
+      },
+      "review": {
+        "attempts": 3,
+        "ok": true,
+        "ms": 19615,
+        "prompt_tokens": 10495,
+        "completion_tokens": 2657,
+        "reasoning_tokens": 0,
+        "recovered": []
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "review: Beat 4 fix changes length by more than 3 words, which breaks the timing.",
+      "Review flagged the opening hook: The question 'How much NightOwl do I pour?' implies a specific serving size or measurement that is not supported by the supplied facts. Consider choosing a different lead hook."
+    ],
+    "script_thinking": true,
+    "creator_ready": false,
+    "blockers": [
+      "Beat 4 needs a person: \"'No measuring cup required' is an assumption not supported by the supplied facts.\" The suggested rewrite was not used (Beat 4 fix changes length by more than 3 words, which breaks the timing.)",
+      "The opening hook was flagged: The question 'How much NightOwl do I pour?' implies a specific serving size or measurement that is not supported by the supplied facts."
+    ]
+  },
+  "input": {
+    "product_info": "Cold brew coffee concentrate in a 1 litre bottle. Mix with water or milk.",
+    "product_name": "NightOwl Cold Brew Concentrate",
+    "platform": "TikTok",
+    "duration_s": 30,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "NightOwl Cold Brew Concentrate",
+    "brand": "NightOwl",
+    "category": "Cold brew coffee concentrate",
+    "summary": "NightOwl Cold Brew Concentrate is a cold brew coffee concentrate sold in a 1 litre bottle. It is mixed with water or milk before drinking."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Product is cold brew coffee concentrate",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Cold brew coffee concentrate"
+    },
+    {
+      "id": "e2",
+      "fact": "Packaged in a 1 litre bottle",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "in a 1 litre bottle"
+    },
+    {
+      "id": "e3",
+      "fact": "Mix with water or milk",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Mix with water or milk"
+    }
+  ],
+  "assumptions": [
+    "Intended buyer is a US TikTok user who drinks cold brew coffee",
+    "Video length is 30 seconds",
+    "No price, caffeine content, shelf life, or storage instructions are provided"
+  ],
+  "audience": {
+    "primary_viewer": "US TikTok user who drinks cold brew coffee",
+    "situation": "making a single cold brew drink at home",
+    "pain_point": "not knowing how much concentrate to pour without a measuring cup or recipe",
+    "desired_outcome": "a correctly mixed drink made quickly",
+    "main_objection": "unsure if the concentrate is too strong or too weak when mixed at home"
+  },
+  "strategy": {
+    "concept": "A creator mixes one glass of NightOwl Cold Brew Concentrate with water and one with milk, showing the pour from the 1 litre bottle into a glass and then adding water or milk, letting the viewer see the mixing process.",
+    "supporting_feature": "1 litre bottle and mix-with-water-or-milk instruction",
+    "visual_proof": "Continuous shot of the creator pouring concentrate from the 1 litre bottle into a glass, then adding water or milk and stirring.",
+    "emotional_motivation": "Confidence in making the drink right the first time",
+    "angle": "product demonstration",
+    "rationale": "The supplied facts state the product is cold brew concentrate in a 1 litre bottle that is mixed with water or milk (e1, e2, e3). The buyer’s likely question is how to use it, so a visible pour-and-mix answers that directly. This is a hypothesis to test, not a performance claim.",
+    "cta": "Check the link in the creator's profile",
+    "test_variation": "Creator mixes only with milk in a travel mug and screws the lid on to show portability."
+  },
+  "testing_recommendations": [
+    "Hook 1 vs Hook 3: opening with 'How do you mix this?' versus opening with the pour",
+    "CTA wording: 'Check the link in the creator's profile' versus 'Search NightOwl Cold Brew Concentrate'"
+  ],
+  "hooks": [
+    {
+      "angle": "problem",
+      "says": "How much NightOwl do I pour?",
+      "camera": "Creator holds the 1 litre bottle over an empty glass, ready to pour.",
+      "on_screen_text": "Mix with water or milk",
+      "why_relevant": "Directly addresses the viewer's uncertainty about measuring concentrate without a recipe.",
+      "viewer_motivation": "Confidence in mixing the drink correctly",
+      "four_s": {
+        "subject": "NightOwl Cold Brew Concentrate",
+        "stakes": "Viewer wants to know the right amount to pour",
+        "simple": "Everyday words, no jargon",
+        "super_clear": "One question, six words"
+      }
+    },
+    {
+      "angle": "demonstration",
+      "says": "Can I mix NightOwl in a glass?",
+      "camera": "Creator pours concentrate from the 1 litre bottle into a glass.",
+      "on_screen_text": "1 litre bottle",
+      "why_relevant": "Asks a question about using the product that the footage answers.",
+      "viewer_motivation": "Seeing how to use the product",
+      "four_s": {
+        "subject": "NightOwl Cold Brew Concentrate",
+        "stakes": "Viewer wants to see the mixing process",
+        "simple": "Simple, everyday language",
+        "super_clear": "One question, seven words"
+      }
+    },
+    {
+      "angle": "comparison",
+      "says": "Water or milk for NightOwl?",
+      "camera": "Creator holds two glasses, one with water and one with milk.",
+      "on_screen_text": "Two ways to mix",
+      "why_relevant": "Presents the two mixing options stated in the product facts.",
+      "viewer_motivation": "Deciding which mixing method to try",
+      "four_s": {
+        "subject": "NightOwl Cold Brew Concentrate",
+        "stakes": "Viewer wants to choose between water and milk",
+        "simple": "Basic, common words",
+        "super_clear": "One choice, five words"
+      }
+    },
+    {
+      "angle": "social_proof_or_question",
+      "says": "What goes in first, NightOwl?",
+      "camera": "Creator holds the bottle and a glass side by side.",
+      "on_screen_text": "Mixing order",
+      "why_relevant": "Asks a practical question about the mixing sequence that a demonstration can answer.",
+      "viewer_motivation": "Learning the correct mixing order",
+      "four_s": {
+        "subject": "NightOwl Cold Brew Concentrate",
+        "stakes": "Viewer wants to know the mixing sequence",
+        "simple": "Simple vocabulary",
+        "super_clear": "Direct question, five words"
+      }
+    },
+    {
+      "angle": "curiosity",
+      "says": "What can I mix NightOwl with?",
+      "camera": "Creator shows the 1 litre bottle next to two prepared glasses.",
+      "on_screen_text": "Water and milk",
+      "why_relevant": "Highlights the versatility shown in the product facts without making unsupported claims.",
+      "viewer_motivation": "Seeing different ways to use the product",
+      "four_s": {
+        "subject": "NightOwl Cold Brew Concentrate",
+        "stakes": "Viewer wants to see two drink options",
+        "simple": "Plain language",
+        "super_clear": "One question, six words"
+      }
+    }
+  ],
+  "script": {
+    "target_seconds": 30,
+    "beats": [
+      {
+        "start": 0,
+        "end": 3,
+        "delivery": "to_camera",
+        "says": "How much NightOwl do I pour?",
+        "camera": "Creator holds the 1 litre bottle over an empty glass, ready to pour.",
+        "on_screen_text": "Mix with water or milk",
+        "broll": "",
+        "delivery_notes": "Casual, questioning tone. Look directly at lens. Bottle label visible but not blocking face."
+      },
+      {
+        "start": 3,
+        "end": 8,
+        "delivery": "to_camera",
+        "says": "It's cold brew concentrate in a one litre bottle right here.",
+        "camera": "Creator sets the bottle on the counter next to the glass and gestures toward it.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Matter-of-fact. Hand stays near the bottle, not covering the label."
+      },
+      {
+        "start": 8,
+        "end": 15,
+        "delivery": "to_camera",
+        "says": "I'll pour some concentrate into this glass, then top it with water or milk like this.",
+        "camera": "Side angle on the glass. Creator pours from the bottle, then adds water or milk from a carton or pitcher.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Speak while pouring. Keep the pour slow enough to see the liquid level rise."
+      },
+      {
+        "start": 15,
+        "end": 22,
+        "delivery": "to_camera",
+        "says": "Then I stir it with a spoon. No measuring cup required. Just pour and mix.",
+        "camera": "Close-up on the glass. Creator stirs with a spoon, then sets it down.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Calm, confident. Emphasize 'no measuring cup' slightly."
+      },
+      {
+        "start": 22,
+        "end": 27,
+        "delivery": "to_camera",
+        "says": "That's how you mix it. Simple. One glass, done.",
+        "camera": "Creator lifts the glass slightly toward the lens, then sets it back down.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Friendly, not hype. Small nod at the end."
+      },
+      {
+        "start": 27,
+        "end": 30,
+        "delivery": "to_camera",
+        "says": "Search NightOwl Cold Brew Concentrate.",
+        "camera": "Creator faces the lens, hands resting on the counter.",
+        "on_screen_text": "",
+        "broll": "",
+        "delivery_notes": "Clear, direct CTA. No pointing at UI elements."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "n": 1,
+      "timestamp": "0-3s",
+      "purpose": "Hook: state the mixing question while holding the bottle.",
+      "framing": "Medium close-up, 9:16, head and shoulders.",
+      "angle": "Eye-level, slightly from the side so the bottle and glass are visible.",
+      "action": "Creator holds the 1 litre bottle over an empty glass, ready to pour.",
+      "product_placement": "Bottle in creator's hand above the glass; glass sits center-left, clear of the bottom fifth and right edge.",
+      "lighting": "Soft natural light from a window to the side.",
+      "props": [
+        "NightOwl 1 litre bottle",
+        "empty clear glass",
+        "phone on tripod"
+      ],
+      "movement": "Minimal handheld movement; steady tripod shot.",
+      "edit_note": "Start recording before the creator speaks.",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 3
+    },
+    {
+      "n": 2,
+      "timestamp": "3-8s",
+      "purpose": "Identify the product and package size.",
+      "framing": "Close-up on bottle and glass on counter.",
+      "angle": "45-degree high angle showing the bottle label.",
+      "action": "Creator places the bottle on the counter and gestures toward it with an open palm.",
+      "product_placement": "Bottle center frame, label facing camera, away from right edge.",
+      "lighting": "Same side light; label legible.",
+      "props": [
+        "NightOwl 1 litre bottle",
+        "empty clear glass"
+      ],
+      "movement": "Slow push-in toward the bottle.",
+      "edit_note": "Cut from shot 1.",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 5
+    },
+    {
+      "n": 3,
+      "timestamp": "8-15s",
+      "purpose": "Demonstrate pouring and mixing with water or milk.",
+      "framing": "Medium shot of hands and glass.",
+      "angle": "Side angle at glass height.",
+      "action": "Creator pours concentrate from the bottle into the glass, then adds water or milk from a carton or pitcher in one continuous take.",
+      "product_placement": "Bottle pouring into glass at center; liquid stream visible.",
+      "lighting": "Side light catches the liquid as it pours.",
+      "props": [
+        "NightOwl 1 litre bottle",
+        "glass with concentrate",
+        "water or milk container"
+      ],
+      "movement": "Continuous pour, no cuts during the mix.",
+      "edit_note": "No misleading edits; keep the pour and add in one take.",
+      "audio": "natural sound of the pour",
+      "duration_s": 7
+    },
+    {
+      "n": 4,
+      "timestamp": "15-22s",
+      "purpose": "Stir the drink and answer the measuring objection.",
+      "framing": "Close-up on the glass.",
+      "angle": "Slight high angle looking into the glass.",
+      "action": "Creator stirs the mixture with a spoon, then sets the spoon beside the glass.",
+      "product_placement": "Glass centered, spoon entering from bottom left but staying clear of the bottom fifth.",
+      "lighting": "Same side light.",
+      "props": [
+        "glass with mixed drink",
+        "spoon"
+      ],
+      "movement": "Hand enters frame to stir, then exits.",
+      "edit_note": "Cut from shot 3.",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 7
+    },
+    {
+      "n": 5,
+      "timestamp": "22-27s",
+      "purpose": "Show the finished mixed drink and close the loop.",
+      "framing": "Medium close-up to camera.",
+      "angle": "Eye-level.",
+      "action": "Creator lifts the glass slightly toward the lens, then sets it back on the counter.",
+      "product_placement": "Glass held low center, clear of bottom fifth and right edge.",
+      "lighting": "Same side light.",
+      "props": [
+        "glass with mixed drink"
+      ],
+      "movement": "Small lift and set-down.",
+      "edit_note": "Cut from shot 4.",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 5
+    },
+    {
+      "n": 6,
+      "timestamp": "27-30s",
+      "purpose": "Deliver the single next step.",
+      "framing": "Medium close-up to camera.",
+      "angle": "Eye-level.",
+      "action": "Creator faces the lens and speaks the CTA with hands resting on the counter.",
+      "product_placement": "No product in hand; bottle may remain in background out of focus.",
+      "lighting": "Same side light.",
+      "props": [],
+      "movement": "None.",
+      "edit_note": "Cut from shot 5.",
+      "audio": "talk to camera, quiet room",
+      "duration_s": 3
+    }
+  ],
+  "filming_checklist": [
+    "Lens wiped before shooting",
+    "Phone mounted on tripod at eye level",
+    "Product label facing camera in shot 2",
+    "Glass positioned away from the bottom fifth of the frame",
+    "Bottle cap removed before the pour take",
+    "Natural light coming from the side, not behind the creator",
+    "Spoon within arm's reach for shot 4",
+    "Record in a quiet room with no background music"
+  ],
+  "applied_fixes": [],
+  "claims": [
+    {
+      "wording": "NightOwl Cold Brew Concentrate is cold brew coffee concentrate in a 1 litre bottle",
+      "evidence_ids": [
+        "e1",
+        "e2"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "Mix NightOwl Cold Brew Concentrate with water or milk",
+      "evidence_ids": [
+        "e3"
+      ],
+      "status": "customer_supplied",
+      "qualification": ""
+    },
+    {
+      "wording": "",
+      "evidence_ids": [],
+      "status": "needs_confirmation",
+      "qualification": "Not enough supported information. Add a confirmed fact."
+    }
+  ],
+  "creator_guidance": {
+    "dos": [
+      "Hold the 1 litre bottle so the label is visible but not covering your face.",
+      "Pour concentrate into a glass, then add water or milk from a carton or pitcher in one continuous take.",
+      "Stir the mixture with a spoon and lift the glass slightly toward the lens at the end.",
+      "Speak casually and directly to the camera in a quiet room.",
+      "Use a side angle for the pour so the liquid level rising is visible.",
+      "Keep hands resting on the counter during the CTA.",
+      "Include a clear sponsorship disclosure per FTC guidance."
+    ],
+    "donts": [
+      "Do not state a specific serving size, amount to pour, or number of servings.",
+      "Do not claim caffeine content, shelf life, storage instructions, or health benefits.",
+      "Do not say 'no measuring cup required' or imply a specific mixing ratio.",
+      "Do not show competitor logos or other brand names on cartons or pitchers.",
+      "Do not invent a personal backstory about why you drink cold brew.",
+      "Do not use hype language, fake spontaneity, or forced slang.",
+      "Do not add urgency, scarcity, or guarantees not in the source facts."
+    ],
+    "can_adapt": [
+      "How do I mix NightOwl?",
+      "It's cold brew concentrate in a one litre bottle right here.",
+      "I'll pour some concentrate into this glass, then top it with water or milk like this.",
+      "Then I stir it with a spoon. Just pour and mix.",
+      "That's how you mix it. Simple. One glass, done."
+    ],
+    "must_say_exact": [
+      "Search NightOwl Cold Brew Concentrate."
+    ]
+  },
+  "compliance": {
+    "disclosure": "Include a clear and conspicuous sponsorship disclosure (e.g., #ad or 'paid partnership') as required by FTC guidance for US TikTok content. This is guidance, not legal advice.",
+    "flags": [
+      "Hook 2 'Can I mix NightOwl in a glass?' is a simple question but does not name a specific test or payoff beyond mixing; Hook 4 'What goes in first, NightOwl?' implies a mixing order that is not supported by the supplied facts.",
+      "Shot 3 requires the pour and add to be in one continuous take; if the demo fails, reshoot rather than editing separate pours together.",
+      "CTA 'Search NightOwl Cold Brew Concentrate' is a plain next step and does not name a destination or offer not supplied by the customer.",
+      "Beat 4 needs a person: \"'No measuring cup required' is an assumption not supported by the supplied facts.\" The suggested rewrite was not used (Beat 4 fix changes length by more than 3 words, which breaks the timing.)"
+    ]
+  }
+}

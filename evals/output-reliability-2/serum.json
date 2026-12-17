@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "generated_at": "2026-12-16T01:10:09.974Z",
+    "sources_mode": "supplied_only",
+    "elapsed_s": 17,
+    "usage": {
+      "prompt_tokens": 7548,
+      "completion_tokens": 2151
+    },
+    "stages": {
+      "research": {
+        "attempts": 1,
+        "ok": true,
+        "ms": 5590,
+        "prompt_tokens": 777,
+        "completion_tokens": 780,
+        "reasoning_tokens": 0,
+        "recovered": []
+      },
+      "strategy": {
+        "attempts": 3,
+        "ok": false,
+        "ms": 11247,
+        "prompt_tokens": 6771,
+        "completion_tokens": 1371,
+        "reasoning_tokens": 0,
+        "recovered": [],
+        "error": "strategy.test_variation: Required"
+      }
+    },
+    "warnings": [
+      "Web research is not enabled. This draft is built from the information supplied only.",
+      "Generation stopped early: strategy could not produce a valid result: strategy.test_variation: Required Completed sections are kept; retry to finish the rest."
+    ]
+  },
+  "input": {
+    "product_info": "30ml glass dropper bottle. Water-gel texture. Contains hyaluronic acid and niacinamide (4%). Fragrance-free. Use morning and night after cleansing, before moisturiser. Suitable for all skin types. Price $28.",
+    "product_name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "platform": "TikTok",
+    "duration_s": 40,
+    "market": "US"
+  },
+  "lead_hook_index": 0,
+  "usage_rights": {
+    "brand": "Not confirmed",
+    "creator": "Not confirmed",
+    "campaign": "Not confirmed",
+    "delivery_date": "Not confirmed",
+    "videos": "Not confirmed",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920 minimum",
+    "raw_footage": "Not confirmed",
+    "edited_footage": "Not confirmed",
+    "revisions": "Not confirmed",
+    "organic_use": "Not confirmed",
+    "paid_use": "Not confirmed",
+    "licence_length": "Not confirmed",
+    "channels": "Not confirmed",
+    "territory": "Not confirmed",
+    "exclusivity": "Not confirmed",
+    "whitelisting": "Not confirmed",
+    "spark_ads": "Not confirmed",
+    "other_terms": "",
+    "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+  },
+  "product": {
+    "name": "Lumen Daily Hydrating Serum",
+    "brand": "Lumen Skin",
+    "category": "Skincare",
+    "summary": "Lumen Daily Hydrating Serum is a fragrance-free water-gel serum containing hyaluronic acid and 4% niacinamide. It comes in a 30ml glass dropper bottle and is suitable for all skin types, to be used morning and night after cleansing and before moisturiser."
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "fact": "Product name is Lumen Daily Hydrating Serum",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Lumen Daily Hydrating Serum"
+    },
+    {
+      "id": "e2",
+      "fact": "Brand is Lumen Skin",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Lumen Skin"
+    },
+    {
+      "id": "e3",
+      "fact": "Category is Skincare",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Skincare"
+    },
+    {
+      "id": "e4",
+      "fact": "Platform is TikTok",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e5",
+      "fact": "Video duration is 40 seconds",
+      "label": "needs_confirmation",
+      "source": "",
+      "excerpt": ""
+    },
+    {
+      "id": "e6",
+      "fact": "Market / jurisdiction is US",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "US"
+    },
+    {
+      "id": "e7",
+      "fact": "Bottle is 30ml glass dropper bottle",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "30ml glass dropper bottle"
+    },
+    {
+      "id": "e8",
+      "fact": "Texture is water-gel",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Water-gel texture"
+    },
+    {
+      "id": "e9",
+      "fact": "Contains hyaluronic acid and niacinamide (4%)",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Contains hyaluronic acid and niacinamide (4%)"
+    },
+    {
+      "id": "e10",
+      "fact": "Fragrance-free",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Fragrance-free"
+    },
+    {
+      "id": "e11",
+      "fact": "Use morning and night after cleansing, before moisturiser",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Use morning and night after cleansing, before moisturiser"
+    },
+    {
+      "id": "e12",
+      "fact": "Suitable for all skin types",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "Suitable for all skin types"
+    },
+    {
+      "id": "e13",
+      "fact": "Price is $28",
+      "label": "customer_supplied",
+      "source": "user input",
+      "excerpt": "$28"
+    }
+  ],
+  "assumptions": [
+    "The official_page source mentioned in the settings was not provided; all product facts are drawn from user input.",
+    "The target buyer is a US TikTok user interested in affordable, fragrance-free daily hydration skincare.",
+    "The primary use case is a morning and night skincare routine step between cleansing and moisturising."
+  ]
+}
