@@ -1,0 +1,101 @@
+{
+ "beats": [
+  {
+   "id": "B1",
+   "says": "Okay, how much do you actually pour?",
+   "camera": "Bottle held over an empty clear jug at the washing machine, nothing poured yet",
+   "on_screen_text": "",
+   "delivery_notes": "Mid-chore, a little exasperated, straight to camera"
+  },
+  {
+   "id": "B2",
+   "says": "This one says never more than thirty-five millilitres a load. So I'm putting that one number on a jug.",
+   "camera": "Close-up of the jug as the 35ml line is found on its side",
+   "on_screen_text": "Per the product page: 35ml max per load",
+   "delivery_notes": "Matter-of-fact, hands busy"
+  },
+  {
+   "id": "B3",
+   "says": "Pour to this line. That's the most it says a load needs. There's nothing to eyeball, it's just a line. Into the drawer, and start.",
+   "camera": "Top-down pour to the 35ml line, then the jug tips into the drawer and a finger presses start",
+   "on_screen_text": "35ml",
+   "delivery_notes": "Slow and steady; let the pour be seen"
+  },
+  {
+   "id": "B4",
+   "says": "",
+   "camera": "Machine starting, creator glances at it then to camera",
+   "on_screen_text": "",
+   "delivery_notes": "Unscripted: creator says in their own words what they notice. No result is promised."
+  },
+  {
+   "id": "B5",
+   "says": "Mark your own thirty-five line on a jug. Keep it by the machine.",
+   "camera": "Creator holds the empty jug up beside the bottle",
+   "on_screen_text": "Your own line",
+   "delivery_notes": "Light, an easy next step"
+  }
+ ],
+ "shots": [
+  {
+   "covers": [
+    "B1"
+   ],
+   "framing": "Medium, waist-up at the machine",
+   "action": "Holds the bottle over an empty clear jug and speaks to camera",
+   "placement": "Upper-left, clear of the bottom fifth",
+   "props": [
+    "bottle",
+    "clear jug with ml marks"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B2"
+   ],
+   "framing": "Close-up on the jug",
+   "action": "Turns the jug so the 35ml line is visible",
+   "placement": "Centre-upper",
+   "props": [
+    "clear jug with ml marks",
+    "bottle"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B3"
+   ],
+   "framing": "Top-down, then side on to the drawer",
+   "action": "Pours to the 35ml line, tips the jug into the drawer, presses start",
+   "placement": "Hands and jug upper half",
+   "props": [
+    "bottle",
+    "jug",
+    "washing machine"
+   ],
+   "audio": "Pour sound under voice"
+  },
+  {
+   "covers": [
+    "B4",
+    "B5"
+   ],
+   "framing": "Medium, back to the creator beside the running machine",
+   "action": "Looks at the machine, then holds the empty jug up beside the bottle",
+   "placement": "Creator centred-left; props upper half",
+   "props": [
+    "jug",
+    "bottle"
+   ],
+   "audio": "Machine hum low; creator voice"
+  }
+ ],
+ "checklist": [
+  "A clear jug with a visible 35ml mark (draw one with a marker if needed)",
+  "A washing machine ready to start with a load in it",
+  "Check the bottle label and the product page say the 35ml maximum before filming",
+  "Phone vertical, a steady spot, light on the jug side"
+ ]
+}

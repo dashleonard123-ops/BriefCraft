@@ -1,0 +1,107 @@
+{
+ "beats": [
+  {
+   "id": "B1",
+   "says": "I'm smelling a laundry liquid for you.",
+   "camera": "Extreme close-up of the closed cap, thumb on the lid",
+   "on_screen_text": "First sniff",
+   "delivery_notes": "Low and playful, almost a whisper"
+  },
+  {
+   "id": "B2",
+   "says": "The listing says infused with organic eucalyptus and lemon myrtle oils. Tangerine oil's on the ingredient list too.",
+   "camera": "Bottle lifted into frame, label visible, then the cap turns",
+   "on_screen_text": "Per the product page",
+   "delivery_notes": "Easy pace, cap opening on the last words"
+  },
+  {
+   "id": "B3",
+   "says": "",
+   "camera": "Creator sniffs, then looks to camera",
+   "on_screen_text": "",
+   "delivery_notes": "Unscripted: creator says in their own words what they actually smell."
+  },
+  {
+   "id": "B4",
+   "says": "That's one nose, on one first sniff. Scent's personal, so yours might say something different. I'm not claiming more.",
+   "camera": "Creator to camera, bottle lowered",
+   "on_screen_text": "One first sniff",
+   "delivery_notes": "Warm, plain, no sales tone"
+  },
+  {
+   "id": "B5",
+   "says": "Tell me what scent you'd pick for laundry.",
+   "camera": "Creator smiles and holds the bottle up",
+   "on_screen_text": "Your pick?",
+   "delivery_notes": "Open, inviting"
+  }
+ ],
+ "shots": [
+  {
+   "covers": [
+    "B1"
+   ],
+   "framing": "Extreme close-up, thumb on closed cap",
+   "action": "Thumb rests on the lid, then the bottle lifts",
+   "placement": "Cap centred, clear of the bottom fifth",
+   "props": [
+    "bottle"
+   ],
+   "audio": "Creator voice, close mic"
+  },
+  {
+   "covers": [
+    "B2"
+   ],
+   "framing": "Medium close-up",
+   "action": "Turns the label to camera and unscrews the cap",
+   "placement": "Creator centred; bottle upper-left",
+   "props": [
+    "bottle"
+   ],
+   "audio": "Creator voice, cap click"
+  },
+  {
+   "covers": [
+    "B3"
+   ],
+   "framing": "Close-up on the creator's face",
+   "action": "Holds the open bottle under the nose and sniffs",
+   "placement": "Face upper-centre",
+   "props": [
+    "bottle"
+   ],
+   "audio": "Natural room sound"
+  },
+  {
+   "covers": [
+    "B4"
+   ],
+   "framing": "Medium close-up",
+   "action": "Lowers the bottle and speaks to camera",
+   "placement": "Creator centred",
+   "props": [
+    "bottle"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B5"
+   ],
+   "framing": "Medium close-up",
+   "action": "Smiles and holds the bottle up to camera",
+   "placement": "Creator centred; bottle upper-left",
+   "props": [
+    "bottle"
+   ],
+   "audio": "Creator voice"
+  }
+ ],
+ "checklist": [
+  "A fresh, unopened or lightly used bottle so the cap and seal can be shown",
+  "Film the sniff in one take and say only what you truly smell",
+  "Quiet room, close mic placement for the cap click",
+  "Phone vertical, steady, face lit from the front"
+ ]
+}

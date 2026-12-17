@@ -1,0 +1,32 @@
+| Text | Current engine | Prototype |
+|---|---|---|
+| Ten fifty divided by thirty-five is thirty. | FLAGGED 60 | accepted |
+| One thousand fifty divided by 35 is 30. | FLAGGED 50 | accepted |
+| One thousand fifty millilitres divided by thirty-five millilitres equals thirty. | FLAGGED 50 | accepted |
+| The bottle's fifteen fifty, and never more than thirty-five mils. | FLAGGED 15 | FLAGGED "fifteen fifty" reads as 1550 or 15 and 50 |
+| Ten dollars divided by thirty is about thirty-three cents. | FLAGGED 33 | accepted |
+| That is about thirty-four cents a wash. | FLAGGED 34 | FLAGGED "thirty four" reads as 34 cents |
+| It's a one thousand fifty ml bottle. | FLAGGED 50 ml | accepted |
+| Thirty five millilitres a load. | accepted | accepted |
+| It holds one thousand and fifty millilitres. | FLAGGED 50 | accepted |
+| That's the number of loads if every load uses the maximum. | unsupported_performance | allowed (qualification) |
+| Thirty washes, if every load takes the full thirty-five ml. | unsupported_performance | allowed (qualification) |
+| It works for every load. | unsupported_performance | BLOCKED |
+| Every load comes out clean. | unsupported_performance | BLOCKED |
+| It's fine for every wash. | unsupported_performance | BLOCKED |
+
+Derived attribution (price sum must not count as using the size-and-dose sum):
+  d1 {1050,35 -> 30} vs '$10 ÷ 30 ≈ 33c': false
+  d1 vs '1050 ÷ 35 = 30': true
+
+Observation slot: {"says":"","flag":{"id":"observation_slot_written","severity":"info","text":"B4 is reserved for the creator's own words; the model's 9 words were set aside, not shown as dialogue."}} {"says":""}
+
+Fragment test:
+   "Rain water." → sentence
+   "Type your own guess." → sentence
+   "1050 divided by 35 equals 30." → sentence
+   "Grey water safe, septic safe." → sentence
+   "Front and top loaders." → sentence
+   "Per the listing, thirty washes" → fragment
+   "Bottle. Jug. Done." → fragment
+   "Very nice indeed" → fragment

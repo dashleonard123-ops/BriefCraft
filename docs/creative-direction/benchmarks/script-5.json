@@ -1,0 +1,109 @@
+{
+ "beats": [
+  {
+   "id": "B1",
+   "says": "Guess what one wash costs.",
+   "camera": "Phone notes screen reading 'My guess:' with a cursor",
+   "on_screen_text": "My guess: ____",
+   "delivery_notes": "Playful challenge"
+  },
+  {
+   "id": "B2",
+   "says": "The listing says ten dollars, and approximately thirty washes. I'm guessing before I do the sum.",
+   "camera": "Bottle beside the phone, creator types a guess into the note",
+   "on_screen_text": "Per the product page: $10.00, approx. 30 washes",
+   "delivery_notes": "Conversational, a little cheeky"
+  },
+  {
+   "id": "B3",
+   "says": "Ten divided by thirty is about thirty-three cents. That's if you really get thirty, which is only approximate, and prices can change.",
+   "camera": "Calculator on the phone, 10 ÷ 30 on screen",
+   "on_screen_text": "$10 ÷ 30 ≈ 33c, on paper",
+   "delivery_notes": "Steady, every qualification said plainly"
+  },
+  {
+   "id": "B4",
+   "says": "",
+   "camera": "Creator looks from the calculator back to the guess in the note",
+   "on_screen_text": "",
+   "delivery_notes": "Unscripted: creator says how the guess compared. No verdict on value."
+  },
+  {
+   "id": "B5",
+   "says": "Go and type your own guess, then check it against the sum.",
+   "camera": "Creator holds up the phone with the notes screen",
+   "on_screen_text": "Your guess?",
+   "delivery_notes": "Easy invitation"
+  }
+ ],
+ "shots": [
+  {
+   "covers": [
+    "B1"
+   ],
+   "framing": "Close-up on the phone notes screen",
+   "action": "Cursor blinks beside 'My guess:'",
+   "placement": "Phone upper half",
+   "props": [
+    "phone"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B2"
+   ],
+   "framing": "Medium close-up",
+   "action": "Types a guess, bottle beside the phone",
+   "placement": "Phone and bottle upper half",
+   "props": [
+    "phone",
+    "bottle"
+   ],
+   "audio": "Creator voice, tap sound"
+  },
+  {
+   "covers": [
+    "B3"
+   ],
+   "framing": "Over-the-shoulder on the calculator",
+   "action": "Types 10 ÷ 30 and holds the result up",
+   "placement": "Calculator centred-upper",
+   "props": [
+    "phone calculator"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B4"
+   ],
+   "framing": "Medium close-up",
+   "action": "Looks from the result to the guess in the notes",
+   "placement": "Creator centred; phone upper-left",
+   "props": [
+    "phone"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B5"
+   ],
+   "framing": "Medium close-up",
+   "action": "Holds up the phone with the notes screen",
+   "placement": "Creator centred; phone upper-left",
+   "props": [
+    "phone",
+    "bottle"
+   ],
+   "audio": "Creator voice"
+  }
+ ],
+ "checklist": [
+  "The listing's price and wash count open on a phone and checked against the numbers on screen",
+  "Type a genuine guess before the reveal so the reaction is real",
+  "A second phone or clean notes screen so the guess is readable",
+  "Phone vertical, steady, nothing in the bottom fifth"
+ ]
+}

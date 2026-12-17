@@ -1,0 +1,104 @@
+{
+ "beats": [
+  {
+   "id": "B1",
+   "says": "What's the strangest thing on this ingredient list?",
+   "camera": "Extreme close-up: a finger slides down the ingredient list on the back label",
+   "on_screen_text": "",
+   "delivery_notes": "Curious, quietly, to camera"
+  },
+  {
+   "id": "B2",
+   "says": "The listing calls it all natural. So here's the list it actually publishes.",
+   "camera": "Bottle turned to the back label, finger under the first line",
+   "on_screen_text": "Per the product page",
+   "delivery_notes": "Light, a bit sceptical but friendly"
+  },
+  {
+   "id": "B3",
+   "says": "Coconut-derived surfactants, then rain water, then potassium coconut soap. Yes, that's rain water, second on the list.",
+   "camera": "Finger moves line by line, stops and taps on rain water",
+   "on_screen_text": "Rain water (listed second)",
+   "delivery_notes": "Let the tap land on 'rain water'"
+  },
+  {
+   "id": "B4",
+   "says": "I'm not saying what any of it does. Just reading it.",
+   "camera": "Creator to camera, bottle down at chest height",
+   "on_screen_text": "",
+   "delivery_notes": "Plain, relaxed"
+  },
+  {
+   "id": "B5",
+   "says": "",
+   "camera": "Creator looks back at the label and then to camera",
+   "on_screen_text": "",
+   "delivery_notes": "Unscripted: creator says in their own words what they make of the list."
+  },
+  {
+   "id": "B6",
+   "says": "Flip over whatever laundry liquid you've got. Anything on it new to you?",
+   "camera": "Creator holds the bottle out, label to camera, then points at the viewer",
+   "on_screen_text": "Read your own label",
+   "delivery_notes": "Warm invitation"
+  }
+ ],
+ "shots": [
+  {
+   "covers": [
+    "B1",
+    "B2"
+   ],
+   "framing": "Extreme close-up of the back label",
+   "action": "A finger slides down the list; the bottle turns to the back",
+   "placement": "Label centred, clear of the bottom fifth",
+   "props": [
+    "bottle with the back label readable"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B3"
+   ],
+   "framing": "Close-up, label fills frame",
+   "action": "Finger moves line by line and taps on rain water",
+   "placement": "Label upper two-thirds",
+   "props": [
+    "bottle"
+   ],
+   "audio": "Creator voice, tap sound"
+  },
+  {
+   "covers": [
+    "B4",
+    "B5"
+   ],
+   "framing": "Medium close-up, chest up",
+   "action": "Creator lowers the bottle, glances back at the label, then speaks",
+   "placement": "Creator centred; bottle low-left",
+   "props": [
+    "bottle"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B6"
+   ],
+   "framing": "Medium close-up",
+   "action": "Holds the bottle out to the camera, then points to the viewer",
+   "placement": "Creator centred; hand upper-right of centre",
+   "props": [
+    "bottle"
+   ],
+   "audio": "Creator voice"
+  }
+ ],
+ "checklist": [
+  "The bottle with the back-label ingredient list sharp and readable on camera",
+  "Read the list aloud once beforehand so the order matches the page",
+  "Soft front light so the label has no glare",
+  "Phone vertical, a steady spot, finger clear of the text when it matters"
+ ]
+}

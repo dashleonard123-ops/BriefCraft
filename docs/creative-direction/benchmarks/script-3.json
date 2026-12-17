@@ -1,0 +1,114 @@
+{
+ "beats": [
+  {
+   "id": "B1",
+   "says": "Septic tank or top loader? Check this first.",
+   "camera": "A sticky note with three empty boxes stuck on the machine lid",
+   "on_screen_text": "3 boxes",
+   "delivery_notes": "Brisk, helpful, straight to camera"
+  },
+  {
+   "id": "B2",
+   "says": "Here are three boxes: machine type, grey water and septic. I'm ticking them off against the listing.",
+   "camera": "Creator holds a phone with the listing next to the note and a pen",
+   "on_screen_text": "Machine / Grey water / Septic",
+   "delivery_notes": "Matter-of-fact"
+  },
+  {
+   "id": "B3",
+   "says": "It says it's suitable for both front and top loaders. That's the first box ticked.",
+   "camera": "Phone listing line in frame, pen ticks the first box",
+   "on_screen_text": "Per the product page",
+   "delivery_notes": "A small tick, no celebration"
+  },
+  {
+   "id": "B4",
+   "says": "It also says grey water safe and septic safe. That's the brand's wording, not a safety test.",
+   "camera": "Pen ticks the second and third boxes",
+   "on_screen_text": "Brand's wording, not a safety test",
+   "delivery_notes": "Honest, level tone"
+  },
+  {
+   "id": "B5",
+   "says": "Write your own three boxes before you buy anything.",
+   "camera": "Creator holds up the ticked note to camera",
+   "on_screen_text": "Your three boxes",
+   "delivery_notes": "Simple, friendly close"
+  }
+ ],
+ "shots": [
+  {
+   "covers": [
+    "B1"
+   ],
+   "framing": "Medium close-up at the machine",
+   "action": "Sticks the note on the lid and speaks to camera",
+   "placement": "Note upper-left, clear of the bottom fifth",
+   "props": [
+    "sticky note with three boxes",
+    "pen"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B2"
+   ],
+   "framing": "Close-up of note and phone side by side",
+   "action": "Holds the phone beside the note and taps the listing open",
+   "placement": "Both in the upper half",
+   "props": [
+    "phone with the listing open",
+    "sticky note",
+    "pen"
+   ],
+   "audio": "Creator voice"
+  },
+  {
+   "covers": [
+    "B3"
+   ],
+   "framing": "Close-up on the note",
+   "action": "Ticks the first box as the machine-type line is found",
+   "placement": "Note centred-upper",
+   "props": [
+    "note",
+    "pen",
+    "phone"
+   ],
+   "audio": "Creator voice, pen sound"
+  },
+  {
+   "covers": [
+    "B4"
+   ],
+   "framing": "Close-up on the note, then the phone",
+   "action": "Ticks the second and third boxes as each line is found",
+   "placement": "Note and phone upper half",
+   "props": [
+    "note",
+    "pen",
+    "phone"
+   ],
+   "audio": "Creator voice, pen sound"
+  },
+  {
+   "covers": [
+    "B5"
+   ],
+   "framing": "Medium close-up",
+   "action": "Holds up the ticked note to camera",
+   "placement": "Creator centred; note upper-left",
+   "props": [
+    "ticked note"
+   ],
+   "audio": "Creator voice"
+  }
+ ],
+ "checklist": [
+  "A sticky note with three boxes drawn and labelled before filming",
+  "The listing open on a phone, the lines for machine type, grey water and septic easy to find",
+  "A washing machine lid or any flat surface to stick the note on",
+  "Phone vertical, steady, the note legible in the top half of frame"
+ ]
+}
