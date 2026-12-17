@@ -6,7 +6,7 @@ import { contentStems, hasAction } from "../craft.js";
 import { inferKind } from "../techniques.js";
 import type { Concept } from "./concept.js";
 import { flag, type Flag } from "./flags.js";
-import { speechMetrics } from "./speech.js";
+import { speechMetrics, splitSentences } from "./speech.js";
 import { digits, type BeatRow, type ShotRow } from "./checks.js";
 import { wordsIn } from "./timing.js";
 
@@ -15,7 +15,7 @@ const stemsOf = (s: string) => contentStems(s);
 const overlap = (a: Set<string>, b: Set<string>) => [...a].filter((x) => b.has(x));
 
 /** Things a promise can be about: using or behaving. If the concept promises one, a shot must show it. */
-const GROUPS: string[][] = [["cast", "retrieve", "swim", "sink", "float", "glide", "spin", "rotate", "wobble", "bounce", "flow", "fall", "move", "movement", "action"], ["pour", "measure", "mix", "brew", "fill"], ["drive", "drill", "cut", "stick", "grip", "hold", "attach", "clip"], ["fold", "unfold", "pack", "zip", "stretch", "wear"], ["tap", "click", "scroll", "import", "create", "add", "sync", "open"], ["charge", "plug", "wash"]];
+const GROUPS: string[][] = [["cast", "retrieve", "swim", "sink", "float", "glide", "spin", "rotate", "wobble", "bounce", "flow", "fall", "move", "movement", "action"], ["pour", "measure", "mix", "brew", "fill"], ["drive", "drill", "cut", "stick", "grip", "hold", "attach", "clip"], ["fold", "unfold", "pack", "zip", "stretch", "wear"], ["tap", "click", "scroll", "import", "sync"], ["charge", "plug", "wash"]];
 const _OLD = ["cast", "retrieve", "swim", "sink", "float", "glide", "spin", "rotate", "wobble", "bounce", "flow", "fall", "move", "pour", "measure", "drive", "drill", "cut", "stick", "grip", "fold", "unfold", "pack", "zip", "charge", "brew", "mix", "wash", "wear", "stretch", "tap", "click", "scroll", "import", "create", "add", "sync"];
 const SCREEN = /\b(screen|app|dashboard|laptop|phone|browser|tap|click|scroll|recording|cursor|window|tab|menu|button|page|interface|screen-?record\w*)\b/i;
 const VERB = /\w+n't\b|\b(is|are|was|were|has|have|had|'s|'re|weighs|costs|includes|lets|makes|comes|works|runs|gives|says|lists|fits|holds|sinks|swims|means|needs|takes|uses|offers|adds|keeps|stays|feels|looks|sounds|shows|does|do|did|can|could|will|would|should|get|got|go|goes|see|check|try|read|compare|pick|watch|measure|pour|hold|tap|add|let's|let|start|open|turn|put|take|find|choose|use|do)\b/i;
@@ -25,7 +25,7 @@ const CONNECTIVE = /^(?:same|then|now|so|but|and|or|next|also|plus|still|here|th
 const COLLECTIVE = /^(?:numbers?|sizes?|figures?|specs?|details?|limits?|measurements?|dimensions?|options?|settings?|results?)$/i;
 const GENERIC_CTA = /\bcheck (?:if|whether)\b[^.!?]{0,40}\b(?:fits?|suits?|works?)\b|\bproduct page\b|\bsee if it(?:'s| is)? right for\b|\bsee if (?:it|this \w+) (?:fits|suits|works)\b/i;
 
-const isAction = (t: string) => hasAction(t) || /\b(holds?|held|runs?|finger|fingers|hand|hands|thumb|close on|to camera|speaks?|says?|talks?|looks?|shows?|points?|opens?|pours?|lays?|frames?|film(?:s|ing)?|records?|walks?|sits?|stands?)\b/i.test(t);
+const isAction = (t: string) => hasAction(t) || /\b(?:creator|hands?|she|he|they|i)\s+(?!is\b|are\b|was\b)[a-z]{3,}/i.test(t) || /\b(holds?|held|runs?|finger|fingers|hand|hands|thumb|close on|to camera|speaks?|says?|talks?|looks?|shows?|points?|opens?|pours?|lays?|frames?|film(?:s|ing)?|records?|walks?|sits?|stands?)\b/i.test(t);
 
 export const minShots = (seconds: number) => Math.max(3, Math.round(seconds / 7));
 export const maxShots = (seconds: number) => Math.max(4, Math.floor(seconds / 4));
@@ -85,7 +85,7 @@ export function dialogueFlags(beats: BeatRow[], concept: Concept): Flag[] {
   const out: Flag[] = [];
   const spoken = beats.filter((b) => b.says.trim() && b.purpose !== "hook");
   for (const b of spoken) {
-    const sentences = b.says.match(/[^.!?]+[.!?]?/g) ?? [];
+    const sentences = splitSentences(b.says);
     for (const s of sentences) {
       const w = wordsIn(s);
       if (w > 0 && w <= 7 && !/\?\s*$/.test(s.trim()) && !PRONOUN.test(s) && !VERB.test(s) && !CONNECTIVE.test(s.trim())) out.push(flag("fragment_line", "review", b.id, s.trim()));
@@ -95,7 +95,7 @@ export function dialogueFlags(beats: BeatRow[], concept: Concept): Flag[] {
   if (m.documentPhrases >= 2) out.push(flag("doc_voice", "review", "brief", `"the listing says" or similar ${m.documentPhrases} times; say it once and put the source on screen`));
   const specLine = (s: string) => /\d/.test(s) && !/\b(i|i'm|you|let's|we)\b/i.test(s) && !/\?\s*$/.test(s.trim());
   for (const b of spoken) {
-    const ss = (b.says.match(/[^.!?]+[.!?]?/g) ?? []).filter((x) => x.trim());
+    const ss = splitSentences(b.says);
     if (ss.length >= 2 && ss.every(specLine)) out.push(flag("spec_list", "review", b.id, b.says.slice(0, 70)));
   }
   // Each beat after the hook should add something the viewer has not already heard.

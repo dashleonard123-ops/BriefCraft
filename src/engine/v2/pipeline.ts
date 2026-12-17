@@ -137,6 +137,15 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
       if (extra.length) evidence = groundFacts([...evidence.filter((e) => !(extra.some((x) => /price/i.test(x.fact)) && e.label === "needs_confirmation" && /^price\b/i.test(e.fact))), ...extra], input, page).evidence;
       if (evidence.some((e) => /availability at this shop: (out of stock|sold out|discontinued)/i.test(e.fact))) brief.meta.warnings.push("The product page lists this item as out of stock or unavailable. Check it can be bought before filming.");
     }
+    // What the customer typed in as an offer or a price is a supplied fact too. Without it, a closing line that uses the supplied
+    // trial ("14-day free trial") was blocked as an unsupported figure, which the live evaluation showed.
+    {
+      let next = evidence.reduce((m, e) => Math.max(m, Number(e.id.replace(/\D/g, "")) || 0), 0);
+      const has = (text: string) => evidence.some((e) => `${e.fact} ${e.excerpt}`.toLowerCase().includes(text.toLowerCase().slice(0, 40)));
+      const supplied = [[input.offer, "Offer supplied by the customer"], [input.price, "Price supplied by the customer"]] as const;
+      const extra = supplied.filter(([v]) => v?.trim() && !has(v)).map(([v, label]) => ({ id: `e${++next}`, fact: `${label}: ${v!.trim()}`, label: "customer_supplied" as const, source: "user input", excerpt: v!.trim().slice(0, 200) }));
+      if (extra.length) evidence = groundFacts([...evidence, ...extra], input, page).evidence;
+    }
     const cleaned = cleanEvidence(evidence);
     evidence = cleaned.evidence;
     v2.dropped_evidence = cleaned.dropped;

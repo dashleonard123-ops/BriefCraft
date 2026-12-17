@@ -1,4 +1,4 @@
-import type { ChatMessage, Provider } from "../llm.js";
+import { ProviderError, type ChatMessage, type Provider } from "../llm.js";
 
 export type V2Stage = "read" | "direct" | "write" | "edit" | "rewrite" | "hookfix" | "other";
 
@@ -19,7 +19,7 @@ export type Script = Partial<Record<V2Stage, unknown | unknown[] | ((n: number, 
  * A provider that replays recorded or hand-written replies by stage. It never touches the network.
  * Token counts are estimated at 3.9 characters per token, the ratio that reproduced the logged usage of a live run.
  */
-export function replayProvider(script: Script) {
+export function replayProvider(script: Script, opts: { missing?: "error" | "unavailable" } = {}) {
   const seen: { stage: V2Stage; prompt: string; system: string }[] = [];
   const counts: Partial<Record<V2Stage, number>> = {};
   const provider: Provider = {
@@ -32,7 +32,11 @@ export function replayProvider(script: Script) {
       let reply = script[stage];
       if (typeof reply === "function") reply = (reply as (n: number, p: string) => unknown)(n, user);
       else if (Array.isArray(reply)) reply = reply[Math.min(n - 1, reply.length - 1)];
-      if (reply === undefined) throw new Error(`no scripted reply for ${stage}`);
+      if (reply === undefined) {
+        // "unavailable" models a stage the recorded run never made: the engine sees a provider that cannot answer, as it would if a model were down.
+        if (opts.missing === "unavailable") throw new ProviderError(`no recorded reply for the ${stage} step`, "other", false);
+        throw new Error(`no scripted reply for ${stage}`);
+      }
       const text = typeof reply === "string" ? reply : JSON.stringify(reply);
       const inChars = messages.reduce((a, m) => a + m.content.length, 0);
       return { text, usage: { prompt_tokens: Math.round(inChars / 3.9), completion_tokens: Math.round(text.length / 3.9) }, ms: 1 };

@@ -21,7 +21,7 @@ const SAFE_CONTEXT = /\b(?:if|when|once|before|after) I (?:was|were|had|got|went
 
 export function inventedExperience(line: string): string[] {
   const out: string[] = [];
-  for (const sentence of line.match(/[^.!?]+[.!?]?/g) ?? []) {
+  for (const sentence of splitSentences(line)) {
     if (SAFE_CONTEXT.test(sentence)) continue;
     for (const re of PAST_EXPERIENCE) { const m = sentence.match(re); if (m) { out.push(m[0]); break; } }
   }
@@ -31,7 +31,9 @@ export function inventedExperience(line: string): string[] {
 const CONTRACTION = /\b\w+(?:n't|'s|'re|'ll|'ve|'d|'m)\b/gi;
 const DOC_PHRASE = /\b(?:the listing says|according to|as stated|the product page says|the label says)\b/gi;
 const SPEC = /\b\d+(?:\.\d+)?\s?(?:ml|l|g|kg|mg|oz|cm|mm|washes|loads|%|hours?|days?)\b|\b(?:vegan|organic|all natural|ultra concentrated|phosphorus|essential oils?)\b/gi;
-const sentences = (s: string) => (s.match(/[^.!?]+[.!?]?/g) ?? []).map((x) => x.trim()).filter(Boolean);
+/** Split into sentences without breaking decimals ("1.4 kilograms") or "e.g." style full stops inside numbers. */
+export const splitSentences = (s: string) => (s.replace(/(\d)\.(\d)/g, "$1\u0001$2").match(/[^.!?]+[.!?]?/g) ?? []).map((x) => x.replace(/\u0001/g, ".").trim()).filter(Boolean);
+const sentences = splitSentences;
 
 export type SpeechMetrics = {
   perBeat: { id: string; words: number; seconds: number; wps: number }[];

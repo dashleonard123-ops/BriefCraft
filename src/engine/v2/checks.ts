@@ -5,7 +5,7 @@ import { bannedIn, wordCount } from "../checks.js";
 import type { BriefInput } from "../schema.js";
 import type { Derived } from "./derive.js";
 import { flag, type Flag } from "./flags.js";
-import { inventedExperience } from "./speech.js";
+import { inventedExperience, splitSentences } from "./speech.js";
 import { credits, expressesListedPrice, expressesMaximum, expressesPerUse, hedged, performsArithmetic, promisesToViewer } from "./semantics.js";
 import { MARKETING } from "./facts.js";
 import { recommendedDuration, slotsWindow, wordsIn, type Slot } from "./timing.js";
@@ -34,7 +34,7 @@ const MEASURING = /\b(measuring|marked|graduated|clear|35|jug|dosing)\b/i;
 const ATTRIBUTION = /\b(listing|label|page|site|website|brand|maker|packaging|bottle says|box says)\b[^.!?]{0,40}\b(says?|states?|lists?|claims?|reads?)\b|\baccording to\b|\bper the\b|\b(approximately|about|around|roughly|up to)\b|\bon paper\b/i;
 const STAGE_DIRECTION = /\[|\]|\(|\)|https?:\/\/|www\.|\bcut to\b|\bb-roll\b|\bon-screen\b|\bclose-up\b|\bzoom\b|\bsource:|\be\d+\b|\bc\d+\b/i;
 const UNITS = /\b\d+(?:\.\d+)?\s?(?:ml|millilit(?:re|er)s?|l|litres?|liters?|g|grams?|kg)\b/gi;
-const sentences = (s: string) => (s.match(/[^.!?]+[.!?]?/g) ?? []).map((x) => x.trim()).filter(Boolean);
+const sentences = splitSentences;
 const statements = (s: string) => sentences(s).filter((x) => !x.endsWith("?"));
 
 type Kind = "spoken" | "visible" | "direction";
