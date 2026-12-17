@@ -1,0 +1,24 @@
+{
+ "made_by": "evals/model-compare-export.ts",
+ "no_model_calls": true,
+ "bundles": [
+  "live-facts-kinkin-direct",
+  "live-facts-kinkin-write",
+  "live-facts-lure-direct",
+  "live-facts-lure-write",
+  "live-facts-software-direct",
+  "live-facts-software-write",
+  "live-facts-drill-direct",
+  "live-facts-drill-write",
+  "oracle-concept-serum-direct",
+  "oracle-concept-serum-write",
+  "oracle-concept-lure-direct",
+  "oracle-concept-lure-write",
+  "oracle-concept-software-direct",
+  "oracle-concept-software-write",
+  "oracle-concept-drill-direct",
+  "oracle-concept-drill-write",
+  "oracle-concept-laundry-direct",
+  "oracle-concept-laundry-write"
+ ]
+}
