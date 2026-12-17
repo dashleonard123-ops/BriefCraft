@@ -14,7 +14,7 @@ export function specificsOf(b: Brief): Specifics {
   return {
     name: b.product?.name, brand: b.product?.brand ?? b.input.brand, category: b.product?.category,
     facts: (b.evidence ?? []).filter((e) => e.label === "verified" || e.label === "customer_supplied").map((e) => e.fact),
-    proof: b.strategy?.visual_proof,
+    proof: b.strategy?.visual_proof, ledger: b.ledger,
   };
 }
 

@@ -12,7 +12,8 @@
     "test:brief": "tsx --test evals/brief.test.ts evals/craft.test.ts evals/reliability.test.ts evals/creative.test.ts evals/rewrite.test.ts evals/writing.test.ts evals/library.test.ts evals/techniques.test.ts",
     "typecheck": "tsc --noEmit",
     "app": "tsx src/server/index.ts",
-    "test:app": "tsx --test evals/app.test.ts"
+    "test:app": "tsx --test evals/app.test.ts",
+    "test:foundations": "tsx --test evals/foundations.test.ts"
   },
   "repository": {
     "type": "git",

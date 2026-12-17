@@ -47,7 +47,7 @@ test("form validation: required input, bounds, private URLs and unknown fields",
     const r = await checkRequest({ url, description: "A real product description." });
     assert.equal(r.ok, false, url);
   }
-  const ok = await checkRequest({ description: "A real product description.", call_to_action: "Try the sample", talking_points: "Say the price", evil: "x", __proto__: { a: 1 } });
+  const ok = await checkRequest({ description: "A real product description.", market: "AU", call_to_action: "Try the sample", talking_points: "Say the price", evil: "x", __proto__: { a: 1 } });
   assert.equal(ok.ok, true);
   if (ok.ok) {
     assert.equal(ok.input.notes, "Requested call to action: Try the sample");
@@ -59,7 +59,7 @@ test("form validation: required input, bounds, private URLs and unknown fields",
 test("end to end: generate, poll real stages, edit, switch hook, reset, export", async () => {
   const { app, call } = await boot();
   try {
-    const start = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top. Two straps.", duration_s: 30 }) });
+    const start = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top. Two straps.", duration_s: 30, market: "AU" }) });
     assert.equal(start.status, 202);
     const cookie = start.headers.get("set-cookie")!.split(";")[0];
     assert.match(start.headers.get("set-cookie")!, /HttpOnly/);
@@ -102,17 +102,17 @@ test("end to end: generate, poll real stages, edit, switch hook, reset, export",
 test("duplicate requests: the same input reuses the running job, different input is refused", async () => {
   const { app, call } = await boot({ mockDelayMs: 60 });
   try {
-    const body = JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20 });
+    const body = JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20, market: "AU" });
     const a = await call("/api/briefs", { method: "POST", body });
     const cookie = a.headers.get("set-cookie")!.split(";")[0];
     const ida = (await a.json()).id;
     const b = await call("/api/briefs", { method: "POST", cookie, body });
     const jb = await b.json();
     assert.equal(b.status, 200); assert.equal(jb.reused, true); assert.equal(jb.id, ida);
-    const c = await call("/api/briefs", { method: "POST", cookie, body: JSON.stringify({ description: "A different product entirely.", duration_s: 20 }) });
+    const c = await call("/api/briefs", { method: "POST", cookie, body: JSON.stringify({ description: "A different product entirely.", duration_s: 20, market: "AU" }) });
     assert.equal(c.status, 409);
     await finish(call, ida, cookie);
-    const d = await call("/api/briefs", { method: "POST", cookie, body: JSON.stringify({ description: "A different product entirely.", duration_s: 20 }) });
+    const d = await call("/api/briefs", { method: "POST", cookie, body: JSON.stringify({ description: "A different product entirely.", duration_s: 20, market: "AU" }) });
     assert.equal(d.status, 202);
     await finish(call, (await d.json()).id, cookie);
   } finally { await app.close(); }
@@ -121,7 +121,7 @@ test("duplicate requests: the same input reuses the running job, different input
 test("workspace isolation, host and origin checks, static traversal", async () => {
   const { app, call, base, dir } = await boot();
   try {
-    const a = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20 }) });
+    const a = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20, market: "AU" }) });
     const cookieA = a.headers.get("set-cookie")!.split(";")[0];
     const id = (await a.json()).id;
     await finish(call, id, cookieA);
@@ -155,7 +155,7 @@ test("provider failures end as a clear failed state with no secrets", async () =
   const secret = "nvapi-SECRET-VALUE-123";
   const { app, call } = await boot({ makeProvider: () => ({ name: "nvidia", model: "x", async chat() { throw new ProviderError(`401 invalid key ${secret}`, "auth", false); } }) });
   try {
-    const r = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20 }) });
+    const r = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20, market: "AU" }) });
     const cookie = r.headers.get("set-cookie")!.split(";")[0];
     const done = await finish(call, (await r.json()).id, cookie);
     assert.equal(done.job.status, "failed");
@@ -168,7 +168,7 @@ test("live mode without a key is refused before any provider call", async () => 
   const saved = process.env.NVIDIA_API_KEY; delete process.env.NVIDIA_API_KEY;
   const { app, call } = await boot({ provider: "nvidia" });
   try {
-    const r = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20 }) });
+    const r = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20, market: "AU" }) });
     assert.equal(r.status, 503);
     const cfg = await (await call("/api/config")).json();
     assert.equal(cfg.live_ready, false);
@@ -185,4 +185,55 @@ test("client code never references the key, and the server only reads it from th
 test("edits to a partial brief are refused", () => {
   const r = applyPatch({ meta: { stages: {}, warnings: [] }, input: {} } as any, { lead_hook_index: 0 });
   assert.equal(r.ok, false);
+});
+
+/* ---------- foundations: market and rendering ---------- */
+
+test("market is required: a missing or unknown market is refused, never defaulted", async () => {
+  assert.equal((await checkRequest({ description: "A real product description." })).ok, false);
+  const none = await checkRequest({ description: "A real product description." });
+  if (!none.ok) assert.match(none.errors.market, /Choose the market/);
+  const bad = await checkRequest({ description: "A real product description.", market: "Atlantis" });
+  assert.equal(bad.ok, false);
+  const ok = await checkRequest({ description: "A real product description.", market: "Australia" });
+  assert.equal(ok.ok && ok.input.market, "AU");
+  const { app, call } = await boot();
+  try {
+    const r = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20 }) });
+    assert.equal(r.status, 400);
+    assert.ok((await r.json()).error.fields.market);
+    const cfg = await (await call("/api/config")).json();
+    assert.deepEqual(cfg.markets.map((m: any) => m.code), ["AU", "NZ", "US", "UK", "CA"]);
+    assert.equal((await (await call("/api/market-hint?url=" + encodeURIComponent("https://shop.example.com.au/p"))).json()).market, "AU");
+    assert.equal((await (await call("/api/market-hint?url=" + encodeURIComponent("https://shop.example.com/p"))).json()).market, null);
+  } finally { await app.close(); }
+});
+
+test("the chosen market reaches the saved brief and its guidance", async () => {
+  const { app, call } = await boot();
+  try {
+    const r = await call("/api/briefs", { method: "POST", body: JSON.stringify({ description: "Yellow canvas tote. Open top.", duration_s: 20, market: "AU" }) });
+    const cookie = r.headers.get("set-cookie")!.split(";")[0];
+    const done = await finish(call, (await r.json()).id, cookie);
+    assert.equal(done.brief.meta.market.code, "AU");
+    assert.match(done.brief.compliance.disclosure, /ACCC/);
+    assert.ok(Array.isArray(done.brief.ledger));
+  } finally { await app.close(); }
+});
+
+test("rendering: nested lists become elements, never '[object HTMLDivElement]'", async () => {
+  // A minimal DOM, enough for the helper. The original bug passed an array inside an array and got text back.
+  class Node_ { nodeType = 1; children: any[] = []; text = ""; attrs: Record<string, string> = {}; constructor(public tag: string) {}
+    append(...k: any[]) { for (const x of k) this.children.push(x); } setAttribute(k: string, v: string) { this.attrs[k] = v; }
+    addEventListener() {} get firstChild() { return this.children[0]; } }
+  (globalThis as any).document = { createElement: (t: string) => new Node_(t), createTextNode: (s: string) => ({ nodeType: 3, text: s }) };
+  const { h } = await import("../site/app/dom.js");
+  const item = () => h("div", {}, "x");
+  const el: any = h("section", {}, [h("h3", {}, "t"), [item(), item()]], [[item()]]);
+  const kinds = el.children.map((c: any) => c.nodeType === 1 ? c.tag : "text");
+  assert.deepEqual(kinds, ["h3", "div", "div", "div"]);
+  assert.ok(!JSON.stringify(el.children).includes("[object"));
+  const src = readFileSync("site/app/app.js", "utf8");
+  assert.ok(src.includes('import { h, clear } from "./dom.js"'), "the app uses the shared helper");
+  delete (globalThis as any).document;
 });

@@ -1,0 +1,15 @@
+{
+  "note": "Creative traits of each writing lesson, used only to choose between lessons that teach the same principle. Editorial data. No product facts.",
+  "software": ["decision", "comparison", "digital", "plan", "setup"],
+  "pets": ["animal", "habit", "guess", "everyday", "consumable"],
+  "food": ["consumable", "liquid", "dose", "quantity", "kitchen", "everyday", "measure"],
+  "beauty": ["personal", "texture", "routine", "skin", "visual", "consumable"],
+  "bags": ["carry", "fit", "capacity", "travel", "everyday", "obstacle"],
+  "clothing": ["wear", "texture", "fit", "visual", "everyday"],
+  "audio": ["electronics", "noise", "obstacle", "everyday", "setting"],
+  "attachment": ["mount", "space", "desk", "placement", "hardware"],
+  "drinkware": ["liquid", "container", "capacity", "quantity", "everyday", "measure", "pour"],
+  "household": ["home", "storage", "space", "kitchen", "everyday", "placement"],
+  "service": ["booking", "decision", "comparison", "experience"],
+  "hobby": ["outdoor", "guess", "gear", "quantity"]
+}

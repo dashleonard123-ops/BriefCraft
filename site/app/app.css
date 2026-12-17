@@ -120,3 +120,4 @@ details.adv .body{padding:0 16px 16px;display:grid;gap:14px;grid-template-column
 @media(max-width:620px){details.adv .body,.two{grid-template-columns:minmax(0,1fr)}.beat{grid-template-columns:minmax(0,1fr)}.beat .t{padding-top:0}.shot{grid-template-columns:34px minmax(0,1fr)}.shot .t{grid-column:2}.shot>div{grid-column:2}}
 .txt{white-space:nowrap}
 @media(max-width:520px){nav .end .txt{display:none}.logo{font-size:18px}}
+.fact.lg small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.ledger{margin:12px 0}.ledger summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}

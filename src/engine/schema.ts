@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ClaimRecord, FlagAudit } from "./claims.js";
 
 /** Bump when the brief shape changes. Stored on every brief so old drafts can be migrated. */
 export const SCHEMA_VERSION = "1.0";
@@ -197,8 +198,21 @@ export type Brief = {
     /** Set when the script is too short for the requested length and the product information can't honestly fill it. */
     recommended_duration_s?: number;
     script_thinking?: boolean;
+    /** The campaign market that was used, and how it was decided. */
+    market?: { code: string; name: string; source: "customer" | "link" | "default"; note?: string };
+    /** Which library lessons and techniques were chosen, and why. Nothing is forced: a fallback says so. */
+    retrieval?: {
+      lessons: { id: string; role: "category" | "transfer"; framework: string; score: number; reasons: string[] }[];
+      characteristics: Record<string, number>; fallback: boolean; note: string;
+      techniques: { id: string; reasons: string }[]; closing: string; techniqueFallback: boolean;
+    };
+    /** Every change made to the review stage's flags and guidance, with the reason. */
+    flag_audit?: FlagAudit;
+    ledger_problems?: string[];
   };
   input: BriefInput;
+  /** One record per product fact. The single source of truth for claim status, permitted wording and restrictions. */
+  ledger?: ClaimRecord[];
 } & Partial<z.infer<typeof ResearchOut>> &
   Partial<z.infer<typeof StrategyOut>> &
   Partial<z.infer<typeof HooksOut>> & {

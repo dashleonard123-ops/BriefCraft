@@ -23,7 +23,7 @@ export function reviewIssues(b: Brief): string[] {
     specifics: {
       name: b.product?.name, brand: b.product?.brand, category: b.product?.category,
       facts: (b.evidence ?? []).filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact),
-      proof: b.strategy?.visual_proof,
+      proof: b.strategy?.visual_proof, ledger: b.ledger,
     },
   }).map(i => i.message));
   const audited = groundClaims(b.claims, b.evidence ?? []);
@@ -133,6 +133,7 @@ const BLOCKING = new Set([
   "unsupported_claim", "unsupported_cta", "missing_cta", "internal_note_in_dialogue", "paraphrase_repeat", "repeated_line",
   "invented_experience", "invented_testimonial", "invented_urgency", "invented_result",
   "proof_unprovable", "dialogue_direction", "banned",
+  "unsupported_dosage", "unattributed_quantity", "unsupported_performance", "unsupported_availability",
 ]);
 
 /**

@@ -1,21 +1,8 @@
 // Briefcraft local app. Generated text is only ever inserted with textContent, never as HTML.
+import { h, clear } from "./dom.js";
 const $ = (s, r = document) => r.querySelector(s);
 const root = $("#app");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function h(tag, attrs, ...kids) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v === false || v == null) continue;
-    if (k === "class") el.className = v;
-    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
-    else if (k === "text") el.textContent = v;
-    else el.setAttribute(k, v === true ? "" : v);
-  }
-  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
-  return el;
-}
-const clear = (el) => { while (el.firstChild) el.firstChild.remove(); const append = el.append.bind(el); el.append = (...k) => append(...k.filter((x) => x != null && x !== false)); return el; };
 
 async function api(method, path, body) {
   const res = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
@@ -68,6 +55,7 @@ async function viewNew() {
   const f = {};
   const field = (id, label, control, hint) => h("div", { class: "field" }, h("label", { for: id }, label), control, hint ? h("p", { class: "hint", id: id + "-h" }, hint) : null, h("p", { class: "err", id: id + "-e", role: "alert" }));
   f.url = h("input", { type: "url", id: "url", name: "url", placeholder: "https://example.com/products/your-product", autocomplete: "off", inputmode: "url" });
+  f.market = h("select", { id: "market", required: true }, h("option", { value: "" }, "Choose a market"), (config.markets || []).map((m) => h("option", { value: m.code }, m.name)));
   f.description = h("textarea", { id: "description", name: "description", placeholder: "What is it, what does it do, who is it for? Facts you can stand behind, such as size, materials, price or how it's used." });
   f.audience = h("input", { type: "text", id: "audience", maxlength: "300", placeholder: "For example: first-time buyers, students, busy parents" });
   f.duration_s = h("select", { id: "duration_s" }, config.durations.map((d) => h("option", { value: d, selected: d === 30 }, `${d} seconds`)));
@@ -80,6 +68,7 @@ async function viewNew() {
   const status = h("p", { class: "err", id: "form-e", role: "alert" });
   const form = h("form", { class: "fgrid", novalidate: true, "aria-label": "New brief" },
     field("url", "Product link", f.url, "Paste the product page. Briefcraft reads it and labels each fact by where it came from."),
+    field("market", "Campaign market", f.market, "Sets the language, currency, units and advertising guidance. It is never assumed."),
     field("description", "Product description", f.description, "Optional if you add a link. More detail gives a more specific script."),
     h("details", { class: "adv" }, h("summary", {}, "Advanced options"), h("div", { class: "body" },
       field("audience", "Target audience", f.audience), field("duration_s", "Video duration", f.duration_s),
@@ -91,6 +80,17 @@ async function viewNew() {
   const recent = h("section", { class: "recent", "aria-labelledby": "rh" }, h("h2", { id: "rh" }, "Your briefs"), h("ul", { class: "rl", id: "recent" }));
   clear(root).append(h("h1", {}, "Generate a creator brief"), h("p", { class: "lede" }, "Add a product link or a short description. Briefcraft drafts the research, five hooks, a timed script, a shot list and a creator handoff for you to review."), h("div", { class: "card" }, form), recent);
 
+  let hintTimer;
+  const suggest = async () => {
+    const url = f.url.value.trim();
+    if (!url) return;
+    try {
+      const r = await api("GET", "/api/market-hint?url=" + encodeURIComponent(url));
+      if (r.market && !f.market.value) { f.market.value = r.market; $("#market-h").textContent = "Suggested from the link's domain. Change it if the campaign is for a different market."; }
+    } catch { /* the hint is optional */ }
+  };
+  f.url.addEventListener("input", () => { clearTimeout(hintTimer); hintTimer = setTimeout(suggest, 400); });
+  f.url.addEventListener("blur", suggest);
   let busy = false;
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -190,8 +190,30 @@ function tabResearch(data) {
     (b.evidence || []).map((e) => h("div", { class: "fact" }, h("span", {}, e.fact, h("small", {}, e.source || "")), pill(e.label))),
     b.audience ? h("div", { class: "kv" }, h("h3", {}, "Audience"), h("div", {}, h("b", {}, "Who and when"), `${b.audience.primary_viewer}. ${b.audience.situation}`), h("div", {}, h("b", {}, "Pain point"), b.audience.pain_point), h("div", {}, h("b", {}, "Main objection"), b.audience.main_objection)) : null,
     b.strategy ? h("div", { class: "kv" }, h("h3", {}, "Strategy"), h("div", {}, h("b", {}, "Concept"), b.strategy.concept), h("div", {}, h("b", {}, "Why it should work"), b.strategy.rationale), h("div", {}, h("b", {}, "Visual proof"), b.strategy.visual_proof)) : null,
+    ledgerSection(b),
     (b.assumptions || []).length ? [h("h3", {}, "Assumptions"), h("ul", { class: "list" }, b.assumptions.map((a) => h("li", {}, a)))] : null,
+    selectionSection(b),
     (b.claims || []).length ? [h("h3", {}, "Claims to approve"), (b.claims).map((c) => h("div", { class: "fact" }, h("span", {}, c.wording || "Unnamed claim", c.qualification ? h("small", {}, c.qualification) : null), pill(c.status)))] : null);
+}
+
+function ledgerSection(b) {
+  if (!b.ledger?.length) return null;
+  const tone = { verified: "ok", customer_supplied: "", needs_confirmation: "warn", hypothesis: "hyp" };
+  return h("details", { class: "ledger" }, h("summary", {}, `Fact ledger (${b.ledger.length} claims)`),
+    h("p", { class: "hint" }, "Every product fact has one record, and every stage reads the same one. The quote is what the source says. Restrictions are readings of it that the quote does not support."),
+    b.ledger.map((c) => h("div", { class: "fact lg" }, h("span", {}, h("b", {}, `${c.id} · ${c.statement}`), h("small", {}, c.evidence.quote ? `“${c.evidence.quote}” · ${c.evidence.source}` : "No supporting quote"),
+      c.permitted.length ? h("small", {}, "May say: " + c.permitted[0]) : null, c.restrictions.length ? h("small", {}, "Must not: " + c.restrictions[0]) : null), h("span", { class: "pill " + (tone[c.status] || "") }, c.status.replaceAll("_", " ")))));
+}
+
+function selectionSection(b) {
+  const r = b.meta.retrieval, m = b.meta.market, a = b.meta.flag_audit;
+  const bits = [];
+  if (m) bits.push(h("p", {}, h("b", {}, "Market: "), `${m.name} (${m.source === "customer" ? "chosen by you" : m.source === "link" ? "from the link" : "default"}). `, m.note || ""));
+  if (r) bits.push(h("p", {}, h("b", {}, "Writing lessons: "), r.fallback ? r.note : r.lessons.map((l) => `${l.id} (${l.role}: ${l.reasons[0]})`).join("; ")), h("p", {}, h("b", {}, "Techniques: "), r.techniques.map((t) => t.id).join(", "), ` · closing move ${r.closing}`));
+  if (a && (a.dropped.length || a.corrected.length || a.guidance.removed.length || a.guidance.renumbered.length)) bits.push(h("details", {}, h("summary", {}, "Review corrections"), h("ul", { class: "list" },
+    a.corrected.map((c) => h("li", {}, `Corrected: ${c.to} (${c.reason})`)), a.dropped.map((d) => h("li", {}, `Removed flag: ${d.flag} (${d.reason})`)),
+    a.guidance.removed.map((d) => h("li", {}, `Removed instruction: ${d.text} (${d.reason})`)), a.guidance.renumbered.map((d) => h("li", {}, `Renumbered: ${d.to}`)))));
+  return bits.length ? [h("h3", {}, "How this brief was built"), bits] : null;
 }
 
 function tabHooks(data) {

@@ -110,3 +110,18 @@ export async function fetchProductPage(raw: string): Promise<{ url: string; titl
   }
   throw new Error("Too many redirects.");
 }
+
+/**
+ * Facts that sit in the page's own structured data and can be quoted exactly: the listed price and currency, and the
+ * listed availability. The model sometimes leaves a price on the page unmarked ("needs confirmation"), so these are
+ * read deterministically from the same text the model sees, with the matching quote as the excerpt.
+ */
+export function structuredFacts(text: string): { fact: string; excerpt: string; kind: "price" | "availability" }[] {
+  const out: { fact: string; excerpt: string; kind: "price" | "availability" }[] = [];
+  const price = text.match(/"price"\s*:\s*"?(\d+(?:\.\d{1,2})?)"?/);
+  const cur = text.match(/"priceCurrency"\s*:\s*"([A-Z]{3})"/);
+  if (price && Number(price[1]) > 0) out.push({ kind: "price", fact: `Listed price: ${price[1]}${cur ? ` ${cur[1]}` : ""}`, excerpt: price[0] });
+  const av = text.match(/"availability"\s*:\s*"https?:\/\/schema\.org\/(InStock|OutOfStock|PreOrder|SoldOut|Discontinued|LimitedAvailability)"/i);
+  if (av) out.push({ kind: "availability", fact: `Listed availability at this shop: ${av[1].replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase()}`, excerpt: av[0] });
+  return out;
+}

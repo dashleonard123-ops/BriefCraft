@@ -1,4 +1,5 @@
 import { copiedExample, copiedOpening } from "./writing.js";
+import { interpretationIssues, type ClaimRecord } from "./claims.js";
 import type { Beat, BriefInput, Hook, Shot } from "./schema.js";
 import type { z } from "zod";
 import { scriptWords, wordCount, wordRange, type Issue } from "./checks.js";
@@ -227,7 +228,7 @@ const TEMPLATE_PHRASES = [
   /does what it says/i, /exactly what i needed/i, /fits (right )?into my (life|routine)/i, /for (busy|everyday) (people|professionals|life)/i,
 ];
 
-export type Specifics = { name?: string; brand?: string; category?: string; facts?: string[]; proof?: string };
+export type Specifics = { name?: string; brand?: string; category?: string; facts?: string[]; proof?: string; ledger?: ClaimRecord[] };
 
 /** Words that belong to this product: its name, brand and supported facts. Category words alone don't count. */
 export function productVocabulary(s: Specifics): Set<string> {
@@ -272,6 +273,7 @@ export function craftIssues(args: {
     ...checkGenericScript(args.beats, args.specifics),
     ...checkDialogueClaims(args.beats, args.specifics.facts ?? []),
     ...checkInventions(args.beats, args.input),
+    ...interpretationIssues(args.beats, args.specifics.ledger),
   ];
 }
 

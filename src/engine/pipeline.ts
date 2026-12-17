@@ -1,9 +1,12 @@
-import { selectLesson, strategyGuidance, voiceExample } from "./writing.js";
+import { strategyGuidance, voiceExample } from "./writing.js";
+import { selectLessons } from "./retrieval.js";
+import { buildLedger, ledgerBlock, ledgerProblems, reconcileReview } from "./claims.js";
+import { marketBlock, marketCode, resolveMarket, spellingWarnings, unitWarnings } from "./market.js";
 import { checkWritingCraft } from "./coach.js";
 import { selectTechniques, techniqueBlock, type Signals } from "./techniques.js";
 import type { ZodTypeAny, z } from "zod";
 import { extractJson, ProviderError, type ChatMessage, type Provider } from "./llm.js";
-import { fetchProductPage } from "./fetchProduct.js";
+import { fetchProductPage, structuredFacts } from "./fetchProduct.js";
 import * as P from "./prompts.js";
 import { groundClaims, groundFacts } from "./evidence.js";
 import { checkDialogueClaims, checkFourS, checkRewrite, classifyLine, craftIssues, evaluateFixes, filmTruthNotes, productVocabulary, rankHooks, type Specifics } from "./craft.js";
@@ -115,6 +118,9 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
   const scriptThinking = options.scriptThinking ?? process.env.BRIEFCRAFT_SCRIPT_THINKING === "on";
   const t0 = Date.now();
   const input = BriefInput.parse(rawInput);
+  // The schema default ("US") is only a legacy placeholder. Whether the customer actually chose a market is read from the raw input.
+  const chosen = typeof (rawInput as { market?: unknown } | null)?.market === "string" && !!marketCode((rawInput as { market: string }).market);
+  const market = resolveMarket(input.market, chosen, input.url);
   if (!input.url && !input.product_info?.trim() && !input.product_name)
     throw new Error("Add a product URL or paste some product information.");
 
@@ -149,7 +155,9 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       brief.meta.warnings.push("Web research is not enabled. This draft is built from the information supplied only.");
     // The extraction stage alone needs the full page. Later calls receive the
     // brief settings, supplied description and labelled evidence instead.
-    const ctx = P.describeInput(input);
+    let ctx = P.describeInput({ ...input, market: market.profile.name }) + "\n\n" + marketBlock(market.profile);
+    brief.meta.market = { code: market.profile.code, name: market.profile.name, source: market.source, ...(market.note ? { note: market.note } : {}) };
+    if (market.note) brief.meta.warnings.push(`market: ${market.note}`);
 
     const research = await runStage(brief, provider, "research", P.researchPrompt(P.describeInput(input, page)), ResearchOut, {
       temperature: 0.2,
@@ -163,20 +171,43 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       },
     });
     research.evidence = groundFacts(research.evidence, input, page).evidence;
+    // Facts that sit in the page's structured data (price, availability) are read directly, not left to the model.
+    if (page) {
+      const have = (re: RegExp) => research.evidence.some(e => re.test(e.fact) && (e.label === "verified" || e.label === "customer_supplied"));
+      let next = research.evidence.reduce((m, e) => Math.max(m, Number(e.id.replace(/\D/g, "")) || 0), 0);
+      const extra = structuredFacts(page.text).filter(f => f.kind === "price" ? !have(/price|\$\s?\d|\b(aud|usd|nzd|gbp|cad)\b/i) : !have(/stock|availab/i))
+        .map(f => ({ id: `e${++next}`, fact: f.fact, label: "verified" as const, source: page.url, excerpt: f.excerpt }));
+      if (extra.length) {
+        // A model-marked "price needs confirmation" placeholder is replaced by the real, quoted fact.
+        research.evidence = groundFacts([...research.evidence.filter(e => !(extra.some(x => /price/i.test(x.fact)) && e.label === "needs_confirmation" && /^price\b/i.test(e.fact))), ...extra], input, page).evidence;
+      }
+      if (research.evidence.some(e => /availability at this shop: (out of stock|sold out|discontinued)/i.test(e.fact)))
+        brief.meta.warnings.push("The product page lists this item as out of stock or unavailable. Check it can be bought before filming.");
+    }
+    // The model sometimes assumes where a product is sold. Nothing supports that, so it is removed and said plainly.
+    const availabilityAssumption = /\b(available|sold|ship(?:s|ped)?|purchas\w*|buy)\b[^.]*\b(US|U\.S\.|USA|United States|Australia|UK|United Kingdom|Canada|New Zealand|market|region)\b/i;
+    if ((research.assumptions ?? []).some(a => availabilityAssumption.test(a)) && !research.evidence.some(e => /availab|stock|ship|deliver|stockist/i.test(e.fact))) {
+      research.assumptions = [...research.assumptions.filter(a => !availabilityAssumption.test(a)), "Where the product can be bought isn't stated, so the brief makes no availability claim."];
+    }
+    brief.ledger = buildLedger(research.evidence, input);
+    brief.meta.ledger_problems = ledgerProblems(brief.ledger);
+    ctx += "\n\n" + ledgerBlock(brief.ledger);
     Object.assign(brief, research);
 
     onProgress("Researching the audience");
     onProgress("Finding creative angles");
     const supportedFacts = research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact);
-    const lesson = selectLesson(input.product_name || research.product.name, input.category || research.product.category, supportedFacts, input.duration_s);
+    const profile = { name: input.product_name || research.product.name, category: input.category || research.product.category, facts: supportedFacts, audience: input.audience, objective: input.objective, seconds: input.duration_s };
+    const early = selectLessons(profile);
+    const lesson = early.lessons[0];
     // Only the few techniques that fit this product, goal, audience, creator, platform, length and evidence are sent.
     const signals: Signals = {
       name: input.product_name || research.product.name, category: input.category || research.product.category, facts: supportedFacts,
       audience: input.audience, objective: input.objective, creatorStyle: input.creator_style, brandVoice: input.brand_voice,
       platform: input.platform, seconds: input.duration_s, hasPrice: !!input.price, hasOffer: !!input.offer, hasUrl: !!input.url,
     };
-    const early = selectTechniques(signals);
-    const strategy = await runStage(brief, provider, "strategy", P.strategyPrompt(ctx, research, `${strategyGuidance(lesson, input.objective)}\n${techniqueBlock("strategy", early)}`), StrategyOut, {
+    const earlyTech = selectTechniques(signals);
+    const strategy = await runStage(brief, provider, "strategy", P.strategyPrompt(ctx, research, `${strategyGuidance(lesson, input.objective)}\n${techniqueBlock("strategy", earlyTech)}${early.lessons[1] ? `\nA second principle that fits this product: ${early.lessons[1].structure.steps}` : ""}`), StrategyOut, {
       temperature: 0.7,
       // A common slip: the second angle is written next to "strategy" instead of inside it. Move it, then validate as usual.
       normalize: raw => {
@@ -192,10 +223,17 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     // With the strategy known, the customer's pain points and objection sharpen the choice.
     const chosen = selectTechniques({ ...signals, painPoints: [strategy.audience.pain_point, strategy.audience.main_objection, strategy.audience.desired_outcome] });
     brief.meta.warnings.push(`technique: ${chosen.techniques.map(t => t.id).join(", ")}${chosen.fallback ? " (universal fallback)" : ""}; closing ${chosen.cta.id}`);
+    // The strategy's own worries and proof now sharpen the lesson choice for the hooks and the script.
+    const late = selectLessons({ ...profile, painPoints: [strategy.audience.pain_point, strategy.audience.main_objection, strategy.audience.desired_outcome], visualProof: strategy.strategy.visual_proof });
+    const lessonLate = late.lessons[0];
+    brief.meta.retrieval = {
+      lessons: late.picked, characteristics: late.characteristics, fallback: late.fallback, note: late.note,
+      techniques: chosen.techniques.map((t, i) => ({ id: t.id, reasons: chosen.reasons[i] ?? "" })), closing: chosen.cta.id, techniqueFallback: chosen.fallback,
+    };
     onProgress("Writing hooks");
     const vocab = productVocabulary({ name: research.product.name, brand: research.product.brand ?? input.brand, category: research.product.category, facts: supportedFacts });
     // Every hook is held to the 4 S's, to the facts and to the no-inventions rule, and is rewritten until it passes.
-    const hooks = await runStage(brief, provider, "hooks", P.hooksPrompt(ctx, research, strategy, `${lesson.hook.why}\n${techniqueBlock("hooks", chosen)}`), HooksOut, {
+    const hooks = await runStage(brief, provider, "hooks", P.hooksPrompt(ctx, research, strategy, `${lessonLate.hook.why}\n${techniqueBlock("hooks", chosen)}`), HooksOut, {
       temperature: 0.8,
       quality: (h) => [...checkHooks(h.hooks), ...checkFourS(h.hooks, vocab, supportedFacts, input)],
     });
@@ -212,10 +250,10 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     const specifics: Specifics = {
       name: research.product.name, brand: research.product.brand ?? input.brand, category: research.product.category,
       facts: research.evidence.filter(e => e.label === "verified" || e.label === "customer_supplied").map(e => e.fact),
-      proof: strategy.strategy.visual_proof,
+      proof: strategy.strategy.visual_proof, ledger: brief.ledger,
     };
     const writingPrompt = P.scriptPrompt(ctx, research, strategy, lead, input.duration_s,
-      hooks.hooks.slice(1).map(h => h.says), `${voiceExample(lesson)}\n${techniqueBlock("script", chosen)}`);
+      hooks.hooks.slice(1).map(h => h.says), `${late.lessons.map((l, i) => i ? voiceExample(l).replace("WRITING EXAMPLE ONLY.", "SECOND EXAMPLE, a different category teaching a principle that also fits this product.") : voiceExample(l)).join("\n")}\n${techniqueBlock("script", chosen)}`);
     const script = await runStage(brief, provider, "script", writingPrompt, ScriptOut, {
       temperature: 0.7,
       // The only stage that may think. A larger budget leaves room for the reasoning and the JSON; if it still runs out the provider retries with thinking off.
@@ -234,7 +272,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     Object.assign(script.beats[0], { says: lead.says, camera: lead.camera, on_screen_text: lead.on_screen_text });
     script.shots[0].action = lead.camera;
     // A bounded, targeted rewrite of the spoken lines when length or dialogue problems survived the script stage.
-    const DIALOGUE_CODES = new Set(["example_copy", "invented_experience", "invented_testimonial", "invented_urgency", "invented_result", "too_short", "too_long", "paraphrase_repeat", "repeated_line", "internal_note_in_dialogue", "unsupported_cta", "missing_cta", "unsupported_claim", "beat_rushed", "banned", "dialogue_direction"]);
+    const DIALOGUE_CODES = new Set(["example_copy", "invented_experience", "invented_testimonial", "invented_urgency", "invented_result", "too_short", "too_long", "paraphrase_repeat", "repeated_line", "internal_note_in_dialogue", "unsupported_cta", "missing_cta", "unsupported_claim", "beat_rushed", "banned", "dialogue_direction", "unsupported_dosage", "unattributed_quantity", "unsupported_performance", "unsupported_availability"]);
     const dialogueIssues = (beats: typeof script.beats) => [
       ...checkScript(beats, input.duration_s),
       ...craftIssues({ beats, hooks: hooks.hooks, shots: script.shots, input, specifics }),
@@ -286,7 +324,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
       shots: script.shots.map(({ n, action, edit_note, audio }) => ({ n, action, edit_note, audio })),
     };
     const review = await runStage(brief, provider, "review",
-      P.reviewPrompt(ctx, research, script.beats, input.market, visuals), ReviewOut, {
+      P.reviewPrompt(ctx, research, script.beats, market.profile.name, visuals), ReviewOut, {
         temperature: 0.2, thinking: false,
         quality: r => groundClaims(r.claims, research.evidence).issues
           .concat(evaluateFixes(script.beats, r.script_fixes, input, specifics.facts ?? [], input.duration_s).issues),
@@ -345,9 +383,15 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
     ];
     brief.applied_fixes = applied;
     brief.claims = groundClaims(review.claims, research.evidence).claims;
+    // The review is a model's free text. Check it against the ledger and the actual copy before it reaches anyone.
+    const reconciled = reconcileReview(review, brief);
+    brief.meta.flag_audit = reconciled.audit;
     // Wherever the script sets up a test, the footage must show the genuine result.
-    brief.creator_guidance = { ...review.creator_guidance, dos: [...review.creator_guidance.dos, ...filmTruthNotes(brief.script.beats)] };
-    brief.compliance = { ...review.compliance, flags: [...review.compliance.flags, ...unresolvedFlags] };
+    brief.creator_guidance = { ...reconciled.review.creator_guidance, dos: [...reconciled.review.creator_guidance.dos, ...filmTruthNotes(brief.script.beats)] };
+    // Disclosure guidance comes from the chosen market, not from the model's recollection of it.
+    brief.compliance = { disclosure: market.profile.disclosure, flags: [...reconciled.review.compliance.flags, ...unresolvedFlags] };
+    brief.meta.warnings.push(...spellingWarnings(brief.script.beats.map(b => b.says), market.profile).map(w => `market: ${w}`),
+      ...unitWarnings(brief.script.beats.map(b => b.says), supportedFacts, market.profile).map(w => `market: ${w}`));
     if (applied.length) brief.meta.warnings.push(...checkScript(brief.script.beats, input.duration_s).map((i) => `after review: ${i.message}`));
     // Internal notes never go in dialogue. Flag unsupported destinations for the brand instead.
     const leftovers = craftIssues({ beats: brief.script.beats, hooks: hooks.hooks, shots: brief.shots, input, specifics });
@@ -365,7 +409,7 @@ export async function generateBrief(rawInput: unknown, provider: Provider, onPro
 
     // A brief is creator-ready only when nothing unsupported, invented or unfilmable is left. Otherwise it says why.
     // The review-level blockers are stored on the brief, so any later re-check uses exactly the same criteria.
-    brief.meta.review_blockers = [...unresolvedFlags, ...hookBlockers];
+    brief.meta.review_blockers = [...unresolvedFlags, ...hookBlockers, ...reconciled.audit.blocking.map(f => `A review flag points at the copy the creator will use: ${f}`), ...(brief.meta.ledger_problems ?? []).map(p => `Fact ledger: ${p}`)];
     const verdict = computeReadiness(brief, specifics);
     brief.meta.creator_ready = verdict.creator_ready;
     brief.meta.blockers = verdict.blockers;

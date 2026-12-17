@@ -15,6 +15,7 @@ import type { Brief } from "../engine/schema.js";
 import { Jobs, HttpError, WS, newId, ID, type Job } from "./jobs.js";
 import { mockProvider } from "./mockProvider.js";
 import { checkRequest, PLATFORMS, DURATIONS } from "./validate.js";
+import { MARKET_LIST, marketFromUrl } from "../engine/market.js";
 import { applyPatch } from "./edit.js";
 
 const ROOT = resolve(fileURLToPath(new URL("../..", import.meta.url)));
@@ -82,8 +83,11 @@ export function createApp(opts: AppOptions = {}) {
   async function api(req: IncomingMessage, res: ServerResponse, url: URL) {
     const path = url.pathname, method = req.method ?? "GET";
     if (path === "/api/config" && method === "GET") {
-      return send(res, 200, { mode, live_ready: mode === "nvidia" ? !!process.env.NVIDIA_API_KEY : false, platforms: PLATFORMS, durations: DURATIONS,
+      return send(res, 200, { mode, live_ready: mode === "nvidia" ? !!process.env.NVIDIA_API_KEY : false, platforms: PLATFORMS, durations: DURATIONS, markets: MARKET_LIST,
         model: mode === "nvidia" ? (process.env.BRIEFCRAFT_MODEL ?? "nvidia/nemotron-3.5-super-vl-120b-a12b") : "offline-sample" });
+    }
+    if (path === "/api/market-hint" && method === "GET") {
+      return send(res, 200, { market: marketFromUrl(url.searchParams.get("url") ?? "") ?? null });
     }
     if (path === "/api/briefs" && method === "GET") {
       const ws = workspace(req, res, false);
