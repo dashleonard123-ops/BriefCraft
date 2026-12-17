@@ -40,7 +40,7 @@ async function run(script = R, input: unknown = INPUT) {
   const brief = await generateBriefV2(input, rp.provider, () => {}, { fetchPage: async () => PAGE });
   return { brief, ...rp };
 }
-const BLANK = { ...R.direct.concepts[0], viewer: "x", tension: "x", hook_promise: "x", demo: "x", payoff: "x", opening_visual: "x", lesson_use: { lesson: "none", principle: "", applies_as: "" } };
+const BLANK = { ...R.direct.concepts[0], viewer: "x", tension: "x", hook_promise: "x", demo: "x", payoff: "x", opening_visual: "x", lesson_use: { lesson: "none", principle: "", applies_as: "" }, may_not_claim: [] };
 const tok = (s: string) => Math.round(s.length / 3.9);
 const v2 = (b: { meta: { v2?: Record<string, unknown> } }) => b.meta.v2 as any;
 
@@ -67,12 +67,14 @@ test("S1 the fact card is sent once per creative call and the research JSON is n
   const { seen } = await run();
   const dup = (p: string) => (p.match(/FACTS \(V = /g) ?? []).length;
   for (const s of seen) { assert.ok(dup(s.prompt) <= 1, s.stage); assert.ok(!/"evidence":\[/.test(s.prompt) || s.stage === "read", s.stage); }
-  assert.ok(!seen.some((s) => s.stage === "edit" && /FACTS \(V = /.test(s.prompt)), "the editor sees the script, not the facts");
+  const edit = seen.find((s) => s.stage === "edit")!;
+  assert.equal((edit.prompt.match(/FACTS \(V = /g) ?? []).length, 1, "the editor now sees one compact fact card, so it cannot object to facts it was never shown");
+  assert.ok(!/"evidence":\[/.test(edit.prompt), "but never the research JSON");
 });
 
 test("S1 no instruction text reaches anything a person reads", async () => {
   const { brief } = await run();
-  const instructions = [SYSTEM, SPEECH_KIT, readPrompt("", ""), directPrompt({ settings: "", market: "", card: "", frameworks: FRAMEWORKS.slice(0, 2), lessons: "", seconds: 30, spelling: "x" }), criticPrompt({ concept: BLANK, hooks: [], beats: [], metrics: {}, findings: [] }), rewritePrompt({ lines: [], around: [], concept: BLANK, card: "" }), hookFixPrompt({ concept: BLANK, failed: [], keep: [], need: 1, card: "" })].join(" ");
+  const instructions = [SYSTEM, SPEECH_KIT, readPrompt("", ""), directPrompt({ settings: "", market: "", card: "", frameworks: FRAMEWORKS.slice(0, 2), lessons: "", seconds: 30, spelling: "x" }), criticPrompt({ concept: BLANK, hooks: [], beats: [], metrics: {}, findings: [], card: "", objective: "", destination: "" }), rewritePrompt({ tasks: [], around: [], concept: BLANK, card: "" }), hookFixPrompt({ concept: BLANK, failed: [], keep: [], need: 1, card: "" })].join(" ");
   const grams = (s: string, n = 6) => { const w = s.toLowerCase().match(/[a-z0-9']+/g) ?? []; return new Set(w.slice(n - 1).map((_, i) => w.slice(i, i + n).join(" "))); };
   const bad = grams(instructions);
   const visible = [...(brief.compliance?.flags ?? []), ...(brief.creator_guidance?.dos ?? []), ...(brief.creator_guidance?.donts ?? []), ...(brief.creator_guidance?.can_adapt ?? []), ...(brief.meta.blockers ?? [])];
@@ -349,12 +351,17 @@ test("S4 hooks that fail the gate are not used, and a micro-call is made only wh
   assert.ok(!r.brief.hooks!.some((h) => /small cup/.test(h.says)), "a household-unit hook never gets through");
 });
 
-test("S4 a lead hook that fails every check blocks readiness rather than shipping quietly", async () => {
+test("S4 when no hook is valid, no invalid hook ships and no script is written", async () => {
   const none = clone(R); none.direct.hooks = [{ angle: "x", says: "Is it enough?", camera: "x", on_screen_text: "" }, { angle: "x", says: "Why?", camera: "x", on_screen_text: "" }, { angle: "x", says: "Really?", camera: "x", on_screen_text: "" }];
   none.hookfix = { hooks: [{ angle: "x", says: "Is that it?", camera: "x", on_screen_text: "" }] };
-  const { brief } = await run(none);
+  const { brief, counts } = await run(none);
+  // Changed from the first version of this test, which expected an invalid lead hook to ship with a blocker. Shipping it at all was the defect.
+  assert.equal(brief.meta.status, "incomplete_draft");
   assert.equal(brief.meta.creator_ready, false);
-  assert.match(brief.meta.blockers!.join(" "), /lead hook/);
+  assert.match(brief.meta.blockers!.join(" "), /none of the proposed hooks passed/);
+  assert.equal(brief.script, undefined, "no script is written around an invalid hook");
+  assert.equal(counts.write, undefined, "and no write call is spent on one");
+  assert.ok(brief.evidence!.length > 0 && brief.concept, "the research and the concept are kept");
 });
 
 test("S4 one targeted rewrite fixes a flagged line, is adopted only if it helps, and is capped at one", async () => {
@@ -372,7 +379,7 @@ test("S4 one targeted rewrite fixes a flagged line, is adopted only if it helps,
   assert.equal(v2(r.brief).rewrite.adopted, false);
   assert.equal(r.brief.script!.beats[1].says.includes("one cap into"), true, "original lines kept");
   assert.equal(r.brief.meta.creator_ready, false);
-  assert.ok(r.brief.meta.warnings.some((w) => /did not improve/.test(w)));
+  assert.ok(r.brief.meta.warnings.some((w) => /refused/.test(w)));
   assert.ok(r.counts.rewrite === 1, "never a second rewrite");
 });
 
@@ -389,7 +396,9 @@ test("S4 the editor's findings are advisory: a wrong or false critique cannot bl
   const real = clone(R); real.edit.verdicts.push({ criterion: "sounds_spoken", verdict: "fail", quote: "That's this line here.", reason: "Reads like pointing at a diagram", fix_hint: "Say why the line matters" });
   real.rewrite = { beats: [{ id: "B2", says: "The listing says never more than 35 millilitres a load, and that line on the jug is how much." }] };
   const r2 = await run(real);
-  assert.equal(r2.brief.meta.creator_ready, true);
+  // Changed from "ready": a verified editor concern now means a person should edit, which is a different status from a factual blocker.
+  assert.equal(r2.brief.meta.status, "needs_creative_editing");
+  assert.ok(!r2.brief.meta.blockers!.some((b) => /destination|does not support/.test(b)), "never a factual blocker");
   assert.ok(v2(r2.brief).flags.some((f: any) => f.code === "critic_fail" && f.severity === "review") || r2.counts.rewrite === 1);
 });
 
@@ -427,9 +436,12 @@ test("S4 creator-facing text carries no internal ids, no 'Beat N' written by a m
   const noisy = clone(R); noisy.edit.verdicts.push({ criterion: "beat_logic", verdict: "weak", quote: "Let's see.", reason: "Beat 1 is vague", fix_hint: "" });
   const n = await run(noisy);
   assert.ok(!n.brief.compliance!.flags.some((f) => /Beat 1 is vague/.test(f)), "a weak verdict is a note, not shown as a flag");
-  const note = v2(n.brief).flags.find((f: any) => /Beat 1 is vague/.test(f.text));
-  assert.equal(note.severity, "note");
-  assert.match(note.text, /^Creative review:/, "model words only ever appear inside a labelled review note, never as a beat reference of their own");
+  // Changed: the editor's own commentary no longer appears anywhere. A finding is rendered by code from the criterion and the quoted words.
+  const visible = JSON.stringify([n.brief.compliance, n.brief.creator_guidance, n.brief.filming_checklist, n.brief.script, n.brief.shots, n.brief.meta.blockers, n.brief.meta.warnings]);
+  assert.ok(!/Beat 1 is vague/.test(visible), "the editor's reason does not reach anything a customer reads (it is kept only in the diagnostics)");
+  const note = v2(n.brief).flags.find((f: any) => f.code === "critic_weak" && f.target === "B4");
+  assert.ok(note && note.severity === "note");
+  assert.match(note.text, /^Creative review: a beat may not follow from the one before \(“Let's see\.”\)$/, "rendered from the criterion, with only the quoted script words");
 });
 
 test("S4 derived arithmetic appears in the brief with its qualifications and is checked by code", async () => {

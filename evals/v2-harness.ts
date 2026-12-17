@@ -103,7 +103,7 @@ export const CASES: Case[] = [...PRODUCTS.map(productCase), kinCase()];
 
 export async function runCase(c: Case, mutate?: Mutator, extra: Partial<Script> = {}) {
   // A model asked to fix a line may or may not fix it. By default it hands the same lines back, so the engine has to decide alone.
-  const unchanged = (_n: number, prompt: string) => { const lines = JSON.parse(prompt.split("LINES TO FIX: ")[1].split("\n")[0]) as { id: string; says: string }[]; return { beats: lines.map((l) => ({ id: l.id, says: l.says })) }; };
+  const unchanged = (_n: number, prompt: string) => { const ids = (prompt.match(/return exactly these ids and no others: ([^)]*)\)/) ?? [])[1]?.split(",").map((x) => x.trim()) ?? []; const cur = (id: string) => (prompt.match(new RegExp(`${id} \\([^\\n]*\\)\\n  current: (".*")`)) ?? [])[1]; return { beats: ids.map((id) => ({ id, says: cur(id) ? JSON.parse(cur(id)) : "" })) }; };
   const rp = replayProvider({ rewrite: unchanged, ...c.script(mutate), ...extra });
   const brief = await generateBriefV2(c.input, rp.provider, () => {}, { fetchPage: async () => c.page });
   return { brief, ...rp };

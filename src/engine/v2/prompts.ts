@@ -27,9 +27,15 @@ List the product facts. One fact per item, ids e1, e2...
 - "interesting": up to 2 fact ids that are unusual or surprising for this kind of product.
 - "assumptions": what you had to assume.
 
-{"product":{"name":"","brand":"","category":"","summary":"2 plain sentences"},"evidence":[{"id":"e1","fact":"","label":"verified","source":"","excerpt":""}],"assumptions":[""],"interesting":["e1"]}`;
+REPLY LAYOUT (exactly these four keys, side by side; "evidence" is NOT inside "product"):
+{
+  "product": {"name": "", "brand": "", "category": "", "summary": "2 plain sentences"},
+  "evidence": [{"id": "e1", "fact": "", "label": "verified", "source": "", "excerpt": ""}],
+  "assumptions": [""],
+  "interesting": ["e1"]
+}`;
 
-export type DirectCtx = { settings: string; market: string; card: string; frameworks: Framework[]; lessons: string; seconds: number; spelling: string };
+export type DirectCtx = { settings: string; market: string; card: string; frameworks: Framework[]; lessons: string; seconds: number; spelling: string; objective?: string };
 
 export const directPrompt = (c: DirectCtx) => `TASK 2 of 4: DIRECT. Choose the creative direction before any dialogue exists.
 
@@ -38,25 +44,31 @@ ${c.market}
 
 ${c.card}
 
-LESSONS (principles to apply, never sentences to copy; answer "none" if none fits)
+LESSONS OFFERED (a principle to apply to THIS product in your own words, never a sentence to copy)
 ${c.lessons || "none offered"}
 
 ANGLES OFFERED FOR THIS PRODUCT (use only these ids)
 ${c.frameworks.map((f) => `- ${f.id}: ${f.blurb}`).join("\n")}
 
-Write up to THREE concepts (one per offered angle if fewer than three are offered), each with a different angle. A concept is a bet, not a fact: "viewer", "motivation" and "objection" are hypotheses about people. Then set "recommended" to the best concept id for these settings, and write 5 hooks for that concept only.
+Write up to THREE concepts (one per offered angle if fewer than three are offered), each with a different angle and a genuinely different idea: a different tension, a different thing the camera does. Then set "recommended" to the best concept id for these settings, and write 5 hooks for that concept only.
+- A concept is a bet, not a fact: "viewer", "motivation" and "objection" are hypotheses about people.
 - "basis": the fact ids (c.., d..) it stands on. "interesting_because": the specific, surprising detail in those facts.
-- "demo": what the creator DOES on camera. "left_open": what the footage will decide. Never script a result.
-- "story": 4 to 7 steps from hook, setup, proof, turn, observation, payoff, next_step. It must begin with hook and end with next_step. "observation" is a moment where the creator says, in their own words, what they see.
-- "product_entry": where and how the product appears. "cta_reason": why the next step follows from the tension.
-- "may_not_claim": what this concept must not say.
-- "lesson_use": {"lesson":"<offered id or none>","principle":"in your words","applies_as":"what it means for THIS product","shown_in_beat":2}.
-- Hooks: 8 words or fewer, name what is being tested, plain words, one idea. Five different reasons to watch (a test, a check, a label, a detail, a measure), each an honest question, a test, or a fact attributed to the listing. "on_screen_text" adds to the line, it does not repeat it. Never invent history, proof, urgency or a result.
-- Write in ${c.spelling}. The video is ${c.seconds} seconds.
+- "demo": what the creator DOES on camera, in the place where the product does its thing (the screen for software, the surface or material for a tool or object, the liquid or surface for anything that flows or moves). The demo must perform what the hook promises. "left_open": what the footage will decide. Never script a result.
+- "story": 4 to 7 steps from hook, setup, proof, turn, observation, payoff, next_step. It begins with hook and ends with next_step. "observation" is a moment where the creator says, in their own words, what they see: use it after a demonstration, never before one.
+- "product_entry": where and how the product appears. "cta_reason": why the next step follows from the tension. "may_not_claim": what this concept must not say.
+- "lesson_use": choose one OFFERED lesson id and say what it means for this product, or answer "none" and give a full-sentence reason. Using a lesson is welcome when it fits; it is never required.
+- Hooks: 8 words or fewer, a line a person says (a question, a test, or a fact attributed to the listing), never a title or a label. Name what is being tested, use plain words, one idea. Five different reasons to watch. "on_screen_text" adds to the line. Never invent history, proof, urgency or a result.
+- Add "single_take": "<why>" to a concept only if one continuous take is the whole idea; otherwise leave it out.
+- Write in ${c.spelling}. The video is ${c.seconds} seconds.${c.objective ? ` Campaign objective: ${c.objective}.` : ""}
 
-{"concepts":[{"id":"A","angle":"","viewer":"","motivation":"","objection":"","basis":["c1"],"interesting_because":"","tension":"","technique":"","opening_visual":"","hook_promise":"","story":["hook","setup","proof","payoff","next_step"],"product_entry":"","demo":"","left_open":"","payoff":"","cta_reason":"","may_not_claim":[""],"lesson_use":{"lesson":"none","principle":"","applies_as":"","shown_in_beat":2}}],"recommended":"A","hooks":[{"angle":"","says":"","camera":"","on_screen_text":""}]}`;
+REPLY LAYOUT (replace every <...> with your own content):
+{
+  "concepts": [{"id": "A", "angle": "<an offered angle id>", "viewer": "<>", "motivation": "<>", "objection": "<>", "basis": ["<fact id>"], "interesting_because": "<>", "tension": "<>", "technique": "<>", "opening_visual": "<>", "hook_promise": "<>", "story": ["hook", "setup", "proof", "payoff", "next_step"], "product_entry": "<>", "demo": "<>", "left_open": "<>", "payoff": "<>", "cta_reason": "<>", "may_not_claim": ["<>"], "lesson_use": {"lesson": "<offered lesson id, or none>", "principle": "<the principle in your words>", "applies_as": "<what it means for THIS product, or why none fits>", "shown_in_beat": 3}}],
+  "recommended": "<a concept id>",
+  "hooks": [{"angle": "<>", "says": "<>", "camera": "<>", "on_screen_text": "<>"}]
+}`;
 
-export type WriteCtx = { concept: Concept; hook: { says: string; camera: string; on_screen_text: string }; card: string; slots: Slot[]; seconds: number; settings: string; market: string; lessonCard: string };
+export type WriteCtx = { concept: Concept; hook: { says: string; camera: string; on_screen_text: string }; card: string; slots: Slot[]; seconds: number; settings: string; market: string; lessonCard: string; minShots: number; maxShots: number; kind: string };
 
 export const writePrompt = (c: WriteCtx) => `TASK 3 of 4: WRITE the script and shots.
 
@@ -70,56 +82,77 @@ ${c.card}
 
 THE HOOK (beat B1 uses these exact words): ${JSON.stringify(c.hook.says)}
 
-BEATS (the clock is fixed; write the words for each row, inside its word range)
-${c.slots.map((s) => s.purpose === "observation" ? `${s.id} ${s.start}-${s.end}s ${s.purpose}: leave "says" empty. The creator speaks here in their own words.` : s.purpose === "hook" ? `${s.id} ${s.start}-${s.end}s hook: the exact hook above.` : `${s.id} ${s.start}-${s.end}s ${s.purpose}: ${s.min}-${s.max} words (about ${s.target}).`).join("\n")}
+BEATS (the clock is fixed; write the words for each row inside its range. A beat where the creator's hands are busy carries fewer words, so ranges differ.)
+${c.slots.map((s) => s.purpose === "observation" ? `${s.id} ${s.start}-${s.end}s ${s.purpose}: leave "says" empty. The creator speaks here in their own words.` : s.purpose === "hook" ? `${s.id} ${s.start}-${s.end}s hook: the exact hook above.` : `${s.id} ${s.start}-${s.end}s ${s.purpose}: ${s.min}-${s.max} words.`).join("\n")}
+Use the whole range for what the beat has to say: the specific detail, why it matters, what the viewer should watch. Never pad with filler. If the facts honestly support fewer words, write fewer; the system will recommend a shorter video.
 
 ${SPEECH_KIT}
 
-SHOTS: 4 to 7 phone shots for one creator, in order. Each lists the beat ids it covers (every beat exactly once). Say what the hands do. Keep the product and text out of the bottom fifth and right edge.
-CHECKLIST: 3 to 5 items specific to this shoot.
+SHOTS: ${c.minShots} to ${c.maxShots} phone shots for one creator, in order. Together they must show the concept's demo step by step, in the place the demo needs (${c.kind === "software" ? "mostly on screen: the app, the page, the recording" : "the product being used, not only held"}). Every shot has a different job that moves the concept on (set up, do, show the result, close), says what the hands do, and lists the beat ids it covers (every beat exactly once). Do not repeat a shot. Keep the product and text out of the bottom fifth and right edge.
+CHECKLIST: 3 to 5 things the creator needs to do or have on the day of the shoot, specific to this concept. Nothing about the script, spelling or checking the brief.
 
-{"beats":[{"id":"B1","says":"","camera":"","on_screen_text":"","delivery_notes":""}],"shots":[{"covers":["B1"],"framing":"","action":"","placement":"","props":[""],"audio":""}],"checklist":[""]}`;
+REPLY LAYOUT (use the beat ids above; replace every <...>):
+{
+  "beats": [{"id": "B1", "says": "<>", "camera": "<>", "on_screen_text": "<>", "delivery_notes": "<>"}],
+  "shots": [{"covers": ["B1"], "framing": "<>", "action": "<what the hands do>", "placement": "<>", "props": ["<>"], "audio": "<>"}],
+  "checklist": ["<>"]
+}`;
 
 export const CRITERIA = [
   ["hook_curiosity", "Does the hook create genuine curiosity for this viewer?"],
-  ["promise_delivered", "Is what the hook promises answered before the last beat?"],
+  ["promise_delivered", "Is what the hook promises answered in the spoken words before the last beat?"],
   ["beat_logic", "Does each beat follow from the one before?"],
   ["sounds_spoken", "Would a real person say these words aloud?"],
   ["product_natural", "Does the product appear naturally, as part of the demonstration?"],
   ["filmable", "Can the demonstration be filmed as written on a phone in this time?"],
   ["earns_place", "Does every sentence earn its place? Name the weakest."],
-  ["benefits_supported", "Is every benefit supported by the facts given?"],
+  ["benefits_supported", "Is every benefit stated in the script supported by the FACTS below?"],
   ["cta_reason", "Does the last beat give a reason to act that follows from the video?"],
-  ["lesson_applied", "Does the beat named in lesson_use show the principle in its own words?"],
+  ["lesson_applied", "Does the beat named in lesson_use show the principle in its own words? (Answer pass if lesson_use is none.)"],
 ] as const;
 
-export type CriticCtx = { concept: Concept; hooks: string[]; beats: { id: string; purpose: string; says: string; on_screen_text: string }[]; metrics: unknown; findings: string[] };
+export type CriticCtx = { concept: Concept; hooks: string[]; beats: { id: string; purpose: string; says: string; on_screen_text: string }[]; metrics: unknown; findings: string[]; card: string; objective: string; destination: string };
 
 export const criticPrompt = (c: CriticCtx) => `TASK 4 of 4: EDIT. Read this as a skeptical editor, not the author.
 
-CONCEPT: ${JSON.stringify({ tension: c.concept.tension, hook_promise: c.concept.hook_promise, demo: c.concept.demo, payoff: c.concept.payoff, lesson_use: c.concept.lesson_use })}
+FACTS (the only product facts that exist. Anything not here is not supported.)
+${c.card}
+
+CONCEPT: ${JSON.stringify({ tension: c.concept.tension, hook_promise: c.concept.hook_promise, demo: c.concept.demo, payoff: c.concept.payoff, lesson_use: c.concept.lesson_use, may_not_claim: c.concept.may_not_claim })}
+CAMPAIGN OBJECTIVE: ${c.objective || "not stated"}
+SUPPLIED NEXT STEP: ${c.destination}
 HOOKS: ${JSON.stringify(c.hooks)}
-SCRIPT: ${JSON.stringify(c.beats)}
+SCRIPT (a beat marked "creator observation" is empty on purpose): ${JSON.stringify(c.beats)}
 MEASURED: ${JSON.stringify(c.metrics)}
 ALREADY FOUND BY CODE (do not repeat): ${JSON.stringify(c.findings)}
 
-For each question give a verdict: "pass", "weak" or "fail". "quote" must be words copied exactly from the script or hooks (use "" only for a pass). "reason" and "fix_hint" are 20 words or fewer. Do not rewrite the script. Do not comment on links, offers or destinations.
+For each question give "pass", "weak" or "fail". "quote" is words copied exactly from the script or hooks (use "" for a pass). "reason" and "fix_hint" are 20 words or fewer. Do not rewrite the script.
+Rules for facts: a weak or fail on "benefits_supported" must name the fact ids in "evidence" that contradict the line or leave it uncovered, or say in "missing" exactly which fact is absent from FACTS. Never say something is "not in the facts" if it is in FACTS. Never object to a link, offer or destination other than SUPPLIED NEXT STEP.
 ${CRITERIA.map(([id, q]) => `- ${id}: ${q}`).join("\n")}
 
-{"verdicts":[{"criterion":"hook_curiosity","verdict":"pass","quote":"","reason":"","fix_hint":""}]}`;
+REPLY LAYOUT:
+{"verdicts": [{"criterion": "hook_curiosity", "verdict": "pass", "quote": "", "reason": "", "fix_hint": "", "evidence": [], "missing": ""}]}`;
 
-export type RewriteCtx = { lines: { id: string; seconds: number; min: number; max: number; says: string; problem: string }[]; around: { id: string; says: string }[]; concept: Concept; card: string };
+export type RewriteTask = { id: string; purpose: string; seconds: number; min: number; max: number; now: number; says: string; problems: string[]; keep: string[]; canUse: string[] };
+export type RewriteCtx = { tasks: RewriteTask[]; around: { id: string; purpose: string; says: string }[]; concept: Concept; card: string };
 
-export const rewritePrompt = (c: RewriteCtx) => `TASK: REWRITE only these lines. Keep the voice, the concept and the facts. Do not touch other beats.
+export const rewritePrompt = (c: RewriteCtx) => `TASK: REWRITE only the beats listed. Change nothing else.
 
 CONCEPT TENSION: ${c.concept.tension}
 ${c.card}
-SURROUNDING LINES (unchanged): ${JSON.stringify(c.around)}
-LINES TO FIX: ${JSON.stringify(c.lines)}
+UNCHANGED BEATS (for continuity): ${JSON.stringify(c.around)}
 
-Each fixed line must stay inside its word range, sound spoken, and keep its job. A figure from the listing is attributed lightly once. No new claims, no history, no results.
+BEATS TO FIX (return exactly these ids and no others: ${c.tasks.map((t) => t.id).join(", ")})
+${c.tasks.map((t) => `${t.id} (${t.purpose}, ${t.seconds}s, now ${t.now} words, allowed ${t.min}-${t.max})
+  current: ${JSON.stringify(t.says)}
+  fix: ${t.problems.join(" ")}
+  keep word for word: ${t.keep.length ? t.keep.map((k) => JSON.stringify(k)).join(", ") : "nothing in particular"}
+  facts you may add: ${t.canUse.length ? t.canUse.map((k) => JSON.stringify(k)).join("; ") : "none (do not add facts)"}`).join("\n")}
 
-{"beats":[{"id":"B2","says":""}]}`;
+Each fixed beat keeps its job, sounds like a person talking, stays inside its word range and adds no claim, figure, history or result that is not in the facts. A fragment becomes a full sentence. A figure from the listing is attributed lightly once.
+
+REPLY LAYOUT (one object per listed id, using those exact ids):
+{"beats": [{"id": "<a listed id>", "says": "<the new line>"}]}`;
 
 export type HookFixCtx = { concept: Concept; failed: { says: string; why: string }[]; keep: string[]; need: number; card: string };
 
@@ -130,6 +163,7 @@ ${c.card}
 HOOKS TO KEEP: ${JSON.stringify(c.keep)}
 HOOKS THAT FAILED: ${JSON.stringify(c.failed)}
 
-Write ${c.need} new hooks: 8 words or fewer, name what is being tested, plain words, one idea, a different reason to watch from the kept hooks. Honest questions, tests or attributed facts only.
+Write ${c.need} new hooks: 8 words or fewer, a line a person says (a question, a test or a fact attributed to the listing), never a title; name what is being tested, plain words, one idea, a different reason to watch from the kept hooks.
 
-{"hooks":[{"angle":"","says":"","camera":"","on_screen_text":""}]}`;
+REPLY LAYOUT:
+{"hooks": [{"angle": "<>", "says": "<>", "camera": "<what the hands do>", "on_screen_text": "<>"}]}`;

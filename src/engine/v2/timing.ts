@@ -1,4 +1,3 @@
-import { recommendDuration } from "../checks.js";
 /**
  * One source of truth for spoken length. The prompt prints these numbers and the checks use the same function,
  * so the writer is never told one window and graded against another.
@@ -15,6 +14,22 @@ export function budget(seconds: number, silent = false) {
   if (silent) return { min: 0, max: 0, target: 0 };
   const target = Math.round(seconds * WPS);
   return { min: Math.max(1, Math.round(seconds * WPS * 0.85)), max: Math.max(1, Math.round(seconds * WPS * 1.1)), target };
+}
+
+/**
+ * Words per second by what the beat is doing. A demonstration beat has the creator's hands busy, so it carries fewer words;
+ * a hook is quick. These are realistic speaking rates, not a target to pad towards: a beat that honestly has less to say
+ * should say less, and the video should be shorter (see recommendedDuration).
+ */
+export const PACE: Record<Purpose, number> = { hook: 2.3, setup: 2.1, proof: 1.9, turn: 1.7, observation: 0, payoff: 2.0, next_step: 2.0 };
+
+/** Words one beat can carry. The ceiling is a natural speaking limit (2.6 words a second); the floor is 80% of the pace. */
+export function budgetFor(seconds: number, purpose: Purpose) {
+  if (purpose === "observation") return { min: 0, max: 0, target: 0 };
+  const target = Math.round(seconds * PACE[purpose]);
+  const min = Math.max(1, Math.floor(target * 0.8));
+  const max = Math.max(min, Math.ceil(Math.min(target * 1.3, seconds * 2.6)));
+  return { min, max, target };
 }
 
 /** Accepted total for a whole video (85% to 115% of target), as in v1, so existing expectations stay true. */
@@ -60,20 +75,28 @@ export function allocate(seconds: number, purposes: readonly Purpose[]): Slot[] 
   } else secs[secs.length - 1] += left;
   let t = 0;
   return list.map((purpose, i) => {
-    const seconds_ = secs[i]; const b = budget(seconds_, purpose === "observation");
+    const seconds_ = secs[i]; const b = budgetFor(seconds_, purpose);
     const slot: Slot = { id: `B${i + 1}`, purpose, start: t, end: t + seconds_, seconds: seconds_, ...b };
     t += seconds_;
     return slot;
   });
 }
 
+/** Accepted total for a whole video: the sum of its beats' own ranges, so a demonstration-heavy script is judged by its own pacing. */
+export function slotsWindow(slots: readonly Slot[]) {
+  return { min: slots.reduce((a, s) => a + s.min, 0), max: slots.reduce((a, s) => a + s.max, 0), target: slots.reduce((a, s) => a + s.target, 0) };
+}
+
 /**
  * When the words that honest facts support fall short of the requested length, a shorter video is the answer, not filler.
- * Returns the longest standard length (multiples of 5 seconds, at least 10) the script already fits, or null if none does.
- * A creator-observation moment counts as spoken time, so the words are topped up by what it would carry.
+ * Returns the longest standard length (multiples of 5 seconds, at least 10) whose own pacing the script already fits, or null.
  */
-export function recommendedDuration(spokenWords: number, requested: number, observationSeconds = 0): number | null {
-  return recommendDuration(spokenWords + Math.round(observationSeconds * WPS), requested);
+export function recommendedDuration(spokenWords: number, requested: number, story: readonly Purpose[] = ["hook", "setup", "proof", "payoff", "next_step"]): number | null {
+  for (let d = Math.min(requested - 5, 90); d >= 10; d -= 5) {
+    const w = slotsWindow(allocate(d, story));
+    if (spokenWords >= w.min && spokenWords <= w.max) return d;
+  }
+  return null;
 }
 
 /** How many seconds of honest dialogue the supported facts can carry. A planning figure, not a limit. */

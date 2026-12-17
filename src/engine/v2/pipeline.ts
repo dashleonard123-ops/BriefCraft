@@ -5,6 +5,7 @@
  */
 import type { ZodTypeAny, z } from "zod";
 import { z as zod } from "zod";
+import { explainSchema, normaliseDirect, normaliseRead } from "./read.js";
 import { extractJson, ProviderError, type ChatMessage, type Provider } from "../llm.js";
 import { fetchProductPage, structuredFacts } from "../fetchProduct.js";
 import { BriefInput, ResearchOut, SCHEMA_VERSION, defaultUsageRights, type Brief } from "../schema.js";
@@ -12,15 +13,20 @@ import { describeInput } from "../prompts.js";
 import { groundFacts } from "../evidence.js";
 import { buildLedger, ledgerProblems } from "../claims.js";
 import { marketBlock, marketCode, resolveMarket, spellingWarnings, unitWarnings } from "../market.js";
-import { productVocabulary } from "../craft.js";
+import { contentStems, productVocabulary } from "../craft.js";
 import { buildChecklist, buildClaims, buildGuidance, buildHooks, buildShots } from "./builders.js";
-import { hardFlags, hookGate, interpretationFlags, allStrings, type BeatRow, type HookRow } from "./checks.js";
-import { CriticOut, band, verifyVerdicts } from "./critic.js";
+import { dialogueFlags, demoFlags, maxShots, minShots, productKind, shotFlags, type ShotLine } from "./creative.js";
+import { rankEligible, readsLikeATitle } from "./hooks.js";
+import { adoptRewrites, planRewrite } from "./rewrite.js";
+import { computeStatus } from "./status.js";
+import { destinationFor, infoRequests } from "./info.js";
+import { hardFlags, hookGate, interpretationFlags, allStrings, digits, type BeatRow, type HookRow } from "./checks.js";
+import { CriticOut, PLAIN, band, verifyVerdicts } from "./critic.js";
 import { Concept as ConceptSchema, DirectOut, eligibleFrameworks, shortlist, validateConcepts, FRAMEWORKS } from "./concept.js";
 import { deriveFacts } from "./derive.js";
 import { cleanEvidence, factCard } from "./facts.js";
-import { flag, readiness, visibleFlags, type Flag } from "./flags.js";
-import { cardBlock, pickCards } from "./lessons.js";
+import { flag, visibleFlags, type Flag } from "./flags.js";
+import { applicationSketch, cardBlock, pickCards } from "./lessons.js";
 import { SYSTEM, criticPrompt, directPrompt, hookFixPrompt, readPrompt, rewritePrompt, writePrompt } from "./prompts.js";
 import { extractSignals } from "./signals.js";
 import { speechMetrics } from "./speech.js";
@@ -59,7 +65,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
   const stat = (name: string) => (brief.meta.stages[name] ??= { attempts: 0, ok: false, ms: 0, prompt_tokens: 0, completion_tokens: 0, reasoning_tokens: 0, recovered: [] });
 
   /** One JSON call. A retry resends the prompt with the problem list and no earlier reply, so history never accumulates. */
-  async function callJson<S extends ZodTypeAny>(stage: string, prompt: string, schema: S, o: { temperature: number; reserve: number; attempts?: number; check?: (v: z.infer<S>) => string[]; optional?: boolean }): Promise<z.infer<S> | undefined> {
+  async function callJson<S extends ZodTypeAny>(stage: string, prompt: string, schema: S, o: { temperature: number; reserve: number; attempts?: number; check?: (v: z.infer<S>) => string[]; optional?: boolean; normalize?: (raw: unknown) => { value: unknown; note?: string }; topKeys?: readonly string[] }): Promise<z.infer<S> | undefined> {
     const st = stat(stage);
     let problems: string[] = [];
     for (let attempt = 1; attempt <= (o.attempts ?? 2); attempt++) {
@@ -82,8 +88,9 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
       brief.meta.usage.prompt_tokens += reply.usage.prompt_tokens; brief.meta.usage.completion_tokens += reply.usage.completion_tokens;
       let parsed: unknown;
       try { parsed = extractJson(reply.text); } catch (e: any) { problems = [`The reply was not valid JSON: ${e.message}`]; continue; }
+      if (o.normalize) { const n = o.normalize(parsed); parsed = n.value; if (n.note) (v2.repairs as string[] ?? (v2.repairs = [])).push(`${stage}: ${n.note}`); }
       const res = schema.safeParse(parsed);
-      if (!res.success) { problems = res.error.issues.slice(0, 8).map((i) => `${i.path.join(".") || "(root)"}: ${i.message}`); continue; }
+      if (!res.success) { problems = explainSchema(res.error.issues, parsed, o.topKeys ?? []); continue; }
       problems = o.check?.(res.data) ?? [];
       if (!problems.length) { st.ok = true; return res.data; }
       if (attempt === (o.attempts ?? 2)) { st.ok = true; v2[`${stage}_unresolved`] = problems; return res.data; }
@@ -93,6 +100,9 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     throw new StageFailed(`${stage} could not produce a valid result: ${problems.join(" | ")}`);
   }
 
+  let hasScript = false, hasValidHook = false;
+  let allFlags: Flag[] = [];
+  const incompleteReasons: string[] = [];
   try {
     onProgress("Reading your product");
     let page: Awaited<ReturnType<typeof fetchProductPage>> | undefined;
@@ -115,7 +125,8 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const settings = describeInput({ ...input, market: market.profile.name });
     const pageData = page ? JSON.stringify({ url: page.url, title: page.title, text: win!.text }).replace(/</g, "\\u003c").replace(/>/g, "\\u003e") : "null";
     const read = await callJson("research", readPrompt(settings, pageData), ReadOut, {
-      temperature: 0.2, reserve: 2,
+      temperature: 0.2, reserve: 2, topKeys: ["product", "evidence", "assumptions", "interesting"],
+      normalize: (raw) => { const n = normaliseRead(raw); return { value: n.value, note: n.moved.length ? `"${n.moved.join('", "')}" was inside "product" and was moved to the top level` : undefined }; },
       check: (r) => { const g = groundFacts(r.evidence, input, page); const ok = g.evidence.filter((e) => e.label === "verified" || e.label === "customer_supplied").length; return (ok >= 3 ? g.issues.filter((i) => i.code === "duplicate_id") : g.issues).map((i) => i.message); },
     }) as z.infer<typeof ReadOut>;
     let evidence = groundFacts(read.evidence, input, page).evidence;
@@ -153,42 +164,55 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
 
     // ---- 2. DIRECT -----------------------------------------------------------------------------------------------
     onProgress("Finding creative angles");
-    const direct = await callJson("strategy", directPrompt({ settings, market: marketBlock(market.profile), card, frameworks: offered, lessons: picks.map(cardBlock).join("\n"), seconds: input.duration_s, spelling: market.profile.spelling }), DirectOut, {
-      temperature: 0.8, reserve: 1, attempts: 2,
+    const lessonText = picks.map((pk) => { const s = applicationSketch(pk.card, brief.ledger!, derived); return `${cardBlock(pk)}${s ? `\n  For this product: ${s}.` : ""}`; }).join("\n");
+    const direct = await callJson("strategy", directPrompt({ settings, market: marketBlock(market.profile), card, frameworks: offered, lessons: lessonText, seconds: input.duration_s, spelling: market.profile.spelling, objective: input.objective }), DirectOut, {
+      temperature: 0.8, reserve: 1, attempts: 2, topKeys: ["concepts", "recommended", "hooks"],
+      normalize: (raw) => { const n = normaliseDirect(raw); return { value: n.value, note: n.note }; },
       check: (d) => validateConcepts(d, supportedIds, new Set(offered.map((f) => f.id)), new Set(picks.map((p) => p.card.id))),
     }) as DirectOut;
     if (v2.strategy_unresolved) brief.meta.warnings.push(`direct: some concept checks were not met after a retry (${(v2.strategy_unresolved as string[]).join(" | ")}).`);
     const concept = ConceptSchema.parse(direct.concepts.find((c) => c.id === direct.recommended) ?? direct.concepts[0]);
     const alternates = direct.concepts.filter((c) => c.id !== concept.id);
+    brief.concept = concept as unknown as Record<string, unknown>;
+    brief.alternates = alternates as unknown as Record<string, unknown>[];
+    const lessonUse = concept.lesson_use;
+    v2.lesson_use = lessonUse.lesson === "none" ? { used: false, reason: lessonUse.applies_as || lessonUse.principle || "" } : { used: true, lesson: lessonUse.lesson, applies_as: lessonUse.applies_as };
+
+    // ---- hooks: eligibility first, then ranking. An invalid hook never ships because five were asked for. -------------
     onProgress("Writing hooks");
     const hookGateFull = (says: string, h?: HookRow) => {
       const g = hookGate(says, vocab, spokenFacts, input, brandWords);
+      const reasons = [...g.reasons];
+      if (readsLikeATitle(says)) reasons.push("reads like a title, not something a person says");
       const extra = interpretationFlags(allStrings([], [{ says, camera: h?.camera ?? "", on_screen_text: h?.on_screen_text ?? "" }], []), [], brief.ledger!, derived);
-      return extra.length ? { ...g, pass: false, reasons: [...g.reasons, "says something the product information does not support"] } : g;
+      if (extra.length) reasons.push("says something the product information does not support");
+      return { ...g, pass: reasons.length === 0, reasons };
     };
     type Row = { says: string; camera: string; on_screen_text: string; angle: string };
+    const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const judged = (rows: Row[]) => rows.map((h) => ({ h, g: hookGateFull(h.says, h) }));
-    let rows = judged(direct.hooks);
-    const rejected: { says: string; reasons: string[] }[] = [];
     const seen = new Set<string>();
-    rows = rows.filter(({ h }) => { const k = h.says.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim(); if (seen.has(k)) return false; seen.add(k); return true; });
-    let passing = rows.filter((r) => r.g.pass);
-    rows.filter((r) => !r.g.pass).forEach((r) => rejected.push({ says: r.h.says, reasons: r.g.reasons }));
+    const first = judged(direct.hooks).filter(({ h }) => { const k = key(h.says); if (seen.has(k)) return false; seen.add(k); return true; });
+    let passing = first.filter((r) => r.g.pass);
+    const rejected: { says: string; reasons: string[] }[] = first.filter((r) => !r.g.pass).map((r) => ({ says: r.h.says, reasons: r.g.reasons }));
     if (passing.length < 3) {
       const fix = await callJson("hook_fix", hookFixPrompt({ concept, failed: rejected.map((r) => ({ says: r.says, why: r.reasons.join("; ") })), keep: passing.map((r) => r.h.says), need: 5 - passing.length, card }), HookFixOut, { temperature: 0.8, reserve: 0, attempts: 1, optional: true });
       if (fix) {
-        const more = judged(fix.hooks.map((h) => ({ ...h, angle: h.angle || concept.angle })));
+        const more = judged(fix.hooks.map((h) => ({ ...h, angle: h.angle || concept.angle }))).filter(({ h }) => !seen.has(key(h.says)));
         more.filter((r) => !r.g.pass).forEach((r) => rejected.push({ says: r.h.says, reasons: r.g.reasons }));
-        passing = [...passing, ...more.filter((r) => r.g.pass && !seen.has(r.h.says.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim()))];
+        passing = [...passing, ...more.filter((r) => r.g.pass)];
       }
     }
-    // Hooks that fail a hard rule never lead. A hook with real stakes ranks first; the model's order breaks ties.
-    passing = passing.map((r, i) => ({ r, i })).sort((a, b) => Number(b.r.g.stakes) - Number(a.r.g.stakes) || a.i - b.i).map((x) => x.r);
-    let leadOk = passing.length > 0;
-    if (!passing.length) passing = [judged(direct.hooks)[0]];
-    brief.hooks = buildHooks(passing.map((r) => ({ ...r.h, angle: r.h.angle || concept.angle })), concept, (s) => hookGateFull(s));
     v2.rejected_hooks = rejected;
+    if (!passing.length) { stat("hooks").error = "no valid hook"; throw new StageFailed("hooks: none of the proposed hooks passed the hook checks, so no script was written. Add a clearer product name or a stated detail to give the hooks something to stand on."); }
+    const brandStems = contentStems(brandWords.join(" "));
+    const supportedText = digits(`${spokenFacts.join(" ")} ${derived.map((d) => d.statement).join(" ")}`);
+    const ranked = rankEligible(passing.map((r) => ({ ...r.h, angle: r.h.angle || concept.angle })), { concept, vocab, brandStems, supportedText });
+    v2.hook_scores = ranked.map((r) => ({ says: r.h.says, total: r.s.total, parts: r.s.parts }));
+    brief.hooks = buildHooks(ranked.map((r) => r.h), concept, (s) => hookGateFull(s));
+    const leadOk = true;
     const lead = brief.hooks[0];
+    hasValidHook = true;
 
     // ---- 3. WRITE ------------------------------------------------------------------------------------------------
     onProgress("Building the script");
@@ -198,9 +222,18 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const subLedger = brief.ledger.filter((c) => basis.has(c.id) || dUsed.some((d) => d.inputs.includes(c.id)));
     const lessonLine = concept.lesson_use.lesson !== "none" ? `${concept.lesson_use.principle}: ${concept.lesson_use.applies_as}` : "";
     const wCard = factCard(subLedger.length ? subLedger : brief.ledger, dUsed);
-    const written = await callJson("script", writePrompt({ concept, hook: lead, card: wCard, slots, seconds: input.duration_s, settings, market: marketBlock(market.profile), lessonCard: lessonLine }), WriteOut, {
-      temperature: 0.7, reserve: 1, attempts: 2,
-      check: (w) => { const p: string[] = []; const ids = w.beats.map((b) => b.id); if (ids.join() !== slots.map((s) => s.id).join()) p.push(`Return exactly these beat ids in order: ${slots.map((s) => s.id).join(", ")}.`); return p; },
+    const kind = productKind(read.product.name, spokenFacts.join(" "));
+    const minS = minShots(input.duration_s), maxS = maxShots(input.duration_s);
+    const single = !!(concept as { single_take?: string }).single_take;
+    const written = await callJson("script", writePrompt({ concept, hook: lead, card: wCard, slots, seconds: input.duration_s, settings, market: marketBlock(market.profile), lessonCard: lessonLine, minShots: minS, maxShots: maxS, kind }), WriteOut, {
+      temperature: 0.7, reserve: 1, attempts: 2, topKeys: ["beats", "shots", "checklist"],
+      check: (w) => {
+        const p: string[] = [];
+        if (w.beats.map((b) => b.id).join() !== slots.map((s) => s.id).join()) p.push(`Return exactly these beat ids in order: ${slots.map((s) => s.id).join(", ")}.`);
+        if (!single && w.shots.length < minS) p.push(`You gave ${w.shots.length} shot${w.shots.length === 1 ? "" : "s"}. Give ${minS} to ${maxS}, each with a different job, together showing the demonstration step by step.`);
+        if (w.shots.length > maxS) p.push(`You gave ${w.shots.length} shots. Give at most ${maxS}.`);
+        return p;
+      },
     }) as z.infer<typeof WriteOut>;
 
     const toRows = (w: z.infer<typeof WriteOut>): BeatRow[] => slots.map((s) => {
@@ -209,70 +242,78 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
       return { id: s.id, start: s.start, end: s.end, purpose: s.purpose, delivery: obs ? "creator_observation" : "to_camera", says: obs ? "" : hook ? lead.says : m.says.trim(), camera: hook ? lead.camera : m.camera || "Creator to camera, product in frame", on_screen_text: hook ? lead.on_screen_text : m.on_screen_text, delivery_notes: obs && !m.delivery_notes ? "Say one short, true sentence about what you actually see. No claims about stains, smell or results beyond what is on camera." : m.delivery_notes };
     });
     let rows3 = toRows(written);
-    const shots = buildShots(written.shots, slots, lead.camera);
+    const shots = buildShots(written.shots, slots, lead.camera, kind);
     const hookRows: HookRow[] = brief.hooks.map((h) => ({ says: h.says, camera: h.camera, on_screen_text: h.on_screen_text }));
+    const shotLines: ShotLine[] = shots.map((s) => { const [a, b] = s.timestamp.replace("s", "").split("-").map(Number); return { n: s.n, start: a, end: b, action: s.action, framing: s.framing, placement: s.product_placement, props: s.props }; });
     const ctx = () => ({ hooks: hookRows, shots: shots.map((s) => ({ n: s.n, action: s.action, edit_note: s.edit_note, start: Number(s.timestamp.split("-")[0]) })), ledger: brief.ledger!, derived, input, seconds: input.duration_s, slots, leadOk, ledgerProblems: brief.meta.ledger_problems, proof: concept.demo });
-    let flags: Flag[] = hardFlags({ beats: rows3, ...ctx() });
+    /** Everything code can check about a script: facts first, then the writing, the shots and the demonstration. */
+    const collect = (rows: BeatRow[]): Flag[] => [...hardFlags({ beats: rows, ...ctx() }), ...dialogueFlags(rows, concept), ...shotFlags(shotLines, { concept, beats: rows, seconds: input.duration_s, name: read.product.name }), ...demoFlags(shotLines, rows, concept, kind)];
+    let flags: Flag[] = collect(rows3);
+    hasScript = true;
 
     // ---- 4. EDIT -------------------------------------------------------------------------------------------------
     onProgress("Checking the claims");
-    const metrics = () => speechMetrics(rows3.map((b) => ({ id: b.id, says: b.says, start: b.start, end: b.end })));
-    const texts = () => [...rows3.flatMap((b) => [{ target: b.id, text: b.says }, { target: b.id, text: b.on_screen_text }]), ...brief.hooks!.map((h, i) => ({ target: `H${i + 1}`, text: h.says }))];
-    const critic = await callJson("review", criticPrompt({ concept, hooks: brief.hooks.map((h) => h.says), beats: rows3.map((b) => ({ id: b.id, purpose: b.purpose ?? "", says: b.says, on_screen_text: b.on_screen_text })), metrics: metrics(), findings: visibleFlags(flags) }), CriticOut, { temperature: 0.2, reserve: 0, attempts: 1, optional: true });
-    // The editor was told not to comment on links, offers or destinations. If it does, that is out of scope and is dropped, not acted on.
-    const inScope = (critic?.verdicts ?? []).filter((v) => !/\b(destination|link in|promo|discount|offer|code)\b/i.test(`${v.reason} ${v.fix_hint}`));
-    let verdicts = critic ? verifyVerdicts(inScope, texts()) : { kept: [], discarded: [] };
+    const metrics = (rows = rows3) => speechMetrics(rows.map((b) => ({ id: b.id, says: b.says, start: b.start, end: b.end })));
+    const texts = (rows = rows3) => [...rows.flatMap((b) => [{ target: b.id, text: b.says }, { target: b.id, text: b.on_screen_text }]), ...brief.hooks!.map((h, i) => ({ target: `H${i + 1}`, text: h.says }))];
+    const factRefs = (subLedger.length ? subLedger : brief.ledger).filter((c) => c.status === "verified" || c.status === "customer_supplied").map((c) => ({ id: c.id, text: `${c.statement} ${c.evidence.quote}` })).concat(dUsed.map((d) => ({ id: d.id, text: d.statement })));
+    const critic = await callJson("review", criticPrompt({ concept, hooks: brief.hooks.map((h) => h.says), beats: rows3.map((b) => ({ id: b.id, purpose: b.purpose === "observation" ? "creator observation (empty on purpose)" : b.purpose ?? "", says: b.says, on_screen_text: b.on_screen_text })), metrics: metrics(), findings: visibleFlags(flags), card: wCard, objective: input.objective ?? "", destination: destinationFor(input) }), CriticOut, { temperature: 0.2, reserve: 0, attempts: 1, optional: true, topKeys: ["verdicts"] });
+    // A link, offer or destination is not the editor's business, so a NON-PASS verdict about one is out of scope. A pass is never dropped.
+    const inScope = (critic?.verdicts ?? []).filter((v) => v.verdict === "pass" || !/\b(destination|link in|promo|discount|code)\b/i.test(`${v.reason} ${v.fix_hint}`));
     const outOfScope = critic ? critic.verdicts.length - inScope.length : 0;
+    let verdicts = critic ? verifyVerdicts(inScope, texts(), { facts: factRefs, lessonNone: concept.lesson_use.lesson === "none" }) : { kept: [], discarded: [], why: [] as string[] };
+    const discardedWhy = [...verdicts.why, ...(outOfScope ? [`${outOfScope} out of scope (a link, offer or destination)`] : [])];
     if (!critic) { stat("review").ok = true; v2.critic_skipped = true; }
+    const criticFlags = (vs: typeof verdicts.kept) => vs.filter((x) => x.verdict !== "pass").map((v) => flag(v.verdict === "fail" ? "critic_fail" : "critic_weak", v.verdict === "fail" ? "review" : "note", (v as { target?: string }).target ?? "brief", `${PLAIN[v.criterion] ?? v.criterion} (“${v.quote}”)`, "critic"));
+    const askedQuotes = new Map<string, string[]>();
+    for (const v of verdicts.kept.filter((x) => x.verdict === "fail")) { const t = (v as { target?: string }).target; if (t && /^B\d+$/.test(t)) askedQuotes.set(t, [...(askedQuotes.get(t) ?? []), v.quote]); }
 
-    // One targeted rewrite for the lines that code or the editor can point at. Adopted only if nothing gets worse.
-    const FIXABLE = new Set(["unattributed_quantity", "unsupported_claim", "unsupported_performance", "unsupported_dosage", "invented_experience", "invented_testimonial", "invented_urgency", "invented_result", "beat_over_budget", "beat_rushed"]);
-    const asks = new Map<string, string[]>();
-    for (const f of flags.filter((x) => FIXABLE.has(x.code) && /^B\d+$/.test(x.target))) asks.set(f.target, [...(asks.get(f.target) ?? []), f.text.replace(/^Beat \d+ /, "")]);
-    for (const v of verdicts.kept.filter((x) => x.verdict === "fail" && (x as { target?: string }).target && /^B\d+$/.test((x as { target?: string }).target!))) { const t = (x: unknown) => (x as { target: string }).target; asks.set(t(v), [...(asks.get(t(v)) ?? []), `${v.reason} ${v.fix_hint}`.trim()]); }
-    const isSlot = (id: string) => rows3.find((b) => b.id === id && b.purpose !== "hook" && b.purpose !== "observation");
-    const targets = [...asks.keys()].filter(isSlot).slice(0, 4);
+    // One targeted rewrite. Only verified problems are sent, each beat is judged alone against the original, and a rewrite is
+    // adopted only if it fixes what it was asked to fix and makes nothing worse. The call cap is unchanged.
     v2.rewrite = { attempted: false };
-    if (targets.length) {
-      const out = await callJson("rewrite", rewritePrompt({
-        lines: targets.map((id) => { const s = slots.find((x) => x.id === id)!; return { id, seconds: s.seconds, min: s.min, max: s.max, says: rows3.find((b) => b.id === id)!.says, problem: asks.get(id)!.join(" ") }; }),
-        around: rows3.filter((b) => !targets.includes(b.id) && b.says).map((b) => ({ id: b.id, says: b.says })), concept, card: wCard,
-      }), RewriteOut, { temperature: 0.5, reserve: 0, attempts: 1, optional: true });
+    const contentFactCount = brief.ledger.filter((c) => (c.status === "verified" || c.status === "customer_supplied") && !c.kinds.some((k) => k === "price" || k === "availability")).length;
+    // With thin information, lengthening a script is filler. The answer there is a shorter video, so no lengthening rewrite is asked for.
+    const tasks = planRewrite([...flags, ...criticFlags(verdicts.kept)], rows3, slots, concept, brief.ledger, factCapacity(contentFactCount, derived.length) >= input.duration_s - 5);
+    v2.rewrite_tasks = tasks.map((t) => ({ id: t.id, problems: t.problems, now: t.now, range: [t.min, t.max] }));
+    if (tasks.length) {
+      const out = await callJson("rewrite", rewritePrompt({ tasks, around: rows3.filter((b) => !tasks.some((t) => t.id === b.id) && b.says).map((b) => ({ id: b.id, purpose: b.purpose ?? "", says: b.says })), concept, card: wCard }), RewriteOut, {
+        temperature: 0.5, reserve: 0, attempts: 1, optional: true,
+        check: (r) => { const ok = new Set(tasks.map((t) => t.id)); const bad = r.beats.filter((b) => !ok.has(b.id)); return bad.length ? [`Only these ids were asked for: ${[...ok].join(", ")}.`] : []; },
+      });
       if (out) {
-        const next = rows3.map((b) => { const r = out.beats.find((x) => x.id === b.id); return r && targets.includes(b.id) ? { ...b, says: r.says.trim() } : b; });
-        const before = hardFlags({ beats: rows3, ...ctx() }), after = hardFlags({ beats: next, ...ctx() });
-        const n = (f: Flag[], s: string) => f.filter((x) => x.severity === s).length;
-        const better = n(after, "block") <= n(before, "block") && n(after, "review") <= n(before, "review") && after.length < before.length;
-        v2.rewrite = { attempted: true, adopted: better, lines: targets, flags_before: before.length, flags_after: after.length };
-        if (better) { rows3 = next; flags = after; }
-        else brief.meta.warnings.push("edit: the suggested rewrite did not improve the script, so the original lines were kept.");
-      }
+        const askedByBeat = new Map<string, Set<string>>();
+        for (const t of tasks) askedByBeat.set(t.id, new Set(flags.filter((f) => f.target === t.id && f.severity !== "note").map((f) => `${f.code}|${f.target}`)));
+        for (const [id, qs] of askedQuotes) if (askedByBeat.has(id)) { const set = askedByBeat.get(id)!; qs.forEach((q) => set.add(`critic|${id}|${q}`)); }
+        const res = adoptRewrites(rows3, out.beats.filter((b) => tasks.some((t) => t.id === b.id)), { flagsOf: collect, askedByBeat, slots, supportedText: digits(spokenFacts.join(" ")).toLowerCase() });
+        v2.rewrite = { attempted: true, adopted: res.adopted.length > 0, adopted_beats: res.adopted, rejected: res.rejected, lines: tasks.map((t) => t.id), flags_before: flags.length };
+        if (res.adopted.length) { rows3 = res.rows; flags = collect(rows3); }
+        if (res.rejected.length) brief.meta.warnings.push(`edit: ${res.rejected.length} suggested rewrite${res.rejected.length === 1 ? "" : "s"} refused (${res.rejected.map((r) => `${r.id}: ${r.reasons[0]}`).join("; ")}). The original lines were kept.`);
+      } else if (v2.rewrite && (v2.rewrite as { attempted: boolean }).attempted === false) v2.rewrite = { attempted: true, adopted: false, lines: tasks.map((t) => t.id), note: "no usable reply" };
     }
     // Editor findings that no longer match the final words are resolved.
     const dropped = verdicts.discarded.length;
-    verdicts = verifyVerdicts(verdicts.kept, texts());
-    for (const v of verdicts.kept.filter((x) => x.verdict !== "pass")) flags.push(flag(v.verdict === "fail" ? "critic_fail" : "critic_weak", v.verdict === "fail" ? "review" : "note", (v as { target?: string }).target ?? "brief", `${v.reason} (“${v.quote}”)`, "critic"));
-    v2.critic = { ...band(verdicts.kept), verdicts: verdicts.kept, discarded: dropped + verdicts.discarded.length + outOfScope };
-    // Thin information: say so up front, and recommend a shorter video from the words that honest facts actually produced.
+    verdicts = verifyVerdicts(verdicts.kept, texts(), { facts: factRefs, lessonNone: concept.lesson_use.lesson === "none" });
+    flags.push(...criticFlags(verdicts.kept));
+    v2.critic = { ...band(verdicts.kept), verdicts: verdicts.kept, discarded: dropped + verdicts.discarded.length + outOfScope, discarded_why: discardedWhy };
+    // Thin information: say so up front, say exactly what would help, and recommend a shorter video from the words honest facts produced.
     const contentFacts = brief.ledger.filter((c) => (c.status === "verified" || c.status === "customer_supplied") && !c.kinds.some((k) => k === "price" || k === "availability")).length;
     const capacity = factCapacity(contentFacts, derived.length);
     v2.capacity_s = capacity;
-    if (capacity < input.duration_s - 5) flags.push(flag("thin_information", "review", "brief", `the supplied facts carry about ${capacity}s of honest dialogue and ${input.duration_s}s was asked for.`));
-    const obsSeconds = slots.filter((s) => s.purpose === "observation").reduce((a, s) => a + s.seconds, 0);
+    const requests = infoRequests(brief.ledger, kind);
+    v2.info_requests = requests;
+    if (capacity < input.duration_s - 5) flags.push(flag("thin_information", "review", "brief", `the supplied facts carry about ${capacity}s of honest dialogue and ${input.duration_s}s was asked for${requests.length ? `. Adding ${requests.join(", ")} would let the video run longer` : ""}.`));
     const spokenWords = rows3.reduce((a, b) => a + wordsIn(b.says), 0);
-    if (flags.some((f) => f.code === "timing_short")) { const rec = recommendedDuration(spokenWords, input.duration_s, obsSeconds); if (rec) brief.meta.recommended_duration_s = rec; }
+    if (flags.some((f) => f.code === "timing_short")) { const rec = recommendedDuration(spokenWords, input.duration_s, concept.story as Purpose[]); if (rec) brief.meta.recommended_duration_s = rec; }
     const speech = metrics();
     v2.speech = speech;
-    if (speech.documentPhrases > 1) flags.push(flag("speech_note", "note", "brief", `The script sounds like a document in places ("the listing says" ${speech.documentPhrases} times). Put the source on screen instead.`));
-    if (speech.contractionRate === 0) flags.push(flag("speech_note", "note", "brief", "No contractions: it may read stiffly aloud."));
+    if (speech.contractionRate === 0 && spokenWords >= 25) flags.push(flag("speech_note", "note", "brief", "No contractions: it may read stiffly aloud."));
 
     // ---- assemble ------------------------------------------------------------------------------------------------
     brief.script = { target_seconds: input.duration_s, beats: rows3.map((b) => ({ start: b.start, end: b.end, delivery: b.delivery as "to_camera", purpose: b.purpose, says: b.says, camera: b.camera, on_screen_text: b.on_screen_text, broll: "", delivery_notes: b.delivery_notes ?? "" })) };
     brief.shots = shots;
-    brief.filming_checklist = buildChecklist(written.checklist, shots, slots.some((s) => s.purpose === "observation"));
+    brief.filming_checklist = buildChecklist(written.checklist, shots, slots.some((s) => s.purpose === "observation"), kind);
     const spoken = rows3.map((b) => b.says).join(" ");
     brief.claims = buildClaims(brief.ledger, spoken, concept.basis);
-    brief.creator_guidance = buildGuidance({ concept, ledger: brief.ledger, derived, beats: rows3, shots, input, slots });
+    brief.creator_guidance = buildGuidance({ concept, ledger: brief.ledger, derived, beats: rows3, shots, input, slots, kind });
     brief.concept = concept as unknown as Record<string, unknown>;
     brief.alternates = alternates as unknown as Record<string, unknown>[];
     brief.audience = { primary_viewer: concept.viewer, situation: concept.opening_visual, pain_point: concept.tension, desired_outcome: concept.payoff, main_objection: concept.objection };
@@ -281,9 +322,8 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     brief.testing_recommendations = [...alternates.map((a) => `Test the "${a.angle}" concept against this one: ${a.tension}`), ...(brief.hooks.length > 1 ? [`Test hook 1 against hook 2 on the same body.`] : []), "Test the next step in the final beat against a plain question."].slice(0, 4);
     brief.meta.warnings.push(...spellingWarnings(rows3.map((b) => b.says), market.profile).map((w) => `market: ${w}`), ...unitWarnings(rows3.map((b) => b.says), spokenFacts, market.profile).map((w) => `market: ${w}`));
     for (const r of rejected) brief.meta.warnings.push(`hooks: "${r.says}" was not used (${r.reasons.join("; ")}).`);
-    const ready = readiness(flags);
-    brief.meta.creator_ready = ready.creator_ready; brief.meta.blockers = ready.blockers;
     brief.compliance = { disclosure: market.profile.disclosure, flags: visibleFlags(flags) };
+    allFlags = flags;
     v2.flags = flags;
     brief.meta.retrieval = { lessons: picks.map((p) => ({ id: p.card.id, role: "transfer" as const, framework: p.card.id, score: p.score, reasons: p.reasons })), characteristics: signals, fallback: picks.length === 0, note: picks.length ? "Principle cards offered by the product's own signals." : "No principle card fit this product, so none was forced.", techniques: [{ id: concept.angle, reasons: concept.technique }], closing: "next step that follows from the concept", techniqueFallback: false };
     // Stage names the app already understands. Hooks were written inside DIRECT.
@@ -291,12 +331,20 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     onProgress("Preparing your brief");
   } catch (e) {
     if (!(e instanceof StageFailed)) throw e;
+    incompleteReasons.push(e.message);
     brief.meta.warnings.push(`Generation stopped early: ${e.message} Completed sections are kept; retry to finish the rest.`);
   }
+  // The status is decided last, from structured findings, and says why in words code wrote.
+  const st = computeStatus({ researchOk: !!brief.meta.stages.research?.ok, stagesOk: isCompleteStages(brief), hasScript, hasValidHook, flags: allFlags, incompleteReasons });
+  brief.meta.creator_ready = st.creator_ready; brief.meta.blockers = st.reasons;
+  brief.meta.status = st.status; brief.meta.status_label = st.label; if (st.note) brief.meta.status_note = st.note;
+  v2.status = { status: st.status, factual: st.factual, creative: st.creative };
   v2.calls = calls; v2.calls_used = calls.length;
   brief.meta.elapsed_s = Math.round((Date.now() - t0) / 1000);
   return brief;
 }
+
+const isCompleteStages = (b: Brief) => ["research", "strategy", "hooks", "script", "review"].every((s) => b.meta.stages[s]?.ok);
 
 export type { Slot };
 export { budget, wordsIn };

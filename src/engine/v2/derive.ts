@@ -15,6 +15,8 @@ export type Derived = {
   qualifications: string[]; // must travel with the number
   /** Words that must appear in the script for this number to be said honestly (a regex source). */
   qualifier_pattern: string;
+  /** Which meaning the script must keep: the amount is a ceiling, a per-use amount, or today's listed price. */
+  qualifier: "maximum" | "per_use" | "price";
   agrees_with?: string;     // ledger id of the source's own figure, when they match
   note?: string;
 };
@@ -69,6 +71,7 @@ export function deriveFacts(ledger: readonly ClaimRecord[]): Derived[] {
       if (countFromSource !== undefined && !agrees) quals.push(`It differs from the listing's own figure of ${countFromSource}, so do not present it as confirming that figure`);
       out.push({
         id: "d1", kind: "uses_from_size_and_dose", value: String(n),
+        qualifier: isMax ? "maximum" : "per_use",
         qualifier_pattern: isMax ? "\\b(never more than|no more than|at most|up to|maximum|the most|if every)\\b" : "\\b(per (?:serving|use|wash|load|dose|serve|day)|each|every|a serving|recommended|if every)\\b",
         statement: `${s.shown} ÷ ${d.shown} = ${n}${exact ? "" : " (rounded down)"}`,
         spoken: `${s.shown.replace(/ml$/, "")} divided by ${d.shown.replace(/ml$/, "")} is ${n}`,
@@ -88,6 +91,7 @@ export function deriveFacts(ledger: readonly ClaimRecord[]): Derived[] {
       const money = (c: number) => `${Math.floor(c / 100)}.${String(c % 100).padStart(2, "0")}${cur ? " " + cur : ""}`;
       out.push({
         id: `d${out.length + 1}`, kind: "cost_per_use", value: money(each),
+        qualifier: "price",
         qualifier_pattern: "\\b(listed|listing|price today|at the price|if all|if you)\\b",
         statement: `${money(cents)} ÷ ${usesN} = ${money(each)} (rounded to the nearest cent)`,
         spoken: `about ${each < 100 && /^(AUD|USD|NZD|CAD|EUR)$/.test(cur) ? `${each} cents` : each < 100 && cur === "GBP" ? `${each} pence` : money(each)} a wash at the listed price`,

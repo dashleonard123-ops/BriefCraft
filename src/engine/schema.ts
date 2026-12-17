@@ -196,6 +196,10 @@ export type Brief = {
     warnings: string[];
     /** False while anything that a creator should not say or film is unresolved. Absent on briefs made before this field. */
     creator_ready?: boolean;
+    /** v2: one of generation_failed, incomplete_draft, needs_factual_review, needs_creative_editing, ready_for_creator_review. */
+    status?: string;
+    status_label?: string;
+    status_note?: string;
     blockers?: string[];
     /** Problems the review found that a person must resolve. Kept so any later re-check of readiness uses the same criteria as generation did. */
     review_blockers?: string[];

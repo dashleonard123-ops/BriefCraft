@@ -17,7 +17,7 @@ import { mockProviderV2 } from "../src/server/mockProviderV2.js";
 import { Concept } from "../src/engine/v2/concept.js";
 import { eligibleFrameworks, shortlist } from "../src/engine/v2/concept.js";
 import { CARDS } from "../src/engine/v2/lessons.js";
-import { allocate, budget, factCapacity, totalWindow, wordsIn } from "../src/engine/v2/timing.js";
+import { allocate, budget, factCapacity, slotsWindow, totalWindow, wordsIn, type Purpose } from "../src/engine/v2/timing.js";
 import { hardFlags, hookGate, interpretationFlags, allStrings, digits, type BeatRow } from "../src/engine/v2/checks.js";
 import { recheckV2 } from "../src/engine/v2/recheck.js";
 import { buildLedger } from "../src/engine/claims.js";
@@ -300,7 +300,7 @@ test("L1 limited information: one sentence per product still completes honestly,
     if (v2(b).flags.some((f: any) => f.code === "timing_short")) {
       const rec = b.meta.recommended_duration_s!;
       assert.ok(rec && rec % 5 === 0 && rec < 30, `${t.id}: recommended ${rec}`);
-      const r = wordRange(rec); assert.ok(words >= r.min && words <= r.max, `${t.id}: ${words} words do not fit ${rec}s (${r.min}-${r.max})`);
+      const r = slotsWindow(allocate(rec, ["hook", "setup", "proof", "payoff", "next_step"])); assert.ok(words >= r.min && words <= r.max, `${t.id}: ${words} words do not fit ${rec}s (${r.min}-${r.max})`);
     }
   }
 });
@@ -332,21 +332,30 @@ test("R1 cold-brew regression: a household unit is caught when the facts give a 
 test("R2 shorter-duration recommendation: too few honest words recommend a shorter video, not filler", () => {
   const ledger = buildLedger([{ id: "e1", fact: "A mug", label: "verified" as const, source: "https://x.test/", excerpt: "A mug" }], {});
   const input = BriefInput.parse({ product_info: "A mug", duration_s: 30 });
-  const slots = allocate(30, ["hook", "setup", "proof", "payoff", "next_step"]);
+  const story: Purpose[] = ["hook", "setup", "proof", "payoff", "next_step"];
+  const slots = allocate(30, story);
+  const win = slotsWindow(slots);
   const words = (n: number) => Array.from({ length: n }, () => "word").join(" ") + ".";
-  const make = (counts: number[]): BeatRow[] => slots.map((s, i) => ({ id: s.id, start: s.start, end: s.end, delivery: "to_camera", says: words(counts[i]), camera: "x", on_screen_text: "", purpose: s.purpose }));
+  // Spread N words over the beats in proportion to each beat's own pacing.
+  const make = (total: number): BeatRow[] => slots.map((s) => ({ id: s.id, start: s.start, end: s.end, delivery: "to_camera", says: words(Math.max(1, Math.round((total * s.target) / win.target))), camera: "x", on_screen_text: "", purpose: s.purpose }));
   const ctx = (b: BeatRow[]) => ({ beats: b, hooks: [{ says: b[0].says, camera: "", on_screen_text: "" }], shots: [], ledger, derived: [], input, seconds: 30, slots, leadOk: true });
-  const short = hardFlags(ctx(make([6, 8, 9, 8, 5]))).find((f) => f.code === "timing_short")!; // 36 words
-  assert.equal(short.severity, "block"); assert.match(short.text, /about 15s of honest dialogue, so a 15s video is recommended instead of adding filler/);
-  const near = hardFlags(ctx(make([7, 12, 15, 12, 9]))).find((f) => f.code === "timing_short")!; // 55 words, just under
-  assert.equal(near.severity, "review");
-  assert.equal(hardFlags(ctx(make([7, 13, 16, 13, 10]))).some((f) => f.code === "timing_short"), false, "inside the window");
+  const short = hardFlags(ctx(make(Math.round(win.target * 0.5)))).find((f) => f.code === "timing_short")!;
+  assert.equal(short.severity, "block");
+  const rec = Number(short.text.match(/so a (\d+)s video is recommended instead of adding filler/)![1]);
+  assert.ok(rec % 5 === 0 && rec < 30 && rec >= 10);
+  // The recommended length is one the words genuinely fit: inside that length's own window.
+  const fitWords = make(Math.round(win.target * 0.5)).reduce((a, b) => a + wordsIn(b.says), 0);
+  const rw = slotsWindow(allocate(rec, story));
+  assert.ok(fitWords >= rw.min && fitWords <= rw.max, `${fitWords} words vs ${rec}s window ${rw.min}-${rw.max}`);
+  const near = hardFlags(ctx(make(Math.round(win.min * 0.9)))).find((f) => f.code === "timing_short");
+  assert.equal(near?.severity, "review", "just under the floor is a review item, not a block");
+  assert.equal(hardFlags(ctx(make(win.target))).some((f) => f.code === "timing_short"), false, "inside the window");
   assert.equal(factCapacity(2, 0), 16); assert.equal(factCapacity(9, 2), 52);
   // The recommendation survives a customer edit, and disappears when the edit restores the length.
   return (async () => {
     const c = CASES[0];
     const r = await runCase(c, (w, s) => { for (const p of ["setup", "proof", "payoff"] as const) setLine(w, s(p), (t) => t.split(" ").slice(0, 4).join(" ") + "."); });
-    assert.equal(r.brief.meta.creator_ready, false);
+    assert.notEqual(r.brief.meta.status, "ready_for_creator_review");
     assert.ok(r.brief.meta.recommended_duration_s && r.brief.meta.recommended_duration_s < 30, String(r.brief.meta.recommended_duration_s));
     assert.match(r.brief.meta.blockers!.join(" "), /video is recommended instead of adding filler/);
     const re = recheckV2(r.brief);

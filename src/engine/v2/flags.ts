@@ -4,8 +4,10 @@
  * text can never put a wrong beat number, a prompt phrase or an internal id in front of a creator.
  */
 export type Severity = "block" | "review" | "note";
+/** What sort of problem it is. Factual: a claim the product information does not support. Creative: a writing or filming problem a person should fix. Info: the information supplied is too thin. */
+export type Kind = "factual" | "creative" | "info" | "technical";
 export type Flag = {
-  code: string; severity: Severity; target: string; quote?: string; source: "code" | "critic";
+  code: string; severity: Severity; kind: Kind; target: string; quote?: string; source: "code" | "critic";
   /** Rendered, human-readable. Built from the code and the quote only. */
   text: string;
 };
@@ -29,6 +31,23 @@ const T: Record<string, (q: string) => string> = {
   hook_failed_gate: (q) => `("${q}") does not pass the hook checks: it must name what is being tested, use plain words and carry one idea.`,
   lead_hook_failed: (q) => `The lead hook ("${q}") does not pass the hook checks, and no other hook does either. Rewrite the hook before filming.`,
   unattributed_claim: (q) => `repeats the page's marketing wording as its own words ("${q}"). Attribute it to the page or leave it out.`,
+  hook_unresolved: (q) => `The hook ("${q}") promises something the script never answers.`,
+  demo_missing: (q) => `The concept promises "${q}" but no shot shows it being done.`,
+  shots_few: (q) => `The shot list has ${q}, too little visual coverage for this length.`,
+  shots_many: (q) => `The shot list has ${q}, more than a creator can film cleanly in this length.`,
+  shot_too_long: (q) => `holds one framing for ${q}, too long without a change.`,
+  shot_repeats: (q) => `repeats ${q}.`,
+  shot_generic: (q) => `describes no action the creator performs ("${q}").`,
+  shot_off_concept: (q) => `does not show anything from the chosen concept ("${q}").`,
+  shot_bottom_fifth: (q) => `places the product in the bottom fifth ("${q}"), where platform buttons cover it.`,
+  screen_missing: (q) => `The concept is about software but ${q}.`,
+  fragment_line: (q) => `is a fragment, not a sentence a person would say ("${q}").`,
+  doc_voice: (q) => `reads like the product page rather than a person talking (${q}).`,
+  spec_list: (q) => `is a run of specifications with no reason given ("${q}").`,
+  beat_adds_nothing: (q) => `adds nothing new to look at or wonder about ("${q}").`,
+  cta_dangling: (q) => `closes on something the script never said ("${q}").`,
+  cta_generic: (q) => `ends on a generic next step ("${q}") that does not follow from what was shown.`,
+  lesson_not_visible: (q) => `the lesson the concept names is not visible in the beat it points to (${q}).`,
   timing_short: (q) => `The script is too short for this length (${q}).`,
   thin_information: (q) => `The product information is thin: ${q}`,
   timing_total: (q) => `The script has ${q} spoken words, outside the range for this length.`,
@@ -44,13 +63,18 @@ const T: Record<string, (q: string) => string> = {
   hook_no_payoff: (q) => `The hook ("${q}") is not answered before the final line.`,
 };
 
+const CREATIVE = new Set(["timing_short", "timing_total", "beat_over_budget", "beat_rushed", "hook_no_payoff", "hook_unresolved", "not_filmable", "demo_missing", "shots_few", "shots_many", "shot_too_long", "shot_repeats", "shot_generic", "shot_off_concept", "shot_bottom_fifth", "screen_missing", "fragment_line", "doc_voice", "spec_list", "beat_adds_nothing", "cta_dangling", "cta_generic", "missing_cta", "banned_phrase", "critic_fail", "critic_weak", "speech_note", "lead_hook_failed", "hook_failed_gate", "lesson_not_visible"]);
+const INFO = new Set(["thin_information"]);
+const TECHNICAL = new Set(["stage_missing"]);
+export const kindOf = (code: string): Kind => (CREATIVE.has(code) ? "creative" : INFO.has(code) ? "info" : TECHNICAL.has(code) ? "technical" : "factual");
+
 const label = (target: string) => (/^B\d+$/.test(target) ? `Beat ${target.slice(1)}` : /^H\d+$/.test(target) ? `Hook ${target.slice(1)}` : /^S\d+$/.test(target) ? `Shot ${target.slice(1)}` : "");
 
 export function flag(code: string, severity: Severity, target: string, quote = "", source: Flag["source"] = "code"): Flag {
   const body = (T[code] ?? ((q: string) => q))(quote);
   const who = label(target);
   const text = who && !/^The /.test(body) && !/^Creative review|^Product facts/.test(body) ? `${who} ${body}` : body;
-  return { code, severity, target, ...(quote ? { quote } : {}), source, text };
+  return { code, severity, kind: kindOf(code), target, ...(quote ? { quote } : {}), source, text };
 }
 
 /** Ready only when no code-derived blocker is open. Review and note findings never change it. */

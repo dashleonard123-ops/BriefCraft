@@ -6,8 +6,9 @@ import type { BriefInput } from "../schema.js";
 import type { Derived } from "./derive.js";
 import { flag, type Flag } from "./flags.js";
 import { inventedExperience } from "./speech.js";
+import { credits, expressesListedPrice, expressesMaximum, expressesPerUse, hedged, performsArithmetic, promisesToViewer } from "./semantics.js";
 import { MARKETING } from "./facts.js";
-import { budget, recommendedDuration, totalWindow, wordsIn, type Slot } from "./timing.js";
+import { recommendedDuration, slotsWindow, wordsIn, type Slot } from "./timing.js";
 
 export type BeatRow = { id: string; start: number; end: number; delivery: string; says: string; camera: string; on_screen_text: string; purpose?: string; delivery_notes?: string; broll?: string };
 export type HookRow = { says: string; camera: string; on_screen_text: string };
@@ -50,7 +51,6 @@ export function allStrings(beats: BeatRow[], hooks: HookRow[], shots: ShotRow[])
 
 const supportedText = (ledger: readonly ClaimRecord[]) => ledger.filter((c) => c.status === "verified" || c.status === "customer_supplied").map((c) => `${c.statement} ${c.evidence.quote}`).join(" ").toLowerCase();
 
-const NEEDS_QUALIFIER = (d: Derived): RegExp => new RegExp(d.qualifier_pattern, "i");
 
 /** Interpretation checks over every string: household-unit doses, unattributed figures, results, availability, derived numbers. */
 export function interpretationFlags(strings: Strings, beats: BeatRow[], ledger: readonly ClaimRecord[], derived: readonly Derived[]): Flag[] {
@@ -70,11 +70,13 @@ export function interpretationFlags(strings: Strings, beats: BeatRow[], ledger: 
         const n = ((`${c.statement} ${c.evidence.quote}`).match(/(\d+(?:\.\d+)?)\s?(?:washes|loads|uses|servings|portions)/i) ?? [])[1];
         if (!n || !new RegExp(`(?<![\\d.])${n}(?![\\d])`).test(s)) continue;
         const own = beatText.get(target) ?? text;
+        // Quoting the source's own figure, hedged or credited the way the source did, is fine. So is arithmetic on it.
         const derivedHere = derived.some((d) => {
           const others = (d.statement.match(/\d+(?:\.\d+)?/g) ?? []).filter((x) => x !== n);
-          return others.some((o) => digits(own).includes(o)) || /\b(divid|÷|maths?|sum\b|works? out|adds? up|multipl)/i.test(own);
+          return others.some((o) => digits(own).includes(o)) || performsArithmetic(own);
         });
-        if ((!ATTRIBUTION.test(s) && !derivedHere) || /\byou(?:'ll| will) (?:get|see|have)\b/i.test(s) || (!derivedHere && /\byou (?:get|see|have)\b/i.test(s))) out.push(flag("unattributed_quantity", "block", target, s));
+        const quoted = credits(s) || hedged(s);
+        if ((!quoted && !derivedHere) || promisesToViewer(s) || (!derivedHere && /\byou (?:get|see|have)\b/i.test(s))) out.push(flag("unattributed_quantity", "block", target, s));
       }
     }
   }
@@ -89,12 +91,17 @@ export function interpretationFlags(strings: Strings, beats: BeatRow[], ledger: 
       if (marketing.some((m) => [...w].filter((x) => m.has(x)).length >= 2) && !SOURCE_ATTR.test(s) && MARKETING.test(s)) out.push(flag("unattributed_claim", "block", target, s));
     }
   }
+  // A calculated figure must carry its condition. It counts as "used" only when the script does the arithmetic (spoken, or
+  // shown on screen as a sum), not when it merely quotes the listing's own figures. The condition is judged by meaning.
+  const everything = beats.map((b) => `${b.says} ${b.on_screen_text}`).join(" ");
   for (const d of derived) {
     const others = (d.statement.match(/\d+(?:\.\d+)?/g) ?? []).filter((x) => x !== d.value);
-    const stated = statements(digits(spokenAll)).filter((s) => new RegExp(`(?<![\\d.])${d.value}(?![\\d])`).test(s));
-    const used = d.kind === "uses_from_size_and_dose" ? stated.some((s) => others.some((o) => s.includes(o)) || /\b(divid|÷)/i.test(s)) : false;
-    if (used && !NEEDS_QUALIFIER(d).test(spokenAll)) out.push(flag("derived_unqualified", "block", "brief", d.statement));
-    if (d.kind === "cost_per_use" && /\b(33|0\.33)\b|\bcents?\b/i.test(digits(spokenAll)) && !NEEDS_QUALIFIER(d).test(spokenAll)) out.push(flag("derived_unqualified", "block", "brief", d.statement));
+    const hasValue = (s: string) => new RegExp(`(?<![\\d.])${d.value.replace(".", "\\.")}(?![\\d])`).test(s);
+    const spokenCalc = statements(digits(spokenAll)).some((s) => hasValue(s) && performsArithmetic(s));
+    const shownCalc = beats.some((b) => /[÷×=]|\bdivid/i.test(b.on_screen_text) && hasValue(digits(b.on_screen_text)));
+    const used = d.kind === "uses_from_size_and_dose" ? spokenCalc || shownCalc : /\b(cents?|pence)\b|\b0\.\d{2}\b/i.test(digits(spokenAll)) && d.kind === "cost_per_use";
+    const met = d.qualifier === "maximum" ? expressesMaximum(everything) : d.qualifier === "per_use" ? expressesPerUse(everything) : expressesListedPrice(everything);
+    if (used && !met && !new RegExp(d.qualifier_pattern, "i").test(everything)) out.push(flag("derived_unqualified", "block", "brief", d.statement));
   }
   return out;
 }
@@ -146,19 +153,19 @@ export function hardFlags(c: { beats: BeatRow[]; hooks: HookRow[]; shots: ShotRo
     const n = Number(i.message.match(/Beat (\d+)/)?.[1] ?? c.beats.length);
     out.push(i.code === "missing_cta" ? flag("missing_cta", "block", idOf(n)) : flag("unsupported_cta", "block", idOf(n), (i.message.match(/says (?:the web address )?"([^"]+)"|mentions "([^"]+)"/) ?? []).slice(1).find(Boolean) ?? ""));
   }
-  // Timing: one table. Far too short is "timing_short" with a recommended length; the rest is for review.
-  const obs = c.slots.filter((s) => s.purpose === "observation").reduce((a, s) => a + s.seconds, 0);
-  const w = totalWindow(c.seconds, obs);
+  // Timing: each beat is judged by its own pace (a demonstration beat carries fewer words than a plain statement).
+  // Far too short is "timing_short" with a recommended length; the rest is for review.
+  const w = slotsWindow(c.slots);
   const total = c.beats.reduce((a, b) => a + wordsIn(b.says), 0);
   if (total < w.min) {
-    const rec = recommendedDuration(total, c.seconds, obs);
-    const far = total < w.target * 0.75;
-    out.push(flag("timing_short", far ? "block" : "review", "brief", `${total} words, about ${w.target} needed; ${rec ? `the product information supports about ${rec}s of honest dialogue, so a ${rec}s video is recommended instead of adding filler` : "choose a shorter video or add product detail"}`));
-  } else if (total > w.max) out.push(flag("timing_total", total > w.target * 1.25 ? "block" : "review", "brief", `${total} (aim for ${w.target}, ${w.min}-${w.max} is fine)`));
+    const rec = recommendedDuration(total, c.seconds, c.slots.map((s) => s.purpose));
+    const far = total < w.target * 0.7;
+    out.push(flag("timing_short", far ? "block" : "review", "brief", `${total} words, about ${w.target} fit this pacing; ${rec ? `the product information supports about ${rec}s of honest dialogue, so a ${rec}s video is recommended instead of adding filler` : "choose a shorter video or add specific product detail"}`));
+  } else if (total > w.max) out.push(flag("timing_total", total > w.target * 1.25 ? "block" : "review", "brief", `${total} (about ${w.target}, ${w.min}-${w.max} is fine)`));
   for (const b of c.beats) {
     const slot = c.slots.find((s) => s.id === b.id); if (!slot || b.purpose === "observation") continue;
-    const n = wordsIn(b.says), lim = budget(slot.seconds);
-    if (n > lim.max + 2 && b.purpose !== "hook") out.push(flag("beat_over_budget", "review", b.id, `${n} words in ${slot.seconds}s (about ${lim.target})`));
+    const n = wordsIn(b.says);
+    if (n > slot.max + 1 && b.purpose !== "hook") out.push(flag("beat_over_budget", "review", b.id, `${n} words in ${slot.seconds}s (about ${slot.target})`));
     if (n / Math.max(slot.seconds, 0.1) > 3.4) out.push(flag("beat_rushed", "review", b.id, `${n} words in ${slot.seconds}s`));
   }
   // Does the body answer the lead hook, and can the proof be filmed? Lexical, so for review, never a blocker.
