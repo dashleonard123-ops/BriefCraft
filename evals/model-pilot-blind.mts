@@ -1,7 +1,7 @@
 /** Offline. Shuffles and anonymises the generated scripts and critic outputs. The key is written to a separate file and is not printed. */
 import fs from "node:fs";
 import crypto from "node:crypto";
-import { extractJson } from "../src/engine/llm.ts";
+import { extractJson } from "../src/engine/llm.js";
 const RAW = "docs/model-pilot/raw";
 const jobs = ["control-write1", "control-write2", "control-writeown", "kimi-write1", "qwen-write1", "qwen-write2", "qwen-writeown"].filter((j) => fs.existsSync(`${RAW}/${j}.json`) && JSON.parse(fs.readFileSync(`${RAW}/${j}.json`, "utf8")).text);
 const critics = ["control-critic", "qwen-critic"];

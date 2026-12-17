@@ -1,0 +1,1177 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "BC-BATCH-001",
+  "accessedOn": "2026-12-17",
+  "definitions": {
+    "assetGrades": {
+      "A": "Documented commercial result",
+      "B": "Measured advertising or engagement",
+      "C": "Observable indicator only",
+      "D": "Creative example only"
+    },
+    "confidenceLevel": {
+      "low": "Single anchor or design proposal",
+      "moderate": "Recurring analogous behaviour. No measured causal effect."
+    },
+    "use": "Research hypotheses. Validate product evidence and obtain human review before use. Examples are original and conditional.",
+    "timeWindows": "Approximate seconds in source video. An interval may include more than one shot.",
+    "sourceScope": "Asset grades are separate from programme results. No candidate has verified individual sales."
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "adId": "BC-AD-001",
+      "title": "Tactipup · TikTok Creative Center",
+      "url": "https://ads.tiktok.com/business/creativecenter/topads/7172587525965332482/pc/en",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "71K likes, 1K comments and 7K shares. CTR ranks in the top 23%. Budget labelled High. Individual listing. Rank is a percentile band. No absolute CTR, spend, audience denominator, sales, verified run dates or profit. No readable time series.",
+      "assetGrade": "B",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "B",
+      "mediaSha256": null
+    },
+    {
+      "id": "S01V",
+      "adId": "BC-AD-001",
+      "title": "Tactipup · playable creative",
+      "url": "https://ads.tiktok.com/business/creativecenter/topads/7172587525965332482/pc/en",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Top Ads ID 7172587525965332482 · play on listing. Signed media link omitted.",
+      "assetGrade": "B",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "B",
+      "mediaSha256": "A445948733FB2532CD405DBBF281FBD5C81F1C94533E8BB563101FB38CF6EB65"
+    },
+    {
+      "id": "S01P",
+      "adId": "BC-AD-001",
+      "title": "Tactipup · catalogue snapshot",
+      "url": "https://www.tactipup.com/collections/personalized-dog-collars",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Collection includes a 1.5-inch basic collar at $34.95. Configuration, flags and exact price in clip unknown.",
+      "assetGrade": "B",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "B",
+      "mediaSha256": null
+    },
+    {
+      "id": "S02",
+      "adId": "BC-AD-002",
+      "title": "Wonderskin · TikTok for Business",
+      "url": "https://ads.tiktok.com/business/en-GB/inspiration/wonderskin-ttcc",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "US expansion programme, eight campaigns and 407 creators. Body reports ROAS +328%, CTR +182%, CPC −53% and sales velocity +1,000% for an eyeliner called 1140. No individual creative attribution. The headline ROAS multiple and body percentage are ambiguous together. Brand page uses 1440. Do not join the sales figure to this SKU or normalise the ROAS without clarification. No profit data.",
+      "assetGrade": "D",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "A",
+      "mediaSha256": null
+    },
+    {
+      "id": "S02V",
+      "adId": "BC-AD-002",
+      "title": "Wonderskin · playable creative",
+      "url": "https://lf-tt4b.tiktokcdn.com/obj/i18nblog/tt4b_cms/en-US/tipdilz7wysq-11XvKIq62vC9Hef41l3C06.mp4",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Second of two embeds. Vertical MP4.",
+      "assetGrade": "D",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "A",
+      "mediaSha256": "E2B284D2ECA98E8CDAC30111D1D53BB911A1902219E1C75C8EE16448F31B6CCF"
+    },
+    {
+      "id": "S02P",
+      "adId": "BC-AD-002",
+      "title": "Wonderskin · catalogue snapshot",
+      "url": "https://wonderskin.com/products/1440-longwear-eyeliner",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Brand lists 1440 at $18. Model number is unresolved for the video.",
+      "assetGrade": "D",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "A",
+      "mediaSha256": null
+    },
+    {
+      "id": "S03",
+      "adId": "BC-AD-003",
+      "title": "Hulken · TikTok for Business",
+      "url": "https://ads.tiktok.com/business/en-US/inspiration/hulken-shopping-season-strategy",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Campaign CVR +98%, ROAS +43%, CPA −26% in October–November 2022 versus the two preceding months. Case also changed intent targeting and value-based bidding. Seasonal demand and unreported creative mix confound attribution. No clip-level result or spend base.",
+      "assetGrade": "D",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "A",
+      "mediaSha256": null
+    },
+    {
+      "id": "S03V",
+      "adId": "BC-AD-003",
+      "title": "Hulken · playable creative",
+      "url": "https://lf-tt4b.tiktokcdn.com/obj/i18nblog/tt4b_cms/en-US/tipdilz7wysq-3F7X8wwzxcqf4LUagBxhao.mp4",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Sole case embed. Vertical MP4.",
+      "assetGrade": "D",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "A",
+      "mediaSha256": "776398A0C2AF4B351420D3432AD9AF1FB8095C6FC6B293BDF85616384F760A22"
+    },
+    {
+      "id": "S03P",
+      "adId": "BC-AD-003",
+      "title": "Hulken · catalogue snapshot",
+      "url": "https://hulken.com/products/hulken-black",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Black tote page shows $125. Size and exact version in the ad are unknown.",
+      "assetGrade": "D",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "A",
+      "mediaSha256": null
+    },
+    {
+      "id": "S04",
+      "adId": "BC-AD-004",
+      "title": "Checkmate · TikTok for Business",
+      "url": "https://ads.tiktok.com/business/en/inspiration/checkmate-tiktok-creative-challenge?redirected=1",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "June–July 2023 TTCC assets. CTR +43%, cost per install −18%, spend scaled by over 200% in case narrative. Multiple ads. The case contrasts educational creative with earlier work but supplies no single-video control, install counts, activation or revenue. Increased spend is not a return.",
+      "assetGrade": "D",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "B",
+      "mediaSha256": null
+    },
+    {
+      "id": "S04V",
+      "adId": "BC-AD-004",
+      "title": "Checkmate · playable creative",
+      "url": "https://lf-tt4b.tiktokcdn.com/obj/i18nblog/tt4b_cms/en-US/tipdilz7wysq-3NOZY4FyagN4NGNyDuOSKY.mp4",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "First of three embeds. Vertical MP4.",
+      "assetGrade": "D",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "B",
+      "mediaSha256": "89F100F0A01156A42901C321DC882F1F1EB068D0D0763EA5E1ED70056B2D2E3D"
+    },
+    {
+      "id": "S05",
+      "adId": "BC-AD-005",
+      "title": "Zespri · TikTok for Business",
+      "url": "https://ads.tiktok.com/business/en/inspiration/zespri-tiktok-success-stories",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "German TopView case reports 2.91% CTR, 8.16 s average watch per user, 366K six-second views and 207K labelled 15-second views. Single-asset description supports a qualified association. Served-file identity unverified. The 9.87 s embed cannot establish 15 elapsed seconds. Some TikTok focused-view metrics include short completions or interactions. Metric unspecified here. No completion calculation.",
+      "assetGrade": "B",
+      "servedEditMatchUnresolved": true,
+      "contextGrade": "B",
+      "mediaSha256": null
+    },
+    {
+      "id": "S05V",
+      "adId": "BC-AD-005",
+      "title": "Zespri · playable creative",
+      "url": "https://lf-tt4b.tiktokcdn.com/obj/i18nblog/tt4b_cms/en-US/tipdilz7wysq-53CoYnd1xeDSmGmwFIWTYM.mp4",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Sole case embed. Vertical MP4.",
+      "assetGrade": "B",
+      "servedEditMatchUnresolved": true,
+      "contextGrade": "B",
+      "mediaSha256": "2DB3BC723A26DB33B6F4EA2A065213ACEC21C5FCA3D8608A1E3714CD838C51F2"
+    },
+    {
+      "id": "S01L",
+      "adId": "BC-AD-001",
+      "title": "Tactipup · listed destination",
+      "url": "https://www.tactipup.com/collections/top-sellers",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Destination recorded in Top Ads. Tracking placeholders removed. Checkout flow not tested.",
+      "assetGrade": "B",
+      "servedEditMatchUnresolved": false,
+      "contextGrade": "B",
+      "mediaSha256": null
+    },
+    {
+      "id": "M01",
+      "adId": "BC-AD-005",
+      "title": "TikTok · video play metrics",
+      "url": "https://ads.tiktok.com/resources/help/article/video-play?lang=en-308",
+      "accessedOn": "2026-12-17",
+      "publishedOn": null,
+      "notes": "Some 15-second focused views can count short completions or early interactions. Context only. Historical case definition unresolved.",
+      "assetGrade": "B",
+      "servedEditMatchUnresolved": true,
+      "contextGrade": "B",
+      "mediaSha256": null
+    }
+  ],
+  "entries": [
+    {
+      "id": "BC-CP-001",
+      "libraryCategory": "Consumer psychology",
+      "techniqueName": "A choice the viewer can make",
+      "shortDescription": "Give viewers a small, intelligible preference decision before asking for commitment.",
+      "detailedExplanation": "Hold the task still and swap one personally meaningful attribute. Leave time to inspect the trade-off. A final wider view can show range once the first pair makes sense.",
+      "psychologicalRationale": "A mentally selected version may make ownership easier to imagine. Too many simultaneous changes may instead increase the work of choosing.",
+      "creativeObjective": "Earn a considered preference",
+      "appropriateSituations": "Visible taste or fit differences",
+      "inappropriateSituations": "Hidden specifications or safety-critical sizing without measurements",
+      "suitableProductCharacteristics": "Configurable, visually separable options",
+      "requiredProductEvidence": "Two real, orderable configurations and any surcharge",
+      "suitableCampaignObjectives": [
+        "discovery",
+        "consideration"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "solution-aware",
+        "product-aware"
+      ],
+      "stepByStepApplication": [
+        "Choose a stable reference",
+        "Frame two genuinely different outcomes identically",
+        "Invite a preference without ranking",
+        "Link to the chosen option"
+      ],
+      "originalExample": "Which side would you want the pocket on when you’re on the train?",
+      "badExample": "Hundreds of options. Pick yours!",
+      "improvedExample": "Keep your bag on your shoulder. Which zip can you actually reach?",
+      "explanationOfImprovement": "A physical decision replaces an abstract catalogue size.",
+      "filmingRecommendations": "Lock the phone and mark the prop position. Repeat the same gesture.",
+      "editingRecommendations": "Use a matched cut and hold both end positions. Keep option labels readable.",
+      "ethicalRestrictions": "State price differences and availability. Do not imply a viewer has already ordered.",
+      "commonMistakes": "Changing angle and colour together, showing unavailable mock-ups.",
+      "sourceReferences": [
+        {
+          "sourceId": "S01V",
+          "adId": "BC-AD-001",
+          "timeWindowSeconds": "0–6 and 13–19",
+          "observed": "names recur across contrasting straps"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "low",
+      "retrievalTags": [
+        "choice",
+        "personalisation",
+        "variants",
+        "self-expression"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Fishing gear",
+          "example": "Match two float colours against the same patch of reflected sky."
+        },
+        {
+          "industry": "Office software",
+          "example": "Toggle a calendar from week view to agenda with the same meetings."
+        },
+        {
+          "industry": "Jewellery",
+          "example": "Hold two chain lengths against a marked neckline guide."
+        }
+      ],
+      "validationTestIds": [
+        "V05"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-001"
+      ]
+    },
+    {
+      "id": "BC-CP-002",
+      "libraryCategory": "Consumer psychology",
+      "techniqueName": "Recognise the job through its setting",
+      "shortDescription": "Show a specific recurring task through the objects left by that task.",
+      "detailedExplanation": "A recognisable cue such as a pile of dispatch boxes can carry an audience definition. Place the product within reach of the cue and show how it changes the next action.",
+      "psychologicalRationale": "Viewers may recognise their situation before they recognise the brand. Emotional relevance rests on familiarity with the task and its friction.",
+      "creativeObjective": "Make a useful audience self-select",
+      "appropriateSituations": "Recurring chores, niche roles or moments of use",
+      "inappropriateSituations": "Stereotypes, sensitive personal attributes or irrelevant lifestyle scenery",
+      "suitableProductCharacteristics": "Used in a recognisable routine",
+      "requiredProductEvidence": "A real use case, appropriate props and a working product",
+      "suitableCampaignObjectives": [
+        "awareness",
+        "consideration"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "unaware",
+        "problem-aware"
+      ],
+      "stepByStepApplication": [
+        "List what accumulates before the job",
+        "Show one recognisable trace",
+        "Name the task in plain language",
+        "Start the task on camera"
+      ],
+      "originalExample": "Three marked-up floor plans and only one is current.",
+      "badExample": "Busy people need this.",
+      "improvedExample": "Which of these drawings is the one we’re building from today?",
+      "explanationOfImprovement": "The cue narrows the problem to version confusion and creates a checkable next step.",
+      "filmingRecommendations": "Shoot over the work surface. Clear names and personal data. Leave one meaningful imperfection.",
+      "editingRecommendations": "Let the cue register before adding the product title. Avoid a long room tour.",
+      "ethicalRestrictions": "Do not imply a job, credential or personal history the creator lacks.",
+      "commonMistakes": "Using uniforms as proof of expertise, calling out everyone.",
+      "sourceReferences": [
+        {
+          "sourceId": "S03V",
+          "adId": "BC-AD-003",
+          "timeWindowSeconds": "4–8",
+          "observed": "parcels on the table give the audience label a physical meaning"
+        },
+        {
+          "sourceId": "S05V",
+          "adId": "BC-AD-005",
+          "timeWindowSeconds": "3–5",
+          "observed": "desk and bedside scenes suggest different breaks"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "moderate",
+      "retrievalTags": [
+        "identity",
+        "routine",
+        "pain-point",
+        "relevance"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Kitchenware",
+          "example": "Open the fridge on three half-used herbs before arranging a prep tray."
+        },
+        {
+          "industry": "Accounting app",
+          "example": "Show a sandbox inbox with two similarly named invoices before a duplicate check."
+        },
+        {
+          "industry": "Travel",
+          "example": "Open a hostel locker beside wet sandals and the last clean shirt."
+        }
+      ],
+      "validationTestIds": [
+        "V06",
+        "V07"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-003",
+        "BC-UGC-005"
+      ]
+    },
+    {
+      "id": "BC-AF-001",
+      "libraryCategory": "Advertising frameworks",
+      "techniqueName": "Carry one object through the whole task",
+      "shortDescription": "Organise the story around one traceable item moving between states.",
+      "detailedExplanation": "Open before the job, preserve an identifier across the hardest step and finish where the item belongs. Each location or screen must answer a different practical question.",
+      "psychologicalRationale": "A stable reference may make cause and sequence easier to follow. Missing the hard transition can create more doubt than omitting a decorative introduction.",
+      "creativeObjective": "Show end-to-end usefulness",
+      "appropriateSituations": "Portable goods, workflows or multi-step purchases",
+      "inappropriateSituations": "Long processes where continuity cannot be verified or compressed honestly",
+      "suitableProductCharacteristics": "A clear input and a recognisable destination",
+      "requiredProductEvidence": "A real task, uninterrupted difficult step and matching end item",
+      "suitableCampaignObjectives": [
+        "consideration",
+        "sales"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "problem-aware",
+        "solution-aware"
+      ],
+      "stepByStepApplication": [
+        "Pick a traceable item",
+        "Film its starting state",
+        "Include the point most likely to fail",
+        "Show the same item reaching its destination"
+      ],
+      "originalExample": "Follow the blue label from the pantry to the lunch break.",
+      "badExample": "Watch this amazing lunch kit do everything.",
+      "improvedExample": "That blue lid has to fit upright in the side pocket. Here’s the zip closing.",
+      "explanationOfImprovement": "An identifiable object and a visible constraint give the ending a job.",
+      "filmingRecommendations": "Mark the item unobtrusively. Hold the whole lift, insertion or transfer in one frame.",
+      "editingRecommendations": "Cut at changes of place. Preserve the identifier and label elapsed time.",
+      "ethicalRestrictions": "Do not swap in smaller loads or skip an inconvenient setup step.",
+      "commonMistakes": "Ending before the destination, hiding transitions with a hand wipe.",
+      "sourceReferences": [
+        {
+          "sourceId": "S03V",
+          "adId": "BC-AD-003",
+          "timeWindowSeconds": "0–17.50",
+          "observed": "flat bag, packing, porch, car and post office"
+        },
+        {
+          "sourceId": "S04V",
+          "adId": "BC-AD-004",
+          "timeWindowSeconds": "6–13",
+          "observed": "a cart code recurs across the check and result"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "moderate",
+      "retrievalTags": [
+        "workflow",
+        "continuity",
+        "journey",
+        "demonstration"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Construction",
+          "example": "Trace one sample board’s measurement from a drawing through a marked cut line without operating a saw."
+        },
+        {
+          "industry": "Digital product",
+          "example": "Follow one labelled photo from import to exported album."
+        },
+        {
+          "industry": "Outdoor equipment",
+          "example": "Track a rolled map from jacket pocket to a covered trail marker and back."
+        }
+      ],
+      "validationTestIds": [
+        "V06"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-003"
+      ]
+    },
+    {
+      "id": "BC-AF-002",
+      "libraryCategory": "Advertising frameworks",
+      "techniqueName": "One use across different occasions",
+      "shortDescription": "Move the same simple benefit between distinct moments without changing its meaning.",
+      "detailedExplanation": "Identify a constant use and show two situations with different constraints. A recurring shape, colour or location on screen helps the audience recognise the common object. Give each scene an action.",
+      "psychologicalRationale": "The second example may broaden perceived relevance. Fast context changes also compete with detailed explanations.",
+      "creativeObjective": "Expand the number of plausible occasions",
+      "appropriateSituations": "Familiar low-explanation products",
+      "inappropriateSituations": "Complex onboarding or claims requiring extended qualifiers",
+      "suitableProductCharacteristics": "Portable, recognisable, verified across contexts",
+      "requiredProductEvidence": "Evidence for each depicted use, consistency of variant",
+      "suitableCampaignObjectives": [
+        "awareness",
+        "discovery"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "unaware",
+        "problem-aware",
+        "product-aware"
+      ],
+      "stepByStepApplication": [
+        "Define the shared benefit",
+        "Choose two distinct occasions",
+        "Keep a visible anchor",
+        "Finish one action in each scene",
+        "Return to a single message"
+      ],
+      "originalExample": "One fold-out stand at a kitchen bench and a library desk.",
+      "badExample": "For home, work, travel, life, everything.",
+      "improvedExample": "Recipe at the bench. Lecture at the desk. Same fold, different height.",
+      "explanationOfImprovement": "Actual uses replace unsupported universality.",
+      "filmingRecommendations": "Match the hinge position in both views. Show both hands when adjusting.",
+      "editingRecommendations": "Cut on the repeated gesture. Drop a scene if the text has to be read twice.",
+      "ethicalRestrictions": "Avoid implying approval for uses the manufacturer excludes.",
+      "commonMistakes": "Only changing outfits, adding a separate claim to each setting.",
+      "sourceReferences": [
+        {
+          "sourceId": "S05V",
+          "adId": "BC-AD-005",
+          "timeWindowSeconds": "0–9.87",
+          "observed": "repeated fruit and logo across rooms and activities"
+        },
+        {
+          "sourceId": "S03V",
+          "adId": "BC-AD-003",
+          "timeWindowSeconds": "8–13",
+          "observed": "dispatch and thrifting mentioned over the same route, verbal extension only"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "low",
+      "retrievalTags": [
+        "occasions",
+        "recognition",
+        "montage",
+        "awareness"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Pet products",
+          "example": "Clip a collapsible bowl to a day bag, then open it at a campsite and a city water stop."
+        },
+        {
+          "industry": "Productivity",
+          "example": "Use one saved timer preset while practising music and tidying a desk."
+        },
+        {
+          "industry": "Apparel",
+          "example": "Show the same accessible outer pocket at a station gate and a locker."
+        }
+      ],
+      "validationTestIds": [
+        "V07"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-005"
+      ]
+    },
+    {
+      "id": "BC-HP-001",
+      "libraryCategory": "Hook psychology",
+      "techniqueName": "Start with a visible test condition",
+      "shortDescription": "Make a specific outcome easy to anticipate by showing the starting condition.",
+      "detailedExplanation": "Put the object and the proposed obstacle in the same visual field. Invite a prediction with a question or gesture. Establish what failure would look like before revealing the outcome.",
+      "psychologicalRationale": "Uncertainty can earn the next few seconds if viewers know how to interpret the result. A broad promise offers no equivalent visual checkpoint.",
+      "creativeObjective": "Create anticipation tied to useful proof",
+      "appropriateSituations": "A reversible or safe test with a legible failure state",
+      "inappropriateSituations": "Risky stunts, health promises, tests with no visible outcome",
+      "suitableProductCharacteristics": "Fit, material behaviour or interface state",
+      "requiredProductEvidence": "Defined conditions, permission to show failure and a normal sample",
+      "suitableCampaignObjectives": [
+        "awareness",
+        "consideration"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "problem-aware",
+        "solution-aware"
+      ],
+      "stepByStepApplication": [
+        "Pick one buyer doubt",
+        "Show the unaltered starting state",
+        "Identify the obstacle",
+        "Perform the test",
+        "Report only this result"
+      ],
+      "originalExample": "Will this whole pencil roll fit through that opening?",
+      "badExample": "This bag will blow your mind.",
+      "improvedExample": "The zip is narrower than the base. Can the roll go in sideways?",
+      "explanationOfImprovement": "The constraint directs the eye and a failed attempt would still be informative.",
+      "filmingRecommendations": "Keep both edges visible. Avoid forced perspective.",
+      "editingRecommendations": "Hold the pre-test frame. Keep contact and result continuous.",
+      "ethicalRestrictions": "Never stage damage, unsafe tests or predetermined results as spontaneous discoveries.",
+      "commonMistakes": "Revealing before the question, testing an irrelevant extreme.",
+      "sourceReferences": [
+        {
+          "sourceId": "S02V",
+          "adId": "BC-AD-002",
+          "timeWindowSeconds": "1–9",
+          "observed": "two marks appear before a rubbing gesture"
+        },
+        {
+          "sourceId": "S03V",
+          "adId": "BC-AD-003",
+          "timeWindowSeconds": "0–4",
+          "observed": "flat form becomes an open cavity, a lower-stakes example"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "low",
+      "retrievalTags": [
+        "prediction",
+        "objection",
+        "test",
+        "opening"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Fishing",
+          "example": "Try fitting the longest closed lure box across an empty backpack pocket."
+        },
+        {
+          "industry": "Software",
+          "example": "Import a sample row containing an accented name and inspect the export."
+        },
+        {
+          "industry": "Furniture",
+          "example": "Compare the taped drawer sweep with a chair in its usual position."
+        }
+      ],
+      "validationTestIds": [
+        "V01"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-002"
+      ]
+    },
+    {
+      "id": "BC-HP-002",
+      "libraryCategory": "Hook psychology",
+      "techniqueName": "Open on the outcome and trace its origin",
+      "shortDescription": "Start with an inspectable result, then reveal the work behind it.",
+      "detailedExplanation": "Give the viewer enough information to understand the end state but withhold the operation briefly. Revisit the same result after showing the input and mechanism. Explain alternative causes.",
+      "psychologicalRationale": "A gap between a visible outcome and its unexplained origin may reward attention. A surprising number can also look misleading without a denominator.",
+      "creativeObjective": "Make a hard-to-see process worth watching",
+      "appropriateSituations": "Verifiable comparisons, transformations and receipts",
+      "inappropriateSituations": "An atypical result used to suggest a universal return",
+      "suitableProductCharacteristics": "Traceable input and output",
+      "requiredProductEvidence": "Source data, valid baseline, conditions and matching identifiers",
+      "suitableCampaignObjectives": [
+        "consideration",
+        "installs",
+        "discovery"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "problem-aware",
+        "solution-aware"
+      ],
+      "stepByStepApplication": [
+        "Start at the output",
+        "Ask which step produced it",
+        "Show the original input and operation",
+        "Match the output",
+        "Name any outside contribution"
+      ],
+      "originalExample": "This list has one address for each stop. Where did the repeats go?",
+      "badExample": "You’ll save hours instantly.",
+      "improvedExample": "Here’s the route after duplicate stops were grouped. Let’s check the two entries it merged.",
+      "explanationOfImprovement": "The viewer can verify a change without accepting an invented time saving.",
+      "filmingRecommendations": "Use sample data. Keep the same identifier visible on both screens.",
+      "editingRecommendations": "Return to the first crop and hold on the matching line.",
+      "ethicalRestrictions": "Never attribute an existing discount or previous work to the product.",
+      "commonMistakes": "Skipping baseline, hiding fees, treating a single outcome as typical.",
+      "sourceReferences": [
+        {
+          "sourceId": "S04V",
+          "adId": "BC-AD-004",
+          "timeWindowSeconds": "0–13",
+          "observed": "cart savings precede the code check and reappear in the result"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "low",
+      "retrievalTags": [
+        "curiosity",
+        "result-first",
+        "baseline",
+        "mechanism"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Food",
+          "example": "Start on a layered slice, then show the folding step that formed it."
+        },
+        {
+          "industry": "Home organisation",
+          "example": "Open on a cleared shelf, then account for every displaced item."
+        },
+        {
+          "industry": "Travel accessories",
+          "example": "Show a closed carry case, unpack it and demonstrate the exact packing order."
+        }
+      ],
+      "validationTestIds": [
+        "V02"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-004"
+      ]
+    },
+    {
+      "id": "BC-CW-001",
+      "libraryCategory": "Creative writing",
+      "techniqueName": "Pair the instruction with its constraint",
+      "shortDescription": "Write a short physical instruction followed by the condition that changes the outcome.",
+      "detailedExplanation": "Give the viewer a verb, a location and one timing or fit condition. Explain the consequence with the action on screen. The creator can teach a useful decision without claiming a personal transformation.",
+      "psychologicalRationale": "Procedural specificity can make a speaker sound informed and offer a reason to save the clip. Unverified precision undermines trust.",
+      "creativeObjective": "Make a benefit reproducible",
+      "appropriateSituations": "Practical tutorials and onboarding",
+      "inappropriateSituations": "Unsupported thresholds or procedures requiring specialist supervision",
+      "suitableProductCharacteristics": "A sequence with a meaningful dependency",
+      "requiredProductEvidence": "Verified directions and a demonstrated dependency",
+      "suitableCampaignObjectives": [
+        "engagement",
+        "consideration",
+        "activation"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "solution-aware",
+        "product-aware"
+      ],
+      "stepByStepApplication": [
+        "Find the easy-to-miss step",
+        "Lead with the everyday verb",
+        "Add where or when",
+        "Demonstrate the consequence",
+        "Read aloud and cut filler"
+      ],
+      "originalExample": "Loosen the strap before you try to slide the divider.",
+      "badExample": "It’s super intuitive and versatile.",
+      "improvedExample": "Lift this tab first. Now the divider can move past the seam.",
+      "explanationOfImprovement": "The line names the interaction at the exact point a user might get stuck.",
+      "filmingRecommendations": "Use a slight side angle so fingers do not hide the contact point.",
+      "editingRecommendations": "Caption the verb on movement. Leave a short pause for the consequence.",
+      "ethicalRestrictions": "Follow approved directions. Do not invent timing, tolerances or credentials.",
+      "commonMistakes": "Giving five steps in one breath, narrating obvious hand motion.",
+      "sourceReferences": [
+        {
+          "sourceId": "S02V",
+          "adId": "BC-AD-002",
+          "timeWindowSeconds": "10–20",
+          "observed": "placement is paired with a blending deadline"
+        },
+        {
+          "sourceId": "S03V",
+          "adId": "BC-AD-003",
+          "timeWindowSeconds": "4–13",
+          "observed": "features lead to errand examples without a time constraint"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "low",
+      "retrievalTags": [
+        "instruction",
+        "voice",
+        "timing",
+        "utility"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Digital template",
+          "example": "Duplicate the master before typing so the next job starts blank."
+        },
+        {
+          "industry": "Jewellery",
+          "example": "Thread the pendant before closing the removable end, following its guide."
+        },
+        {
+          "industry": "Kitchen storage",
+          "example": "Seat the removable tray before adding tall jars and show the clearance."
+        }
+      ],
+      "validationTestIds": [
+        "V03"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-002"
+      ]
+    },
+    {
+      "id": "BC-CW-002",
+      "libraryCategory": "Creative writing",
+      "techniqueName": "Replace a broad audience claim with a task",
+      "shortDescription": "Let the viewer identify with a sentence they could say while doing the job.",
+      "detailedExplanation": "Translate an audience label into a concrete moment with a familiar noun and a verb. Give the creator room to say it naturally. Avoid assigning feelings or personal history to them.",
+      "psychologicalRationale": "An everyday task may feel more recognisable than a label and can narrow a claim to the people it actually helps.",
+      "creativeObjective": "Sound conversational while qualifying the audience",
+      "appropriateSituations": "Creator introductions, problem-aware audiences",
+      "inappropriateSituations": "Sensitive targeting or fabricated confessions",
+      "suitableProductCharacteristics": "One clearly defined task and user role",
+      "requiredProductEvidence": "Actual customer language or a verified scenario",
+      "suitableCampaignObjectives": [
+        "awareness",
+        "lead-generation",
+        "consideration"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "problem-aware",
+        "solution-aware"
+      ],
+      "stepByStepApplication": [
+        "Write the broad audience label",
+        "Replace it with the task",
+        "Add one concrete detail",
+        "Read it aloud over the matching shot"
+      ],
+      "originalExample": "Got three bags to get upstairs and one hand on the rail?",
+      "badExample": "Every professional needs one.",
+      "improvedExample": "Packing orders on the kitchen table? Leave a space for the returns pile.",
+      "explanationOfImprovement": "The line identifies a situation and gives a usable cue without universal endorsement.",
+      "filmingRecommendations": "Start on the prop. Either speak to camera or record the line during the task.",
+      "editingRecommendations": "Preserve conversational pauses and one complete gesture.",
+      "ethicalRestrictions": "Avoid stereotyping, false personal experience and manufactured distress.",
+      "commonMistakes": "Invented slang, fake familiarity, exaggerated need.",
+      "sourceReferences": [
+        {
+          "sourceId": "S03V",
+          "adId": "BC-AD-003",
+          "timeWindowSeconds": "0–8 and 13–17.50",
+          "observed": "owner address and blanket recommendation surround a specific dispatch job"
+        },
+        {
+          "sourceId": "S04V",
+          "adId": "BC-AD-004",
+          "timeWindowSeconds": "0–6",
+          "observed": "direct address is grounded in a basket"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "low",
+      "retrievalTags": [
+        "conversational",
+        "qualifier",
+        "task",
+        "script"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Outdoor",
+          "example": "Can you reach the rain cover with the pack still on?"
+        },
+        {
+          "industry": "Professional services",
+          "example": "Got a quote with two totals and no clear scope?"
+        },
+        {
+          "industry": "Beauty",
+          "example": "Which side of this brush reaches the inner corner?"
+        }
+      ],
+      "validationTestIds": [
+        "V08"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-003"
+      ]
+    },
+    {
+      "id": "BC-VS-001",
+      "libraryCategory": "Visual storytelling",
+      "techniqueName": "Move the presenter out of the evidence",
+      "shortDescription": "Use the face to introduce a question and reserve unobstructed space for the answer.",
+      "detailedExplanation": "Allocate separate areas or intervals for emotion and inspection. Remove the cutout or reframe hands before an amount, edge or control becomes important.",
+      "psychologicalRationale": "A face is an easy attention target. Clearing it may reduce the competition between following the speaker and inspecting the result.",
+      "creativeObjective": "Make proof readable on a phone",
+      "appropriateSituations": "Small interfaces and close hand demonstrations",
+      "inappropriateSituations": "The expression itself is the evidence being discussed or removal hides material context",
+      "suitableProductCharacteristics": "A detail viewers need to inspect",
+      "requiredProductEvidence": "Legible original, permission to display it and complete qualifications",
+      "suitableCampaignObjectives": [
+        "consideration",
+        "installs",
+        "engagement"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "solution-aware",
+        "product-aware"
+      ],
+      "stepByStepApplication": [
+        "Mark the must-read detail",
+        "Introduce the question with face or gesture",
+        "Clear that area",
+        "Hold the answer",
+        "Review on mute with simulated platform controls"
+      ],
+      "originalExample": "See the faint second line? I’ll move my thumb.",
+      "badExample": "Trust me, it changed right here.",
+      "improvedExample": "Watch the row marked Draft. I’ll close this panel so the status stays visible.",
+      "explanationOfImprovement": "The audience gets an exact location and time to verify it.",
+      "filmingRecommendations": "Use a clean recording and a separate presenter take. Keep scale accurate.",
+      "editingRecommendations": "Remove overlays before the action, keep meaningful fine print and avoid threshold cropping.",
+      "ethicalRestrictions": "Do not hide warnings, conditions or evidence of a failed run.",
+      "commonMistakes": "Placing captions over the subtotal, zooming out before the result.",
+      "sourceReferences": [
+        {
+          "sourceId": "S04V",
+          "adId": "BC-AD-004",
+          "timeWindowSeconds": "0–8",
+          "observed": "face cutout yields to cart and app"
+        },
+        {
+          "sourceId": "S02V",
+          "adId": "BC-AD-002",
+          "timeWindowSeconds": "12–17",
+          "observed": "close framing helps but fingers partly obscure contact"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "low",
+      "retrievalTags": [
+        "framing",
+        "legibility",
+        "proof",
+        "screen"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Tools",
+          "example": "Move the pointing finger off the ruler before reading the mark."
+        },
+        {
+          "industry": "Cleaning",
+          "example": "Lift the cloth completely from a labelled test patch in unchanged light."
+        },
+        {
+          "industry": "Digital course",
+          "example": "Shrink the instructor view before opening the grading rubric."
+        }
+      ],
+      "validationTestIds": [
+        "V02"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-004"
+      ]
+    },
+    {
+      "id": "BC-VS-002",
+      "libraryCategory": "Visual storytelling",
+      "techniqueName": "Hold one comparison axis steady",
+      "shortDescription": "Let one visible reference stay constant across changes.",
+      "detailedExplanation": "The reference can be a name, object edge, scale or surface. Keep distance, orientation and exposure comparable. Label what changed. If a second factor changes, avoid treating the comparison as a controlled test.",
+      "psychologicalRationale": "A shared reference may lower the memory burden of comparing options. A strong colour contrast can also bias judgement.",
+      "creativeObjective": "Support an informed comparison",
+      "appropriateSituations": "Variants, fit tests, material samples",
+      "inappropriateSituations": "Unmatched before-and-after footage or hidden differences",
+      "suitableProductCharacteristics": "At least two visibly distinct states",
+      "requiredProductEvidence": "Actual variants, matched conditions and a named variable",
+      "suitableCampaignObjectives": [
+        "discovery",
+        "consideration",
+        "sales"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "solution-aware",
+        "product-aware"
+      ],
+      "stepByStepApplication": [
+        "Choose one reference",
+        "Lock viewing conditions",
+        "Show A and B",
+        "Name the changed variable",
+        "State any remaining confound"
+      ],
+      "originalExample": "Same scarf, same window, two different weaves.",
+      "badExample": "Look how much better the new one is.",
+      "improvedExample": "Keep your eye on the seam. Only the stitch colour changes in this pair.",
+      "explanationOfImprovement": "The viewer knows which property is being compared and can disagree.",
+      "filmingRecommendations": "Mark camera position and lock exposure. Put both versions in frame when possible.",
+      "editingRecommendations": "Use aligned cuts or a labelled split view, with equal screen time.",
+      "ethicalRestrictions": "No filters that alter the tested attribute or unequal sample preparation.",
+      "commonMistakes": "Switching backgrounds and lights, comparing different sizes as different quality.",
+      "sourceReferences": [
+        {
+          "sourceId": "S01V",
+          "adId": "BC-AD-001",
+          "timeWindowSeconds": "0–6 and 13–19",
+          "observed": "recurring names create a reference"
+        },
+        {
+          "sourceId": "S02V",
+          "adId": "BC-AD-002",
+          "timeWindowSeconds": "2–9",
+          "observed": "two adjacent shades on one surface"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "moderate",
+      "retrievalTags": [
+        "comparison",
+        "axis",
+        "matched-shot",
+        "variants"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Fishing equipment",
+          "example": "Place two floats against one marked waterline under the same light."
+        },
+        {
+          "industry": "Travel",
+          "example": "Put the same folded jacket inside two labelled packing cubes."
+        },
+        {
+          "industry": "Software",
+          "example": "Switch two layout densities with the same tasks and viewport."
+        }
+      ],
+      "validationTestIds": [
+        "V01",
+        "V05"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-001",
+        "BC-UGC-005"
+      ]
+    },
+    {
+      "id": "BC-CV-001",
+      "libraryCategory": "Conversion psychology",
+      "techniqueName": "Resolve the next objection after the reveal",
+      "shortDescription": "After showing a benefit, address the new concern that benefit creates.",
+      "detailedExplanation": "Identify the trade-off a sceptical customer may infer. Show the limiting condition or a practical workaround. Make the following action appropriate to what the viewer now knows.",
+      "psychologicalRationale": "A result can generate a new uncertainty. A relevant second demonstration may reduce that uncertainty and create a reason to stay after the first payoff.",
+      "creativeObjective": "Support a qualified next step",
+      "appropriateSituations": "A benefit with an obvious trade-off",
+      "inappropriateSituations": "A serious limitation with no safe remedy or support",
+      "suitableProductCharacteristics": "Speed versus control, portability versus capacity or simplicity versus flexibility",
+      "requiredProductEvidence": "A real second demonstration and stated limits",
+      "suitableCampaignObjectives": [
+        "consideration",
+        "sales",
+        "trials"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "solution-aware",
+        "product-aware"
+      ],
+      "stepByStepApplication": [
+        "Name the benefit",
+        "Ask what becomes harder",
+        "Demonstrate the boundary",
+        "Offer an appropriate next step"
+      ],
+      "originalExample": "It closes flat. Can you still get the cable out?",
+      "badExample": "Zero compromises. Get it now.",
+      "improvedExample": "It folds flat. Here’s the cable slot with the plug still attached. Check your plug width first.",
+      "explanationOfImprovement": "A credible boundary turns vague reassurance into a fit decision.",
+      "filmingRecommendations": "Hold the difficult transition in one take with scale visible.",
+      "editingRecommendations": "Cut directly from payoff to the trade-off. Keep the limitation through the CTA.",
+      "ethicalRestrictions": "Never promise universal fit or suppress an unresolved problem.",
+      "commonMistakes": "Answering an unrelated question, substituting praise for proof.",
+      "sourceReferences": [
+        {
+          "sourceId": "S02V",
+          "adId": "BC-AD-002",
+          "timeWindowSeconds": "7–17",
+          "observed": "rub followed by a blending lesson"
+        },
+        {
+          "sourceId": "S04V",
+          "adId": "BC-AD-004",
+          "timeWindowSeconds": "8–14",
+          "observed": "automation followed by coverage and cost claims"
+        },
+        {
+          "sourceId": "S03V",
+          "adId": "BC-AD-003",
+          "timeWindowSeconds": "13–16",
+          "observed": "incomplete lift illustrates the risk"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "moderate",
+      "retrievalTags": [
+        "trade-off",
+        "objection",
+        "second-hook",
+        "conversion"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Fitness",
+          "example": "After compact storage, show the real floor area needed to unfold a mat."
+        },
+        {
+          "industry": "Accounting software",
+          "example": "After auto-categorisation, demonstrate how to undo a wrong entry."
+        },
+        {
+          "industry": "Fashion",
+          "example": "After showing the deep pocket, sit down with the phone inside and show the fit."
+        }
+      ],
+      "validationTestIds": [
+        "V03"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-002"
+      ]
+    },
+    {
+      "id": "BC-CV-002",
+      "libraryCategory": "Conversion psychology",
+      "techniqueName": "Make the next action continue the demonstration",
+      "shortDescription": "Choose an action that lets viewers inspect or repeat what caught their attention.",
+      "detailedExplanation": "Carry the example, option or task into the destination. Match commitment to the strength of proof and the campaign goal. This is an improvement hypothesis for clips that end on a brand or broad instruction.",
+      "psychologicalRationale": "Reducing the mental distance between the ad and the first useful action may help interested viewers make an informed decision.",
+      "creativeObjective": "Increase qualified actions and reduce mismatch",
+      "appropriateSituations": "Working deep links, trial tasks, product selectors",
+      "inappropriateSituations": "A broken path, gated demo with undisclosed charges or unsupported urgency",
+      "suitableProductCharacteristics": "A specific inspectable next step",
+      "requiredProductEvidence": "Tested destination, price, terms, service area or eligibility as applicable",
+      "suitableCampaignObjectives": [
+        "sales",
+        "installs",
+        "trials",
+        "lead-generation"
+      ],
+      "relevantCustomerAwarenessLevels": [
+        "solution-aware",
+        "product-aware",
+        "most-aware"
+      ],
+      "stepByStepApplication": [
+        "Identify the last unanswered question",
+        "Pick the smallest action that answers it",
+        "Show its label",
+        "Verify the landing state",
+        "Track completion downstream"
+      ],
+      "originalExample": "Open the sample plan and move one appointment.",
+      "badExample": "Buy now before it’s gone.",
+      "improvedExample": "Open the week shown here and try moving Friday’s booking.",
+      "explanationOfImprovement": "The next screen fulfils a recognisable promise without invented scarcity.",
+      "filmingRecommendations": "Capture the actual destination in a clean session. Separate the button from platform overlays.",
+      "editingRecommendations": "Reserve a readable end hold and keep offer terms on screen.",
+      "ethicalRestrictions": "No fabricated urgency, hidden renewals or false free claims. Confirm the button exists.",
+      "commonMistakes": "Sending viewers to a homepage, tracking only taps.",
+      "sourceReferences": [
+        {
+          "sourceId": "S04V",
+          "adId": "BC-AD-004",
+          "timeWindowSeconds": "12–14.37",
+          "observed": "deal result leads into an invitation to try"
+        },
+        {
+          "sourceId": "S01V",
+          "adId": "BC-AD-001",
+          "timeWindowSeconds": "26–29.92",
+          "observed": "range ends with no explicit configuration path"
+        },
+        {
+          "sourceId": "S02V",
+          "adId": "BC-AD-002",
+          "timeWindowSeconds": "27–30.25",
+          "observed": "generic purchase request after shades"
+        }
+      ],
+      "evidenceStrength": "Observed creative decisions only. No isolated causal performance evidence.",
+      "confidenceLevel": "low",
+      "retrievalTags": [
+        "cta",
+        "destination",
+        "fit",
+        "activation"
+      ],
+      "reviewStatus": "draft_pending_human_review",
+      "crossIndustryExamples": [
+        {
+          "industry": "Pet supplies",
+          "example": "Open the harness guide at the chest measurement shown."
+        },
+        {
+          "industry": "Furniture",
+          "example": "Load the desk depth shown in the room planner."
+        },
+        {
+          "industry": "Professional services",
+          "example": "Open a blank scope checklist before requesting a quote."
+        }
+      ],
+      "validationTestIds": [
+        "V04"
+      ],
+      "exampleConceptIds": [
+        "BC-UGC-001",
+        "BC-UGC-004"
+      ]
+    }
+  ]
+}

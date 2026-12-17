@@ -4,9 +4,9 @@
  * jobs: write1 write2 direct writeown critic. Stops at the first failed request.
  */
 import fs from "node:fs";
-import { generateBriefV2 } from "../src/engine/v2/pipeline.ts";
-import { replayProvider } from "../src/engine/v2/replay.ts";
-import { CASES } from "./v2-harness.ts";
+import { generateBriefV2 } from "../src/engine/v2/pipeline.js";
+import { replayProvider } from "../src/engine/v2/replay.js";
+import { CASES } from "./v2-harness.js";
 
 const CAP = 15;
 const RAW = "docs/model-pilot/raw";

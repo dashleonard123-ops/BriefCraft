@@ -1,9 +1,9 @@
 /** Offline analysis of the raw pilot replies. Usage: tsx evals/model-pilot-analyse.mts. No model calls. */
 import fs from "node:fs";
-import { generateBriefV2 } from "../src/engine/v2/pipeline.ts";
-import { replayProvider } from "../src/engine/v2/replay.ts";
-import { extractJson } from "../src/engine/llm.ts";
-import { CASES } from "./v2-harness.ts";
+import { generateBriefV2 } from "../src/engine/v2/pipeline.js";
+import { replayProvider } from "../src/engine/v2/replay.js";
+import { extractJson } from "../src/engine/llm.js";
+import { CASES } from "./v2-harness.js";
 
 const RAW = "docs/model-pilot/raw";
 const read = (f: string) => (fs.existsSync(`${RAW}/${f}.json`) ? JSON.parse(fs.readFileSync(`${RAW}/${f}.json`, "utf8")) : undefined);

@@ -2,8 +2,8 @@
  * PROTOTYPE ONLY. Not imported by the engine and not production code. Shows how five checker defects could be corrected offline,
  * and compares each with what the current engine does on the same text. Run: npx tsx docs/creative-direction/prototypes/checker-fixes.mts
  */
-import { unsupportedClaims } from "../../../src/engine/craft.ts";
-import { interpretationIssues } from "../../../src/engine/claims.ts";
+import { unsupportedClaims } from "../../../src/engine/craft.js";
+import { interpretationIssues } from "../../../src/engine/claims.js";
 
 // ---------- 1. Spoken-number reader: pairs ("ten fifty"), thousands ("one thousand fifty"), cents ----------
 const U: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };

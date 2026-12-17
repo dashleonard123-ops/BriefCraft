@@ -60,10 +60,11 @@ const T: Record<string, (q: string) => string> = {
   derived_unqualified: (q) => `The script states a calculated figure ("${q}") without the condition it depends on.`,
   not_filmable: (q) => `The planned action may not be filmable as written: ${q}`,
   speech_note: (q) => q,
+  borrowed_example: (q) => `reuses objects from a library example instead of this product's own facts (${q}).`,
   hook_no_payoff: (q) => `The hook ("${q}") is not answered before the final line.`,
 };
 
-const CREATIVE = new Set(["timing_short", "timing_total", "beat_over_budget", "beat_rushed", "hook_no_payoff", "hook_unresolved", "not_filmable", "demo_missing", "shots_few", "shots_many", "shot_too_long", "shot_repeats", "shot_generic", "shot_off_concept", "shot_bottom_fifth", "screen_missing", "fragment_line", "doc_voice", "spec_list", "beat_adds_nothing", "cta_dangling", "cta_generic", "missing_cta", "banned_phrase", "critic_fail", "critic_weak", "speech_note", "lead_hook_failed", "hook_failed_gate", "lesson_not_visible"]);
+const CREATIVE = new Set(["borrowed_example", "timing_short", "timing_total", "beat_over_budget", "beat_rushed", "hook_no_payoff", "hook_unresolved", "not_filmable", "demo_missing", "shots_few", "shots_many", "shot_too_long", "shot_repeats", "shot_generic", "shot_off_concept", "shot_bottom_fifth", "screen_missing", "fragment_line", "doc_voice", "spec_list", "beat_adds_nothing", "cta_dangling", "cta_generic", "missing_cta", "banned_phrase", "critic_fail", "critic_weak", "speech_note", "lead_hook_failed", "hook_failed_gate", "lesson_not_visible"]);
 const INFO = new Set(["thin_information"]);
 const TECHNICAL = new Set(["stage_missing"]);
 export const kindOf = (code: string): Kind => (CREATIVE.has(code) ? "creative" : INFO.has(code) ? "info" : TECHNICAL.has(code) ? "technical" : "factual");

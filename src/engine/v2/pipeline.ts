@@ -27,13 +27,17 @@ import { deriveFacts } from "./derive.js";
 import { cleanEvidence, factCard } from "./facts.js";
 import { flag, visibleFlags, type Flag } from "./flags.js";
 import { applicationSketch, cardBlock, pickCards } from "./lessons.js";
+import { borrowedFlags, ctaGuidance, selectTechniques, techniqueBlock, writerCard, type Offer, type ResearchOptions } from "../research/retrieve.js";
+import { registry } from "../research/registry.js";
 import { SYSTEM, criticPrompt, directPrompt, hookFixPrompt, readPrompt, rewritePrompt, writePrompt } from "./prompts.js";
 import { extractSignals } from "./signals.js";
 import { speechMetrics } from "./speech.js";
 import { allocate, budget, factCapacity, recommendedDuration, wordsIn, type Purpose, type Slot } from "./timing.js";
 import { windowProductText } from "./window.js";
 
-export type V2Options = { fetchPage?: typeof fetchProductPage; maxCalls?: number; recentFrameworks?: string[] };
+export type V2Options = { fetchPage?: typeof fetchProductPage; maxCalls?: number; recentFrameworks?: string[];
+  /** Research library (opt-in). true or an options object turns it on; absent keeps the engine exactly as before. */
+  research?: boolean | ResearchOptions };
 class StageFailed extends Error {}
 
 const ReadOut = ResearchOut.extend({ interesting: zod.array(zod.string()).default([]) });
@@ -172,12 +176,22 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const vocab = productVocabulary({ name: read.product.name, brand: read.product.brand ?? input.brand, category: read.product.category, facts: spokenFacts });
 
     // ---- 2. DIRECT -----------------------------------------------------------------------------------------------
+    // Research library: offered only when asked for; if it cannot be loaded the brief gets no techniques and still generates.
+    let offers: Offer[] = [];
+    if (options.research) {
+      try {
+        const ro: ResearchOptions = options.research === true ? {} : options.research;
+        const kindEarly = productKind(read.product.name, spokenFacts.join(" "), read.product.category);
+        offers = selectTechniques({ signals, kind: kindEarly, objective: input.objective, audience: input.audience, hasDestination: !/^none supplied/.test(destinationFor(input)), vocab }, ro);
+        v2.research = { offered: offers.map((o) => ({ id: o.r.entry.id, batch: o.r.batchId, status: o.r.status, evidence_best: o.r.evidence.best, score: Math.round(o.score * 100) / 100, reasons: o.reasons })), registry_errors: registry().errors.length };
+      } catch (e) { v2.research = { offered: [], error: String((e as Error)?.message ?? e).slice(0, 200) }; }
+    }
     onProgress("Finding creative angles");
     const lessonText = picks.map((pk) => { const s = applicationSketch(pk.card, brief.ledger!, derived); return `${cardBlock(pk)}${s ? `\n  For this product: ${s}.` : ""}`; }).join("\n");
-    const direct = await callJson("strategy", directPrompt({ settings, market: marketBlock(market.profile), card, frameworks: offered, lessons: lessonText, seconds: input.duration_s, spelling: market.profile.spelling, objective: input.objective }), DirectOut, {
+    const direct = await callJson("strategy", directPrompt({ techniques: offers.length ? techniqueBlock(offers, vocab) : undefined, settings, market: marketBlock(market.profile), card, frameworks: offered, lessons: lessonText, seconds: input.duration_s, spelling: market.profile.spelling, objective: input.objective }), DirectOut, {
       temperature: 0.8, reserve: 1, attempts: 2, topKeys: ["concepts", "recommended", "hooks"],
       normalize: (raw) => { const n = normaliseDirect(raw); return { value: n.value, note: n.note }; },
-      check: (d) => validateConcepts(d, supportedIds, new Set(offered.map((f) => f.id)), new Set(picks.map((p) => p.card.id))),
+      check: (d) => validateConcepts(d, supportedIds, new Set(offered.map((f) => f.id)), new Set(picks.map((p) => p.card.id)), new Set(offers.map((o) => o.r.entry.id))),
     }) as DirectOut;
     if (v2.strategy_unresolved) brief.meta.warnings.push(`direct: some concept checks were not met after a retry (${(v2.strategy_unresolved as string[]).join(" | ")}).`);
     const concept = ConceptSchema.parse(direct.concepts.find((c) => c.id === direct.recommended) ?? direct.concepts[0]);
@@ -229,12 +243,15 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const basis = new Set(concept.basis);
     const dUsed = derived.filter((d) => basis.has(d.id));
     const subLedger = brief.ledger.filter((c) => basis.has(c.id) || dUsed.some((d) => d.inputs.includes(c.id)));
+    const chosenTech = concept.technique_use && concept.technique_use.technique !== "none" ? offers.find((o) => o.r.entry.id === concept.technique_use!.technique) : undefined;
+    if (v2.research) (v2.research as Record<string, unknown>).chosen = chosenTech?.r.entry.id ?? "none";
+    const techniqueText = chosenTech ? [writerCard(chosenTech.r, concept.technique_use!.applies_as), ctaGuidance(chosenTech.r, destinationFor(input))].filter(Boolean).join("\n  ") : undefined;
     const lessonLine = concept.lesson_use.lesson !== "none" ? `${concept.lesson_use.principle}: ${concept.lesson_use.applies_as}` : "";
     const wCard = factCard(subLedger.length ? subLedger : brief.ledger, dUsed);
     const kind = productKind(read.product.name, spokenFacts.join(" "), read.product.category);
     const minS = minShots(input.duration_s), maxS = maxShots(input.duration_s);
     const single = !!(concept as { single_take?: string }).single_take;
-    const written = await callJson("script", writePrompt({ concept, hook: lead, card: wCard, slots, seconds: input.duration_s, settings, market: marketBlock(market.profile), lessonCard: lessonLine, minShots: minS, maxShots: maxS, kind }), WriteOut, {
+    const written = await callJson("script", writePrompt({ technique: techniqueText, concept, hook: lead, card: wCard, slots, seconds: input.duration_s, settings, market: marketBlock(market.profile), lessonCard: lessonLine, minShots: minS, maxShots: maxS, kind }), WriteOut, {
       temperature: 0.7, reserve: 1, attempts: 2, topKeys: ["beats", "shots", "checklist"],
       check: (w) => {
         const p: string[] = [];
@@ -256,7 +273,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const shotLines: ShotLine[] = shots.map((s) => { const [a, b] = s.timestamp.replace("s", "").split("-").map(Number); return { n: s.n, start: a, end: b, action: s.action, framing: s.framing, placement: s.product_placement, props: s.props }; });
     const ctx = () => ({ hooks: hookRows, shots: shots.map((s) => ({ n: s.n, action: s.action, edit_note: s.edit_note, start: Number(s.timestamp.split("-")[0]) })), ledger: brief.ledger!, derived, input, seconds: input.duration_s, slots, leadOk, ledgerProblems: brief.meta.ledger_problems, proof: concept.demo });
     /** Everything code can check about a script: facts first, then the writing, the shots and the demonstration. */
-    const collect = (rows: BeatRow[]): Flag[] => [...hardFlags({ beats: rows, ...ctx() }), ...dialogueFlags(rows, concept), ...shotFlags(shotLines, { concept, beats: rows, seconds: input.duration_s, name: read.product.name }), ...demoFlags(shotLines, rows, concept, kind)];
+    const collect = (rows: BeatRow[]): Flag[] => [...hardFlags({ beats: rows, ...ctx() }), ...dialogueFlags(rows, concept), ...shotFlags(shotLines, { concept, beats: rows, seconds: input.duration_s, name: read.product.name }), ...demoFlags(shotLines, rows, concept, kind), ...(offers.length ? borrowedFlags(rows, offers.map((o) => o.r.entry.id), vocab) : [])];
     let flags: Flag[] = collect(rows3);
     hasScript = true;
 

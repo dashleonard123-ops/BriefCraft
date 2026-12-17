@@ -1,0 +1,165 @@
+{
+ "schemaVersion": "1.0.0",
+ "batchId": "BC-BATCH-001",
+ "bindings": [
+  {
+   "id": "BC-CP-001",
+   "structureFamily": "decision_helper",
+   "motivations": [
+    "personal_preferences",
+    "identity"
+   ],
+   "anyOf": [
+    "variants",
+    "user_comparison"
+   ],
+   "rationale": "Needs two real, separable options the customer actually supplied or the page states. Without options there is no choice to offer."
+  },
+  {
+   "id": "BC-CP-002",
+   "structureFamily": "moment_first",
+   "motivations": [
+    "frustration_avoidance",
+    "identity",
+    "problem_solving"
+   ],
+   "anyOf": [
+    "placement",
+    "constraint",
+    "steps",
+    "observable_result"
+   ],
+   "needsAudienceText": true,
+   "rationale": "Needs a recurring task or place the facts speak to and an audience statement to anchor the cue. Never offered on a bare product name."
+  },
+  {
+   "id": "BC-AF-001",
+   "structureFamily": "object_trace",
+   "motivations": [
+    "problem_solving",
+    "simplicity"
+   ],
+   "anyOf": [
+    "steps",
+    "observable_result",
+    "placement"
+   ],
+   "rationale": "Needs a real multi-step task with a traceable item. Offered only when the facts include steps or a visible use."
+  },
+  {
+   "id": "BC-AF-002",
+   "structureFamily": "occasions",
+   "motivations": [
+    "convenience",
+    "personal_preferences"
+   ],
+   "anyOf": [
+    "user_alt_use"
+   ],
+   "rationale": "The card requires evidence for every depicted use, so it is offered only when the customer stated more than one use."
+  },
+  {
+   "id": "BC-HP-001",
+   "structureFamily": "guess_then_reveal",
+   "motivations": [
+    "curiosity",
+    "purchase_uncertainty"
+   ],
+   "anyOf": [
+    "observable_result",
+    "constraint"
+   ],
+   "rationale": "Needs a safe, visible test with a legible failure state; the facts must show something the camera can run."
+  },
+  {
+   "id": "BC-HP-002",
+   "structureFamily": "outcome_first",
+   "motivations": [
+    "curiosity",
+    "saving_time"
+   ],
+   "anyOf": [
+    "derivable",
+    "supplied_before_after"
+   ],
+   "rationale": "Needs a baseline and a traceable input and output. Offered only with a code-derived figure or a customer-supplied before and after, never a bare result."
+  },
+  {
+   "id": "BC-CW-001",
+   "structureFamily": "explain",
+   "motivations": [
+    "simplicity",
+    "confidence"
+   ],
+   "anyOf": [
+    "steps"
+   ],
+   "rationale": "Needs verified directions with a dependency between steps."
+  },
+  {
+   "id": "BC-CW-002",
+   "structureFamily": "moment_first",
+   "motivations": [
+    "identity",
+    "frustration_avoidance"
+   ],
+   "needsAudienceText": true,
+   "rationale": "Replaces an audience label with a task. Needs the customer's audience text; the task must come from the facts, never invented."
+  },
+  {
+   "id": "BC-VS-001",
+   "structureFamily": "visual_first",
+   "motivations": [
+    "confidence",
+    "simplicity"
+   ],
+   "kinds": [
+    "software",
+    "physical"
+   ],
+   "anyOf": [
+    "measured",
+    "visual"
+   ],
+   "rationale": "Helps when a detail must be inspected on a phone screen (an amount, an edge, a control)."
+  },
+  {
+   "id": "BC-VS-002",
+   "structureFamily": "side_by_side",
+   "motivations": [
+    "personal_preferences",
+    "purchase_uncertainty"
+   ],
+   "anyOf": [
+    "variants",
+    "user_comparison"
+   ],
+   "rationale": "Needs actual variants or customer-supplied options under matched conditions."
+  },
+  {
+   "id": "BC-CV-001",
+   "structureFamily": "objection_then_evidence",
+   "motivations": [
+    "purchase_uncertainty",
+    "confidence"
+   ],
+   "anyOf": [
+    "quantity",
+    "condition",
+    "constraint",
+    "variants"
+   ],
+   "rationale": "Needs a benefit with an obvious trade-off and a real second demonstration or stated limit."
+  },
+  {
+   "id": "BC-CV-002",
+   "structureFamily": "next_action",
+   "motivations": [
+    "convenience",
+    "purchase_uncertainty"
+   ],
+   "ctaPolicy": "continue_demo",
+   "rationale": "Applies to any closing step. It never authorises a link, code, offer or deadline: only a customer-supplied destination may be named."
+  }
+ ]
+}

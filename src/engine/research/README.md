@@ -1,0 +1,48 @@
+# Research library
+
+Reviewed-ad research that BriefCraft can offer to its strategy and writing steps. It is **opt-in** (`generateBriefV2(..., { research: true })` or `BRIEFCRAFT_RESEARCH=on` for the app) and never changes the default engine.
+
+The research is hypotheses drawn from observing paid creatives. It is not proof that anything works, and every entry says so. Nothing here may add a fact, claim, result, offer, link or customer experience to a brief.
+
+## Four kinds of file, kept apart on purpose
+
+| Folder / file | What it is | Who edits it | Edited after delivery? |
+|---|---|---|---|
+| `batches/BC-BATCH-NNN.json` | One research batch exactly as delivered: sources with evidence grades, and technique entries | The researcher | **Never.** Corrections arrive as a new batch |
+| `bindings/BC-BATCH-NNN.json` | When each entry is worth offering: the fact signals it needs, its story shape, motivations, product kinds, CTA policy | Engineering | Yes |
+| `reviews.json` | Human review status per entry (`approved`, `needs_changes`, `rejected`) | A reviewer | Yes |
+| `exemplars/BC-BATCH-NNN.json` | The fictional example scripts from the batch, for tests and benchmarks | Engineering | No |
+
+Source documents and checksums live in `docs/research/batch-NNN/`.
+
+## What happens at generation time
+
+1. The registry loads every batch, validates it, and applies bindings and reviews.
+2. After the product facts are read, the engine computes the same fact signals it already uses (quantity, steps, variants, and so on). A technique is offered only if its binding's signals are present. A passing mention does not count.
+3. Up to three techniques are offered, each from a different category **and** a different story shape. Objective, recent use, evidence grade and tag matches adjust the ranking.
+4. The strategy prompt shows each technique's idea, steps, one example shape, a "do not borrow" word list, and its restrictions. Exemplar scripts and their brand names are never shown to a model.
+5. A concept may name the technique it builds on (`technique_use`). The writer then gets the steps and restrictions. If the technique's CTA policy is "continue the demonstration", the closing step is guided, and may name only a destination the customer supplied.
+6. A script that reuses three or more of a card's own example words that the product's facts do not contain gets a `borrowed_example` review flag.
+7. Everything offered is recorded in `meta.v2.research` (id, batch, review status, best evidence grade, score, reasons, and which one was chosen).
+
+Review status gate: by default `approved` and `draft_pending_human_review` entries are offered (the library is new). `BRIEFCRAFT_RESEARCH=approved` offers approved entries only. `rejected` and `needs_changes` are never offered.
+
+If the library cannot load, the brief still generates, with no techniques and the error recorded.
+
+## Add a new batch (for example batch 002)
+
+1. Save the delivered file unchanged as `batches/BC-BATCH-002.json`. The file must start with its batch id. Entry ids must be new (`BC-CP-101`, not a reused id); unknown extra columns are allowed and kept. Put the PDFs and a `SHA256SUMS` file in `docs/research/batch-002/`.
+2. Run `npm run research:check`. It lists every problem at once: invalid fields, duplicate ids, a source an entry cites that the batch does not contain, a schema major version this reader does not know, bindings or reviews that point at nothing.
+3. Add one binding per new entry to `bindings/BC-BATCH-002.json`. An entry with no binding loads with a warning and is offered under default rules (no signal needed, ranked lower); write a binding before relying on it. Choose signals from `SIGNALS` in `schema.ts`; if a batch needs a signal the engine does not compute, add the signal first, with a test.
+4. If the batch includes fictional scripts, transcribe them to `exemplars/BC-BATCH-002.json`.
+5. Record each human decision in `reviews.json`. Do not edit `reviewStatus` inside the batch file.
+6. Run `npm run test:research`, `npm run test:v2` and `npm run typecheck`.
+
+A new schema major version needs a reader change, which is deliberate: an unknown format is rejected rather than guessed.
+
+## Commands
+
+```bash
+npm run research:check   # validate every batch, binding, review and exemplar
+npm run test:research    # library and integration tests (offline)
+```

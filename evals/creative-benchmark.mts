@@ -1,8 +1,8 @@
 /** Offline only. Runs the manually authored benchmark scripts through the CURRENT engine's checks. No model is called. */
 import fs from "node:fs";
-import { generateBriefV2 } from "../src/engine/v2/pipeline.ts";
-import { replayProvider } from "../src/engine/v2/replay.ts";
-import { CASES } from "./v2-harness.ts";
+import { generateBriefV2 } from "../src/engine/v2/pipeline.js";
+import { replayProvider } from "../src/engine/v2/replay.js";
+import { CASES } from "./v2-harness.js";
 const D = "docs/creative-direction/benchmarks";
 const concepts = JSON.parse(fs.readFileSync(`${D}/concepts.json`, "utf8"));
 const c = CASES.find((x) => x.id === "laundry")!; const fx: any = c.script();

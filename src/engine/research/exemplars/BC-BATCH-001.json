@@ -1,0 +1,335 @@
+{
+ "schemaVersion": "1.0.0",
+ "batchId": "BC-BATCH-001",
+ "kind": "exemplars",
+ "note": "Fictional production exercises transcribed from BriefCraft-001-Scripts.pdf. Products, copy and footage are invented examples. They are for tests, benchmarks and human reading. They are never given to a model as text to imitate, and none of their wording may appear in a customer brief.",
+ "sourceFile": "docs/research/batch-001/BriefCraft-001-Scripts.pdf",
+ "disclosure": "Before publication, use verified products, permissions and destinations. Add an appropriate commercial disclosure to sponsored work. Keep necessary qualifications readable and never script an unobserved outcome or personal history.",
+ "exemplars": [
+  {
+   "id": "BC-UGC-001",
+   "product": "Railmark · Clip-on cable markers",
+   "description": "Colour tabs with writable inserts for identifying disconnected charging leads. Fictional office accessory.",
+   "audience": "People untangling shared desk cables. Product discovery and option selection.",
+   "psychology": "Personal preference and recognition. Matched choices → second label → whole desk.",
+   "hooks": [
+    "Which one of these is the monitor cable?",
+    "Three black leads. Want to pick one?",
+    "Would you label the device or the person?",
+    "Try this desk puzzle with the sound off.",
+    "One cable, two ways to recognise it."
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 23,
+   "script": "Which one of these is the monitor cable? This is Railmark. You can write the device on the little card. Or if everyone shares a desk, put a name there instead. Here’s the same label in blue and in yellow. Now follow the one marked Monitor back to the screen. Open the colour guide and pick one for your desk.",
+   "lineage": [
+    "BC-CP-001",
+    "BC-VS-002",
+    "BC-CV-002"
+   ],
+   "sourceAd": "BC-AD-001",
+   "filming": [
+    {
+     "seconds": "0–3",
+     "spoken": "Which one of these is the monitor cable?",
+     "picture": "Tight overhead on three similar disconnected leads, hand hovering. Keep ends visible.",
+     "onScreen": "Which lead?"
+    },
+    {
+     "seconds": "3–7",
+     "spoken": "This is Railmark. You can write the device on the little card.",
+     "picture": "Show card and mark it Monitor. Hold level until legible.",
+     "onScreen": "Device"
+    },
+    {
+     "seconds": "7–11",
+     "spoken": "Or if everyone shares a desk, put a name there instead.",
+     "picture": "Swap card for a name in the same colour clip without moving camera.",
+     "onScreen": "Person"
+    },
+    {
+     "seconds": "11–15",
+     "spoken": "Here’s the same label in blue and in yellow.",
+     "picture": "Matched macro of both real samples against the same dark mat.",
+     "onScreen": "Compare the contrast"
+    },
+    {
+     "seconds": "15–19",
+     "spoken": "Now follow the one marked Monitor back to the screen.",
+     "picture": "Pull wide. Follow the real cable by hand to its designated screen.",
+     "onScreen": "Follow the label"
+    },
+    {
+     "seconds": "19–23",
+     "spoken": "Open the colour guide and pick one for your desk.",
+     "picture": "Show the guide at the two available variants.",
+     "onScreen": "See colours"
+    }
+   ],
+   "camera": "Shoot on a matte desk with disconnected leads. Lock exposure and tape the phone position. Record a wide master before shooting inserts.",
+   "edit": "Cut between choices on the same hand motion. Let the wide view breathe with light room sound. Avoid relying on colour alone.",
+   "verification": "Confirm fit, stock and guide link. If the clip slips, show that limit and identify the supported diameter before filming a revised version.",
+   "closing": "Open the colour guide and pick one for your desk."
+  },
+  {
+   "id": "BC-UGC-002",
+   "product": "Tidefold · Pocket tackle wallet",
+   "description": "Removable dividers in a zip wallet for closed accessory boxes. Fictional fishing equipment.",
+   "audience": "Land-based anglers packing light. Consideration and fit-guide visits.",
+   "psychology": "Prediction and objection reduction. Fit test → access test → guide.",
+   "hooks": [
+    "Will the zip get past this corner?",
+    "Here’s the awkward bit about packing a long float case.",
+    "Which way would you turn this box?",
+    "A closed wallet is only half the test.",
+    "Can you get the middle box out without emptying the lot?"
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 25,
+   "script": "Will the zip get past this corner? This is Tidefold. Here’s the inside width next to the case. I’m moving the divider over one slot before I try it. Keep an eye on the edge while I bring the zip around. Now, how much has to come out to reach the middle box? Check your longest case against the size guide.",
+   "lineage": [
+    "BC-HP-001",
+    "BC-CW-001",
+    "BC-CV-001"
+   ],
+   "sourceAd": "BC-AD-002",
+   "filming": [
+    {
+     "seconds": "0–3",
+     "spoken": "Will the zip get past this corner?",
+     "picture": "Overhead, closed long float case resting against open wallet. Point, then clear the corner.",
+     "onScreen": "Watch this corner"
+    },
+    {
+     "seconds": "3–7",
+     "spoken": "This is Tidefold. Here’s the inside width next to the case.",
+     "picture": "Place ruler across the opening. Show real units and box width.",
+     "onScreen": "Opening and case"
+    },
+    {
+     "seconds": "7–11",
+     "spoken": "I’m moving the divider over one slot before I try it.",
+     "picture": "Show the slot change from a slight angle.",
+     "onScreen": "One slot over"
+    },
+    {
+     "seconds": "11–16",
+     "spoken": "Keep an eye on the edge while I bring the zip around.",
+     "picture": "One continuous attempt. Stop at resistance. Hold the actual outcome.",
+     "onScreen": "One take"
+    },
+    {
+     "seconds": "16–21",
+     "spoken": "Now, how much has to come out to reach the middle box?",
+     "picture": "Open the wallet and remove the box, leaving all displaced items visible.",
+     "onScreen": "Count what moves"
+    },
+    {
+     "seconds": "21–25",
+     "spoken": "Check your longest case against the size guide.",
+     "picture": "Hold the real guide with internal dimensions highlighted.",
+     "onScreen": "Check inside width"
+    }
+   ],
+   "camera": "Shoot on a dry bench with empty closed cases and no exposed hooks. Show the real ruler, zip path and displaced items. Record a natural spoken observation after the test only if true.",
+   "edit": "Keep zipper sound, pause after the corner, use one short label for the real outcome and avoid cutting contact. Extend the shot if required.",
+   "verification": "Verify dimensions and supported use. If it fails, label that combination as unsuitable and show the width limit. Never force the zip or substitute a smaller box midway.",
+   "closing": "Check your longest case against the size guide."
+  },
+  {
+   "id": "BC-UGC-003",
+   "product": "FolioRun · Handover software",
+   "description": "A demo workspace for grouping project photos into a client handover page. Fictional professional software.",
+   "audience": "Small renovation teams doing end-of-job administration. Start a sample project.",
+   "psychology": "Task recognition and continuity. One job photo → assign room → preview → share check.",
+   "hooks": [
+    "Which room does this photo belong to?",
+    "The job’s finished. Where are the handover photos?",
+    "What does the client see when you hit preview?",
+    "Two identical doors. One very confusing camera roll.",
+    "Let’s follow one photo all the way to the client view."
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 25,
+   "script": "Which room does this photo belong to? Let’s take the one with the blue tape into FolioRun. I’ll put it under Laundry and add the job number. Before anything goes out, I want to see the client view. Look for the tape, the room name and that same number. Open the sample job and try sorting the second door.",
+   "lineage": [
+    "BC-CP-002",
+    "BC-AF-001",
+    "BC-CW-002"
+   ],
+   "sourceAd": "BC-AD-003",
+   "filming": [
+    {
+     "seconds": "0–3",
+     "spoken": "Which room does this photo belong to?",
+     "picture": "Two similar doorway photos in a demo camera roll. One has blue tape.",
+     "onScreen": "Spot the blue tape"
+    },
+    {
+     "seconds": "3–7",
+     "spoken": "Let’s take the one with the blue tape into FolioRun.",
+     "picture": "Screen capture importing the marked image. No client details.",
+     "onScreen": "Sample job"
+    },
+    {
+     "seconds": "7–11",
+     "spoken": "I’ll put it under Laundry and add the job number.",
+     "picture": "Show real room selection and a fictional job ID.",
+     "onScreen": "Laundry · 024"
+    },
+    {
+     "seconds": "11–15",
+     "spoken": "Before anything goes out, I want to see the client view.",
+     "picture": "Open preview and leave the switch visible.",
+     "onScreen": "Preview first"
+    },
+    {
+     "seconds": "15–20",
+     "spoken": "Look for the tape, the room name and that same number.",
+     "picture": "Hold the real preview. Point to visible details only. Do not send anything.",
+     "onScreen": "Check all three"
+    },
+    {
+     "seconds": "20–25",
+     "spoken": "Open the sample job and try sorting the second door.",
+     "picture": "Show sample-project entry and second photo.",
+     "onScreen": "Try a sample job"
+    }
+   ],
+   "camera": "Shoot an over-shoulder opening in a permitted space, then use a clean screen recording. Keep a local fictional dataset, notifications off and a fixed crop.",
+   "edit": "Use quiet taps and one stop at the preview. Do not accelerate the import without indicating an edit. Keep any processing errors readable.",
+   "verification": "Confirm preview permissions, visible fields and demo access. If a field is missing, label the omission and change the check to the fields actually displayed.",
+   "closing": "Open the sample job and try sorting the second door."
+  },
+  {
+   "id": "BC-UGC-004",
+   "product": "Nestline · Shelf spacing kit",
+   "description": "Adjustable shelf dividers and a printable layout card. Fictional home organisation product.",
+   "audience": "Renters sharing a narrow pantry. Download a free planning card, subject to confirmed terms.",
+   "psychology": "Curiosity about a visible result and verifiable comparison. Finished layout → account for contents → rebuild → download.",
+   "hooks": [
+    "Did anything have to leave this shelf?",
+    "Where would you put the tallest jar?",
+    "The gap at the back is the bit to watch.",
+    "Let’s count what’s on the shelf before we move it.",
+    "Could a row for lids work in this cupboard?"
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 25,
+   "script": "Did anything have to leave this shelf? Here’s everything we started with, including the loose lids. These are Nestline dividers. I’m lining one up beside the tallest jar. The second one goes across here to hold the lids. Let’s count again, with anything left over on the bench. Get the free layout card and measure your shelf first.",
+   "lineage": [
+    "BC-HP-002",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "sourceAd": "BC-AD-004",
+   "filming": [
+    {
+     "seconds": "0–3",
+     "spoken": "Did anything have to leave this shelf?",
+     "picture": "Open on the actual finished shelf. Keep any overflow tray visible.",
+     "onScreen": "Count the items"
+    },
+    {
+     "seconds": "3–7",
+     "spoken": "Here’s everything we started with, including the loose lids.",
+     "picture": "Cut back to the labelled starting shot with a real count.",
+     "onScreen": "Before · full shelf"
+    },
+    {
+     "seconds": "7–12",
+     "spoken": "These are Nestline dividers. I’m lining one up beside the tallest jar.",
+     "picture": "Show the divider and jar from just above the shelf, then clear the hand.",
+     "onScreen": "Start with the tallest"
+    },
+    {
+     "seconds": "12–16",
+     "spoken": "The second one goes across here to hold the lids.",
+     "picture": "Show positioning without covering the base.",
+     "onScreen": "Leave room for lids"
+    },
+    {
+     "seconds": "16–21",
+     "spoken": "Let’s count again, with anything left over on the bench.",
+     "picture": "Repeat locked wide. Show actual before and after totals, including overflow.",
+     "onScreen": "Shelf plus bench"
+    },
+    {
+     "seconds": "21–25",
+     "spoken": "Get the free layout card and measure your shelf first.",
+     "picture": "Hold the printable guide and point to the width field.",
+     "onScreen": "Get the layout card"
+    }
+   ],
+   "camera": "Use empty lightweight containers. Lock camera and light. Shoot before, process and after in order. Keep a physical inventory sheet off-camera.",
+   "edit": "Use an explicit rewind label when returning to the start. Reuse the identical final frame and include a silent reading hold. Keep totals on screen.",
+   "verification": "Verify the free download and any signup condition. If anything is displaced, identify it and give the actual count. Avoid any claim of increased storage volume.",
+   "closing": "Get the free layout card and measure your shelf first."
+  },
+  {
+   "id": "BC-UGC-005",
+   "product": "Foldnote · Pocket sketchbook",
+   "description": "A small lay-flat notebook with a fold-out reference page. Fictional stationery and travel accessory.",
+   "audience": "People who sketch during short breaks. Awareness and product-page discovery.",
+   "psychology": "Familiar occasions and visual recognition. Two settings → same gesture → one page comparison.",
+   "hooks": [
+    "How much can you draw while the kettle boils?",
+    "Start with the handle. What shape do you see?",
+    "Two stops, one page, one pencil.",
+    "What do a mug and a station clock have in common?",
+    "Take a tiny sketch break with me."
+   ],
+   "recommendedHook": 4,
+   "plannedSeconds": 23,
+   "script": "What do a mug and a station clock have in common? I’m starting with the rim, right here in Foldnote. Now fold this page out and keep the first drawing in view. At the station, start with that same circle. Add two hands instead of a handle. There’s the pair. See the open page size before you pick a book.",
+   "lineage": [
+    "BC-AF-002",
+    "BC-CP-002",
+    "BC-VS-002"
+   ],
+   "sourceAd": "BC-AD-005",
+   "filming": [
+    {
+     "seconds": "0–3",
+     "spoken": "What do a mug and a station clock have in common?",
+     "picture": "At a table, show a mug rim and an open blank page. Pencil circles the air.",
+     "onScreen": "What shape?"
+    },
+    {
+     "seconds": "3–7",
+     "spoken": "I’m starting with the rim, right here in Foldnote.",
+     "picture": "Draw a circle and add the handle. Keep page edge visible.",
+     "onScreen": "At the table"
+    },
+    {
+     "seconds": "7–11",
+     "spoken": "Now fold this page out and keep the first drawing in view.",
+     "picture": "Show the real fold and where the paper ends.",
+     "onScreen": "Fold out"
+    },
+    {
+     "seconds": "11–15",
+     "spoken": "At the station, start with that same circle.",
+     "picture": "Seated away from platform edge, match the page and reveal the clock. No bystanders in frame.",
+     "onScreen": "At the station"
+    },
+    {
+     "seconds": "15–19",
+     "spoken": "Add two hands instead of a handle. There’s the pair.",
+     "picture": "Show the second drawing and tilt back to both sketches.",
+     "onScreen": "One shape, two sketches"
+    },
+    {
+     "seconds": "19–23",
+     "spoken": "See the open page size before you pick a book.",
+     "picture": "Hold the measured spread next to a ruler and the product-page label.",
+     "onScreen": "See open dimensions"
+    }
+   ],
+   "camera": "Use an authorised location or a station-style clock in a disclosed set. Record the hinge in one take. Capture room tone separately in each location.",
+   "edit": "Match-cut the circle across the two settings. Let pencil sound carry the change. Keep the page equally scaled and the answer visible on mute.",
+   "verification": "Verify spread size, binding and page construction. If the page springs shut, show a supporting hand and remove unsupported lay-flat language.",
+   "closing": "See the open page size before you pick a book."
+  }
+ ]
+}

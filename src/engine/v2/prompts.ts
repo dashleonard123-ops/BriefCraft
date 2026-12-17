@@ -35,7 +35,7 @@ REPLY LAYOUT (exactly these four keys, side by side; "evidence" is NOT inside "p
   "interesting": ["e1"]
 }`;
 
-export type DirectCtx = { settings: string; market: string; card: string; frameworks: Framework[]; lessons: string; seconds: number; spelling: string; objective?: string };
+export type DirectCtx = { techniques?: string; settings: string; market: string; card: string; frameworks: Framework[]; lessons: string; seconds: number; spelling: string; objective?: string };
 
 export const directPrompt = (c: DirectCtx) => `TASK 2 of 4: DIRECT. Choose the creative direction before any dialogue exists.
 
@@ -47,7 +47,7 @@ ${c.card}
 LESSONS OFFERED (a principle to apply to THIS product in your own words, never a sentence to copy)
 ${c.lessons || "none offered"}
 
-ANGLES OFFERED FOR THIS PRODUCT (use only these ids)
+${c.techniques ? `RESEARCH TECHNIQUES OFFERED (hypotheses drawn from reviewed ads; observation only, never proof of results. Apply the idea in your own words to THIS product and never copy an example's words or objects)\n${c.techniques}\n\n` : ""}ANGLES OFFERED FOR THIS PRODUCT (use only these ids)
 ${c.frameworks.map((f) => `- ${f.id}: ${f.blurb}`).join("\n")}
 
 Write up to THREE concepts (one per offered angle if fewer than three are offered), each with a different angle and a genuinely different idea: a different tension, a different thing the camera does. Then set "recommended" to the best concept id for these settings, and write 5 hooks for that concept only.
@@ -56,7 +56,7 @@ Write up to THREE concepts (one per offered angle if fewer than three are offere
 - "demo": what the creator DOES on camera, in the place where the product does its thing (the screen for software, the surface or material for a tool or object, the liquid or surface for anything that flows or moves). The demo must perform what the hook promises. "left_open": what the footage will decide. Never script a result.
 - "story": 4 to 7 steps from hook, setup, proof, turn, observation, payoff, next_step. It begins with hook and ends with next_step. "observation" is a moment where the creator says, in their own words, what they see: use it after a demonstration, never before one.
 - "product_entry": where and how the product appears. "cta_reason": why the next step follows from the tension. "may_not_claim": what this concept must not say.
-- "lesson_use": choose one OFFERED lesson id and say what it means for this product, or answer "none" and give a full-sentence reason. Using a lesson is welcome when it fits; it is never required.
+${c.techniques ? "- \"technique_use\": optionally add {\"technique\": \"<an offered technique id, or none>\", \"applies_as\": \"<what it means for THIS product>\"} when one offered technique fits the concept. It is never required.\n" : ""}- "lesson_use": choose one OFFERED lesson id and say what it means for this product, or answer "none" and give a full-sentence reason. Using a lesson is welcome when it fits; it is never required.
 - Hooks: 8 words or fewer, a line a person says (a question, a test, or a fact attributed to the listing), never a title or a label. Name what is being tested, use plain words, one idea. Five different reasons to watch. "on_screen_text" adds to the line. Never invent history, proof, urgency or a result.
 - Add "single_take": "<why>" to a concept only if one continuous take is the whole idea; otherwise leave it out.
 - Write in ${c.spelling}. The video is ${c.seconds} seconds.${c.objective ? ` Campaign objective: ${c.objective}.` : ""}
@@ -68,7 +68,7 @@ REPLY LAYOUT (replace every <...> with your own content):
   "hooks": [{"angle": "<>", "says": "<>", "camera": "<>", "on_screen_text": "<>"}]
 }`;
 
-export type WriteCtx = { concept: Concept; hook: { says: string; camera: string; on_screen_text: string }; card: string; slots: Slot[]; seconds: number; settings: string; market: string; lessonCard: string; minShots: number; maxShots: number; kind: string };
+export type WriteCtx = { technique?: string; concept: Concept; hook: { says: string; camera: string; on_screen_text: string }; card: string; slots: Slot[]; seconds: number; settings: string; market: string; lessonCard: string; minShots: number; maxShots: number; kind: string };
 
 export const writePrompt = (c: WriteCtx) => `TASK 3 of 4: WRITE the script and shots.
 
@@ -77,7 +77,7 @@ ${c.market}
 
 CONCEPT (follow it from first beat to last)
 ${JSON.stringify({ viewer: c.concept.viewer, tension: c.concept.tension, technique: c.concept.technique, interesting: c.concept.interesting_because, product_entry: c.concept.product_entry, demo: c.concept.demo, left_open: c.concept.left_open, payoff: c.concept.payoff, cta_reason: c.concept.cta_reason, may_not_claim: c.concept.may_not_claim })}
-${c.lessonCard ? `PRINCIPLE TO APPLY (in your own words, for this product): ${c.lessonCard}\n` : ""}
+${c.lessonCard ? `PRINCIPLE TO APPLY (in your own words, for this product): ${c.lessonCard}\n` : ""}${c.technique ? `TECHNIQUE TO APPLY (in your own words, for this product):\n${c.technique}\n` : ""}
 ${c.card}
 
 THE HOOK (beat B1 uses these exact words): ${JSON.stringify(c.hook.says)}
