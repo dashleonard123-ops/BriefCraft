@@ -1,0 +1,1091 @@
+{
+ "schema_version": "1.0",
+ "meta": {
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "generated_at": "2026-12-17T07:11:21.085Z",
+  "sources_mode": "url",
+  "elapsed_s": 35,
+  "usage": {
+   "prompt_tokens": 7681,
+   "completion_tokens": 3328
+  },
+  "stages": {
+   "research": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 6357,
+    "prompt_tokens": 3525,
+    "completion_tokens": 668,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "strategy": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 15358,
+    "prompt_tokens": 1489,
+    "completion_tokens": 1448,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "script": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 6390,
+    "prompt_tokens": 1179,
+    "completion_tokens": 581,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "review": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 6176,
+    "prompt_tokens": 941,
+    "completion_tokens": 584,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "rewrite": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 991,
+    "prompt_tokens": 547,
+    "completion_tokens": 47,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "hooks": {
+    "attempts": 0,
+    "ok": true,
+    "ms": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "recovered": [
+     "written in the direct step"
+    ]
+   }
+  },
+  "warnings": [
+   "edit: the suggested rewrite did not improve the script, so the original lines were kept.",
+   "hooks: \"First drill? Start with the chuck.\" was not used (carries more than one idea)."
+  ],
+  "v2": {
+   "version": "2.0",
+   "max_calls": 6,
+   "window": {
+    "before": 15000,
+    "after": 15000,
+    "windowed": false
+   },
+   "dropped_evidence": [],
+   "derived": [],
+   "signals": {
+    "measured": 4,
+    "rich_facts": 4,
+    "price": 3,
+    "visual": 3,
+    "variants": 3,
+    "observable_result": 2,
+    "surprising": 4
+   },
+   "frameworks_offered": [
+    "educational_discovery",
+    "curiosity_reveal",
+    "product_exploration",
+    "comparison",
+    "prediction_demo"
+   ],
+   "lessons_offered": [
+    {
+     "id": "choice",
+     "reasons": [
+      "price 3",
+      "variants 3"
+     ]
+    },
+    {
+     "id": "same-detail",
+     "reasons": [
+      "visual 3"
+     ]
+    }
+   ],
+   "rejected_hooks": [
+    {
+     "says": "First drill? Start with the chuck.",
+     "reasons": [
+      "carries more than one idea"
+     ]
+    }
+   ],
+   "rewrite": {
+    "attempted": true,
+    "adopted": false,
+    "lines": [
+     "B2",
+     "B5"
+    ],
+    "flags_before": 1,
+    "flags_after": 1
+   },
+   "critic": {
+    "fail": 1,
+    "weak": 3,
+    "pass": 4,
+    "band": "usable_with_edits",
+    "verdicts": [
+     {
+      "criterion": "hook_curiosity",
+      "verdict": "weak",
+      "quote": "Can you hold a drill one-handed?",
+      "reason": "Generic question lacks specific stakes or tension for the viewer.",
+      "fix_hint": "Focus on the tension between weight and brightness.",
+      "target": "B1"
+     },
+     {
+      "criterion": "beat_logic",
+      "verdict": "fail",
+      "quote": "Let's see if the beam lands on a dark spot.",
+      "reason": "B4 is empty, creating a gap between stating the light exists and testing it.",
+      "fix_hint": "Fill B4 with the action of switching on the LED.",
+      "target": "B5"
+     },
+     {
+      "criterion": "sounds_spoken",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "Dialogue is simple and conversational.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "product_natural",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The drill is central to the one-handed hold and light demo.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "filmable",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "Holding a drill and shining a light is easily filmed on a phone.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "earns_place",
+      "verdict": "weak",
+      "quote": "Check if this drill fits your first DIY projects.",
+      "reason": "B6 is a generic CTA that doesn't follow from the specific light demo.",
+      "fix_hint": "Tie the CTA to the drill's weight or light utility.",
+      "target": "B6"
+     },
+     {
+      "criterion": "benefits_supported",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "Weight and features are attributed to the product page.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "cta_reason",
+      "verdict": "weak",
+      "quote": "Check if this drill fits your first DIY projects.",
+      "reason": "The video proves weight and light, but the CTA asks about general DIY fit.",
+      "fix_hint": "Connect the CTA to the demonstrated light or weight.",
+      "target": "B6"
+     }
+    ],
+    "discarded": 2
+   },
+   "capacity_s": 40,
+   "speech": {
+    "perBeat": [
+     {
+      "id": "B1",
+      "words": 6,
+      "seconds": 3,
+      "wps": 2
+     },
+     {
+      "id": "B2",
+      "words": 18,
+      "seconds": 6,
+      "wps": 3
+     },
+     {
+      "id": "B3",
+      "words": 14,
+      "seconds": 7,
+      "wps": 2
+     },
+     {
+      "id": "B4",
+      "words": 0,
+      "seconds": 3,
+      "wps": 0
+     },
+     {
+      "id": "B5",
+      "words": 10,
+      "seconds": 6,
+      "wps": 1.67
+     },
+     {
+      "id": "B6",
+      "words": 9,
+      "seconds": 5,
+      "wps": 1.8
+     }
+    ],
+    "longestSentence": 14,
+    "sentenceSpread": 9,
+    "contractionRate": 0.018,
+    "specMentions": 0,
+    "documentPhrases": 1,
+    "questions": 1
+   },
+   "flags": [
+    {
+     "code": "beat_over_budget",
+     "severity": "review",
+     "target": "B2",
+     "quote": "18 words in 6s (about 13)",
+     "source": "code",
+     "text": "Beat 2 has 18 words in 6s (about 13), more than its time comfortably allows."
+    },
+    {
+     "code": "critic_weak",
+     "severity": "note",
+     "target": "B1",
+     "quote": "Generic question lacks specific stakes or tension for the viewer. (“Can you hold a drill one-handed?”)",
+     "source": "critic",
+     "text": "Creative review: Generic question lacks specific stakes or tension for the viewer. (“Can you hold a drill one-handed?”)"
+    },
+    {
+     "code": "critic_fail",
+     "severity": "review",
+     "target": "B5",
+     "quote": "B4 is empty, creating a gap between stating the light exists and testing it. (“Let's see if the beam lands on a dark spot.”)",
+     "source": "critic",
+     "text": "Creative review: B4 is empty, creating a gap between stating the light exists and testing it. (“Let's see if the beam lands on a dark spot.”)"
+    },
+    {
+     "code": "critic_weak",
+     "severity": "note",
+     "target": "B6",
+     "quote": "B6 is a generic CTA that doesn't follow from the specific light demo. (“Check if this drill fits your first DIY projects.”)",
+     "source": "critic",
+     "text": "Creative review: B6 is a generic CTA that doesn't follow from the specific light demo. (“Check if this drill fits your first DIY projects.”)"
+    },
+    {
+     "code": "critic_weak",
+     "severity": "note",
+     "target": "B6",
+     "quote": "The video proves weight and light, but the CTA asks about general DIY fit. (“Check if this drill fits your first DIY projects.”)",
+     "source": "critic",
+     "text": "Creative review: The video proves weight and light, but the CTA asks about general DIY fit. (“Check if this drill fits your first DIY projects.”)"
+    }
+   ],
+   "calls": [
+    {
+     "stage": "research",
+     "attempt": 1,
+     "prompt_tokens": 3525,
+     "completion_tokens": 668,
+     "ms": 6357
+    },
+    {
+     "stage": "strategy",
+     "attempt": 1,
+     "prompt_tokens": 1489,
+     "completion_tokens": 1448,
+     "ms": 15358
+    },
+    {
+     "stage": "script",
+     "attempt": 1,
+     "prompt_tokens": 1179,
+     "completion_tokens": 581,
+     "ms": 6390
+    },
+    {
+     "stage": "review",
+     "attempt": 1,
+     "prompt_tokens": 941,
+     "completion_tokens": 584,
+     "ms": 6176
+    },
+    {
+     "stage": "rewrite",
+     "attempt": 1,
+     "prompt_tokens": 547,
+     "completion_tokens": 47,
+     "ms": 991
+    }
+   ],
+   "calls_used": 5
+  },
+  "source_url": "https://shop.example.test/products/drill",
+  "market": {
+   "code": "AU",
+   "name": "Australia",
+   "source": "customer"
+  },
+  "ledger_problems": [],
+  "creator_ready": true,
+  "blockers": [],
+  "retrieval": {
+   "lessons": [
+    {
+     "id": "choice",
+     "role": "transfer",
+     "framework": "choice",
+     "score": 6,
+     "reasons": [
+      "price 3",
+      "variants 3"
+     ]
+    },
+    {
+     "id": "same-detail",
+     "role": "transfer",
+     "framework": "same-detail",
+     "score": 3,
+     "reasons": [
+      "visual 3"
+     ]
+    }
+   ],
+   "characteristics": {
+    "measured": 4,
+    "rich_facts": 4,
+    "price": 3,
+    "visual": 3,
+    "variants": 3,
+    "observable_result": 2,
+    "surprising": 4
+   },
+   "fallback": false,
+   "note": "Principle cards offered by the product's own signals.",
+   "techniques": [
+    {
+     "id": "product_exploration",
+     "reasons": "Show the weight and light in the same handheld shot"
+    }
+   ],
+   "closing": "next step that follows from the concept",
+   "techniqueFallback": false
+  }
+ },
+ "input": {
+  "url": "https://shop.example.test/products/drill",
+  "product_info": "An 18V cordless drill driver with a 2.0Ah battery and a keyless chuck.",
+  "product_name": "Forge 18V Drill Driver",
+  "audience": "Home DIYers choosing a first cordless drill",
+  "objective": "Consideration",
+  "platform": "TikTok",
+  "duration_s": 30,
+  "creator_style": "Natural and conversational",
+  "market": "AU"
+ },
+ "lead_hook_index": 0,
+ "usage_rights": {
+  "brand": "Not confirmed",
+  "creator": "Not confirmed",
+  "campaign": "Not confirmed",
+  "delivery_date": "Not confirmed",
+  "videos": "Not confirmed",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920 minimum",
+  "raw_footage": "Not confirmed",
+  "edited_footage": "Not confirmed",
+  "revisions": "Not confirmed",
+  "organic_use": "Not confirmed",
+  "paid_use": "Not confirmed",
+  "licence_length": "Not confirmed",
+  "channels": "Not confirmed",
+  "territory": "Not confirmed",
+  "exclusivity": "Not confirmed",
+  "whitelisting": "Not confirmed",
+  "spark_ads": "Not confirmed",
+  "other_terms": "",
+  "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+ },
+ "product": {
+  "name": "Forge 18V Cordless Drill Driver",
+  "brand": "Forge",
+  "category": "Cordless Drill Driver",
+  "summary": "The Forge 18V Cordless Drill Driver is an 18V cordless drill driver with a 2.0Ah lithium-ion battery and a 13mm keyless chuck. It features a two speed gearbox, up to 55Nm of torque, and weighs 1.4kg without the battery."
+ },
+ "evidence": [
+  {
+   "id": "e1",
+   "fact": "18V cordless drill driver",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "18V cordless drill driver."
+  },
+  {
+   "id": "e2",
+   "fact": "Two speed gearbox: 0-450 and 0-1800 rpm",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "Two speed gearbox: 0-450 and 0-1800 rpm."
+  },
+  {
+   "id": "e3",
+   "fact": "13mm keyless chuck",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "13mm keyless chuck."
+  },
+  {
+   "id": "e4",
+   "fact": "Up to 55Nm of torque",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "Up to 55Nm of torque."
+  },
+  {
+   "id": "e5",
+   "fact": "2.0Ah lithium-ion battery",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "2.0Ah lithium-ion battery."
+  },
+  {
+   "id": "e6",
+   "fact": "Weighs 1.4kg without the battery",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "Weighs 1.4kg without the battery."
+  },
+  {
+   "id": "e7",
+   "fact": "21 clutch settings plus a drill mode",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "21 clutch settings plus a drill mode."
+  },
+  {
+   "id": "e8",
+   "fact": "Built-in LED work light",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "Built-in LED work light."
+  },
+  {
+   "id": "e9",
+   "fact": "Price is 129.00 AUD",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "\"price\":\"129.00\",\"priceCurrency\":\"AUD\""
+  },
+  {
+   "id": "e10",
+   "fact": "Availability is in stock",
+   "label": "verified",
+   "source": "https://shop.example.test/products/drill",
+   "excerpt": "\"availability\":\"https://schema.org/InStock\""
+  }
+ ],
+ "assumptions": [
+  "The product category is Cordless Drill Driver based on the product name and page description."
+ ],
+ "ledger": [
+  {
+   "id": "c1",
+   "fact_id": "e1",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "18V cordless drill driver",
+   "evidence": {
+    "quote": "18V cordless drill driver.",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"18V cordless drill driver.\"",
+    "18V cordless drill driver"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c2",
+   "fact_id": "e2",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Two speed gearbox: 0-450 and 0-1800 rpm",
+   "evidence": {
+    "quote": "Two speed gearbox: 0-450 and 0-1800 rpm.",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Two speed gearbox: 0-450 and 0-1800 rpm.\"",
+    "Two speed gearbox: 0-450 and 0-1800 rpm"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c3",
+   "fact_id": "e3",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "13mm keyless chuck",
+   "evidence": {
+    "quote": "13mm keyless chuck.",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"13mm keyless chuck.\"",
+    "13mm keyless chuck"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c4",
+   "fact_id": "e4",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Up to 55Nm of torque",
+   "evidence": {
+    "quote": "Up to 55Nm of torque.",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [
+    "up to"
+   ],
+   "permitted": [
+    "The listing says: \"Up to 55Nm of torque.\"",
+    "Up to 55Nm of torque"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c5",
+   "fact_id": "e5",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "2.0Ah lithium-ion battery",
+   "evidence": {
+    "quote": "2.0Ah lithium-ion battery.",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"2.0Ah lithium-ion battery.\"",
+    "2.0Ah lithium-ion battery"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c6",
+   "fact_id": "e6",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Weighs 1.4kg without the battery",
+   "evidence": {
+    "quote": "Weighs 1.4kg without the battery.",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Weighs 1.4kg without the battery.\"",
+    "Weighs 1.4kg without the battery"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c7",
+   "fact_id": "e7",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "21 clutch settings plus a drill mode",
+   "evidence": {
+    "quote": "21 clutch settings plus a drill mode.",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"21 clutch settings plus a drill mode.\"",
+    "21 clutch settings plus a drill mode"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c8",
+   "fact_id": "e8",
+   "kind": "performance",
+   "kinds": [
+    "performance"
+   ],
+   "statement": "Built-in LED work light",
+   "evidence": {
+    "quote": "Built-in LED work light.",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Built-in LED work light.\""
+   ],
+   "restrictions": [
+    "Describe what the creator does and let the footage show the result. Do not state it as a result."
+   ]
+  },
+  {
+   "id": "c9",
+   "fact_id": "e9",
+   "kind": "price",
+   "kinds": [
+    "price"
+   ],
+   "statement": "Price is 129.00 AUD",
+   "evidence": {
+    "quote": "\"price\":\"129.00\",\"priceCurrency\":\"AUD\"",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"\"price\":\"129.00\",\"priceCurrency\":\"AUD\"\""
+   ],
+   "restrictions": [
+    "Quote the listed price and currency only. It can change. Do not call it cheap, a deal or limited, and do not compare it."
+   ]
+  },
+  {
+   "id": "c10",
+   "fact_id": "e10",
+   "kind": "availability",
+   "kinds": [
+    "availability"
+   ],
+   "statement": "Availability is in stock",
+   "evidence": {
+    "quote": "\"availability\":\"https://schema.org/InStock\"",
+    "source": "https://shop.example.test/products/drill"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"\"availability\":\"https://schema.org/InStock\"\""
+   ],
+   "restrictions": [
+    "Applies only to the shop and market it was listed in. Do not say it can be bought elsewhere."
+   ]
+  }
+ ],
+ "hooks": [
+  {
+   "angle": "test",
+   "says": "Can you hold a drill one-handed?",
+   "camera": "Medium shot, creator extends arm holding the drill",
+   "on_screen_text": "1.4kg without battery",
+   "why_relevant": "The drill weighs 1.4kg without the battery yet has a built-in LED work light",
+   "viewer_motivation": "Wants to see the physical features before deciding",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "A question or test the footage can answer.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "check",
+   "says": "Does the work light actually help?",
+   "camera": "Close-up of drill head as creator presses the light button",
+   "on_screen_text": "Built-in LED work light",
+   "why_relevant": "The drill weighs 1.4kg without the battery yet has a built-in LED work light",
+   "viewer_motivation": "Wants to see the physical features before deciding",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "A question or test the footage can answer.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "measure",
+   "says": "Is 55Nm enough for home jobs?",
+   "camera": "Creator holds the drill and points to the torque collar numbers",
+   "on_screen_text": "Up to 55Nm torque",
+   "why_relevant": "The drill weighs 1.4kg without the battery yet has a built-in LED work light",
+   "viewer_motivation": "Wants to see the physical features before deciding",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "A question or test the footage can answer.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "detail",
+   "says": "Two speeds, one drill.",
+   "camera": "Creator slides the speed switch while holding the drill steady",
+   "on_screen_text": "0-450 and 0-1800 rpm",
+   "why_relevant": "The drill weighs 1.4kg without the battery yet has a built-in LED work light",
+   "viewer_motivation": "Wants to see the physical features before deciding",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "Stakes depend on the viewer: reviewed by the editor step.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  }
+ ],
+ "script": {
+  "target_seconds": 30,
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "delivery": "to_camera",
+    "purpose": "hook",
+    "says": "Can you hold a drill one-handed?",
+    "camera": "Medium shot, creator extends arm holding the drill",
+    "on_screen_text": "1.4kg without battery",
+    "broll": "",
+    "delivery_notes": "Conversational, direct to camera"
+   },
+   {
+    "start": 3,
+    "end": 9,
+    "delivery": "to_camera",
+    "purpose": "setup",
+    "says": "This is the Forge 18V drill driver. The listing says it weighs 1.4 kilograms without the battery.",
+    "camera": "Creator holds the drill one-handed to show the weight.",
+    "on_screen_text": "Per the product page",
+    "broll": "",
+    "delivery_notes": "Natural and conversational"
+   },
+   {
+    "start": 9,
+    "end": 16,
+    "delivery": "to_camera",
+    "purpose": "proof",
+    "says": "It also has a 13 millimetre keyless chuck and a built-in LED work light.",
+    "camera": "Creator keeps holding the drill one-handed.",
+    "on_screen_text": "Per the product page",
+    "broll": "",
+    "delivery_notes": "Calm and informative"
+   },
+   {
+    "start": 16,
+    "end": 19,
+    "delivery": "creator_observation",
+    "purpose": "observation",
+    "says": "",
+    "camera": "Creator switches on the built-in LED work light while holding the drill.",
+    "on_screen_text": "",
+    "broll": "",
+    "delivery_notes": "Creator speaks in their own words"
+   },
+   {
+    "start": 19,
+    "end": 25,
+    "delivery": "to_camera",
+    "purpose": "payoff",
+    "says": "Let's see if the beam lands on a dark spot.",
+    "camera": "Creator points the LED light at a dark spot and the beam lands on the surface.",
+    "on_screen_text": "",
+    "broll": "",
+    "delivery_notes": "Curious, testing"
+   },
+   {
+    "start": 25,
+    "end": 30,
+    "delivery": "to_camera",
+    "purpose": "next_step",
+    "says": "Check if this drill fits your first DIY projects.",
+    "camera": "Creator holds the drill steady in frame.",
+    "on_screen_text": "",
+    "broll": "",
+    "delivery_notes": "Friendly suggestion"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "n": 1,
+   "timestamp": "0-30s",
+   "purpose": "hook",
+   "framing": "Medium close-up, handheld phone shot",
+   "angle": "Eye level",
+   "action": "Medium shot, creator extends arm holding the drill",
+   "product_placement": "Centre-left of frame, keeping product and text out of the bottom fifth and right edge",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Forge 18V Drill Driver"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural room tone, creator voice only",
+   "duration_s": 30
+  }
+ ],
+ "filming_checklist": [
+  "Confirm 1.4kg weight fact is stated once",
+  "Confirm 13mm keyless chuck fact is stated once",
+  "Confirm built-in LED work light fact is stated once",
+  "Keep product and text out of bottom fifth and right edge",
+  "Do not claim lightest drill, best for overhead work, or all-day battery",
+  "Lens wiped",
+  "Quiet room for voice recording",
+  "Text and product kept out of the bottom fifth"
+ ],
+ "claims": [
+  {
+   "wording": "The listing says: \"Weighs 1.4kg without the battery.\"",
+   "evidence_ids": [
+    "e6"
+   ],
+   "status": "verified",
+   "qualification": ""
+  },
+  {
+   "wording": "The listing says: \"Built-in LED work light.\"",
+   "evidence_ids": [
+    "e8"
+   ],
+   "status": "verified",
+   "qualification": ""
+  },
+  {
+   "wording": "The listing says: \"18V cordless drill driver.\"",
+   "evidence_ids": [
+    "e1"
+   ],
+   "status": "verified",
+   "qualification": ""
+  }
+ ],
+ "creator_guidance": {
+  "dos": [
+   "Hold the drill one-handed, then switch on the built-in LED work light, in one continuous take.",
+   "Have ready: Forge 18V Drill Driver.",
+   "Keep the product label facing the camera when you mention the product.",
+   "Speak in your own natural voice (natural and conversational). Use contractions and let a short line sit next to a longer one.",
+   "In the observation moment, say one short, true sentence about what you actually see. Say only what you can see.",
+   "Show a clear paid-partnership disclosure if this is paid or gifted."
+  ],
+  "donts": [
+   "Don't claim lightest drill available.",
+   "Don't claim best for overhead work.",
+   "Don't claim battery lasts all day.",
+   "Show what you do. Leave the result to the footage.",
+   "Quote the listed price and currency only. It can change. Don't call it cheap or a deal.",
+   "Don't say where else the product can be bought.",
+   "Don't invent a history with the product, a customer's words, or a result you haven't filmed.",
+   "Don't edit inside a test or show a result that isn't the real one.",
+   "Don't use another brand's logo or product in frame."
+  ],
+  "can_adapt": [
+   "setup line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "proof line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "payoff line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "next step line: say the same idea in your own words. Keep every figure and its attribution exact."
+  ],
+  "must_say_exact": []
+ },
+ "concept": {
+  "id": "C",
+  "angle": "product_exploration",
+  "viewer": "Home DIYers choosing a first cordless drill",
+  "motivation": "Wants to see the physical features before deciding",
+  "objection": "Unsure if the drill is too heavy or awkward for home use",
+  "basis": [
+   "c1",
+   "c3",
+   "c6",
+   "c8"
+  ],
+  "interesting_because": "The drill weighs 1.4kg without the battery yet has a built-in LED work light",
+  "tension": "A drill needs to be light enough to hold but bright enough to work in dark corners",
+  "technique": "Show the weight and light in the same handheld shot",
+  "opening_visual": "Creator holds the Forge 18V Drill Driver one-handed at arm’s length",
+  "hook_promise": "Light enough to hold, bright enough to see",
+  "story": [
+   "hook",
+   "setup",
+   "proof",
+   "observation",
+   "payoff",
+   "next_step"
+  ],
+  "product_entry": "Creator holds the Forge 18V Drill Driver in frame from the opening shot",
+  "demo": "Hold the drill one-handed, then switch on the built-in LED work light",
+  "left_open": "Whether the creator keeps the light on for the rest of the video",
+  "payoff": "Creator points the LED light at a dark spot and the beam lands on the surface",
+  "cta_reason": "Viewer can judge size and light for their own first drill projects",
+  "may_not_claim": [
+   "lightest drill available",
+   "best for overhead work",
+   "battery lasts all day"
+  ],
+  "lesson_use": {
+   "lesson": "none",
+   "principle": "",
+   "applies_as": "",
+   "shown_in_beat": 2
+  }
+ },
+ "alternates": [
+  {
+   "id": "A",
+   "angle": "educational_discovery",
+   "viewer": "Home DIYers choosing a first cordless drill",
+   "motivation": "Wants to understand what the specs actually mean for home jobs",
+   "objection": "Not sure if an 18V drill is enough or if torque and speed matter",
+   "basis": [
+    "c1",
+    "c2",
+    "c4",
+    "c7",
+    "c9"
+   ],
+   "interesting_because": "Up to 55Nm of torque with 21 clutch settings plus drill mode",
+   "tension": "Too much power can damage small jobs, too little can stall on bigger ones",
+   "technique": "Read facts from the listing while demonstrating each control",
+   "opening_visual": "Creator holds the Forge 18V drill driver and points to the clutch collar",
+   "hook_promise": "What the numbers on this drill actually do",
+   "story": [
+    "hook",
+    "setup",
+    "proof",
+    "observation",
+    "payoff",
+    "next_step"
+   ],
+   "product_entry": "Creator holds the Forge 18V Drill Driver in frame from the first second",
+   "demo": "Turn the clutch collar through settings and switch between the two gear speeds",
+   "left_open": "Whether the creator picks drill mode or a clutch setting for the next task",
+   "payoff": "Creator shows the drill in hand with the LED light on",
+   "cta_reason": "Viewer now knows the specs and can decide if it fits their first drill needs",
+   "may_not_claim": [
+    "best for home DIY",
+    "guaranteed to handle any job",
+    "easiest drill to use",
+    "cheapest option"
+   ],
+   "lesson_use": {
+    "lesson": "none",
+    "principle": "",
+    "applies_as": "",
+    "shown_in_beat": 2
+   }
+  },
+  {
+   "id": "B",
+   "angle": "curiosity_reveal",
+   "viewer": "Home DIYers choosing a first cordless drill",
+   "motivation": "Looking for one drill that handles both delicate and tough jobs",
+   "objection": "Worried one drill cannot do both small screws and larger holes",
+   "basis": [
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "interesting_because": "A 13mm keyless chuck paired with up to 55Nm of torque and two speed ranges",
+   "tension": "One tool must switch between low-speed control and high-speed drilling",
+   "technique": "Withhold the chuck size until the creator shows a bit being inserted without a key",
+   "opening_visual": "Close-up of the drill chuck, creator’s hand approaches with a drill bit",
+   "hook_promise": "One drill, two speeds, no key needed",
+   "story": [
+    "hook",
+    "setup",
+    "proof",
+    "observation",
+    "payoff",
+    "next_step"
+   ],
+   "product_entry": "Creator brings the Forge 18V Drill Driver into frame to show the chuck",
+   "demo": "Insert a bit into the 13mm keyless chuck by hand, then toggle between 0-450 and 0-1800 rpm",
+   "left_open": "Which speed the creator selects for the next clip",
+   "payoff": "Creator holds the drill with the bit secured and the LED work light on",
+   "cta_reason": "Viewer sees how quickly the drill adapts and can consider it for their first kit",
+   "may_not_claim": [
+    "fastest chuck on the market",
+    "never needs a key for any bit",
+    "suitable for professional trade work"
+   ],
+   "lesson_use": {
+    "lesson": "none",
+    "principle": "",
+    "applies_as": "",
+    "shown_in_beat": 2
+   }
+  }
+ ],
+ "audience": {
+  "primary_viewer": "Home DIYers choosing a first cordless drill",
+  "situation": "Creator holds the Forge 18V Drill Driver one-handed at arm’s length",
+  "pain_point": "A drill needs to be light enough to hold but bright enough to work in dark corners",
+  "desired_outcome": "Creator points the LED light at a dark spot and the beam lands on the surface",
+  "main_objection": "Unsure if the drill is too heavy or awkward for home use"
+ },
+ "strategy": {
+  "concept": "Light enough to hold, bright enough to see",
+  "supporting_feature": "18V cordless drill driver",
+  "visual_proof": "Hold the drill one-handed, then switch on the built-in LED work light",
+  "emotional_motivation": "Wants to see the physical features before deciding",
+  "angle": "Product exploration",
+  "test_variation": "educational_discovery: Too much power can damage small jobs, too little can stall on bigger ones",
+  "rationale": "The drill weighs 1.4kg without the battery yet has a built-in LED work light. Viewer and motivation are hypotheses to test, not facts about customers.",
+  "cta": "Viewer can judge size and light for their own first drill projects"
+ },
+ "testing_recommendations": [
+  "Test the \"educational_discovery\" concept against this one: Too much power can damage small jobs, too little can stall on bigger ones",
+  "Test the \"curiosity_reveal\" concept against this one: One tool must switch between low-speed control and high-speed drilling",
+  "Test hook 1 against hook 2 on the same body.",
+  "Test the next step in the final beat against a plain question."
+ ],
+ "compliance": {
+  "disclosure": "Make any paid or gifted relationship clear at the start of the video, for example \"#ad\" or \"paid partnership with <brand>\". Australian guidance comes from the ACCC and Ad Standards (AANA Code of Ethics): advertising must be clearly identifiable as advertising. Guidance, not legal advice.",
+  "flags": [
+   "Beat 2 has 18 words in 6s (about 13), more than its time comfortably allows.",
+   "Creative review: B4 is empty, creating a gap between stating the light exists and testing it. (“Let's see if the beam lands on a dark spot.”)"
+  ]
+ }
+}

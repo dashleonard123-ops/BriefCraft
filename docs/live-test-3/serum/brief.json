@@ -1,0 +1,95 @@
+{
+ "schema_version": "1.0",
+ "meta": {
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "generated_at": "2026-12-17T07:10:12.217Z",
+  "sources_mode": "url",
+  "elapsed_s": 11,
+  "usage": {
+   "prompt_tokens": 7035,
+   "completion_tokens": 1180
+  },
+  "stages": {
+   "research": {
+    "attempts": 2,
+    "ok": false,
+    "ms": 11255,
+    "prompt_tokens": 7035,
+    "completion_tokens": 1180,
+    "reasoning_tokens": 0,
+    "recovered": [],
+    "error": "evidence: Required"
+   }
+  },
+  "warnings": [
+   "Generation stopped early: research could not produce a valid result: evidence: Required Completed sections are kept; retry to finish the rest."
+  ],
+  "v2": {
+   "version": "2.0",
+   "max_calls": 6,
+   "window": {
+    "before": 15000,
+    "after": 15000,
+    "windowed": false
+   },
+   "calls": [
+    {
+     "stage": "research",
+     "attempt": 1,
+     "prompt_tokens": 3507,
+     "completion_tokens": 596,
+     "ms": 5097
+    },
+    {
+     "stage": "research",
+     "attempt": 2,
+     "prompt_tokens": 3528,
+     "completion_tokens": 584,
+     "ms": 6158
+    }
+   ],
+   "calls_used": 2
+  },
+  "source_url": "https://shop.example.test/products/serum",
+  "market": {
+   "code": "AU",
+   "name": "Australia",
+   "source": "customer"
+  }
+ },
+ "input": {
+  "url": "https://shop.example.test/products/serum",
+  "product_info": "A fragrance free niacinamide serum in a 30ml glass bottle with a dropper.",
+  "product_name": "Lumera Niacinamide Serum",
+  "audience": "Adults with sensitive skin building a simple routine",
+  "objective": "Consideration",
+  "platform": "TikTok",
+  "duration_s": 30,
+  "creator_style": "Natural and conversational",
+  "market": "AU"
+ },
+ "lead_hook_index": 0,
+ "usage_rights": {
+  "brand": "Not confirmed",
+  "creator": "Not confirmed",
+  "campaign": "Not confirmed",
+  "delivery_date": "Not confirmed",
+  "videos": "Not confirmed",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920 minimum",
+  "raw_footage": "Not confirmed",
+  "edited_footage": "Not confirmed",
+  "revisions": "Not confirmed",
+  "organic_use": "Not confirmed",
+  "paid_use": "Not confirmed",
+  "licence_length": "Not confirmed",
+  "channels": "Not confirmed",
+  "territory": "Not confirmed",
+  "exclusivity": "Not confirmed",
+  "whitelisting": "Not confirmed",
+  "spark_ads": "Not confirmed",
+  "other_terms": "",
+  "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+ }
+}

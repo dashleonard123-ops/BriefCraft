@@ -1,0 +1,32 @@
+{
+ "id": "serum",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "source": "FIXTURE product: fictional brand, page written for testing, NOT a real retailer listing",
+ "wall_s": 11.261,
+ "model_calls": 2,
+ "prompt_tokens": 7035,
+ "completion_tokens": 1180,
+ "call_stages": [
+  [
+   "read",
+   5097,
+   {
+    "prompt_tokens": 3507,
+    "completion_tokens": 596
+   },
+   null,
+   "stop"
+  ],
+  [
+   "read",
+   6158,
+   {
+    "prompt_tokens": 3528,
+    "completion_tokens": 584
+   },
+   null,
+   "stop"
+  ]
+ ],
+ "completed": false
+}

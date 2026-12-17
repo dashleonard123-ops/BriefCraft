@@ -1,0 +1,64 @@
+{
+ "id": "drill",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "source": "FIXTURE product: fictional brand, page written for testing, NOT a real retailer listing",
+ "wall_s": 35.338,
+ "model_calls": 5,
+ "prompt_tokens": 7681,
+ "completion_tokens": 3328,
+ "call_stages": [
+  [
+   "read",
+   6357,
+   {
+    "prompt_tokens": 3525,
+    "completion_tokens": 668
+   },
+   null,
+   "stop"
+  ],
+  [
+   "direct",
+   15358,
+   {
+    "prompt_tokens": 1489,
+    "completion_tokens": 1448
+   },
+   null,
+   "stop"
+  ],
+  [
+   "write",
+   6390,
+   {
+    "prompt_tokens": 1179,
+    "completion_tokens": 581
+   },
+   null,
+   "stop"
+  ],
+  [
+   "edit",
+   6176,
+   {
+    "prompt_tokens": 941,
+    "completion_tokens": 584
+   },
+   null,
+   "stop"
+  ],
+  [
+   "rewrite",
+   991,
+   {
+    "prompt_tokens": 547,
+    "completion_tokens": 47
+   },
+   null,
+   "stop"
+  ]
+ ],
+ "ready": true,
+ "blockers": [],
+ "completed": true
+}

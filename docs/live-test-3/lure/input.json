@@ -1,0 +1,14 @@
+{
+ "source": "FIXTURE product: fictional brand, page written for testing, NOT a real retailer listing",
+ "input": {
+  "platform": "TikTok",
+  "duration_s": 30,
+  "creator_style": "Natural and conversational",
+  "objective": "Consideration",
+  "market": "AU",
+  "product_name": "Ripple Minnow Lure",
+  "product_info": "A 70mm sinking minnow lure for casting from shore or boat.",
+  "audience": "Anglers choosing a lure for local waters",
+  "url": "https://shop.example.test/products/lure"
+ }
+}

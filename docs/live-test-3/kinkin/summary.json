@@ -1,0 +1,67 @@
+{
+ "id": "kinkin",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "source": "REAL retailer page (The Well Store), preserved copy from the earlier live tests",
+ "wall_s": 74.851,
+ "model_calls": 5,
+ "prompt_tokens": 8431,
+ "completion_tokens": 5546,
+ "call_stages": [
+  [
+   "read",
+   7982,
+   {
+    "prompt_tokens": 2223,
+    "completion_tokens": 725
+   },
+   null,
+   "stop"
+  ],
+  [
+   "direct",
+   25957,
+   {
+    "prompt_tokens": 1935,
+    "completion_tokens": 2126
+   },
+   null,
+   "stop"
+  ],
+  [
+   "direct",
+   26065,
+   {
+    "prompt_tokens": 1965,
+    "completion_tokens": 1454
+   },
+   null,
+   "stop"
+  ],
+  [
+   "write",
+   7595,
+   {
+    "prompt_tokens": 1324,
+    "completion_tokens": 680
+   },
+   null,
+   "stop"
+  ],
+  [
+   "edit",
+   7183,
+   {
+    "prompt_tokens": 984,
+    "completion_tokens": 561
+   },
+   null,
+   "stop"
+  ]
+ ],
+ "ready": false,
+ "blockers": [
+  "The script states a calculated figure (\"1050ml ÷ 35ml = 30\") without the condition it depends on.",
+  "The script is too short for this length (41 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler)."
+ ],
+ "completed": true
+}

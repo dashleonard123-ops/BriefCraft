@@ -1,0 +1,1275 @@
+{
+ "schema_version": "1.0",
+ "meta": {
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "generated_at": "2026-12-17T07:07:42.879Z",
+  "sources_mode": "url",
+  "elapsed_s": 75,
+  "usage": {
+   "prompt_tokens": 8431,
+   "completion_tokens": 5546
+  },
+  "stages": {
+   "research": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 7981,
+    "prompt_tokens": 2223,
+    "completion_tokens": 725,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "strategy": {
+    "attempts": 2,
+    "ok": true,
+    "ms": 52022,
+    "prompt_tokens": 3900,
+    "completion_tokens": 3580,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "script": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 7595,
+    "prompt_tokens": 1324,
+    "completion_tokens": 680,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "review": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 7183,
+    "prompt_tokens": 984,
+    "completion_tokens": 561,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "hooks": {
+    "attempts": 0,
+    "ok": true,
+    "ms": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "recovered": [
+     "written in the direct step"
+    ]
+   }
+  },
+  "warnings": [
+   "hooks: \"The listing says approximately 30 washes\" was not used (words are not plain enough)."
+  ],
+  "v2": {
+   "version": "2.0",
+   "max_calls": 6,
+   "window": {
+    "before": 15000,
+    "after": 5002,
+    "windowed": true
+   },
+   "dropped_evidence": [],
+   "derived": [
+    {
+     "id": "d1",
+     "kind": "uses_from_size_and_dose",
+     "value": "30",
+     "qualifier_pattern": "\\b(never more than|no more than|at most|up to|maximum|the most|if every)\\b",
+     "statement": "1050ml ÷ 35ml = 30",
+     "spoken": "1050 divided by 35 is 30",
+     "inputs": [
+      "c10",
+      "c2",
+      "c3"
+     ],
+     "qualifications": [
+      "35ml is the most the listing says a load needs, so this is the number of loads if every load uses that maximum"
+     ],
+     "agrees_with": "c3"
+    },
+    {
+     "id": "d2",
+     "kind": "cost_per_use",
+     "value": "0.33 AUD",
+     "qualifier_pattern": "\\b(listed|listing|price today|at the price|if all|if you)\\b",
+     "statement": "10.00 AUD ÷ 30 = 0.33 AUD (rounded to the nearest cent)",
+     "spoken": "about 33 cents a wash at the listed price",
+     "inputs": [
+      "c12",
+      "c3"
+     ],
+     "qualifications": [
+      "The listed price can change",
+      "It assumes all 30 uses are achieved, which the listing gives only as approximate",
+      "It is not a comparison and does not make the product cheap, a deal or better value"
+     ]
+    }
+   ],
+   "signals": {
+    "quantity": 4,
+    "capacity": 2,
+    "measured": 2,
+    "rich_facts": 4,
+    "derivable": 4,
+    "price": 3,
+    "condition": 4,
+    "placement": 3,
+    "observable_result": 3,
+    "ingredients": 2,
+    "surprising": 4
+   },
+   "frameworks_offered": [
+    "educational_discovery",
+    "curiosity_reveal",
+    "claim_check",
+    "cost_breakdown",
+    "objection"
+   ],
+   "lessons_offered": [
+    {
+     "id": "claim-check",
+     "reasons": [
+      "derivable 4",
+      "quantity 4"
+     ]
+    },
+    {
+     "id": "limit",
+     "reasons": [
+      "quantity 4"
+     ]
+    }
+   ],
+   "rejected_hooks": [
+    {
+     "says": "The listing says approximately 30 washes",
+     "reasons": [
+      "words are not plain enough"
+     ]
+    }
+   ],
+   "rewrite": {
+    "attempted": false
+   },
+   "critic": {
+    "fail": 0,
+    "weak": 2,
+    "pass": 8,
+    "band": "usable_with_edits",
+    "verdicts": [
+     {
+      "criterion": "hook_curiosity",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The hook challenges the viewer to verify a product claim themselves.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "promise_delivered",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The calculation in B4 directly answers the hook's promise to check if the numbers add up.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "beat_logic",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The beats progress logically from hook to product setup, claim, math, and viewer application.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "sounds_spoken",
+      "verdict": "weak",
+      "quote": "This is the 1050ml plant-based laundry liquid with eucalyptus scent.",
+      "reason": "The phrasing is formal and sounds like a product description rather than natural speech.",
+      "fix_hint": "Use more conversational language for the product introduction.",
+      "target": "B2"
+     },
+     {
+      "criterion": "product_natural",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The product is central to the demonstration of measuring and calculating washes.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "filmable",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "Measuring liquid and showing a calculation on screen can be easily filmed on a phone.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "earns_place",
+      "verdict": "weak",
+      "quote": "This is the 1050ml plant-based laundry liquid with eucalyptus scent.",
+      "reason": "The scent detail does not contribute to the claim-check lesson.",
+      "fix_hint": "Remove the scent mention to keep focus on the volume and wash count.",
+      "target": "B2"
+     },
+     {
+      "criterion": "benefits_supported",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The claim of approximately 30 washes is supported by the provided volume and per-load usage.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "cta_reason",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The final beat encourages the viewer to apply the same math to their own bottle.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "lesson_applied",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "Beat B4 shows the calculation 1050ml divided by 35ml equals 30, illustrating the claim-check principle.",
+      "fix_hint": ""
+     }
+    ],
+    "discarded": 0
+   },
+   "capacity_s": 60,
+   "speech": {
+    "perBeat": [
+     {
+      "id": "B1",
+      "words": 8,
+      "seconds": 3,
+      "wps": 2.67
+     },
+     {
+      "id": "B2",
+      "words": 10,
+      "seconds": 8,
+      "wps": 1.25
+     },
+     {
+      "id": "B3",
+      "words": 15,
+      "seconds": 11,
+      "wps": 1.36
+     },
+     {
+      "id": "B4",
+      "words": 0,
+      "seconds": 3,
+      "wps": 0
+     },
+     {
+      "id": "B5",
+      "words": 8,
+      "seconds": 5,
+      "wps": 1.6
+     }
+    ],
+    "longestSentence": 15,
+    "sentenceSpread": 7,
+    "contractionRate": 0,
+    "specMentions": 3,
+    "documentPhrases": 1,
+    "questions": 0
+   },
+   "flags": [
+    {
+     "code": "derived_unqualified",
+     "severity": "block",
+     "target": "brief",
+     "quote": "1050ml ÷ 35ml = 30",
+     "source": "code",
+     "text": "The script states a calculated figure (\"1050ml ÷ 35ml = 30\") without the condition it depends on."
+    },
+    {
+     "code": "timing_short",
+     "severity": "block",
+     "target": "brief",
+     "quote": "41 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler",
+     "source": "code",
+     "text": "The script is too short for this length (41 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler)."
+    },
+    {
+     "code": "critic_weak",
+     "severity": "note",
+     "target": "B2",
+     "quote": "The phrasing is formal and sounds like a product description rather than natural speech. (“This is the 1050ml plant-based laundry liquid with eucalyptus scent.”)",
+     "source": "critic",
+     "text": "Creative review: The phrasing is formal and sounds like a product description rather than natural speech. (“This is the 1050ml plant-based laundry liquid with eucalyptus scent.”)"
+    },
+    {
+     "code": "critic_weak",
+     "severity": "note",
+     "target": "B2",
+     "quote": "The scent detail does not contribute to the claim-check lesson. (“This is the 1050ml plant-based laundry liquid with eucalyptus scent.”)",
+     "source": "critic",
+     "text": "Creative review: The scent detail does not contribute to the claim-check lesson. (“This is the 1050ml plant-based laundry liquid with eucalyptus scent.”)"
+    },
+    {
+     "code": "speech_note",
+     "severity": "note",
+     "target": "brief",
+     "quote": "No contractions: it may read stiffly aloud.",
+     "source": "code",
+     "text": "No contractions: it may read stiffly aloud."
+    }
+   ],
+   "calls": [
+    {
+     "stage": "research",
+     "attempt": 1,
+     "prompt_tokens": 2223,
+     "completion_tokens": 725,
+     "ms": 7981
+    },
+    {
+     "stage": "strategy",
+     "attempt": 1,
+     "prompt_tokens": 1935,
+     "completion_tokens": 2126,
+     "ms": 25957
+    },
+    {
+     "stage": "strategy",
+     "attempt": 2,
+     "prompt_tokens": 1965,
+     "completion_tokens": 1454,
+     "ms": 26065
+    },
+    {
+     "stage": "script",
+     "attempt": 1,
+     "prompt_tokens": 1324,
+     "completion_tokens": 680,
+     "ms": 7595
+    },
+    {
+     "stage": "review",
+     "attempt": 1,
+     "prompt_tokens": 984,
+     "completion_tokens": 561,
+     "ms": 7183
+    }
+   ],
+   "calls_used": 5
+  },
+  "source_url": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+  "market": {
+   "code": "AU",
+   "name": "Australia",
+   "source": "customer"
+  },
+  "ledger_problems": [],
+  "recommended_duration_s": 25,
+  "creator_ready": false,
+  "blockers": [
+   "The script states a calculated figure (\"1050ml ÷ 35ml = 30\") without the condition it depends on.",
+   "The script is too short for this length (41 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler)."
+  ],
+  "retrieval": {
+   "lessons": [
+    {
+     "id": "claim-check",
+     "role": "transfer",
+     "framework": "claim-check",
+     "score": 8,
+     "reasons": [
+      "derivable 4",
+      "quantity 4"
+     ]
+    },
+    {
+     "id": "limit",
+     "role": "transfer",
+     "framework": "limit",
+     "score": 4,
+     "reasons": [
+      "quantity 4"
+     ]
+    }
+   ],
+   "characteristics": {
+    "quantity": 4,
+    "capacity": 2,
+    "measured": 2,
+    "rich_facts": 4,
+    "derivable": 4,
+    "price": 3,
+    "condition": 4,
+    "placement": 3,
+    "observable_result": 3,
+    "ingredients": 2,
+    "surprising": 4
+   },
+   "fallback": false,
+   "note": "Principle cards offered by the product's own signals.",
+   "techniques": [
+    {
+     "id": "claim_check",
+     "reasons": "check the listing's own numbers against each other and invite the viewer to repeat it"
+    }
+   ],
+   "closing": "next step that follows from the concept",
+   "techniqueFallback": false
+  }
+ },
+ "input": {
+  "url": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+  "product_info": "A plant-based, ultra concentrated laundry liquid with a eucalyptus scent, for households wanting a more natural wash without using lots of product. 1050ml bottle.",
+  "audience": "Australian households doing regular laundry who want a plant-based option",
+  "objective": "Consideration",
+  "platform": "TikTok",
+  "duration_s": 30,
+  "creator_style": "Natural and conversational",
+  "market": "AU"
+ },
+ "lead_hook_index": 0,
+ "usage_rights": {
+  "brand": "Not confirmed",
+  "creator": "Not confirmed",
+  "campaign": "Not confirmed",
+  "delivery_date": "Not confirmed",
+  "videos": "Not confirmed",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920 minimum",
+  "raw_footage": "Not confirmed",
+  "edited_footage": "Not confirmed",
+  "revisions": "Not confirmed",
+  "organic_use": "Not confirmed",
+  "paid_use": "Not confirmed",
+  "licence_length": "Not confirmed",
+  "channels": "Not confirmed",
+  "territory": "Not confirmed",
+  "exclusivity": "Not confirmed",
+  "whitelisting": "Not confirmed",
+  "spark_ads": "Not confirmed",
+  "other_terms": "",
+  "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+ },
+ "product": {
+  "name": "Kin Kin - Ultra Concentrated Laundry Liquid - Eucalyptus (1050ml)",
+  "brand": "Kin Kin",
+  "category": "Laundry liquid",
+  "summary": "Kin Kin offers a vegan-friendly, all-natural, ultra-concentrated laundry liquid. It is plant-based, non-toxic, and infused with organic eucalyptus and lemon myrtle essential oils."
+ },
+ "evidence": [
+  {
+   "id": "e1",
+   "fact": "Vegan friendly, all natural and ultra concentrated laundry liquid",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "Kin Kin have created a vegan friendly, all natural and ultra concentrated laundry liquid."
+  },
+  {
+   "id": "e2",
+   "fact": "Ultra concentrated formula never requires more than 35ml per load",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "never requiring more than 35ml per load"
+  },
+  {
+   "id": "e3",
+   "fact": "Provides approximately 30 washes per bottle",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "giving you approximately 30 washes"
+  },
+  {
+   "id": "e4",
+   "fact": "Completely non toxic plant based product safe for people and the planet",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "This completely non toxic plant based product is safe for both people and the planet"
+  },
+  {
+   "id": "e5",
+   "fact": "Infused with organic Eucalyptus and Lemon Myrtle essential oils",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "Infused with organic Eucalyptus and Lemon Myrtle essential oils"
+  },
+  {
+   "id": "e6",
+   "fact": "Leaves clothes beautifully fresh and clean",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "leave your clothes beautifully fresh and clean"
+  },
+  {
+   "id": "e7",
+   "fact": "Suitable for both front and top loaders",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "Suitable for both front and top loaders"
+  },
+  {
+   "id": "e8",
+   "fact": "Grey water safe and septic safe",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "It is grey water safe and septic safe"
+  },
+  {
+   "id": "e9",
+   "fact": "Contains no phosphorus",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "Contains no phosphorus"
+  },
+  {
+   "id": "e10",
+   "fact": "Bottle size is 1050ml",
+   "label": "customer_supplied",
+   "source": "user input",
+   "excerpt": "1050ml bottle."
+  },
+  {
+   "id": "e11",
+   "fact": "Plant-based, ultra concentrated laundry liquid with a eucalyptus scent",
+   "label": "customer_supplied",
+   "source": "user input",
+   "excerpt": "A plant-based, ultra concentrated laundry liquid with a eucalyptus scent"
+  },
+  {
+   "id": "e12",
+   "fact": "Listed price: 10.00 AUD",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "\"price\": \"10.00\""
+  },
+  {
+   "id": "e13",
+   "fact": "Listed availability at this shop: in stock",
+   "label": "verified",
+   "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml",
+   "excerpt": "\"availability\" : \"https://schema.org/InStock\""
+  }
+ ],
+ "assumptions": [
+  "Assumed the product is available for purchase in Australia based on the store's Australian address and currency."
+ ],
+ "ledger": [
+  {
+   "id": "c1",
+   "fact_id": "e1",
+   "kind": "safety",
+   "kinds": [
+    "safety"
+   ],
+   "statement": "Vegan friendly, all natural and ultra concentrated laundry liquid",
+   "evidence": {
+    "quote": "Kin Kin have created a vegan friendly, all natural and ultra concentrated laundry liquid.",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Kin Kin have created a vegan friendly, all natural and ultra concentrated laundry liquid.\""
+   ],
+   "restrictions": [
+    "Wording from the listing, not an independent safety finding. Do not extend it to children, pets, allergies, skin or medical claims.",
+    "An absolute in the source is the source's wording. Attribute it; do not repeat it as a fact."
+   ]
+  },
+  {
+   "id": "c2",
+   "fact_id": "e2",
+   "kind": "dose",
+   "kinds": [
+    "dose"
+   ],
+   "statement": "Ultra concentrated formula never requires more than 35ml per load",
+   "evidence": {
+    "quote": "never requiring more than 35ml per load",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [
+    "never",
+    "never requiring more than"
+   ],
+   "permitted": [
+    "The listing says: \"never requiring more than 35ml per load\"",
+    "Measure out 35ml on camera and say the amount the listing gives."
+   ],
+   "restrictions": [
+    "The measured amount is 35ml at most. Do not convert it into a household unit (a cap, scoop, spoon, pump or cup) unless a fact gives that container's size, and do not say it cleans or works for every load."
+   ]
+  },
+  {
+   "id": "c3",
+   "fact_id": "e3",
+   "kind": "quantity",
+   "kinds": [
+    "quantity"
+   ],
+   "statement": "Provides approximately 30 washes per bottle",
+   "evidence": {
+    "quote": "giving you approximately 30 washes",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [
+    "approximately"
+   ],
+   "permitted": [
+    "The listing says: \"giving you approximately 30 washes\"",
+    "The listing says approximately 30 washes"
+   ],
+   "restrictions": [
+    "Say it as the listing's own figure (\"the listing says approximately 30 washes\"). It is not a promise that any customer will get that number, so never say \"you'll get\" it."
+   ]
+  },
+  {
+   "id": "c4",
+   "fact_id": "e4",
+   "kind": "safety",
+   "kinds": [
+    "safety"
+   ],
+   "statement": "Completely non toxic plant based product safe for people and the planet",
+   "evidence": {
+    "quote": "This completely non toxic plant based product is safe for both people and the planet",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"This completely non toxic plant based product is safe for both people and the planet\""
+   ],
+   "restrictions": [
+    "Wording from the listing, not an independent safety finding. Do not extend it to children, pets, allergies, skin or medical claims."
+   ]
+  },
+  {
+   "id": "c5",
+   "fact_id": "e5",
+   "kind": "safety",
+   "kinds": [
+    "safety"
+   ],
+   "statement": "Infused with organic Eucalyptus and Lemon Myrtle essential oils",
+   "evidence": {
+    "quote": "Infused with organic Eucalyptus and Lemon Myrtle essential oils",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Infused with organic Eucalyptus and Lemon Myrtle essential oils\""
+   ],
+   "restrictions": [
+    "Wording from the listing, not an independent safety finding. Do not extend it to children, pets, allergies, skin or medical claims."
+   ]
+  },
+  {
+   "id": "c6",
+   "fact_id": "e6",
+   "kind": "performance",
+   "kinds": [
+    "performance"
+   ],
+   "statement": "Leaves clothes beautifully fresh and clean",
+   "evidence": {
+    "quote": "leave your clothes beautifully fresh and clean",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"leave your clothes beautifully fresh and clean\""
+   ],
+   "restrictions": [
+    "Describe what the creator does and let the footage show the result. Do not state it as a result."
+   ]
+  },
+  {
+   "id": "c7",
+   "fact_id": "e7",
+   "kind": "compatibility",
+   "kinds": [
+    "compatibility"
+   ],
+   "statement": "Suitable for both front and top loaders",
+   "evidence": {
+    "quote": "Suitable for both front and top loaders",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Suitable for both front and top loaders\"",
+    "Suitable for both front and top loaders"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c8",
+   "fact_id": "e8",
+   "kind": "safety",
+   "kinds": [
+    "safety"
+   ],
+   "statement": "Grey water safe and septic safe",
+   "evidence": {
+    "quote": "It is grey water safe and septic safe",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"It is grey water safe and septic safe\""
+   ],
+   "restrictions": [
+    "Wording from the listing, not an independent safety finding. Do not extend it to children, pets, allergies, skin or medical claims."
+   ]
+  },
+  {
+   "id": "c9",
+   "fact_id": "e9",
+   "kind": "ingredient",
+   "kinds": [
+    "ingredient"
+   ],
+   "statement": "Contains no phosphorus",
+   "evidence": {
+    "quote": "Contains no phosphorus",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Contains no phosphorus\"",
+    "Contains no phosphorus"
+   ],
+   "restrictions": [
+    "State ingredients exactly as listed. Do not add benefits to an ingredient."
+   ]
+  },
+  {
+   "id": "c10",
+   "fact_id": "e10",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Bottle size is 1050ml",
+   "evidence": {
+    "quote": "1050ml bottle.",
+    "source": "user input"
+   },
+   "status": "customer_supplied",
+   "qualifications": [],
+   "permitted": [
+    "The brand says: \"1050ml bottle.\"",
+    "Bottle size is 1050ml"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c11",
+   "fact_id": "e11",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Plant-based, ultra concentrated laundry liquid with a eucalyptus scent",
+   "evidence": {
+    "quote": "A plant-based, ultra concentrated laundry liquid with a eucalyptus scent",
+    "source": "user input"
+   },
+   "status": "customer_supplied",
+   "qualifications": [],
+   "permitted": [
+    "The brand says: \"A plant-based, ultra concentrated laundry liquid with a eucalyptus scent\"",
+    "Plant-based, ultra concentrated laundry liquid with a eucalyptus scent"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c12",
+   "fact_id": "e12",
+   "kind": "price",
+   "kinds": [
+    "price"
+   ],
+   "statement": "Listed price: 10.00 AUD",
+   "evidence": {
+    "quote": "\"price\": \"10.00\"",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"\"price\": \"10.00\"\""
+   ],
+   "restrictions": [
+    "Quote the listed price and currency only. It can change. Do not call it cheap, a deal or limited, and do not compare it."
+   ]
+  },
+  {
+   "id": "c13",
+   "fact_id": "e13",
+   "kind": "availability",
+   "kinds": [
+    "availability"
+   ],
+   "statement": "Listed availability at this shop: in stock",
+   "evidence": {
+    "quote": "\"availability\" : \"https://schema.org/InStock\"",
+    "source": "https://www.thewellstore.com.au/products/kin-kin-eucalyptus-ultra-concentrated-laundry-liquid-1050ml"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"\"availability\" : \"https://schema.org/InStock\"\""
+   ],
+   "restrictions": [
+    "Applies only to the shop and market it was listed in. Do not say it can be bought elsewhere."
+   ]
+  }
+ ],
+ "hooks": [
+  {
+   "angle": "measure",
+   "says": "See if your loads use more or less",
+   "camera": "Creator looks at camera and gestures to their laundry",
+   "on_screen_text": "Try it at home",
+   "why_relevant": "1050ml divided by 35ml equals 30 loads if every load uses the maximum the listing allows",
+   "viewer_motivation": "verify the listing's own numbers before switching",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "A question or test the footage can answer.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "claim_check",
+   "says": "Check if the bottle's own numbers add up",
+   "camera": "Creator holds the 1050ml bottle and a measuring cup",
+   "on_screen_text": "1050ml bottle",
+   "why_relevant": "1050ml divided by 35ml equals 30 loads if every load uses the maximum the listing allows",
+   "viewer_motivation": "verify the listing's own numbers before switching",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "Stakes depend on the viewer: reviewed by the editor step.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "test",
+   "says": "Measure 35ml for one load",
+   "camera": "Close-up of liquid poured into a measuring cup",
+   "on_screen_text": "Listing says 35ml per load",
+   "why_relevant": "1050ml divided by 35ml equals 30 loads if every load uses the maximum the listing allows",
+   "viewer_motivation": "verify the listing's own numbers before switching",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "Stakes depend on the viewer: reviewed by the editor step.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "detail",
+   "says": "1050ml divided by 35ml equals 30",
+   "camera": "Creator holds the measuring cup up to the camera",
+   "on_screen_text": "1050 ÷ 35 = 30",
+   "why_relevant": "1050ml divided by 35ml equals 30 loads if every load uses the maximum the listing allows",
+   "viewer_motivation": "verify the listing's own numbers before switching",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "Stakes depend on the viewer: reviewed by the editor step.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  }
+ ],
+ "script": {
+  "target_seconds": 30,
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "delivery": "to_camera",
+    "purpose": "hook",
+    "says": "See if your loads use more or less",
+    "camera": "Creator looks at camera and gestures to their laundry",
+    "on_screen_text": "Try it at home",
+    "broll": "",
+    "delivery_notes": "Conversational, direct to camera."
+   },
+   {
+    "start": 3,
+    "end": 11,
+    "delivery": "to_camera",
+    "purpose": "setup",
+    "says": "This is the 1050ml plant-based laundry liquid with eucalyptus scent.",
+    "camera": "Creator holds bottle up to camera.",
+    "on_screen_text": "Per the product page",
+    "broll": "",
+    "delivery_notes": "Natural and conversational tone."
+   },
+   {
+    "start": 11,
+    "end": 22,
+    "delivery": "to_camera",
+    "purpose": "proof",
+    "says": "The listing says it never needs more than 35ml per load, giving approximately 30 washes.",
+    "camera": "Creator unscrews cap and prepares to pour.",
+    "on_screen_text": "Per the product page",
+    "broll": "",
+    "delivery_notes": "Clear, measured pace."
+   },
+   {
+    "start": 22,
+    "end": 25,
+    "delivery": "creator_observation",
+    "purpose": "observation",
+    "says": "",
+    "camera": "Close-up of 35ml being poured into measuring cup.",
+    "on_screen_text": "1050ml ÷ 35ml = 30",
+    "broll": "",
+    "delivery_notes": "Informative, observational."
+   },
+   {
+    "start": 25,
+    "end": 30,
+    "delivery": "to_camera",
+    "purpose": "next_step",
+    "says": "Try that same maths with your own bottle.",
+    "camera": "Creator holds bottle and measuring cup.",
+    "on_screen_text": "",
+    "broll": "",
+    "delivery_notes": "Inviting and open-ended."
+   }
+  ]
+ },
+ "shots": [
+  {
+   "n": 1,
+   "timestamp": "0-3s",
+   "purpose": "hook",
+   "framing": "Medium shot",
+   "angle": "Eye level",
+   "action": "Creator looks at camera and gestures to their laundry",
+   "product_placement": "Centre-left",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "1050ml bottle"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural room tone",
+   "duration_s": 3
+  },
+  {
+   "n": 2,
+   "timestamp": "3-11s",
+   "purpose": "setup",
+   "framing": "Medium shot",
+   "angle": "Eye level",
+   "action": "Creator holds bottle up slightly.",
+   "product_placement": "Centre-left",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "1050ml bottle"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural room tone",
+   "duration_s": 8
+  },
+  {
+   "n": 3,
+   "timestamp": "11-22s",
+   "purpose": "proof",
+   "framing": "Medium shot",
+   "angle": "Eye level",
+   "action": "Creator unscrews cap.",
+   "product_placement": "Centre-left",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "1050ml bottle"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural room tone",
+   "duration_s": 11
+  },
+  {
+   "n": 4,
+   "timestamp": "22-25s",
+   "purpose": "observation",
+   "framing": "Close-up",
+   "angle": "Eye level",
+   "action": "Creator pours liquid into measuring cup.",
+   "product_placement": "Bottom centre",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "1050ml bottle",
+    "Measuring cup"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Sound of pouring liquid",
+   "duration_s": 3
+  },
+  {
+   "n": 5,
+   "timestamp": "25-30s",
+   "purpose": "next step",
+   "framing": "Medium shot",
+   "angle": "Eye level",
+   "action": "Creator holds bottle and cup, gestures to camera.",
+   "product_placement": "Centre-left",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "1050ml bottle",
+    "Measuring cup"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural room tone",
+   "duration_s": 5
+  }
+ ],
+ "filming_checklist": [
+  "Verify 35ml measurement is accurate",
+  "Ensure bottle stays out of bottom fifth of frame",
+  "Confirm on-screen text 'Per the product page' appears during fact beats",
+  "Use en-AU spelling in all on-screen text",
+  "Lens wiped",
+  "Quiet room for voice recording",
+  "Text and product kept out of the bottom fifth",
+  "Say only what you actually see in the observation moment"
+ ],
+ "claims": [
+  {
+   "wording": "The listing says: \"never requiring more than 35ml per load\"",
+   "evidence_ids": [
+    "e2"
+   ],
+   "status": "verified",
+   "qualification": "Keep the qualifier: never, never requiring more than."
+  },
+  {
+   "wording": "The listing says: \"giving you approximately 30 washes\"",
+   "evidence_ids": [
+    "e3"
+   ],
+   "status": "verified",
+   "qualification": "Keep the qualifier: approximately."
+  },
+  {
+   "wording": "The listing says: \"1050ml bottle.\"",
+   "evidence_ids": [
+    "e10"
+   ],
+   "status": "customer_supplied",
+   "qualification": ""
+  }
+ ],
+ "creator_guidance": {
+  "dos": [
+   "measure 35ml into the cup and explain the listing says approximately 30 washes, in one continuous take.",
+   "Have ready: 1050ml bottle, Measuring cup.",
+   "Keep the product label facing the camera when you mention the product.",
+   "Speak in your own natural voice (natural and conversational). Use contractions and let a short line sit next to a longer one.",
+   "In the observation moment, say one short, true sentence about what you actually see. Say only what you can see.",
+   "Where a number is calculated on screen, show the calculation and say where each figure comes from.",
+   "Show a clear paid-partnership disclosure if this is paid or gifted."
+  ],
+  "donts": [
+   "Don't claim guarantees 30 washes.",
+   "Don't claim works for every load.",
+   "Don't claim best value.",
+   "Don't claim cheapest option.",
+   "Don't claim safe for babies.",
+   "Read label wording as wording. Don't extend it to children, pets, skin, allergies or health.",
+   "Say the measured amount as the listing gives it. Do not turn it into a cap, scoop, spoon or cup, and do not say it works for every load.",
+   "Say the listing's figure as the listing's own, lightly attributed. Don't promise it to the viewer.",
+   "Show what you do. Leave the result to the footage."
+  ],
+  "can_adapt": [
+   "setup line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "proof line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "next step line: say the same idea in your own words. Keep every figure and its attribution exact."
+  ],
+  "must_say_exact": []
+ },
+ "concept": {
+  "id": "C",
+  "angle": "claim_check",
+  "viewer": "Australian households doing regular laundry",
+  "motivation": "verify the listing's own numbers before switching",
+  "objection": "not sure if the bottle really lasts as long as claimed",
+  "basis": [
+   "c10",
+   "c2",
+   "c3",
+   "d1"
+  ],
+  "interesting_because": "1050ml divided by 35ml equals 30 loads if every load uses the maximum the listing allows",
+  "tension": "listing's own numbers may not match real use",
+  "technique": "check the listing's own numbers against each other and invite the viewer to repeat it",
+  "opening_visual": "Creator holds the 1050ml bottle and a measuring cup",
+  "hook_promise": "check if the bottle's own numbers add up",
+  "story": [
+   "hook",
+   "setup",
+   "proof",
+   "observation",
+   "next_step"
+  ],
+  "product_entry": "Creator holds the bottle then pours into a measuring cup",
+  "demo": "measure 35ml into the cup and explain the listing says approximately 30 washes",
+  "left_open": "whether the viewer's actual loads use more or less than 35ml",
+  "payoff": "viewer can repeat the calculation with their own bottle",
+  "cta_reason": "the calculation ends in a check the viewer can do themselves",
+  "may_not_claim": [
+   "guarantees 30 washes",
+   "works for every load",
+   "best value",
+   "cheapest option",
+   "safe for babies"
+  ],
+  "lesson_use": {
+   "lesson": "claim-check",
+   "principle": "show one calculation the viewer can repeat",
+   "applies_as": "show 1050ml divided by 35ml equals 30, then say it is approximate and not a promise",
+   "shown_in_beat": 3
+  }
+ },
+ "alternates": [
+  {
+   "id": "A",
+   "angle": "educational_discovery",
+   "viewer": "Australian households wanting a plant-based wash",
+   "motivation": "natural ingredients without complicated chemistry",
+   "objection": "not sure if plant-based means actually clean",
+   "basis": [
+    "c1",
+    "c4",
+    "c5",
+    "c8",
+    "c9"
+   ],
+   "interesting_because": "a non toxic plant based laundry liquid that is grey water safe and septic safe, and contains no phosphorus",
+   "tension": "natural ingredients versus effective cleaning",
+   "technique": "read useful facts at the source",
+   "opening_visual": "Creator stands in a laundry holding the 1050ml bottle",
+   "hook_promise": "show what is actually inside a plant-based laundry liquid",
+   "story": [
+    "hook",
+    "setup",
+    "proof",
+    "observation",
+    "next_step"
+   ],
+   "product_entry": "Creator holds the bottle at chest height while listing facts",
+   "demo": "pour liquid into the cap and show the eucalyptus and lemon myrtle label",
+   "left_open": "whether the scent and clean result suit the viewer's household",
+   "payoff": "viewer can decide if a plant-based option fits their wash",
+   "cta_reason": "the facts invite the viewer to check the label themselves",
+   "may_not_claim": [
+    "safe for children",
+    "safe for pets",
+    "gentle on skin",
+    "medical benefit",
+    "kills germs",
+    "removes stains"
+   ],
+   "lesson_use": {
+    "lesson": "none",
+    "principle": "state the source's figure once, attributed",
+    "applies_as": "read the plant-based and non toxic claims from the listing without extending them",
+    "shown_in_beat": 2
+   }
+  },
+  {
+   "id": "B",
+   "angle": "curiosity_reveal",
+   "viewer": "Australian households doing regular laundry",
+   "motivation": "want a more natural wash without using lots of product",
+   "objection": "ultra concentrated sounds like it might be too strong or hard to dose",
+   "basis": [
+    "c2",
+    "c10",
+    "c3",
+    "d1"
+   ],
+   "interesting_because": "the listing says never more than 35ml per load and approximately 30 washes from a 1050ml bottle",
+   "tension": "small dose versus full bottle of washes",
+   "technique": "one specific, surprising detail withheld then shown",
+   "opening_visual": "Creator holds the 1050ml bottle and the cap side by side",
+   "hook_promise": "reveal how much laundry liquid one load actually needs",
+   "story": [
+    "hook",
+    "setup",
+    "proof",
+    "observation",
+    "next_step"
+   ],
+   "product_entry": "Creator holds the bottle, then pours into the cap",
+   "demo": "pour liquid up to the 35ml mark in the cap",
+   "left_open": "whether 35ml is enough for the viewer's machine and load size",
+   "payoff": "viewer sees the small measured dose for themselves",
+   "cta_reason": "the measured pour lets the viewer test the dose at home",
+   "may_not_claim": [
+    "35ml works for every load",
+    "exactly 30 washes",
+    "better value",
+    "cheaper than other brands",
+    "safe for sensitive skin"
+   ],
+   "lesson_use": {
+    "lesson": "limit",
+    "principle": "turn an amount into a challenge with a visible finish line",
+    "applies_as": "use the 35ml cap as the visible reference for one load",
+    "shown_in_beat": 3
+   }
+  }
+ ],
+ "audience": {
+  "primary_viewer": "Australian households doing regular laundry",
+  "situation": "Creator holds the 1050ml bottle and a measuring cup",
+  "pain_point": "listing's own numbers may not match real use",
+  "desired_outcome": "viewer can repeat the calculation with their own bottle",
+  "main_objection": "not sure if the bottle really lasts as long as claimed"
+ },
+ "strategy": {
+  "concept": "check if the bottle's own numbers add up",
+  "supporting_feature": "Bottle size is 1050ml",
+  "visual_proof": "measure 35ml into the cup and explain the listing says approximately 30 washes",
+  "emotional_motivation": "verify the listing's own numbers before switching",
+  "angle": "Claim check",
+  "test_variation": "educational_discovery: natural ingredients versus effective cleaning",
+  "rationale": "1050ml divided by 35ml equals 30 loads if every load uses the maximum the listing allows. Viewer and motivation are hypotheses to test, not facts about customers.",
+  "cta": "the calculation ends in a check the viewer can do themselves"
+ },
+ "testing_recommendations": [
+  "Test the \"educational_discovery\" concept against this one: natural ingredients versus effective cleaning",
+  "Test the \"curiosity_reveal\" concept against this one: small dose versus full bottle of washes",
+  "Test hook 1 against hook 2 on the same body.",
+  "Test the next step in the final beat against a plain question."
+ ],
+ "compliance": {
+  "disclosure": "Make any paid or gifted relationship clear at the start of the video, for example \"#ad\" or \"paid partnership with <brand>\". Australian guidance comes from the ACCC and Ad Standards (AANA Code of Ethics): advertising must be clearly identifiable as advertising. Guidance, not legal advice.",
+  "flags": [
+   "The script states a calculated figure (\"1050ml ÷ 35ml = 30\") without the condition it depends on.",
+   "The script is too short for this length (41 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler)."
+  ]
+ }
+}

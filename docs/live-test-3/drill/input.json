@@ -1,0 +1,14 @@
+{
+ "source": "FIXTURE product: fictional brand, page written for testing, NOT a real retailer listing",
+ "input": {
+  "platform": "TikTok",
+  "duration_s": 30,
+  "creator_style": "Natural and conversational",
+  "objective": "Consideration",
+  "market": "AU",
+  "product_name": "Forge 18V Drill Driver",
+  "product_info": "An 18V cordless drill driver with a 2.0Ah battery and a keyless chuck.",
+  "audience": "Home DIYers choosing a first cordless drill",
+  "url": "https://shop.example.test/products/drill"
+ }
+}

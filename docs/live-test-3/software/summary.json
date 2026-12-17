@@ -1,0 +1,76 @@
+{
+ "id": "software",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "source": "FIXTURE product: fictional brand, page written for testing, NOT a real retailer listing",
+ "wall_s": 44.414,
+ "model_calls": 6,
+ "prompt_tokens": 8046,
+ "completion_tokens": 3259,
+ "call_stages": [
+  [
+   "read",
+   4474,
+   {
+    "prompt_tokens": 3460,
+    "completion_tokens": 471
+   },
+   null,
+   "stop"
+  ],
+  [
+   "direct",
+   14159,
+   {
+    "prompt_tokens": 1402,
+    "completion_tokens": 1273
+   },
+   null,
+   "stop"
+  ],
+  [
+   "hookfix",
+   2001,
+   {
+    "prompt_tokens": 611,
+    "completion_tokens": 160
+   },
+   null,
+   "stop"
+  ],
+  [
+   "write",
+   11837,
+   {
+    "prompt_tokens": 1100,
+    "completion_tokens": 776
+   },
+   null,
+   "stop"
+  ],
+  [
+   "edit",
+   11132,
+   {
+    "prompt_tokens": 1021,
+    "completion_tokens": 530
+   },
+   null,
+   "stop"
+  ],
+  [
+   "rewrite",
+   744,
+   {
+    "prompt_tokens": 452,
+    "completion_tokens": 49
+   },
+   null,
+   "stop"
+  ]
+ ],
+ "ready": false,
+ "blockers": [
+  "The script is too short for this length (43 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler)."
+ ],
+ "completed": true
+}

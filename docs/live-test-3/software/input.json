@@ -1,0 +1,15 @@
+{
+ "source": "FIXTURE product: fictional brand, page written for testing, NOT a real retailer listing",
+ "input": {
+  "platform": "TikTok",
+  "duration_s": 30,
+  "creator_style": "Natural and conversational",
+  "objective": "Consideration",
+  "market": "AU",
+  "product_name": "TaskLoop",
+  "product_info": "A project planner for small teams with a free plan and a Pro plan.",
+  "offer": "14-day free trial of Pro",
+  "audience": "Freelancers and small teams who track work in spreadsheets",
+  "url": "https://shop.example.test/products/software"
+ }
+}

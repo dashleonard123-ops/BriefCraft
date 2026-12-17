@@ -1,0 +1,74 @@
+{
+ "id": "lure",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "source": "FIXTURE product: fictional brand, page written for testing, NOT a real retailer listing",
+ "wall_s": 47.115,
+ "model_calls": 6,
+ "prompt_tokens": 11299,
+ "completion_tokens": 3831,
+ "call_stages": [
+  [
+   "read",
+   8732,
+   {
+    "prompt_tokens": 3494,
+    "completion_tokens": 531
+   },
+   null,
+   "stop"
+  ],
+  [
+   "read",
+   6825,
+   {
+    "prompt_tokens": 3515,
+    "completion_tokens": 649
+   },
+   null,
+   "stop"
+  ],
+  [
+   "direct",
+   14038,
+   {
+    "prompt_tokens": 1483,
+    "completion_tokens": 1379
+   },
+   null,
+   "stop"
+  ],
+  [
+   "write",
+   12230,
+   {
+    "prompt_tokens": 1233,
+    "completion_tokens": 737
+   },
+   null,
+   "stop"
+  ],
+  [
+   "edit",
+   4595,
+   {
+    "prompt_tokens": 1023,
+    "completion_tokens": 500
+   },
+   null,
+   "stop"
+  ],
+  [
+   "rewrite",
+   629,
+   {
+    "prompt_tokens": 551,
+    "completion_tokens": 35
+   },
+   null,
+   "stop"
+  ]
+ ],
+ "ready": true,
+ "blockers": [],
+ "completed": true
+}

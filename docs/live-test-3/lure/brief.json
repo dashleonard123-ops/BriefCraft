@@ -1,0 +1,1202 @@
+{
+ "schema_version": "1.0",
+ "meta": {
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "generated_at": "2026-12-17T07:09:24.632Z",
+  "sources_mode": "url",
+  "elapsed_s": 47,
+  "usage": {
+   "prompt_tokens": 11299,
+   "completion_tokens": 3831
+  },
+  "stages": {
+   "research": {
+    "attempts": 2,
+    "ok": true,
+    "ms": 15557,
+    "prompt_tokens": 7009,
+    "completion_tokens": 1180,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "strategy": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 14038,
+    "prompt_tokens": 1483,
+    "completion_tokens": 1379,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "script": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 12230,
+    "prompt_tokens": 1233,
+    "completion_tokens": 737,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "review": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 4595,
+    "prompt_tokens": 1023,
+    "completion_tokens": 500,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "rewrite": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 629,
+    "prompt_tokens": 551,
+    "completion_tokens": 35,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "hooks": {
+    "attempts": 0,
+    "ok": true,
+    "ms": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "recovered": [
+     "written in the direct step"
+    ]
+   }
+  },
+  "warnings": [
+   "edit: the suggested rewrite did not improve the script, so the original lines were kept.",
+   "hooks: \"Three treble hooks and holographic scales\" was not used (words are not plain enough).",
+   "hooks: \"70 millimetres long and 7 grams\" was not used (words are not plain enough)."
+  ],
+  "v2": {
+   "version": "2.0",
+   "max_calls": 6,
+   "window": {
+    "before": 15000,
+    "after": 15000,
+    "windowed": false
+   },
+   "dropped_evidence": [],
+   "derived": [],
+   "signals": {
+    "measured": 4,
+    "rich_facts": 4,
+    "price": 3,
+    "visual": 3,
+    "observable_result": 3,
+    "surprising": 4
+   },
+   "frameworks_offered": [
+    "educational_discovery",
+    "curiosity_reveal",
+    "prediction_demo",
+    "product_exploration",
+    "honest_test"
+   ],
+   "lessons_offered": [
+    {
+     "id": "prediction",
+     "reasons": [
+      "observable_result 3"
+     ]
+    },
+    {
+     "id": "same-detail",
+     "reasons": [
+      "visual 3"
+     ]
+    }
+   ],
+   "rejected_hooks": [
+    {
+     "says": "Three treble hooks and holographic scales",
+     "reasons": [
+      "words are not plain enough"
+     ]
+    },
+    {
+     "says": "70 millimetres long and 7 grams",
+     "reasons": [
+      "words are not plain enough"
+     ]
+    }
+   ],
+   "rewrite": {
+    "attempted": true,
+    "adopted": false,
+    "lines": [
+     "B4"
+    ],
+    "flags_before": 1,
+    "flags_after": 1
+   },
+   "critic": {
+    "fail": 1,
+    "weak": 0,
+    "pass": 8,
+    "band": "usable_with_edits",
+    "verdicts": [
+     {
+      "criterion": "hook_curiosity",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The question about shore or boat casting targets a specific viewer decision.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "promise_delivered",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "All seven facts are listed across beats B2 through B6 before the final beat.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "beat_logic",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The sequence moves logically from hook to specs, features, and payoff.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "sounds_spoken",
+      "verdict": "fail",
+      "quote": "Weighted for long casts.",
+      "reason": "This is a fragment, not a natural spoken sentence.",
+      "fix_hint": "Change to a complete sentence like It is weighted for long casts.",
+      "target": "B4"
+     },
+     {
+      "criterion": "product_natural",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The creator physically turns the lure to show the finish and hooks.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "filmable",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "Showing a small lure and speaking facts is easily filmed on a phone within the time.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "benefits_supported",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "The long cast benefit is supported by the stated 7g weight.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "cta_reason",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "Checking the page follows from presenting facts about local water fit.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "lesson_applied",
+      "verdict": "pass",
+      "quote": "",
+      "reason": "Beat B2 shares only page facts about the product while showing it.",
+      "fix_hint": ""
+     }
+    ],
+    "discarded": 1
+   },
+   "capacity_s": 40,
+   "speech": {
+    "perBeat": [
+     {
+      "id": "B1",
+      "words": 8,
+      "seconds": 3,
+      "wps": 2.67
+     },
+     {
+      "id": "B2",
+      "words": 8,
+      "seconds": 4,
+      "wps": 2
+     },
+     {
+      "id": "B3",
+      "words": 8,
+      "seconds": 6,
+      "wps": 1.33
+     },
+     {
+      "id": "B4",
+      "words": 4,
+      "seconds": 4,
+      "wps": 1
+     },
+     {
+      "id": "B5",
+      "words": 0,
+      "seconds": 3,
+      "wps": 0
+     },
+     {
+      "id": "B6",
+      "words": 7,
+      "seconds": 5,
+      "wps": 1.4
+     },
+     {
+      "id": "B7",
+      "words": 12,
+      "seconds": 5,
+      "wps": 2.4
+     }
+    ],
+    "longestSentence": 12,
+    "sentenceSpread": 8,
+    "contractionRate": 0.043,
+    "specMentions": 2,
+    "documentPhrases": 1,
+    "questions": 1
+   },
+   "flags": [
+    {
+     "code": "timing_short",
+     "severity": "review",
+     "target": "brief",
+     "quote": "47 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler",
+     "source": "code",
+     "text": "The script is too short for this length (47 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler)."
+    },
+    {
+     "code": "critic_fail",
+     "severity": "review",
+     "target": "B4",
+     "quote": "This is a fragment, not a natural spoken sentence. (“Weighted for long casts.”)",
+     "source": "critic",
+     "text": "Creative review: This is a fragment, not a natural spoken sentence. (“Weighted for long casts.”)"
+    }
+   ],
+   "calls": [
+    {
+     "stage": "research",
+     "attempt": 1,
+     "prompt_tokens": 3494,
+     "completion_tokens": 531,
+     "ms": 8732
+    },
+    {
+     "stage": "research",
+     "attempt": 2,
+     "prompt_tokens": 3515,
+     "completion_tokens": 649,
+     "ms": 6825
+    },
+    {
+     "stage": "strategy",
+     "attempt": 1,
+     "prompt_tokens": 1483,
+     "completion_tokens": 1379,
+     "ms": 14038
+    },
+    {
+     "stage": "script",
+     "attempt": 1,
+     "prompt_tokens": 1233,
+     "completion_tokens": 737,
+     "ms": 12230
+    },
+    {
+     "stage": "review",
+     "attempt": 1,
+     "prompt_tokens": 1023,
+     "completion_tokens": 500,
+     "ms": 4595
+    },
+    {
+     "stage": "rewrite",
+     "attempt": 1,
+     "prompt_tokens": 551,
+     "completion_tokens": 35,
+     "ms": 629
+    }
+   ],
+   "calls_used": 6
+  },
+  "source_url": "https://shop.example.test/products/lure",
+  "market": {
+   "code": "AU",
+   "name": "Australia",
+   "source": "customer"
+  },
+  "ledger_problems": [],
+  "recommended_duration_s": 25,
+  "creator_ready": true,
+  "blockers": [],
+  "retrieval": {
+   "lessons": [
+    {
+     "id": "prediction",
+     "role": "transfer",
+     "framework": "prediction",
+     "score": 3,
+     "reasons": [
+      "observable_result 3"
+     ]
+    },
+    {
+     "id": "same-detail",
+     "role": "transfer",
+     "framework": "same-detail",
+     "score": 3,
+     "reasons": [
+      "visual 3"
+     ]
+    }
+   ],
+   "characteristics": {
+    "measured": 4,
+    "rich_facts": 4,
+    "price": 3,
+    "visual": 3,
+    "observable_result": 3,
+    "surprising": 4
+   },
+   "fallback": false,
+   "note": "Principle cards offered by the product's own signals.",
+   "techniques": [
+    {
+     "id": "educational_discovery",
+     "reasons": "Read facts from the product page while showing close-ups"
+    }
+   ],
+   "closing": "next step that follows from the concept",
+   "techniqueFallback": false
+  }
+ },
+ "input": {
+  "url": "https://shop.example.test/products/lure",
+  "product_info": "A 70mm sinking minnow lure for casting from shore or boat.",
+  "product_name": "Ripple Minnow Lure",
+  "audience": "Anglers choosing a lure for local waters",
+  "objective": "Consideration",
+  "platform": "TikTok",
+  "duration_s": 30,
+  "creator_style": "Natural and conversational",
+  "market": "AU"
+ },
+ "lead_hook_index": 0,
+ "usage_rights": {
+  "brand": "Not confirmed",
+  "creator": "Not confirmed",
+  "campaign": "Not confirmed",
+  "delivery_date": "Not confirmed",
+  "videos": "Not confirmed",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920 minimum",
+  "raw_footage": "Not confirmed",
+  "edited_footage": "Not confirmed",
+  "revisions": "Not confirmed",
+  "organic_use": "Not confirmed",
+  "paid_use": "Not confirmed",
+  "licence_length": "Not confirmed",
+  "channels": "Not confirmed",
+  "territory": "Not confirmed",
+  "exclusivity": "Not confirmed",
+  "whitelisting": "Not confirmed",
+  "spark_ads": "Not confirmed",
+  "other_terms": "",
+  "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+ },
+ "product": {
+  "name": "Ripple Minnow 70mm Sinking Lure",
+  "brand": "Ripple",
+  "category": "Fishing Lure",
+  "summary": "The Ripple Minnow is a 70mm sinking lure weighing 7g with three treble hooks. It features a holographic scale finish and is weighted for long casts."
+ },
+ "evidence": [
+  {
+   "id": "e1",
+   "fact": "Product name is Ripple Minnow 70mm Sinking Lure",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "Ripple Minnow 70mm Sinking Lure"
+  },
+  {
+   "id": "e2",
+   "fact": "Length is 70mm",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "70mm long and 7g."
+  },
+  {
+   "id": "e3",
+   "fact": "Weight is 7g",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "70mm long and 7g."
+  },
+  {
+   "id": "e4",
+   "fact": "It is a sinking lure",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "Sinking lure with three treble hooks."
+  },
+  {
+   "id": "e5",
+   "fact": "It has three treble hooks",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "Sinking lure with three treble hooks."
+  },
+  {
+   "id": "e6",
+   "fact": "Available in six colours",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "Available in six colours."
+  },
+  {
+   "id": "e7",
+   "fact": "Features a holographic scale finish",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "Holographic scale finish."
+  },
+  {
+   "id": "e8",
+   "fact": "Weighted for long casts",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "Weighted for long casts."
+  },
+  {
+   "id": "e9",
+   "fact": "Price is 12.50 AUD",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "\"price\":\"12.50\",\"priceCurrency\":\"AUD\""
+  },
+  {
+   "id": "e10",
+   "fact": "Availability is in stock",
+   "label": "verified",
+   "source": "https://shop.example.test/products/lure",
+   "excerpt": "\"availability\":\"https://schema.org/InStock\""
+  },
+  {
+   "id": "e11",
+   "fact": "Suitable for casting from shore or boat",
+   "label": "customer_supplied",
+   "source": "user input",
+   "excerpt": "A 70mm sinking minnow lure for casting from shore or boat."
+  }
+ ],
+ "assumptions": [
+  "The product falls under the fishing lure category."
+ ],
+ "ledger": [
+  {
+   "id": "c1",
+   "fact_id": "e1",
+   "kind": "identity",
+   "kinds": [
+    "identity"
+   ],
+   "statement": "Product name is Ripple Minnow 70mm Sinking Lure",
+   "evidence": {
+    "quote": "Ripple Minnow 70mm Sinking Lure",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Ripple Minnow 70mm Sinking Lure\"",
+    "Product name is Ripple Minnow 70mm Sinking Lure"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c2",
+   "fact_id": "e2",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Length is 70mm",
+   "evidence": {
+    "quote": "70mm long and 7g.",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"70mm long and 7g.\"",
+    "Length is 70mm"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c3",
+   "fact_id": "e3",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Weight is 7g",
+   "evidence": {
+    "quote": "70mm long and 7g.",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"70mm long and 7g.\"",
+    "Weight is 7g"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c4",
+   "fact_id": "e4",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "It is a sinking lure",
+   "evidence": {
+    "quote": "Sinking lure with three treble hooks.",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Sinking lure with three treble hooks.\"",
+    "It is a sinking lure"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c5",
+   "fact_id": "e5",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "It has three treble hooks",
+   "evidence": {
+    "quote": "Sinking lure with three treble hooks.",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Sinking lure with three treble hooks.\"",
+    "It has three treble hooks"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c6",
+   "fact_id": "e6",
+   "kind": "availability",
+   "kinds": [
+    "availability"
+   ],
+   "statement": "Available in six colours",
+   "evidence": {
+    "quote": "Available in six colours.",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Available in six colours.\""
+   ],
+   "restrictions": [
+    "Applies only to the shop and market it was listed in. Do not say it can be bought elsewhere."
+   ]
+  },
+  {
+   "id": "c7",
+   "fact_id": "e7",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Features a holographic scale finish",
+   "evidence": {
+    "quote": "Holographic scale finish.",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Holographic scale finish.\"",
+    "Features a holographic scale finish"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c8",
+   "fact_id": "e8",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Weighted for long casts",
+   "evidence": {
+    "quote": "Weighted for long casts.",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Weighted for long casts.\"",
+    "Weighted for long casts"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c9",
+   "fact_id": "e9",
+   "kind": "price",
+   "kinds": [
+    "price"
+   ],
+   "statement": "Price is 12.50 AUD",
+   "evidence": {
+    "quote": "\"price\":\"12.50\",\"priceCurrency\":\"AUD\"",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"\"price\":\"12.50\",\"priceCurrency\":\"AUD\"\""
+   ],
+   "restrictions": [
+    "Quote the listed price and currency only. It can change. Do not call it cheap, a deal or limited, and do not compare it."
+   ]
+  },
+  {
+   "id": "c10",
+   "fact_id": "e10",
+   "kind": "availability",
+   "kinds": [
+    "availability"
+   ],
+   "statement": "Availability is in stock",
+   "evidence": {
+    "quote": "\"availability\":\"https://schema.org/InStock\"",
+    "source": "https://shop.example.test/products/lure"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"\"availability\":\"https://schema.org/InStock\"\""
+   ],
+   "restrictions": [
+    "Applies only to the shop and market it was listed in. Do not say it can be bought elsewhere."
+   ]
+  },
+  {
+   "id": "c11",
+   "fact_id": "e11",
+   "kind": "compatibility",
+   "kinds": [
+    "compatibility"
+   ],
+   "statement": "Suitable for casting from shore or boat",
+   "evidence": {
+    "quote": "A 70mm sinking minnow lure for casting from shore or boat.",
+    "source": "user input"
+   },
+   "status": "customer_supplied",
+   "qualifications": [],
+   "permitted": [
+    "The brand says: \"A 70mm sinking minnow lure for casting from shore or boat.\"",
+    "Suitable for casting from shore or boat"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  }
+ ],
+ "hooks": [
+  {
+   "angle": "check",
+   "says": "Does this lure suit shore or boat casting?",
+   "camera": "Creator holds lure outdoors",
+   "on_screen_text": "Shore or boat",
+   "why_relevant": "A 70mm sinking lure at 7g carries three treble hooks and a holographic scale finish, weighted for long casts",
+   "viewer_motivation": "Want to know if the lure suits shore and boat casting",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "A question or test the footage can answer.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "test",
+   "says": "Seven facts about this 70mm sinking lure",
+   "camera": "Static close-up of lure in hand",
+   "on_screen_text": "70mm, 7g, sinking",
+   "why_relevant": "A 70mm sinking lure at 7g carries three treble hooks and a holographic scale finish, weighted for long casts",
+   "viewer_motivation": "Want to know if the lure suits shore and boat casting",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "Stakes depend on the viewer: reviewed by the editor step.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "label",
+   "says": "Ripple Minnow 70mm Sinking Lure facts",
+   "camera": "Lure on flat surface",
+   "on_screen_text": "Product page facts",
+   "why_relevant": "A 70mm sinking lure at 7g carries three treble hooks and a holographic scale finish, weighted for long casts",
+   "viewer_motivation": "Want to know if the lure suits shore and boat casting",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "Stakes depend on the viewer: reviewed by the editor step.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  }
+ ],
+ "script": {
+  "target_seconds": 30,
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "delivery": "to_camera",
+    "purpose": "hook",
+    "says": "Does this lure suit shore or boat casting?",
+    "camera": "Creator holds lure outdoors",
+    "on_screen_text": "Shore or boat",
+    "broll": "",
+    "delivery_notes": "Conversational, direct to camera"
+   },
+   {
+    "start": 3,
+    "end": 7,
+    "delivery": "to_camera",
+    "purpose": "setup",
+    "says": "The listing says it's 70mm long and 7g.",
+    "camera": "Turn the lure to show its size and weight.",
+    "on_screen_text": "70mm long and 7g",
+    "broll": "",
+    "delivery_notes": "Natural and conversational"
+   },
+   {
+    "start": 7,
+    "end": 13,
+    "delivery": "to_camera",
+    "purpose": "proof",
+    "says": "It's a sinking lure with three treble hooks.",
+    "camera": "Close-up on the three treble hooks.",
+    "on_screen_text": "Sinking lure with three treble hooks",
+    "broll": "",
+    "delivery_notes": "Clear and factual"
+   },
+   {
+    "start": 13,
+    "end": 17,
+    "delivery": "to_camera",
+    "purpose": "turn",
+    "says": "Weighted for long casts.",
+    "camera": "Show the weighted body of the lure.",
+    "on_screen_text": "Weighted for long casts",
+    "broll": "",
+    "delivery_notes": "Informative"
+   },
+   {
+    "start": 17,
+    "end": 20,
+    "delivery": "creator_observation",
+    "purpose": "observation",
+    "says": "",
+    "camera": "Hold the lure steady in natural light.",
+    "on_screen_text": "",
+    "broll": "",
+    "delivery_notes": "Pause to let the viewer look at the product"
+   },
+   {
+    "start": 20,
+    "end": 25,
+    "delivery": "to_camera",
+    "purpose": "payoff",
+    "says": "Six colours and a holographic scale finish.",
+    "camera": "Tilt the lure to catch the light on the finish.",
+    "on_screen_text": "Available in six colours",
+    "broll": "",
+    "delivery_notes": "Conversational"
+   },
+   {
+    "start": 25,
+    "end": 30,
+    "delivery": "to_camera",
+    "purpose": "next_step",
+    "says": "Check the product page to see if it fits your local waters.",
+    "camera": "Creator holds the lure and looks at the lens.",
+    "on_screen_text": "Check the product page",
+    "broll": "",
+    "delivery_notes": "Helpful suggestion"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "n": 1,
+   "timestamp": "0-3s",
+   "purpose": "hook",
+   "framing": "Close-up selfie style",
+   "angle": "Eye level",
+   "action": "Creator holds lure outdoors",
+   "product_placement": "Centre-left of frame",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Ripple Minnow Lure"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural ambient sound",
+   "duration_s": 3
+  },
+  {
+   "n": 2,
+   "timestamp": "3-7s",
+   "purpose": "setup",
+   "framing": "Extreme close-up",
+   "angle": "Eye level",
+   "action": "Turn the lure in hand to show its body and weight.",
+   "product_placement": "Centre-left of frame",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Ripple Minnow Lure"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural ambient sound",
+   "duration_s": 4
+  },
+  {
+   "n": 3,
+   "timestamp": "7-13s",
+   "purpose": "proof",
+   "framing": "Macro close-up",
+   "angle": "Eye level",
+   "action": "Angle the lure to clearly display the three treble hooks.",
+   "product_placement": "Centre-left of frame",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Ripple Minnow Lure"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural ambient sound",
+   "duration_s": 6
+  },
+  {
+   "n": 4,
+   "timestamp": "13-17s",
+   "purpose": "turn",
+   "framing": "Extreme close-up",
+   "angle": "Eye level",
+   "action": "Turn the lure in hand to show its body and weight.",
+   "product_placement": "Centre-left of frame",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Ripple Minnow Lure"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural ambient sound",
+   "duration_s": 4
+  },
+  {
+   "n": 5,
+   "timestamp": "17-20s",
+   "purpose": "observation",
+   "framing": "Close-up selfie style",
+   "angle": "Eye level",
+   "action": "Hold the lure up to the lens in natural light, then keep it steady.",
+   "product_placement": "Centre-left of frame",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Ripple Minnow Lure"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural ambient sound",
+   "duration_s": 3
+  },
+  {
+   "n": 6,
+   "timestamp": "20-30s",
+   "purpose": "payoff",
+   "framing": "Medium close-up",
+   "angle": "Eye level",
+   "action": "Tilt the lure to show the holographic scale finish, then hold it while speaking.",
+   "product_placement": "Centre-left of frame",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Ripple Minnow Lure"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Natural ambient sound",
+   "duration_s": 10
+  }
+ ],
+ "filming_checklist": [
+  "Film in natural daylight",
+  "Ensure product stays out of bottom fifth and right edge",
+  "Verify en-AU spelling and vocabulary",
+  "Confirm no results or availability claims are made",
+  "Lens wiped",
+  "Quiet room for voice recording",
+  "Text and product kept out of the bottom fifth",
+  "Say only what you actually see in the observation moment"
+ ],
+ "claims": [
+  {
+   "wording": "The listing says: \"Sinking lure with three treble hooks.\"",
+   "evidence_ids": [
+    "e4"
+   ],
+   "status": "verified",
+   "qualification": ""
+  },
+  {
+   "wording": "The listing says: \"Sinking lure with three treble hooks.\"",
+   "evidence_ids": [
+    "e5"
+   ],
+   "status": "verified",
+   "qualification": ""
+  },
+  {
+   "wording": "The listing says: \"Ripple Minnow 70mm Sinking Lure\"",
+   "evidence_ids": [
+    "e1"
+   ],
+   "status": "verified",
+   "qualification": ""
+  }
+ ],
+ "creator_guidance": {
+  "dos": [
+   "Creator turns the lure to show the holographic scale finish and three treble hooks, in one continuous take.",
+   "Have ready: Ripple Minnow Lure.",
+   "Keep the product label facing the camera when you mention the product.",
+   "Speak in your own natural voice (natural and conversational). Use contractions and let a short line sit next to a longer one.",
+   "In the observation moment, say one short, true sentence about what you actually see. Say only what you can see.",
+   "Show a clear paid-partnership disclosure if this is paid or gifted."
+  ],
+  "donts": [
+   "Don't claim catches fish.",
+   "Don't claim best for local waters.",
+   "Don't claim guaranteed results.",
+   "Don't say where else the product can be bought.",
+   "Quote the listed price and currency only. It can change. Don't call it cheap or a deal.",
+   "Don't invent a history with the product, a customer's words, or a result you haven't filmed.",
+   "Don't edit inside a test or show a result that isn't the real one.",
+   "Don't use another brand's logo or product in frame."
+  ],
+  "can_adapt": [
+   "setup line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "proof line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "turn line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "payoff line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "next step line: say the same idea in your own words. Keep every figure and its attribution exact."
+  ],
+  "must_say_exact": []
+ },
+ "concept": {
+  "id": "A",
+  "angle": "educational_discovery",
+  "viewer": "Anglers choosing a lure for local waters",
+  "motivation": "Want to know if the lure suits shore and boat casting",
+  "objection": "Unsure if a sinking minnow is worth trying",
+  "basis": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6",
+   "c7",
+   "c8"
+  ],
+  "interesting_because": "A 70mm sinking lure at 7g carries three treble hooks and a holographic scale finish, weighted for long casts",
+  "tension": "Small size versus casting distance",
+  "technique": "Read facts from the product page while showing close-ups",
+  "opening_visual": "Creator holds the Ripple Minnow 70mm Sinking Lure in palm",
+  "hook_promise": "Seven facts about the Ripple Minnow 70mm Sinking Lure",
+  "story": [
+   "hook",
+   "setup",
+   "proof",
+   "turn",
+   "observation",
+   "payoff",
+   "next_step"
+  ],
+  "product_entry": "Creator holds the lure up to the lens in natural light",
+  "demo": "Creator turns the lure to show the holographic scale finish and three treble hooks",
+  "left_open": "Whether the viewer finds the facts useful",
+  "payoff": "Creator lists the size, weight, sink type, hooks, colours and finish",
+  "cta_reason": "The facts give the viewer enough to consider the lure",
+  "may_not_claim": [
+   "catches fish",
+   "best for local waters",
+   "guaranteed results"
+  ],
+  "lesson_use": {
+   "lesson": "none",
+   "principle": "Read verified facts aloud while showing the product",
+   "applies_as": "The creator shares only page facts about the Ripple Minnow",
+   "shown_in_beat": 2
+  }
+ },
+ "alternates": [
+  {
+   "id": "B",
+   "angle": "curiosity_reveal",
+   "viewer": "Anglers choosing a lure for local waters",
+   "motivation": "Curious about what makes this sinking minnow different",
+   "objection": "Thinks all 70mm lures are the same",
+   "basis": [
+    "c2",
+    "c3",
+    "c7",
+    "c8"
+   ],
+   "interesting_because": "It is 70mm long, weighs 7g, sinks, and is weighted for long casts",
+   "tension": "A light lure that casts far",
+   "technique": "Withhold the weight until the reveal",
+   "opening_visual": "Creator holds the lure without showing the packaging",
+   "hook_promise": "One detail about this sinking lure surprises most anglers",
+   "story": [
+    "hook",
+    "setup",
+    "proof",
+    "turn",
+    "observation",
+    "payoff",
+    "next_step"
+   ],
+   "product_entry": "Lure appears in the creator's hand at the hook",
+   "demo": "Creator shows the lure, then states the 7g weight and long-cast weighting",
+   "left_open": "Whether the reveal changes the viewer's mind",
+   "payoff": "Creator reveals the holographic scale finish and three treble hooks",
+   "cta_reason": "The surprising detail makes the lure worth a closer look",
+   "may_not_claim": [
+    "casts further than other lures",
+    "works in all conditions",
+    "guaranteed catch"
+   ],
+   "lesson_use": {
+    "lesson": "none",
+    "principle": "Hold one detail back, then show it",
+    "applies_as": "The 7g weight is withheld until the middle of the video",
+    "shown_in_beat": 3
+   }
+  },
+  {
+   "id": "C",
+   "angle": "product_exploration",
+   "viewer": "Anglers choosing a lure for local waters",
+   "motivation": "Wants to see the lure's features before deciding",
+   "objection": "Photos do not show the real finish or hooks",
+   "basis": [
+    "c1",
+    "c4",
+    "c5",
+    "c6",
+    "c7"
+   ],
+   "interesting_because": "Six colours and a holographic scale finish are visible features",
+   "tension": "Online listing versus real-life look",
+   "technique": "Show two or more visible features in one take",
+   "opening_visual": "Creator places the lure on a flat surface in daylight",
+   "hook_promise": "A close look at the Ripple Minnow 70mm Sinking Lure",
+   "story": [
+    "hook",
+    "setup",
+    "proof",
+    "turn",
+    "observation",
+    "payoff",
+    "next_step"
+   ],
+   "product_entry": "Lure is placed on a surface in natural light",
+   "demo": "Creator tilts the lure to show the holographic finish and points to the three treble hooks",
+   "left_open": "Which colour the viewer prefers",
+   "payoff": "Creator mentions six colours are available",
+   "cta_reason": "Seeing the features helps the viewer decide",
+   "may_not_claim": [
+    "best colour",
+    "most popular colour",
+    "fish prefer this finish"
+   ],
+   "lesson_use": {
+    "lesson": "none",
+    "principle": "Keep one detail in frame while showing another feature",
+    "applies_as": "The lure stays in frame while the finish and hooks are shown",
+    "shown_in_beat": 4
+   }
+  }
+ ],
+ "audience": {
+  "primary_viewer": "Anglers choosing a lure for local waters",
+  "situation": "Creator holds the Ripple Minnow 70mm Sinking Lure in palm",
+  "pain_point": "Small size versus casting distance",
+  "desired_outcome": "Creator lists the size, weight, sink type, hooks, colours and finish",
+  "main_objection": "Unsure if a sinking minnow is worth trying"
+ },
+ "strategy": {
+  "concept": "Seven facts about the Ripple Minnow 70mm Sinking Lure",
+  "supporting_feature": "Product name is Ripple Minnow 70mm Sinking Lure",
+  "visual_proof": "Creator turns the lure to show the holographic scale finish and three treble hooks",
+  "emotional_motivation": "Want to know if the lure suits shore and boat casting",
+  "angle": "Educational discovery",
+  "test_variation": "curiosity_reveal: A light lure that casts far",
+  "rationale": "A 70mm sinking lure at 7g carries three treble hooks and a holographic scale finish, weighted for long casts. Viewer and motivation are hypotheses to test, not facts about customers.",
+  "cta": "The facts give the viewer enough to consider the lure"
+ },
+ "testing_recommendations": [
+  "Test the \"curiosity_reveal\" concept against this one: A light lure that casts far",
+  "Test the \"product_exploration\" concept against this one: Online listing versus real-life look",
+  "Test hook 1 against hook 2 on the same body.",
+  "Test the next step in the final beat against a plain question."
+ ],
+ "compliance": {
+  "disclosure": "Make any paid or gifted relationship clear at the start of the video, for example \"#ad\" or \"paid partnership with <brand>\". Australian guidance comes from the ACCC and Ad Standards (AANA Code of Ethics): advertising must be clearly identifiable as advertising. Guidance, not legal advice.",
+  "flags": [
+   "The script is too short for this length (47 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler).",
+   "Creative review: This is a fragment, not a natural spoken sentence. (“Weighted for long casts.”)"
+  ]
+ }
+}

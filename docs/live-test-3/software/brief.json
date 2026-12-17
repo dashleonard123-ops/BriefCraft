@@ -1,0 +1,1044 @@
+{
+ "schema_version": "1.0",
+ "meta": {
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "generated_at": "2026-12-17T07:10:36.241Z",
+  "sources_mode": "url",
+  "elapsed_s": 44,
+  "usage": {
+   "prompt_tokens": 8046,
+   "completion_tokens": 3259
+  },
+  "stages": {
+   "research": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 4473,
+    "prompt_tokens": 3460,
+    "completion_tokens": 471,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "strategy": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 14159,
+    "prompt_tokens": 1402,
+    "completion_tokens": 1273,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "hook_fix": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 2001,
+    "prompt_tokens": 611,
+    "completion_tokens": 160,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "script": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 11837,
+    "prompt_tokens": 1100,
+    "completion_tokens": 776,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "review": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 11132,
+    "prompt_tokens": 1021,
+    "completion_tokens": 530,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "rewrite": {
+    "attempts": 1,
+    "ok": true,
+    "ms": 744,
+    "prompt_tokens": 452,
+    "completion_tokens": 49,
+    "reasoning_tokens": 0,
+    "recovered": []
+   },
+   "hooks": {
+    "attempts": 0,
+    "ok": true,
+    "ms": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "reasoning_tokens": 0,
+    "recovered": [
+     "written in the direct step"
+    ]
+   }
+  },
+  "warnings": [
+   "hooks: \"Can you add a fourth project on the free plan?\" was not used (longer than eight words; carries more than one idea).",
+   "hooks: \"The three-project wall explained\" was not used (does not name what is being tested; words are not plain enough).",
+   "hooks: \"Pro includes unlimited projects per the listing\" was not used (words are not plain enough).",
+   "hooks: \"TaskLoop Pro allows unlimited projects.\" was not used (words are not plain enough)."
+  ],
+  "v2": {
+   "version": "2.0",
+   "max_calls": 6,
+   "window": {
+    "before": 15000,
+    "after": 15000,
+    "windowed": false
+   },
+   "dropped_evidence": [],
+   "derived": [],
+   "signals": {
+    "measured": 1,
+    "rich_facts": 3,
+    "price": 3,
+    "constraint": 2,
+    "observable_result": 3,
+    "surprising": 2
+   },
+   "frameworks_offered": [
+    "educational_discovery",
+    "curiosity_reveal",
+    "prediction_demo",
+    "honest_test",
+    "everyday_inconvenience"
+   ],
+   "lessons_offered": [
+    {
+     "id": "prediction",
+     "reasons": [
+      "observable_result 3"
+     ]
+    }
+   ],
+   "rejected_hooks": [
+    {
+     "says": "Can you add a fourth project on the free plan?",
+     "reasons": [
+      "longer than eight words",
+      "carries more than one idea"
+     ]
+    },
+    {
+     "says": "The three-project wall explained",
+     "reasons": [
+      "does not name what is being tested",
+      "words are not plain enough"
+     ]
+    },
+    {
+     "says": "Pro includes unlimited projects per the listing",
+     "reasons": [
+      "words are not plain enough"
+     ]
+    },
+    {
+     "says": "TaskLoop Pro allows unlimited projects.",
+     "reasons": [
+      "words are not plain enough"
+     ]
+    }
+   ],
+   "rewrite": {
+    "attempted": true,
+    "adopted": true,
+    "lines": [
+     "B7",
+     "B6"
+    ],
+    "flags_before": 2,
+    "flags_after": 1
+   },
+   "critic": {
+    "fail": 0,
+    "weak": 0,
+    "pass": 6,
+    "band": "strong",
+    "verdicts": [
+     {
+      "criterion": "hook_curiosity",
+      "verdict": "pass",
+      "quote": "How many projects does TaskLoop Free allow?",
+      "reason": "Directly targets a specific user limitation.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "promise_delivered",
+      "verdict": "pass",
+      "quote": "Pro includes unlimited projects and calendar sync.",
+      "reason": "The payoff beat answers the hook's question.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "beat_logic",
+      "verdict": "pass",
+      "quote": "Let's see what happens at four.",
+      "reason": "Sequence moves logically from cap to test to result.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "sounds_spoken",
+      "verdict": "pass",
+      "quote": "I'm testing the free plan right now.",
+      "reason": "Dialogue is conversational and natural.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "product_natural",
+      "verdict": "pass",
+      "quote": "The listing says TaskLoop Free includes up to 3 projects.",
+      "reason": "Product is central to the demonstration.",
+      "fix_hint": ""
+     },
+     {
+      "criterion": "filmable",
+      "verdict": "pass",
+      "quote": "Tap 'add project' until the limit appears",
+      "reason": "Simple screen recording on a phone.",
+      "fix_hint": ""
+     }
+    ],
+    "discarded": 4
+   },
+   "capacity_s": 32,
+   "speech": {
+    "perBeat": [
+     {
+      "id": "B1",
+      "words": 7,
+      "seconds": 3,
+      "wps": 2.33
+     },
+     {
+      "id": "B2",
+      "words": 7,
+      "seconds": 4,
+      "wps": 1.75
+     },
+     {
+      "id": "B3",
+      "words": 10,
+      "seconds": 6,
+      "wps": 1.67
+     },
+     {
+      "id": "B4",
+      "words": 6,
+      "seconds": 4,
+      "wps": 1.5
+     },
+     {
+      "id": "B5",
+      "words": 0,
+      "seconds": 3,
+      "wps": 0
+     },
+     {
+      "id": "B6",
+      "words": 4,
+      "seconds": 5,
+      "wps": 0.8
+     },
+     {
+      "id": "B7",
+      "words": 9,
+      "seconds": 5,
+      "wps": 1.8
+     }
+    ],
+    "longestSentence": 10,
+    "sentenceSpread": 6,
+    "contractionRate": 0.047,
+    "specMentions": 0,
+    "documentPhrases": 1,
+    "questions": 1
+   },
+   "flags": [
+    {
+     "code": "timing_short",
+     "severity": "block",
+     "target": "brief",
+     "quote": "43 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler",
+     "source": "code",
+     "text": "The script is too short for this length (43 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler)."
+    }
+   ],
+   "calls": [
+    {
+     "stage": "research",
+     "attempt": 1,
+     "prompt_tokens": 3460,
+     "completion_tokens": 471,
+     "ms": 4473
+    },
+    {
+     "stage": "strategy",
+     "attempt": 1,
+     "prompt_tokens": 1402,
+     "completion_tokens": 1273,
+     "ms": 14159
+    },
+    {
+     "stage": "hook_fix",
+     "attempt": 1,
+     "prompt_tokens": 611,
+     "completion_tokens": 160,
+     "ms": 2001
+    },
+    {
+     "stage": "script",
+     "attempt": 1,
+     "prompt_tokens": 1100,
+     "completion_tokens": 776,
+     "ms": 11837
+    },
+    {
+     "stage": "review",
+     "attempt": 1,
+     "prompt_tokens": 1021,
+     "completion_tokens": 530,
+     "ms": 11132
+    },
+    {
+     "stage": "rewrite",
+     "attempt": 1,
+     "prompt_tokens": 452,
+     "completion_tokens": 49,
+     "ms": 744
+    }
+   ],
+   "calls_used": 6
+  },
+  "source_url": "https://shop.example.test/products/software",
+  "market": {
+   "code": "AU",
+   "name": "Australia",
+   "source": "customer"
+  },
+  "ledger_problems": [],
+  "recommended_duration_s": 25,
+  "creator_ready": false,
+  "blockers": [
+   "The script is too short for this length (43 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler)."
+  ],
+  "retrieval": {
+   "lessons": [
+    {
+     "id": "prediction",
+     "role": "transfer",
+     "framework": "prediction",
+     "score": 3,
+     "reasons": [
+      "observable_result 3"
+     ]
+    }
+   ],
+   "characteristics": {
+    "measured": 1,
+    "rich_facts": 3,
+    "price": 3,
+    "constraint": 2,
+    "observable_result": 3,
+    "surprising": 2
+   },
+   "fallback": false,
+   "note": "Principle cards offered by the product's own signals.",
+   "techniques": [
+    {
+     "id": "everyday_inconvenience",
+     "reasons": "A constraint the facts actually state"
+    }
+   ],
+   "closing": "next step that follows from the concept",
+   "techniqueFallback": false
+  }
+ },
+ "input": {
+  "url": "https://shop.example.test/products/software",
+  "product_info": "A project planner for small teams with a free plan and a Pro plan.",
+  "product_name": "TaskLoop",
+  "audience": "Freelancers and small teams who track work in spreadsheets",
+  "objective": "Consideration",
+  "platform": "TikTok",
+  "duration_s": 30,
+  "creator_style": "Natural and conversational",
+  "offer": "14-day free trial of Pro",
+  "market": "AU"
+ },
+ "lead_hook_index": 0,
+ "usage_rights": {
+  "brand": "Not confirmed",
+  "creator": "Not confirmed",
+  "campaign": "Not confirmed",
+  "delivery_date": "Not confirmed",
+  "videos": "Not confirmed",
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920 minimum",
+  "raw_footage": "Not confirmed",
+  "edited_footage": "Not confirmed",
+  "revisions": "Not confirmed",
+  "organic_use": "Not confirmed",
+  "paid_use": "Not confirmed",
+  "licence_length": "Not confirmed",
+  "channels": "Not confirmed",
+  "territory": "Not confirmed",
+  "exclusivity": "Not confirmed",
+  "whitelisting": "Not confirmed",
+  "spark_ads": "Not confirmed",
+  "other_terms": "",
+  "note": "This records the terms agreed between brand and creator. It is not a signed contract."
+ },
+ "product": {
+  "name": "TaskLoop Project Planner",
+  "brand": "TaskLoop",
+  "category": "Project planner software",
+  "summary": "TaskLoop is a project planner for small teams with a free plan and a Pro plan. The free plan includes up to 3 projects, while Pro costs $12 per month and includes unlimited projects and calendar sync."
+ },
+ "evidence": [
+  {
+   "id": "e1",
+   "fact": "TaskLoop Free includes up to 3 projects.",
+   "label": "verified",
+   "source": "https://shop.example.test/products/software",
+   "excerpt": "TaskLoop Free includes up to 3 projects."
+  },
+  {
+   "id": "e2",
+   "fact": "TaskLoop Pro costs $12 per month.",
+   "label": "verified",
+   "source": "https://shop.example.test/products/software",
+   "excerpt": "TaskLoop Pro costs $12 per month."
+  },
+  {
+   "id": "e3",
+   "fact": "Pro includes unlimited projects and calendar sync.",
+   "label": "verified",
+   "source": "https://shop.example.test/products/software",
+   "excerpt": "Pro includes unlimited projects and calendar sync."
+  },
+  {
+   "id": "e4",
+   "fact": "TaskLoop works in the browser and on iOS.",
+   "label": "verified",
+   "source": "https://shop.example.test/products/software",
+   "excerpt": "Works in the browser and on iOS."
+  },
+  {
+   "id": "e5",
+   "fact": "Users can import tasks from a CSV file.",
+   "label": "verified",
+   "source": "https://shop.example.test/products/software",
+   "excerpt": "Import tasks from a CSV file."
+  },
+  {
+   "id": "e6",
+   "fact": "Teams save 5 hours a week.",
+   "label": "verified",
+   "source": "https://shop.example.test/products/software",
+   "excerpt": "Teams save 5 hours a week."
+  },
+  {
+   "id": "e7",
+   "fact": "TaskLoop is a project planner for small teams with a free plan and a Pro plan.",
+   "label": "customer_supplied",
+   "source": "user input",
+   "excerpt": "A project planner for small teams with a free plan and a Pro plan."
+  }
+ ],
+ "assumptions": [
+  "The product category is project planner software based on the product name and description."
+ ],
+ "ledger": [
+  {
+   "id": "c1",
+   "fact_id": "e1",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "TaskLoop Free includes up to 3 projects.",
+   "evidence": {
+    "quote": "TaskLoop Free includes up to 3 projects.",
+    "source": "https://shop.example.test/products/software"
+   },
+   "status": "verified",
+   "qualifications": [
+    "up to"
+   ],
+   "permitted": [
+    "The listing says: \"TaskLoop Free includes up to 3 projects.\"",
+    "TaskLoop Free includes up to 3 projects"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c2",
+   "fact_id": "e2",
+   "kind": "price",
+   "kinds": [
+    "price"
+   ],
+   "statement": "TaskLoop Pro costs $12 per month.",
+   "evidence": {
+    "quote": "TaskLoop Pro costs $12 per month.",
+    "source": "https://shop.example.test/products/software"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"TaskLoop Pro costs $12 per month.\""
+   ],
+   "restrictions": [
+    "Quote the listed price and currency only. It can change. Do not call it cheap, a deal or limited, and do not compare it."
+   ]
+  },
+  {
+   "id": "c3",
+   "fact_id": "e3",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Pro includes unlimited projects and calendar sync.",
+   "evidence": {
+    "quote": "Pro includes unlimited projects and calendar sync.",
+    "source": "https://shop.example.test/products/software"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Pro includes unlimited projects and calendar sync.\"",
+    "Pro includes unlimited projects and calendar sync"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c4",
+   "fact_id": "e4",
+   "kind": "performance",
+   "kinds": [
+    "performance"
+   ],
+   "statement": "TaskLoop works in the browser and on iOS.",
+   "evidence": {
+    "quote": "Works in the browser and on iOS.",
+    "source": "https://shop.example.test/products/software"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Works in the browser and on iOS.\""
+   ],
+   "restrictions": [
+    "Describe what the creator does and let the footage show the result. Do not state it as a result."
+   ]
+  },
+  {
+   "id": "c5",
+   "fact_id": "e5",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "Users can import tasks from a CSV file.",
+   "evidence": {
+    "quote": "Import tasks from a CSV file.",
+    "source": "https://shop.example.test/products/software"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Import tasks from a CSV file.\"",
+    "Users can import tasks from a CSV file"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  },
+  {
+   "id": "c6",
+   "fact_id": "e6",
+   "kind": "quantity",
+   "kinds": [
+    "quantity"
+   ],
+   "statement": "Teams save 5 hours a week.",
+   "evidence": {
+    "quote": "Teams save 5 hours a week.",
+    "source": "https://shop.example.test/products/software"
+   },
+   "status": "verified",
+   "qualifications": [],
+   "permitted": [
+    "The listing says: \"Teams save 5 hours a week.\"",
+    "The listing says about 5 hours"
+   ],
+   "restrictions": [
+    "Say it as the listing's own figure (\"the listing says 5 hours\"). It is not a promise that any customer will get that number, so never say \"you'll get\" it."
+   ]
+  },
+  {
+   "id": "c7",
+   "fact_id": "e7",
+   "kind": "attribute",
+   "kinds": [
+    "attribute"
+   ],
+   "statement": "TaskLoop is a project planner for small teams with a free plan and a Pro plan.",
+   "evidence": {
+    "quote": "A project planner for small teams with a free plan and a Pro plan.",
+    "source": "user input"
+   },
+   "status": "customer_supplied",
+   "qualifications": [],
+   "permitted": [
+    "The brand says: \"A project planner for small teams with a free plan and a Pro plan.\"",
+    "TaskLoop is a project planner for small teams with a free plan and a Pro plan"
+   ],
+   "restrictions": [
+    "Use the source's wording. Do not generalise beyond it."
+   ]
+  }
+ ],
+ "hooks": [
+  {
+   "angle": "check",
+   "says": "How many projects does TaskLoop Free allow?",
+   "camera": "Close-up of the project list screen",
+   "on_screen_text": "Free plan project cap",
+   "why_relevant": "TaskLoop Free is capped at three projects, while Pro removes that limit",
+   "viewer_motivation": "Remove the limit that stops them adding more projects",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "A question or test the footage can answer.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "measure",
+   "says": "Is three projects enough for your team?",
+   "camera": "Creator looks at their current project list",
+   "on_screen_text": "Project count check",
+   "why_relevant": "TaskLoop Free is capped at three projects, while Pro removes that limit",
+   "viewer_motivation": "Remove the limit that stops them adding more projects",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "A question or test the footage can answer.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "Feature test",
+   "says": "Does TaskLoop Free stop at three projects?",
+   "camera": "Creator taps the add-project button inside TaskLoop Free.",
+   "on_screen_text": "Does TaskLoop Free stop at three projects?",
+   "why_relevant": "TaskLoop Free is capped at three projects, while Pro removes that limit",
+   "viewer_motivation": "Remove the limit that stops them adding more projects",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "A question or test the footage can answer.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  },
+  {
+   "angle": "Upgrade benefit",
+   "says": "Can TaskLoop Pro add a fourth project?",
+   "camera": "Creator upgrades to Pro and adds a fourth project.",
+   "on_screen_text": "Can TaskLoop Pro add a fourth project?",
+   "why_relevant": "TaskLoop Free is capped at three projects, while Pro removes that limit",
+   "viewer_motivation": "Remove the limit that stops them adding more projects",
+   "four_s": {
+    "subject": "Names what is being tested.",
+    "stakes": "A question or test the footage can answer.",
+    "simple": "Plain words.",
+    "super_clear": "One idea."
+   }
+  }
+ ],
+ "script": {
+  "target_seconds": 30,
+  "beats": [
+   {
+    "start": 0,
+    "end": 3,
+    "delivery": "to_camera",
+    "purpose": "hook",
+    "says": "How many projects does TaskLoop Free allow?",
+    "camera": "Close-up of the project list screen",
+    "on_screen_text": "Free plan project cap",
+    "broll": "",
+    "delivery_notes": "Casual, questioning tone."
+   },
+   {
+    "start": 3,
+    "end": 7,
+    "delivery": "to_camera",
+    "purpose": "setup",
+    "says": "I'm testing the free plan right now.",
+    "camera": "Static phone shot of screen held in hand.",
+    "on_screen_text": "Testing TaskLoop Free",
+    "broll": "",
+    "delivery_notes": "Natural, conversational."
+   },
+   {
+    "start": 7,
+    "end": 13,
+    "delivery": "to_camera",
+    "purpose": "proof",
+    "says": "The listing says TaskLoop Free includes up to 3 projects.",
+    "camera": "Close-up of the screen showing the project list.",
+    "on_screen_text": "Per the product page: Up to 3 projects",
+    "broll": "",
+    "delivery_notes": "Clear and factual."
+   },
+   {
+    "start": 13,
+    "end": 17,
+    "delivery": "to_camera",
+    "purpose": "turn",
+    "says": "Let's see what happens at four.",
+    "camera": "Creator's finger taps the 'add project' button.",
+    "on_screen_text": "Adding project four",
+    "broll": "",
+    "delivery_notes": "Curious tone."
+   },
+   {
+    "start": 17,
+    "end": 20,
+    "delivery": "creator_observation",
+    "purpose": "observation",
+    "says": "",
+    "camera": "Creator looks at the screen, then back at the lens.",
+    "on_screen_text": "Limit reached",
+    "broll": "",
+    "delivery_notes": "Matter-of-fact."
+   },
+   {
+    "start": 20,
+    "end": 25,
+    "delivery": "to_camera",
+    "purpose": "payoff",
+    "says": "Pro includes unlimited projects.",
+    "camera": "Screen showing the Pro plan details.",
+    "on_screen_text": "Per the product page: Unlimited projects",
+    "broll": "",
+    "delivery_notes": "Informative."
+   },
+   {
+    "start": 25,
+    "end": 30,
+    "delivery": "to_camera",
+    "purpose": "next_step",
+    "says": "Try TaskLoop Pro free and see if it fits.",
+    "camera": "Creator back in selfie mode, smiling slightly.",
+    "on_screen_text": "14-day free trial of Pro",
+    "broll": "",
+    "delivery_notes": "Friendly invitation."
+   }
+  ]
+ },
+ "shots": [
+  {
+   "n": 1,
+   "timestamp": "0-7s",
+   "purpose": "hook",
+   "framing": "Medium close-up, selfie angle.",
+   "angle": "Eye level",
+   "action": "Close-up of the project list screen",
+   "product_placement": "Keep product and text out of bottom fifth and right edge.",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Smartphone"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Voiceover",
+   "duration_s": 7
+  },
+  {
+   "n": 2,
+   "timestamp": "7-17s",
+   "purpose": "proof",
+   "framing": "Close-up of phone screen.",
+   "angle": "Eye level",
+   "action": "Creator taps the screen to add a project.",
+   "product_placement": "Keep product and text out of bottom fifth and right edge.",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Smartphone"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Screen tap sounds",
+   "duration_s": 10
+  },
+  {
+   "n": 3,
+   "timestamp": "17-25s",
+   "purpose": "observation",
+   "framing": "Split screen: creator reaction and screen capture.",
+   "angle": "Eye level",
+   "action": "Creator reacts to the limit, then navigates to Pro plan.",
+   "product_placement": "Keep product and text out of bottom fifth and right edge.",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Smartphone"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Voiceover",
+   "duration_s": 8
+  },
+  {
+   "n": 4,
+   "timestamp": "25-30s",
+   "purpose": "next step",
+   "framing": "Medium close-up, selfie angle.",
+   "angle": "Eye level",
+   "action": "Creator speaks directly to the lens.",
+   "product_placement": "Keep product and text out of bottom fifth and right edge.",
+   "lighting": "Soft natural light, no harsh shadows",
+   "props": [
+    "Smartphone"
+   ],
+   "movement": "Locked off or steady handheld",
+   "edit_note": "No cuts inside a test. Keep the real result.",
+   "audio": "Voiceover",
+   "duration_s": 5
+  }
+ ],
+ "filming_checklist": [
+  "Verify on-screen text uses en-AU spelling.",
+  "Confirm no purchase location is mentioned.",
+  "Ensure 'says' is empty in B5.",
+  "Check that only two spec items are used (3 projects, unlimited projects).",
+  "Confirm the 14-day free trial is the only offer mentioned.",
+  "Lens wiped",
+  "Quiet room for voice recording",
+  "Text and product kept out of the bottom fifth"
+ ],
+ "claims": [
+  {
+   "wording": "The listing says: \"Pro includes unlimited projects and calendar sync.\"",
+   "evidence_ids": [
+    "e3"
+   ],
+   "status": "verified",
+   "qualification": ""
+  },
+  {
+   "wording": "The listing says: \"TaskLoop Free includes up to 3 projects.\"",
+   "evidence_ids": [
+    "e1"
+   ],
+   "status": "verified",
+   "qualification": "Keep the qualifier: up to."
+  },
+  {
+   "wording": "The listing says: \"A project planner for small teams with a free plan and a Pro plan.\"",
+   "evidence_ids": [
+    "e7"
+   ],
+   "status": "customer_supplied",
+   "qualification": ""
+  }
+ ],
+ "creator_guidance": {
+  "dos": [
+   "Tap 'add project' until the limit appears, then open Pro to show unlimited projects, in one continuous take.",
+   "Have ready: Smartphone.",
+   "Keep the product label facing the camera when you mention the product.",
+   "Speak in your own natural voice (natural and conversational). Use contractions and let a short line sit next to a longer one.",
+   "In the observation moment, say one short, true sentence about what you actually see. Say only what you can see.",
+   "Show a clear paid-partnership disclosure if this is paid or gifted."
+  ],
+  "donts": [
+   "Don't claim Teams save five hours a week.",
+   "Don't claim TaskLoop is cheaper than spreadsheets.",
+   "Don't claim Available for purchase in Australia.",
+   "Quote the listed price and currency only. It can change. Don't call it cheap or a deal.",
+   "Show what you do. Leave the result to the footage.",
+   "Say the listing's figure as the listing's own, lightly attributed. Don't promise it to the viewer.",
+   "Don't invent a history with the product, a customer's words, or a result you haven't filmed.",
+   "Don't edit inside a test or show a result that isn't the real one.",
+   "Don't use another brand's logo or product in frame."
+  ],
+  "can_adapt": [
+   "setup line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "proof line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "turn line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "payoff line: say the same idea in your own words. Keep every figure and its attribution exact.",
+   "next step line: say the same idea in your own words. Keep every figure and its attribution exact."
+  ],
+  "must_say_exact": []
+ },
+ "concept": {
+  "id": "C",
+  "angle": "everyday_inconvenience",
+  "viewer": "Freelancers and small teams using spreadsheets",
+  "motivation": "Remove the limit that stops them adding more projects",
+  "objection": "Free tools are enough for now",
+  "basis": [
+   "c1",
+   "c3"
+  ],
+  "interesting_because": "TaskLoop Free is capped at three projects, while Pro removes that limit",
+  "tension": "Hitting the three-project wall and needing more",
+  "technique": "A constraint the facts actually state",
+  "opening_visual": "Creator trying to add a fourth project in TaskLoop Free",
+  "hook_promise": "What happens when you need a fourth project",
+  "story": [
+   "hook",
+   "setup",
+   "proof",
+   "turn",
+   "observation",
+   "payoff",
+   "next_step"
+  ],
+  "product_entry": "Creator attempts to add a fourth project in TaskLoop Free, then switches to Pro",
+  "demo": "Tap 'add project' until the limit appears, then open Pro to show unlimited projects",
+  "left_open": "Whether the viewer regularly exceeds three projects",
+  "payoff": "Creator notes the listing says Pro includes unlimited projects",
+  "cta_reason": "The viewer can see if the three-project cap affects their workflow",
+  "may_not_claim": [
+   "Teams save five hours a week",
+   "TaskLoop is cheaper than spreadsheets",
+   "Available for purchase in Australia"
+  ],
+  "lesson_use": {
+   "lesson": "none",
+   "principle": "",
+   "applies_as": "",
+   "shown_in_beat": 2
+  }
+ },
+ "alternates": [
+  {
+   "id": "A",
+   "angle": "educational_discovery",
+   "viewer": "Freelancers and small teams using spreadsheets",
+   "motivation": "Find a simpler way to manage projects without upgrading immediately",
+   "objection": "Current spreadsheets are good enough",
+   "basis": [
+    "c1",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "interesting_because": "The free plan includes three projects and CSV import, while Pro adds unlimited projects and calendar sync across browser and iOS",
+   "tension": "Discovering what is actually included before paying",
+   "technique": "Read useful facts from the listing at the source",
+   "opening_visual": "Creator looking at a messy spreadsheet on a phone",
+   "hook_promise": "Three things about TaskLoop you might not know",
+   "story": [
+    "hook",
+    "setup",
+    "proof",
+    "turn",
+    "observation",
+    "payoff",
+    "next_step"
+   ],
+   "product_entry": "Creator opens TaskLoop in the browser and on iOS to show project limits and calendar sync",
+   "demo": "Scroll through TaskLoop Free to show the three-project cap, then tap Pro to show unlimited projects and calendar sync",
+   "left_open": "Whether the viewer needs Pro or can stay on Free",
+   "payoff": "Creator states the listing's details without promising the viewer will save time",
+   "cta_reason": "The viewer now knows the difference and can decide if Pro fits their team",
+   "may_not_claim": [
+    "Teams save five hours a week",
+    "TaskLoop is cheaper than spreadsheets",
+    "TaskLoop is available in a specific shop"
+   ],
+   "lesson_use": {
+    "lesson": "none",
+    "principle": "",
+    "applies_as": "",
+    "shown_in_beat": 2
+   }
+  },
+  {
+   "id": "B",
+   "angle": "curiosity_reveal",
+   "viewer": "Small teams who track work in spreadsheets",
+   "motivation": "Learn a specific detail that changes which plan they need",
+   "objection": "All planners are basically the same",
+   "basis": [
+    "c2",
+    "c3"
+   ],
+   "interesting_because": "Pro costs $12 per month and includes unlimited projects and calendar sync",
+   "tension": "Withholding the price and Pro features until the reveal",
+   "technique": "One specific, surprising detail from the facts, withheld then shown",
+   "opening_visual": "Creator holding a phone with a blank screen",
+   "hook_promise": "One detail about TaskLoop Pro before you pay",
+   "story": [
+    "hook",
+    "setup",
+    "proof",
+    "turn",
+    "observation",
+    "payoff",
+    "next_step"
+   ],
+   "product_entry": "Creator opens TaskLoop Pro on iOS to reveal the price and features",
+   "demo": "Tap through Pro settings to show calendar sync and unlimited projects",
+   "left_open": "Whether the viewer thinks the features are worth the price",
+   "payoff": "Creator says Pro costs $12 per month per the listing",
+   "cta_reason": "The viewer can now decide if the Pro features match their needs",
+   "may_not_claim": [
+    "Cheap",
+    "Deal",
+    "Teams save five hours a week",
+    "Available in Australia"
+   ],
+   "lesson_use": {
+    "lesson": "none",
+    "principle": "",
+    "applies_as": "",
+    "shown_in_beat": 2
+   }
+  }
+ ],
+ "audience": {
+  "primary_viewer": "Freelancers and small teams using spreadsheets",
+  "situation": "Creator trying to add a fourth project in TaskLoop Free",
+  "pain_point": "Hitting the three-project wall and needing more",
+  "desired_outcome": "Creator notes the listing says Pro includes unlimited projects",
+  "main_objection": "Free tools are enough for now"
+ },
+ "strategy": {
+  "concept": "What happens when you need a fourth project",
+  "supporting_feature": "TaskLoop Free includes up to 3 projects.",
+  "visual_proof": "Tap 'add project' until the limit appears, then open Pro to show unlimited projects",
+  "emotional_motivation": "Remove the limit that stops them adding more projects",
+  "angle": "Everyday inconvenience",
+  "test_variation": "educational_discovery: Discovering what is actually included before paying",
+  "rationale": "TaskLoop Free is capped at three projects, while Pro removes that limit. Viewer and motivation are hypotheses to test, not facts about customers.",
+  "cta": "The viewer can see if the three-project cap affects their workflow"
+ },
+ "testing_recommendations": [
+  "Test the \"educational_discovery\" concept against this one: Discovering what is actually included before paying",
+  "Test the \"curiosity_reveal\" concept against this one: Withholding the price and Pro features until the reveal",
+  "Test hook 1 against hook 2 on the same body.",
+  "Test the next step in the final beat against a plain question."
+ ],
+ "compliance": {
+  "disclosure": "Make any paid or gifted relationship clear at the start of the video, for example \"#ad\" or \"paid partnership with <brand>\". Australian guidance comes from the ACCC and Ad Standards (AANA Code of Ethics): advertising must be clearly identifiable as advertising. Guidance, not legal advice.",
+  "flags": [
+   "The script is too short for this length (43 words, about 59 needed; the product information supports about 25s of honest dialogue, so a 25s video is recommended instead of adding filler)."
+  ]
+ }
+}
