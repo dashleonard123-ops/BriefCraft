@@ -67,7 +67,8 @@ nav .btn{min-height:42px;padding:0 16px;font-size:14.5px}
 .menu[data-open]{display:block}
 .menu a{display:block;text-decoration:none;font-weight:600;padding:13px 4px;border-bottom:1px solid var(--line)}
 .menu .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-@media(max-width:920px){.links,nav .end .txt,nav .end .btn{display:none}.burger{display:flex}nav .end{margin-left:auto}}
+@media(max-width:1040px){.links,nav .end .txt,nav .end .btn{display:none}.burger{display:flex}nav .end{margin-left:auto}}
+.links a{white-space:nowrap}
 
 /* hero */
 .hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,5vw,72px)}
@@ -459,6 +460,42 @@ footer .fcols nav{display:block}
 .fbase{width:100%;border-top:1px solid var(--darkline);padding-top:16px;font-size:12.5px;line-height:1.5;color:#b4b7bf}
 @media(max-width:900px){.prov{grid-template-columns:repeat(2,minmax(0,1fr))}.ck{grid-template-columns:minmax(0,1fr)}.cks{grid-template-columns:repeat(2,minmax(0,1fr))}.stt{grid-template-columns:minmax(0,1fr)}.fcols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.prov{grid-template-columns:minmax(0,1fr)}.cks{grid-template-columns:minmax(0,1fr)}}
+.navcta{min-height:44px;padding:0 16px;font-size:14.5px}
+.an{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.an>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+.an>div:hover{border-color:var(--line2);transform:translateY(-2px)}
+.an .ico{width:34px;height:34px;border-radius:9px;background:var(--bg2);display:grid;place-items:center;color:var(--red);box-shadow:inset 0 0 0 1px var(--line)}
+.an h3{font-size:16px;margin:4px 0 0}.an .v{font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:600}.an .hp{font-size:12.5px;color:var(--mute);margin-top:auto;padding-top:6px}.an .tag{align-self:flex-start;margin-top:4px}
+.an .cc{display:flex;flex-wrap:wrap;gap:4px}.an .cc span{font-size:12px;font-weight:700;padding:3px 7px;border-radius:6px;background:var(--bg2);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.price .wrap{display:block}
+.price .shead .lede{color:var(--darkmute)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,5vw,64px);align-items:start}
+.pb h3{font-size:18px;color:#f2f1ed;margin:0 0 10px}
+.pt{width:100%;border-collapse:collapse;font-size:15.5px}
+.pt th,.pt td{padding:11px 0;border-bottom:1px solid var(--darkline);text-align:left;font-weight:500;color:#d1d3d9}
+.pt td{text-align:right;font-variant-numeric:tabular-nums;color:#f2f1ed}.pt td b{font-weight:800}
+.pn{font-size:13.5px;color:#a9acb4;margin:10px 0 22px}
+.p2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.p2 h4{display:flex;gap:8px;align-items:center;font-size:13.5px;color:#f2f1ed;margin:0 0 10px}
+.p2 ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.p2 li{font-size:14.5px;color:#d1d3d9;padding-left:16px;position:relative}
+.p2 li::before{content:"";position:absolute;left:1px;top:.62em;width:5px;height:5px;border-radius:50%;background:#6c707a}
+.p2 div:first-child .ic{color:#5fd08f}.p2 div:last-child .ic{color:#a9acb4}
+.plan .btn{margin-top:6px;text-decoration:none;display:flex}
+.nx2{display:block;text-align:center;margin-top:12px;font-size:14px;font-weight:700;color:#121316;min-height:44px;line-height:44px}
+.ob{margin-top:clamp(32px,5vw,56px);padding-top:28px;border-top:1px solid var(--darkline)}
+.ob>h3{color:#f2f1ed;font-size:20px;margin-bottom:14px}
+.obg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.obg>div{border:1px solid var(--darkline);border-radius:12px;padding:14px 16px}
+.obg h4{font-size:15px;color:#f2f1ed;margin:0 0 6px}.obg p{font-size:14px;color:#b4b7bf;margin:0}.obg a{color:#f2f1ed}
+.gs{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:g}
+.gs li{counter-increment:g;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--mute)}
+.gs li::before{content:counter(g);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px}
+.gs li b{color:var(--ink);font-size:16px}.gs .tag{align-self:flex-start;margin-top:auto}
+.ea{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.ea h3{font-size:18px;margin:0 0 4px}.ea p{margin:0;color:var(--mute);max-width:62ch;font-size:14.5px}
+@media(max-width:1000px){.an,.obg,.gs{grid-template-columns:repeat(2,minmax(0,1fr))}.pg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.an,.obg,.gs,.p2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.hero .ctas{grid-template-columns:minmax(0,1fr)}.hero .ctas .btn{white-space:normal;text-align:center}}
 .alts{margin-top:10px;display:grid;gap:7px}.alts p{margin:0;font-size:13.5px;line-height:1.4;color:var(--mute);border-left:2px solid var(--line2);padding-left:10px;font-weight:500}.alts b{display:block;font-size:11.5px;letter-spacing:.02em;color:var(--ink);font-weight:700}
 .tp .ra{display:block;font-size:.7em;font-weight:600;margin-top:8px;letter-spacing:0;line-height:1.35}.tp .ra b{display:block;font-size:.82em;margin-top:6px;opacity:.85}
 .panel .cn{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute)}.panel .cur{margin:0;font-size:12px;line-height:1.4;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
@@ -614,17 +651,16 @@ details{padding:0}details p{margin:-6px 0 18px}
 <nav aria-label="Main">
   <div class="in">
     <a class="logo" href="#top"><i></i>Briefcraft</a>
-    <div class="links"><i class="nind" aria-hidden="true"></i><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#claims">Claim check</a><a href="#creator">Creator view</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    <div class="links"><i class="nind" aria-hidden="true"></i><a href="#how">How it works</a><a href="#examples">Examples</a><a href="#creator">Creator view</a><a href="#claims">Trust</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <div class="end">
       <button class="ibtn" id="theme" aria-label="Switch theme"></button>
-      <button class="txt" data-account="signin">Sign in (soon)</button>
-      <button class="btn pri" data-account="start">Free brief at launch</button>
+      <a class="btn pri navcta" href="#examples" data-evt="cta_nav_try_example">Try an example brief</a>
       <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span data-ic="menu" data-s="22"></span></button>
     </div>
   </div>
   <div class="menu" id="menu" hidden>
-    <a href="#how">How it works</a><a href="#examples">Examples</a><a href="#claims">Claim check</a><a href="#creator">Creator view</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-    <div class="acts"><button class="btn sec" data-account="signin">Sign in (soon)</button><button class="btn pri" data-account="start">Free brief at launch</button></div>
+    <a href="#how">How it works</a><a href="#examples">Examples</a><a href="#creator">Creator view</a><a href="#claims">Trust</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <div class="acts"><a class="btn pri" href="#examples" data-evt="cta_menu_try_example">Try an example brief</a></div>
   </div>
 </nav>
 
@@ -634,9 +670,9 @@ details{padding:0}details p{margin:-6px 0 18px}
     <div class="hl">
       <div class="pillrow"><span class="pill">For UGC agencies, ecommerce brands and creators</span></div>
       <h1 id="h1t">From product link to a brief <mark>worth filming.</mark></h1>
-      <p class="lede" id="hlede">Paste a product link. Briefcraft labels every fact by where it came from, then drafts five hooks, a timed script and a shot list for you to review before a creator films from their phone.</p>
-      <div class="ctas"><a class="btn pri big" href="#examples">Try an example brief <span data-ic="arrow-right" data-s="18"></span></a><button class="btn sec" data-account="start">Free brief at launch</button></div>
-      <p class="fine">Example briefs work on this page now. Generating from your own link isn't open yet. <a href="#status">See what works today</a>.</p>
+      <p class="lede" id="hlede">Paste a product link and a short description. Briefcraft drafts the research, five hooks, a timed script, a shot list and the creator handoff, with every fact labelled, for you to review.</p>
+      <div class="ctas"><a class="btn pri big" href="#examples" data-evt="cta_hero_try_example">Try an example brief <span data-ic="arrow-right" data-s="18"></span></a><a class="btn sec" href="#creator" data-evt="cta_hero_creator_view">See what your creator gets</a></div>
+      <p class="fine">No sign-up needed. The examples work now. Generating from your own link isn't open yet. <a href="#status">See what works today</a>.</p>
     </div>
     <div id="heroStage">
       <div class="hwin" id="hwin" role="group" aria-label="Example demonstration of Briefcraft building a brief">
@@ -734,6 +770,38 @@ details{padding:0}details p{margin:-6px 0 18px}
   <p class="exnote"><span data-ic="info" data-s="16"></span><span>These are curated demonstrations. Each script was written by hand for a fictional product to show the format. They are not raw output from Briefcraft's generator, and live generation from your own link isn't connected to this page yet.</span></p>
 </div></section>
 
+<section class="band creator" id="creator"><div class="wrap">
+  <div>
+    <div class="eyb">Creator view</div>
+    <h2>What the creator sees</h2>
+    <p class="lede">Creators film on their phones, so the handoff is built for one. Pick a product and an opening hook, then set the pace and film.</p>
+    <ul class="cl">
+      <li><div class="ico"><span data-ic="smartphone" data-s="20"></span></div><div><b>One link, no login</b><span>Filming instructions, product requirements, the opening line and what to avoid, on one readable page.</span></div></li>
+      <li><div class="ico"><span data-ic="play" data-s="20"></span></div><div><b>Teleprompter built in</b><span>Adjustable speed and text size. It plays once when you scroll here. Tap the phone to take over.</span></div></li>
+      <li><div class="ico"><span data-ic="list-checks" data-s="20"></span></div><div><b>Shot checklist</b><span>Tick off each shot as it's filmed so nothing is missed on the day.</span></div></li>
+    </ul>
+    <div class="cctl"><label class="cs"><span>Example product</span><select id="cprod"></select></label><div class="cs"><span id="chl">Opening hook</span><div id="cchips" role="group" aria-labelledby="chl"></div></div></div>
+    <p class="fine"><span class="tag"><i></i>Preview</span> Shareable creator links open with accounts.</p>
+    <a class="nx" href="#brief">See everything in one brief <span data-ic="arrow-right" data-s="16"></span></a>
+  </div>
+  <div class="stagep" id="stagep"><div class="phwrap" id="phwrap">
+    <div class="phone"><div class="scr">
+      <div class="isl"></div>
+      <div class="stat"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="#f2f1ed" aria-hidden="true"><rect y="7" width="3" height="4" rx=".8"/><rect x="4.5" y="5" width="3" height="6" rx=".8"/><rect x="9" y="2.5" width="3" height="8.5" rx=".8"/><rect x="13.5" width="3" height="11" rx=".8"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#f2f1ed" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#f2f1ed"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#f2f1ed" opacity=".5"/></svg></span></div>
+      <div class="pbody" id="pbody"></div>
+      <div class="ptabs" id="ptabs" role="tablist" aria-label="Phone screens"></div>
+    </div></div>
+  </div></div>
+</div></section>
+
+
+<section class="band" id="brief"><div class="wrap">
+  <div class="shead"><div class="eyb">One complete brief</div><h2>Everything a creator needs, in one brief</h2><p class="lede" id="anLede"></p></div>
+  <div class="an" id="an"></div>
+  <p class="exnote"><span data-ic="info" data-s="16"></span><span>The "helps with" lines are our hypotheses about why teams brief this way. They are not measured results. Counts above come from the curated example you have selected.</span></p>
+  <a class="nx" href="#examples" data-evt="cta_brief_open_example">Open this brief in the examples <span data-ic="arrow-right" data-s="16"></span></a>
+</div></section>
+
 <section class="band" id="claims" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
   <div class="shead"><div class="eyb">Claim check</div><h2>What happens when the AI says something it can't support</h2><p class="lede">One real sentence from a saved test run, the problem the engine's own review found, and the decision a person makes next. Nothing here was generated for this page.</p></div>
   <ul class="prov" aria-label="The kinds of content on this page">
@@ -756,36 +824,6 @@ details{padding:0}details p{margin:-6px 0 18px}
   </div>
 </div></section>
 
-<section class="band creator" id="creator"><div class="wrap">
-  <div>
-    <div class="eyb">Creator view</div>
-    <h2>What the creator sees</h2>
-    <p class="lede">Creators film on their phones, so the handoff is built for one. Pick a product and an opening hook, then set the pace and film.</p>
-    <ul class="cl">
-      <li><div class="ico"><span data-ic="smartphone" data-s="20"></span></div><div><b>One link, no login</b><span>Filming instructions, product requirements, the opening line and what to avoid, on one readable page.</span></div></li>
-      <li><div class="ico"><span data-ic="play" data-s="20"></span></div><div><b>Teleprompter built in</b><span>Adjustable speed and text size. It plays once when you scroll here. Tap the phone to take over.</span></div></li>
-      <li><div class="ico"><span data-ic="list-checks" data-s="20"></span></div><div><b>Shot checklist</b><span>Tick off each shot as it's filmed so nothing is missed on the day.</span></div></li>
-    </ul>
-    <div class="cctl"><label class="cs"><span>Example product</span><select id="cprod"></select></label><div class="cs"><span id="chl">Opening hook</span><div id="cchips" role="group" aria-labelledby="chl"></div></div></div>
-    <p class="fine"><span class="tag"><i></i>Preview</span> Shareable creator links open with accounts.</p>
-    <a class="nx" href="#features">See what sits behind it <span data-ic="arrow-right" data-s="16"></span></a>
-  </div>
-  <div class="stagep" id="stagep"><div class="phwrap" id="phwrap">
-    <div class="phone"><div class="scr">
-      <div class="isl"></div>
-      <div class="stat"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="#f2f1ed" aria-hidden="true"><rect y="7" width="3" height="4" rx=".8"/><rect x="4.5" y="5" width="3" height="6" rx=".8"/><rect x="9" y="2.5" width="3" height="8.5" rx=".8"/><rect x="13.5" width="3" height="11" rx=".8"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#f2f1ed" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#f2f1ed"/><rect x="23" y="4" width="1.6" height="4" rx=".8" fill="#f2f1ed" opacity=".5"/></svg></span></div>
-      <div class="pbody" id="pbody"></div>
-      <div class="ptabs" id="ptabs" role="tablist" aria-label="Phone screens"></div>
-    </div></div>
-  </div></div>
-</div></section>
-
-<section class="band" id="features"><div class="wrap">
-  <div class="shead"><div class="eyb">Behind each brief</div><h2>What sits behind every brief</h2><p class="lede">Tags show what you can try on this page today and what opens at launch.</p></div>
-  <div class="feat" id="feat"></div>
-  <a class="nx" href="#pricing">See pricing <span data-ic="arrow-right" data-s="16"></span></a>
-</div></section>
-
 <section class="band" id="status"><div class="wrap">
   <div class="shead"><div class="eyb">Where things stand</div><h2>What works today, and what doesn't yet</h2><p class="lede">Briefcraft is an early-stage product in preview. This is the plain list.</p></div>
   <div class="stt">
@@ -803,33 +841,48 @@ details{padding:0}details p{margin:-6px 0 18px}
 </div></section>
 
 <section class="band price" id="pricing"><div class="wrap">
-  <div>
-    <h2>Planned pricing</h2>
-    <p class="lede">Nothing is for sale yet. This is the plan we intend to launch with, and the final terms will be published before accounts open.</p>
-    <div class="stat2">
-      <div class="a"><h3><span class="tag live"><i></i>Preview</span>Works on this page today</h3><ul>
-        <li><span data-ic="check" data-s="16"></span>Interactive example briefs for six products</li>
-        <li><span data-ic="check" data-s="16"></span>Concept switching across script, shots and phone</li>
-        <li><span data-ic="check" data-s="16"></span>Creator phone view with teleprompter and checklist</li></ul></div>
-      <div class="b"><h3><span class="tag"><i></i>At launch</span>Not switched on yet</h3><ul>
-        <li><span data-ic="clock" data-s="16"></span>Briefs generated from your own product link</li>
-        <li><span data-ic="clock" data-s="16"></span>Accounts, saved briefs and billing</li>
-        <li><span data-ic="clock" data-s="16"></span>Word and PDF export, shareable creator links</li></ul></div>
+  <div class="shead"><div class="eyb">Pricing</div><h2>One plan, proposed at $9.99 a month</h2><p class="lede">Nothing is for sale yet. This is the plan we intend to launch with, so you can judge the value now. Final terms will be published before accounts open.</p></div>
+  <div class="pg">
+    <div class="pb">
+      <h3>How the price breaks down</h3>
+      <table class="pt"><caption class="sr">Cost per brief at different usage levels</caption><tbody>
+        <tr><th scope="row">Monthly price</th><td>$9.99 USD</td></tr>
+        <tr><th scope="row">Full briefs included</th><td>30 a month</td></tr>
+        <tr><th scope="row">Cost per brief, all 30 used</th><td><b>about $0.33</b></td></tr>
+        <tr><th scope="row">Cost per brief, 15 used</th><td>about $0.67</td></tr>
+        <tr><th scope="row">Cost per brief, 5 used</th><td>about $2.00</td></tr></tbody></table>
+      <p class="pn">The $0.33 figure only holds if you use all 30 briefs. It is $9.99 divided by briefs used, before any tax, which hasn't been decided.</p>
+      <div class="p2">
+        <div><h4><span data-ic="check" data-s="16"></span>Proposed for launch</h4><ul><li>30 full briefs a month</li><li>Five concepts, timed script and shot list in each</li><li>Claims labelled by source, unsupported ones flagged</li><li>Word, PDF and creator-link exports</li><li>Saved briefs and a brief library</li><li>Cancel any time from your account, with access until the paid period ends</li></ul></div>
+        <div><h4><span data-ic="clock" data-s="16"></span>Not decided yet</h4><ul><li>A free first brief</li><li>Whether unused briefs roll over</li><li>What happens after 30 briefs</li><li>Tax and refund terms</li></ul></div>
+      </div>
+    </div>
+    <div class="plan">
+      <h3>Briefcraft Pro <span class="tag" style="color:#5b5e65;background:#fff"><i></i>Proposed</span></h3>
+      <div><span class="amt">$9.99</span> <span style="color:#5b5e65">USD / month</span></div>
+      <p class="small" style="margin:6px 0 0;font-size:14.5px;color:#121316">30 full briefs a month. About $0.33 each if you use all 30.</p>
+      <p class="small">Not available yet. You can't buy this today, and no payment details are collected anywhere on this page.</p>
+      <a class="btn" href="#examples" data-evt="cta_pricing_try_example">Try an example brief</a>
+      <a class="nx2" href="#brief">See what one brief contains</a>
     </div>
   </div>
-  <div class="plan">
-    <h3>Briefcraft Pro <span class="tag" style="color:#5b5e65;background:#fff"><i></i>Planned</span></h3>
-    <div><span class="amt">$9.99</span> <span style="color:#5b5e65">USD / month, planned</span></div>
-    <ul>
-      <li>30 full briefs a month</li>
-      <li>Five hooks, timed script and shot list</li>
-      <li>Claims labelled by source, unsupported ones flagged</li>
-      <li>Word, PDF and creator-link exports</li>
-      <li>Saved briefs and a brief library</li>
-    </ul>
-    <button class="btn" data-account="start">What opens at launch</button>
-    <p class="small">Planned: first brief free with no card, then billed monthly through Stripe, with cancellation from your account's billing page and access until the end of the paid period. None of this is live, no guarantees are offered, and the published terms will govern.</p>
-  </div>
+  <div class="ob"><h3>Before you decide</h3><div class="obg">
+    <div><h4>Will a brief be ready to film?</h4><p>It is a strong first draft, not a finished one. Read it aloud, check the claims and edit. <a href="#claims">See our test results</a>.</p></div>
+    <div><h4>What if I don't use all 30?</h4><p>The cost per brief rises, as the table shows. Whether unused briefs roll over isn't decided yet.</p></div>
+    <div><h4>Can I leave?</h4><p>The proposal is to cancel any time from your account and keep access until the period ends. Nothing can be bought yet.</p></div>
+    <div><h4>What happens to my product details?</h4><p>This page collects none. Our privacy policy, covering the AI provider and retention, will be published before accounts open. <a href="#faq">Read the FAQ</a>.</p></div>
+  </div></div>
+</div></section>
+
+<section class="band" id="start"><div class="wrap">
+  <div class="shead"><div class="eyb">Getting started</div><h2>What happens when you get started</h2><p class="lede">Accounts aren't open yet. This is the planned path, so you know what to expect.</p></div>
+  <ol class="gs">
+    <li><b>Paste your product</b><span>A link and a short description. Everything else is optional.</span><span class="tag"><i></i>At launch</span></li>
+    <li><b>Review the draft</b><span>Research with labelled facts, five concepts, a timed script and a shot list.</span><span class="tag live"><i></i>Try it in the examples</span></li>
+    <li><b>Approve the claims</b><span>Decide what is said before a creator sees it.</span><span class="tag"><i></i>At launch</span></li>
+    <li><b>Send the creator a handoff</b><span>A phone link with teleprompter and checklist, or a document.</span><span class="tag live"><i></i>Phone view works now</span></li>
+  </ol>
+  <div class="ea"><div><h3>There is no sign-up yet, on purpose</h3><p>We aren't collecting email addresses until a privacy policy and a working sign-up exist. Until then, everything on this page works without an account, so you can judge the output first.</p></div><a class="btn pri" href="#examples" data-evt="cta_start_try_example">Try an example brief</a></div>
 </div></section>
 
 <section class="band" id="faq"><div class="wrap" style="max-width:820px">
@@ -838,9 +891,9 @@ details{padding:0}details p{margin:-6px 0 18px}
 </div></section>
 
 <section class="band final"><div class="wrap">
-  <h2>Give your next creator a brief they can film.</h2>
+  <h2>See a complete brief before you decide.</h2>
   <p class="lede">Accounts aren't open yet. The example briefs and the claim check work now.</p>
-  <div class="ctas"><a class="btn pri on-dark" href="#examples">Try an example brief <span data-ic="arrow-right" data-s="16"></span></a><button class="btn sec on-dark" data-account="start">Free brief at launch</button></div>
+  <div class="ctas"><a class="btn pri on-dark" href="#examples" data-evt="cta_final_try_example">Try an example brief <span data-ic="arrow-right" data-s="16"></span></a></div>
 </div></section>
 
 </main>
@@ -856,13 +909,9 @@ details{padding:0}details p{margin:-6px 0 18px}
   <p class="fbase">Preview build. Accounts, generation from your own link and checkout are not live. Example briefs are curated demonstrations for fictional products. No customers, reviews or results are shown on this page, and it collects no personal data.</p>
 </div></footer>
 
-<div class="mbar" id="mbar" role="region" aria-label="Quick action"><button class="btn pri" id="mbtn">Try an example brief</button></div>
+<div class="mbar" id="mbar" role="region" aria-label="Quick action"><button class="btn pri" id="mbtn" data-evt="cta_mobilebar">Try an example brief</button></div>
 
-<dialog id="acct" aria-labelledby="acctT">
-  <h3 id="acctT">Accounts aren't open yet</h3>
-  <p id="acctP">Briefcraft is in preview. Account creation, brief generation and billing aren't switched on, so nothing here is saved or charged. The example briefs on this page are fully interactive.</p>
-  <div class="ctas"><button class="btn pri" id="acctGo">Explore the examples</button><button class="btn sec" id="acctX">Close</button></div>
-</dialog>
+
 
 <script>
 {
@@ -902,17 +951,10 @@ function syncTabs(list,id,attr='data-k'){requestAnimationFrame(()=>placeInd(list
 const burger=$('#burger'),menu=$('#menu');
 const setMenu=o=>{if(o){menu.hidden=false;void menu.offsetWidth}else setTimeout(()=>{if(!menu.hasAttribute('data-open'))menu.hidden=true},220);menu.toggleAttribute('data-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');burger.innerHTML=ic(o?'x':'menu',22)};
 burger.addEventListener('click',()=>setMenu(!menu.hasAttribute('data-open')));
-menu.addEventListener('click',e=>{if(e.target.closest('a')||e.target.closest('[data-account]'))setMenu(false)});
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&menu.hasAttribute('data-open')){setMenu(false);burger.focus()}});
 matchMedia('(min-width:921px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
-const dlg=$('#acct');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-account]');if(!b)return;const s=b.dataset.account=='signin';
- $('#acctT').textContent=s?'Sign in isn\'t available yet':'Accounts aren\'t open yet';
- $('#acctP').textContent=s?'Briefcraft is in preview, so there are no accounts to sign in to yet. Nothing on this page is saved or charged, and no personal data is collected. The examples and the claim check are fully interactive.':'Account creation, brief generation from your own link and billing aren\'t switched on, so nothing here is saved or charged. There is no waitlist because we aren\'t collecting personal data until a privacy policy is published. The examples and the claim check work now.';
- dlg.showModal()});
-$('#acctX').addEventListener('click',()=>dlg.close());
-$('#acctGo').addEventListener('click',()=>{dlg.close();location.hash='#examples'});
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
 
 
 /* ---------- example briefs ---------- */
@@ -934,7 +976,7 @@ roving($('#seg'));roving($('#side'));
 const head=(t,r)=>`<div class="mh"><h3>${t}</h3>${r||''}</div>`;
 const V={
  research:p=>head('Research and strategy',`<span class="pill">${p.facts.length} facts</span>`)+p.facts.map(f=>`<div class="fact"><span>${f[0]}<small>${f[1]}</small></span><span class="pill ${ST[f[2]][0]}">${ST[f[2]][1]}</span></div>`).join('')+`<div class="trio"><div><b>Who it's for</b>${p.viewer}</div><div><b>Main objection</b>${p.obj}</div><div><b>The one idea</b>${p.idea}</div></div>`,
- hooks:p=>head('Choose a creative concept','<span class="pill">5 concepts</span>')+'<p class="hint">Five different ways to film this product, not five openings. Pick one and the script, shots, on-screen text, call to action and phone view all change.</p>'+p.c.map((c,i)=>`<button class="hk" data-h="${i}" aria-pressed="${i==lead[pi]}"><small><span>${esc(c.a)}</span>${i==lead[pi]?'<span style="color:var(--ink)">Lead</span>':''}</small><span>"${esc(c.b[0].say)}"</span><em>${esc(c.b[0].cam)}</em></button>`).join('')+`<div class="opening"><h4>What this concept changes</h4><div class="oc"><div class="cell"><small>Structure</small><b>${esc(p.k.arc)}</b><span>${esc(p.k.why)}</span></div><div class="cell"><small>Opening shot</small><b>${esc(p.k.b[0].cam)}</b><span>${esc(p.k.b[0].fr)} · ${esc(p.k.li)}</span></div><div class="cell"><small>On-screen text</small><b>${esc(p.k.b.map(b=>b.x).filter(Boolean).slice(0,4).join(' · '))}</b></div><div class="cell"><small>Left open until you film</small><b>${resultCount()} result line${resultCount()==1?'':'s'}</b><span>You say whichever is true. Nothing is scripted as a verdict.</span></div><div class="cell"><small>Call to action</small><b>"${esc(p.k.b[p.k.b.length-1].say)}"</b><span>${esc(p.k.ck)}</span></div><div class="cell ph"><small>Creator's phone</small><b>Your opening line: "${esc(p.k.b[0].say)}"</b></div></div><div class="lk"><button class="lnk" data-sec="script">See the full script ${ic('arrow-right',14)}</button><button class="lnk" data-sec="shots">See the shot list ${ic('arrow-right',14)}</button></div></div>`,
+ hooks:p=>head('Choose a creative concept','<span class="pill">5 concepts</span>')+'<p class="hint">Five different ways to film this product, not five openings. Pick one and the script, shots, on-screen text, call to action and phone view all change.</p>'+p.c.map((c,i)=>`<button class="hk" data-evt="hook_select" data-h="${i}" aria-pressed="${i==lead[pi]}"><small><span>${esc(c.a)}</span>${i==lead[pi]?'<span style="color:var(--ink)">Lead</span>':''}</small><span>"${esc(c.b[0].say)}"</span><em>${esc(c.b[0].cam)}</em></button>`).join('')+`<div class="opening"><h4>What this concept changes</h4><div class="oc"><div class="cell"><small>Structure</small><b>${esc(p.k.arc)}</b><span>${esc(p.k.why)}</span></div><div class="cell"><small>Opening shot</small><b>${esc(p.k.b[0].cam)}</b><span>${esc(p.k.b[0].fr)} · ${esc(p.k.li)}</span></div><div class="cell"><small>On-screen text</small><b>${esc(p.k.b.map(b=>b.x).filter(Boolean).slice(0,4).join(' · '))}</b></div><div class="cell"><small>Left open until you film</small><b>${resultCount()} result line${resultCount()==1?'':'s'}</b><span>You say whichever is true. Nothing is scripted as a verdict.</span></div><div class="cell"><small>Call to action</small><b>"${esc(p.k.b[p.k.b.length-1].say)}"</b><span>${esc(p.k.ck)}</span></div><div class="cell ph"><small>Creator's phone</small><b>Your opening line: "${esc(p.k.b[0].say)}"</b></div></div><div class="lk"><button class="lnk" data-sec="script">See the full script ${ic('arrow-right',14)}</button><button class="lnk" data-sec="shots">See the shot list ${ic('arrow-right',14)}</button></div></div>`,
  script:p=>{const b=beats(),w=spoken();return head('Timed script',`<span class="hr"><span class="pill">${w} words · about ${Math.round(w/2.2)}s spoken</span><button class="cp" id="cpy">${ic('file-text',15)}<span>Copy script</span></button></span>`)+`<p class="hint"><b>${esc(p.k.a)}.</b> ${esc(p.k.arc)}</p><div class="tl">${b.map(x=>`<i style="flex:${x.e-x.s}"></i>`).join('')}</div><div class="tls"><span>0s</span><span>${p.dur}s</span></div>`+b.map(x=>`<div class="row"><div class="t">${x.s}–${x.e}s</div><div class="say">"${esc(x.say)}"${x.r?resHtml(x.r):''}</div><div class="cam">${esc(x.cam)}${x.x?`<b>On screen: ${esc(x.x)}</b>`:''}</div></div>`).join('')},
  shots:p=>head('Shot list',`<span class="pill">${p.shotList.length} shots · 9:16 · phone-friendly</span>`)+p.shotList.map((s,i)=>`<div class="shot"><b>${i+1}</b><span class="t">${s[0]}</span><span>${esc(s[2])}<br><span class="d">${esc(s[1])}${s[4]?' · Text: '+esc(s[4]):''}</span></span><span class="d">${esc(s[3])}</span></div>`).join(''),
  hand:p=>head('Creator handoff','<span class="pill">Page 1 of 3</span>')+`<div class="paper"><h4>${p.name}</h4><div class="meta">${p.plat} · ${p.dur} seconds · Concept: ${esc(p.k.a)} · Creator: not assigned</div><p class="l"><span>Idea</span>${esc(p.k.idea)}</p>${beats().map(x=>`<p class="l"><span>${x.s}–${x.e}s</span>"${esc(x.say)}"${x.r?resHtml(x.r):''}</p>`).join('')}<div class="dd"><div><b>Do</b><ul>${p.dos.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><b>Don't</b><ul>${p.donts.map(d=>`<li>${d}</li>`).join('')}</ul></div></div><div class="dd"><div><b>Must stay exact</b><ul>${p.must.map(d=>`<li>${d}</li>`).join('')}</ul></div><div><b>Call to action</b><ul><li>${esc(p.k.ck)}</li><li>No link, code or deadline was supplied, so none is scripted.</li></ul></div></div><p class="foot">Curated example. Written by hand for a fictional product, not raw output from the generator. Usage rights: not confirmed.</p></div>`
@@ -951,7 +993,7 @@ function renderEx(m){
  $('#panel').innerHTML=`<div><h4>Lead hook</h4><div class="lead">"${esc(hk()[1])}"</div><p class="cn">${esc(p.k.a)}. ${esc(p.k.arc)}</p></div>
  <div><h4>Checks</h4><div class="chk"><i>${ic('check',12)}</i>Dialogue holds spoken words only</div><div class="chk"><i>${ic('check',12)}</i>Every beat has a shot</div><div class="chk"><i>${ic('check',12)}</i>Hook reviewed against the 4 S's (by hand)</div><div class="chk"><i class="w">!</i>${resultCount()} result line${resultCount()==1?'':'s'} left for you to fill in after filming</div><div class="chk"><i class="${w/2.2<=p.dur?'':'w'}">${w/2.2<=p.dur?ic('check',12):'!'}</i>${w} words, about ${Math.round(w/2.2)}s of speech in ${p.dur}s</div>${conf?`<div class="chk"><i class="w">!</i>${conf} fact needs confirmation</div>`:''}</div>
  <div><h4>Claims for approval</h4>${p.claims.map(c=>`<div class="chk"><i class="${c[1]?'':'w'}">${c[1]?ic('check',12):'!'}</i>${c[0]}${c[1]?'':' (confirm before use)'}</div>`).join('')}</div><p class="cur">Curated demonstration. Hand-written for a fictional product, not raw generator output.</p>`;
- renderPhone();renderCtl();if(typeof heroSync=='function')heroSync();
+ renderPhone();renderCtl();if(typeof heroSync=='function')heroSync();if(typeof renderAnat=='function')renderAnat();
  if(m!='q'){swap($('#main'));if(m=='p')swap($('#panel'),$('#side .who'),$('#exurl'))}
 }
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b){pi=+b.dataset.k;ph.stop();renderEx('p');swap($('#pbody .pv.on'))}});
@@ -986,7 +1028,7 @@ function renderPhone(){
   <div class="pcard"><small>Don't</small><ul>${p.donts.map(m=>`<li>${m}</li>`).join('')}</ul></div></div></div>
  <div class="pv" data-v="film"><div class="pscroll" tabindex="0" role="region" aria-label="Filming instructions"><div class="ph1" role="heading" aria-level="3">Filming instructions</div><div class="pmeta">${p.shotList.length} shots · 9:16 · phone-friendly</div>${p.shotList.map((s,i)=>`<div class="fi"><b>${i+1}</b><div><span class="t">${s[0]}</span><strong>${esc(s[2])}</strong><small>${esc(s[1])} · ${esc(s[3])}${s[4]?' · Text: '+esc(s[4]):''}</small></div></div>`).join('')}</div></div>
  <div class="pv" data-v="prompter"><div class="tp" id="tp" tabindex="0" aria-label="Teleprompter script"><div style="--tps:${ph.size}px" id="tpin">${b.map(x=>`<p><small>${x.s}–${x.e}s</small>${esc(x.say)}${x.r?`<span class="ra">${x.r.map(r=>`<b>${esc(r[0])}</b>${esc(r[1])}`).join('')}</span>`:''}</p>`).join('')}</div></div>
-  <div class="tphint">Tap to play</div><div class="tpc"><button class="go" id="tpgo" aria-label="Start teleprompter">${ic('play',20)}</button><button id="tpreset" aria-label="Back to the start">${ic('rotate',18)}</button><label>Speed<input type="range" id="tpspd" min="20" max="110" value="${ph.speed}" aria-label="Scroll speed"></label><button id="tpsm" aria-label="Smaller text">A−</button><button id="tpbg" aria-label="Larger text">A+</button></div></div>
+  <div class="tphint">Tap to play</div><div class="tpc"><button class="go" id="tpgo" data-evt="teleprompter_toggle" aria-label="Start teleprompter">${ic('play',20)}</button><button id="tpreset" aria-label="Back to the start">${ic('rotate',18)}</button><label>Speed<input type="range" id="tpspd" min="20" max="110" value="${ph.speed}" aria-label="Scroll speed"></label><button id="tpsm" aria-label="Smaller text">A−</button><button id="tpbg" aria-label="Larger text">A+</button></div></div>
  <div class="pv" data-v="checklist"><div class="pscroll" tabindex="0" role="region" aria-label="Shot checklist"><div class="ph1" role="heading" aria-level="3">Shot checklist</div><div class="pmeta" id="cprog"></div>${p.check.map((c,i)=>`<button class="ci" role="checkbox" aria-checked="${dn.has(i)}" data-i="${i}"><i>${ic('check',14)}</i><span>${c}</span></button>`).join('')}</div></div>`;
  showPhone();const prog=$('#cprog');if(prog)prog.textContent=dn.size+' of '+p.check.length+' ready';hl();
 }
@@ -1090,7 +1132,7 @@ dq.addEventListener('change',paintTheme);paintTheme();
  else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.01});
   els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*.94){e.classList.add('in')}else{e.classList.add('rv');io.observe(e)}})}}
 /* ---------- page behaviour: nav state, mobile bar, red-pen reveal ---------- */
-const nv=$('nav'),mbar=$('#mbar'),mb=$('#mbtn'),lk=$$('.links a'),SIDS=['how','examples','creator','pricing','faq'];
+const nv=$('nav'),mbar=$('#mbar'),mb=$('#mbtn'),lk=$$('.links a'),SIDS=['how','examples','creator','claims','pricing','faq'];
 let tk=0;
 function navInd(){const i=$('.nind'),a=$('.links a[aria-current]');if(!a||!a.offsetWidth){i.style.opacity=0;return}
  if(!i.dataset.p){i.dataset.p=1;i.style.transition='none';i.style.width=a.offsetWidth+'px';i.style.transform='translateX('+a.offsetLeft+'px)';i.offsetWidth;i.style.transition=''}
@@ -1100,11 +1142,12 @@ function onScroll(){tk=0;const vh=innerHeight;nv.classList.toggle('sc',scrollY>8
  lk.forEach(a=>{a.getAttribute('href')=='#'+cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});navInd();
  const top=$('#top').getBoundingClientRect().bottom,ex=$('#examples').getBoundingClientRect().top,cr=$('#creator').getBoundingClientRect().bottom,fin=$('.final').getBoundingClientRect().top;
  const past=cr<vh*.25,inDemo=ex<vh&&!past;
- mbar.classList.toggle('on',top<0&&!inDemo&&fin>vh-90);
- const lbl=past?'Start free':'Try an example brief';
- if(mb.textContent!=lbl){mb.textContent=lbl;past?mb.setAttribute('data-account','start'):mb.removeAttribute('data-account')}}
+ const pr=$('#pricing').getBoundingClientRect(),inPr=pr.top<vh*.7&&pr.bottom>vh*.2;
+ mbar.classList.toggle('on',top<0&&!inDemo&&!inPr&&fin>vh-90);
+ const lbl=past?'See the pricing':'Try an example brief';
+ if(mb.textContent!=lbl){mb.textContent=lbl;mb.dataset.t=past?'pricing':'examples'}}
 addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(onScroll)},{passive:true});
-mb.addEventListener('click',()=>{if(!mb.dataset.account)$('#examples').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+mb.addEventListener('click',()=>$('#'+(mb.dataset.t||'examples')).scrollIntoView({behavior:reduce?'auto':'smooth'}));
 onScroll();
 const cmp=$('#cmp');if(reduce)cmp.classList.add('go');else new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){cmp.classList.add('go');o.disconnect()}}),{threshold:.1}).observe(cmp);
 
@@ -1117,6 +1160,20 @@ cmp.addEventListener('click',e=>{const b=e.target.closest('.vg');if(b){cmp.class
 if(!reduce){let touched=false,done=false;$('#stagep').addEventListener('pointerdown',()=>touched=true);
  new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting&&!done&&!touched){done=true;o.disconnect();setTimeout(()=>{if(!touched&&ph.tab=='prompter'&&!ph.on)play()},900)}}),{threshold:.7}).observe($('#phwrap'))}
 
+
+
+/* ---------- one complete brief (driven by the selected example) ---------- */
+function renderAnat(){const p=cur(),k=p.k,b=beats(),w=spoken(),xs=b.filter(x=>x.x).length,conf=p.facts.filter(f=>f[2]=='n').length,unc=p.claims.filter(c=>!c[1]).length,nv=p.facts.filter(f=>f[2]=='v').length;
+ $('#anLede').innerHTML=`Showing the curated example for <b>${esc(p.name)}</b>, concept "${esc(k.a)}". Pick another in the examples and this changes with it.`;
+ const T=[['search','Product research',`${p.facts.length} facts, each labelled: ${nv} verified, ${p.facts.length-nv-conf-p.facts.filter(f=>f[2]=='h').length} from you, ${p.facts.filter(f=>f[2]=='h').length} hypothesis, ${conf} to confirm`,'Fewer facts to chase',1],
+ ['message-square','Five creative concepts',`<span class="cc">${p.c.map(c=>`<span>${esc(c.chip)}</span>`).join('')}</span>`,'A way past a blank page',1],
+ ['clock','Timed spoken script',`${w} words, about ${Math.round(w/2.2)}s spoken, in ${b.length} beats. Spoken lines are kept apart from filming directions`,'Clearer lines to read aloud',1],
+ ['video','Shot list',`${b.length} shots with framing, action and light`,'Less guessing on the day',1],
+ ['file-text','On-screen text',`${xs} text overlays, placed beat by beat`,'Fewer edit notes',1],
+ ['list-checks','Filming checklist',`${p.check.length} things to confirm before filming`,'Fewer reshoots',1],
+ ['shield-check','Claims for approval',`${p.claims.length} claims listed, ${unc} marked for confirmation before use`,'Fewer revisions on claims',1],
+ ['smartphone','Creator handoff','A phone link with teleprompter and checklist, or a Word or PDF document','Consistent instructions across creators',0]];
+ $('#an').innerHTML=T.map(t=>`<div><div class="ico">${ic(t[0],18)}</div><h3>${t[1]}</h3><div class="v">${t[2]}</div><span class="tag${t[4]?' live':''}"><i></i>${t[4]?'Shown in the examples':'Phone view works now, links at launch'}</span><div class="hp">Helps with (hypothesis): ${t[3]}</div></div>`).join('')}
 
 /* ---------- claim check (saved engine output) ---------- */
 {const INFO='30ml glass dropper bottle. Water-gel texture. Contains hyaluronic acid and niacinamide (4%). Fragrance-free. Use morning and night after cleansing, before moisturiser. Suitable for all skin types. Price $28.';
@@ -1150,10 +1207,6 @@ $('#ckMain').addEventListener('click',e=>{const a=e.target.closest('[data-alt]')
 }
 
 /* ---------- features + faq ---------- */
-const F=[['search','Start from a link, not a blank page','Reads the product page you link and the details you supply, labels where each fact came from, and ends in one clear idea. Web research is not built yet.',0],
-['shield-check','Know which claims need a decision','Each claim is labelled verified, supplied by you, or needs confirmation. The check is automatic, so unsupported lines can slip through. See the claim check above.',1],
-['download','Usage rights written down','A record of the terms you agree: organic or paid use, licence length and more. It is not a contract. Word and PDF export and creator links are planned.',0]];
-$('#feat').innerHTML=F.map(f=>`<div class="fr"><div class="ico">${ic(f[0],20)}</div><div><div class="ft"><h3>${f[1]}</h3>${f[3]?'<span class="tag live"><i></i>In the examples</span>':'<span class="tag"><i></i>At launch</span>'}</div><p>${f[2]}</p></div></div>`).join('');
 const FQ=[
 ['Is Briefcraft live yet?','No. This page is a preview. The example briefs, teleprompter, checklist and claim check work. Accounts, generating a brief from your own link, saved briefs and billing are not open, and nothing you do here is saved or charged.'],
 ['Are the example briefs real output?','No. The 30 example scripts are curated demonstrations, written by hand for fictional products to show the format. The claim check is different: its AI sentence is real saved engine output, labelled as such.'],
@@ -1165,9 +1218,10 @@ const FQ=[
 ['Can I trust the AI with my product information?','Trust it to draft, not to approve. It can misread details, invent a personal story or state a result nobody has seen. Facts you supply are labelled "You told us", not "Verified", so you can see what rests on your word. A person should approve every claim.'],
 ['What happens when the AI gets something wrong?','A review step looks for unsupported claims and invented details, flags them and tries a fix. It is not perfect. In the saved run shown in the claim check, the review described a problem correctly, but its recorded fix pointed at a different line and the claim stayed in the script. That is why claim approval by a person is part of the plan. The editor that does this opens at launch.'],
 ['What happens to my information?','This page has no forms, accounts or sign-up, and collects no personal data. Your theme choice is stored in your own browser. At launch, the product details you enter will be sent to an AI model provider to generate your brief. Our retention rules will be written in the privacy policy, published before accounts open.'],
-['What exactly will I pay for?','Planned: one plan at $9.99 USD a month with 30 full briefs, exports and a brief library, and one full brief free with no card. This is a plan, not an offer. Nothing is for sale yet, and the published terms will govern.'],
-['How will the subscription work?','Planned: monthly billing through Stripe. Subscription terms, including renewals and any taxes, will be published before accounts open.'],
-['How will cancellation work?','Planned: cancel from your account\'s billing page at any time and keep access until the end of the period you paid for. There is nothing to cancel today because nothing can be bought.'],
+['What exactly will I pay for?','Proposed: one plan at $9.99 USD a month that includes 30 full briefs. If you use all 30, that is about $0.33 a brief. If you use fewer, the cost per brief is higher, and the pricing section shows how. Nothing is for sale yet, and the published terms will govern.'],
+['Will there be a free brief?','It is proposed, but not decided. We will say so here once it is.'],
+['How will the subscription work?','Proposed: monthly billing through Stripe. Renewal, tax and refund terms are not decided and will be published before accounts open.'],
+['How will cancellation work?','Proposed: cancel any time from your account and keep access until the end of the paid period. There is nothing to cancel today because nothing can be bought.'],
 ['What will I receive for each brief?','Planned at launch: five hooks, a timed script split into spoken lines and filming directions, a shot list, on-screen text, a filming checklist, labelled facts and claims, and a usage-rights record. Today you can see the same structure in the curated examples.'],
 ['How do creator handoffs work?','Planned: you send the creator a Word or PDF document, or a phone link with the script, teleprompter, shot checklist and requirements. The phone view on this page is a working preview, and shareable links open with accounts.'],
 ['Who do I contact if something goes wrong?','Support and contact details will be published before accounts open. We aren\'t showing an address until someone is monitoring it.'],

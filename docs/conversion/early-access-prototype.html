@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Briefcraft early access: design prototype</title>
+<meta name="claude:search" content="Design prototype of a Briefcraft early-access sign-up card with an email field, plain explanation of what signing up means, validation states and a clear not-connected banner. Nothing is sent or stored.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1011);--card:light-dark(#fff,#18191c);--ink:light-dark(#121316,#f2f1ed);--mute:light-dark(#585b62,#a4a7ae);--line:light-dark(#e4e1da,#2a2c31);--red:light-dark(#b5341c,#ff7358);--warnbg:light-dark(#fbe5e0,#35201c);--warn:light-dark(#b5311b,#ff8a72);--hypbg:light-dark(#f3ead2,#2c2718);--hyp:light-dark(#76560f,#e6c675)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;padding:32px 16px}
+.w{max-width:560px;margin:0 auto}.ban{background:var(--hypbg);color:var(--hyp);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:18px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 10px 28px -10px #1214182e}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.03em;margin:0 0 8px}p{margin:0 0 12px;color:var(--mute)}ul{margin:0 0 16px;padding-left:18px;color:var(--mute)}li{margin-bottom:4px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px;color:var(--ink)}
+input[type=email]{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.c{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px;color:var(--mute)}.c input{margin-top:5px;width:18px;height:18px}
+button{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:700 15px inherit;cursor:pointer}
+.err{color:var(--warn);font-size:13.5px;margin:6px 0 0;min-height:1.2em}.msg{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--warnbg);color:var(--warn);font-size:14px;display:none}
+.fine{font-size:12.5px;color:var(--mute);margin-top:14px}
+</style></head><body><div class="w">
+<div class="ban" role="note">Design prototype. This form is not connected to anything. Nothing you type is sent, stored or counted.</div>
+<form class="card" id="f" novalidate>
+<h1>Get early access to Briefcraft</h1>
+<p>Briefcraft drafts UGC creator briefs from a product link. We're not open yet. Leave your email and we'll write to you once, when early access opens.</p>
+<p><b style="color:var(--ink)">What signing up means</b></p>
+<ul><li>One email when early access opens, and nothing else unless you opt in later.</li><li>No account is created and no payment details are asked for.</li><li>Leave any time: every email will have an unsubscribe link.</li><li>No promise of a free brief or a place: those aren't decided.</li></ul>
+<label for="e">Email address</label><input id="e" type="email" autocomplete="email" inputmode="email" aria-describedby="er"><p class="err" id="er" role="alert"></p>
+<div class="c"><input type="checkbox" id="k"><label for="k" style="margin:0;font-weight:500">I agree to be emailed about Briefcraft early access. [Final consent wording and privacy policy link: to be written]</label></div>
+<button type="submit">Request early access</button>
+<div class="msg" id="m" role="status">Prototype only. Nothing was sent. When this is connected, a confirmation email would be sent here first.</div>
+<p class="fine">Planned: double opt-in, one email field only, storage region and retention stated in the privacy policy.</p></form>
+<script>
+const f=document.getElementById('f'),e=document.getElementById('e'),er=document.getElementById('er'),m=document.getElementById('m'),k=document.getElementById('k');
+f.addEventListener('submit',x=>{x.preventDefault();m.style.display='none';er.textContent='';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.value)){er.textContent='Enter an email address like name@company.com.';e.focus();return}
+ if(!k.checked){er.textContent='Tick the box to agree to be emailed.';k.focus();return}
+ m.style.display='block'});
+</script></div></body></html>
