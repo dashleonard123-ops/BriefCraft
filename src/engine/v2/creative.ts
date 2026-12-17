@@ -38,7 +38,8 @@ export function shotFlags(shots: ShotLine[], c: { concept: Concept; beats: BeatR
   const min = single ? 1 : minShots(c.seconds), max = maxShots(c.seconds);
   if (shots.length < min) out.push(flag("shots_few", "review", "brief", `${shots.length} shot${shots.length === 1 ? "" : "s"} (about ${min} to ${max} are expected)`));
   if (shots.length > max) out.push(flag("shots_many", "review", "brief", `${shots.length} shots`));
-  const conceptStems = stemsOf(`${c.concept.demo} ${c.concept.opening_visual} ${c.concept.tension} ${c.concept.payoff} ${c.concept.hook_promise} ${c.concept.product_entry}`);
+  // A shot is on-concept if it shares anything with the concept or with the script the viewer hears and reads.
+  const conceptStems = stemsOf(`${c.concept.demo} ${c.concept.opening_visual} ${c.concept.tension} ${c.concept.payoff} ${c.concept.hook_promise} ${c.concept.product_entry} ${c.concept.interesting_because} ${c.concept.technique} ${c.beats.map((b) => `${b.says} ${b.on_screen_text}`).join(" ")}`);
   const nameStems = stemsOf(c.name);
   shots.forEach((s, i) => {
     const t = `S${s.n}`, len = s.end - s.start;
@@ -119,4 +120,4 @@ export function dialogueFlags(beats: BeatRow[], concept: Concept): Flag[] {
   return out;
 }
 
-export const productKind = (name: string, facts: string) => inferKind(`${name} ${facts}`);
+export const productKind = (name: string, facts: string, category = "") => inferKind(`${name} ${category} ${facts}`);

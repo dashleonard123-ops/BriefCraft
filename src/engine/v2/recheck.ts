@@ -29,7 +29,7 @@ export function recheckV2(b: Brief) {
     ledger: b.ledger ?? [], derived: v.derived ?? [], input: b.input, seconds: b.script!.target_seconds, slots, leadOk, ledgerProblems: b.meta.ledger_problems, proof: (b.concept as { demo?: string } | undefined)?.demo,
   });
   if (concept?.success) {
-    const kind = productKind(b.product?.name ?? "", supported.join(" "));
+    const kind = productKind(b.product?.name ?? "", supported.join(" "), b.product?.category ?? "");
     const lines: ShotLine[] = b.shots!.map((s) => { const [x, y] = s.timestamp.replace("s", "").split("-").map(Number); return { n: s.n, start: x, end: y, action: s.action, framing: s.framing, placement: s.product_placement, props: s.props }; });
     flags = [...flags, ...dialogueFlags(rows, concept.data), ...shotFlags(lines, { concept: concept.data, beats: rows, seconds: b.script!.target_seconds, name: b.product?.name ?? "" }), ...demoFlags(lines, rows, concept.data, kind)];
   }

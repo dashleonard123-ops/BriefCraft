@@ -231,7 +231,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const subLedger = brief.ledger.filter((c) => basis.has(c.id) || dUsed.some((d) => d.inputs.includes(c.id)));
     const lessonLine = concept.lesson_use.lesson !== "none" ? `${concept.lesson_use.principle}: ${concept.lesson_use.applies_as}` : "";
     const wCard = factCard(subLedger.length ? subLedger : brief.ledger, dUsed);
-    const kind = productKind(read.product.name, spokenFacts.join(" "));
+    const kind = productKind(read.product.name, spokenFacts.join(" "), read.product.category);
     const minS = minShots(input.duration_s), maxS = maxShots(input.duration_s);
     const single = !!(concept as { single_take?: string }).single_take;
     const written = await callJson("script", writePrompt({ concept, hook: lead, card: wCard, slots, seconds: input.duration_s, settings, market: marketBlock(market.profile), lessonCard: lessonLine, minShots: minS, maxShots: maxS, kind }), WriteOut, {

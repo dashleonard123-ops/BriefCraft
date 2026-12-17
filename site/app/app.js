@@ -171,8 +171,8 @@ function sidePanel(data) {
   const items = [];
   if (data.mock) items.push(box("", "Sample content", [h("p", { class: "hint" }, "This brief comes from the offline sample provider. The script is about a canvas tote, not your product.")]));
   items.push(ready
-    ? box("good", "No unresolved blockers", [h("p", { class: "hint" }, "Every automated check passed. A person should still read the script aloud and approve each claim before it goes to a creator.")])
-    : box("bad", "Resolve before sharing", [o.blockers.length ? h("ul", {}, o.blockers.map((x) => h("li", {}, x))) : h("p", { class: "hint" }, "This brief is incomplete or hasn't been re-checked.")]));
+    ? box("good", b.meta.status_label || "No unresolved blockers", [h("p", { class: "hint" }, b.meta.status_note || "Every automated check passed. A person should still read the script aloud and approve each claim before it goes to a creator.")])
+    : box("bad", b.meta.status_label ? b.meta.status_label + ": resolve before sharing" : "Resolve before sharing", [o.blockers.length ? h("ul", {}, o.blockers.map((x) => h("li", {}, x))) : h("p", { class: "hint" }, "This brief is incomplete or hasn't been re-checked.")]));
   if (o.claims.length) items.push(box("bad", `Claims needing confirmation (${o.claims.length})`, [h("ul", {}, o.claims.map((c) => h("li", {}, h("b", {}, c.wording || "Unnamed claim"), c.qualification ? ` ${c.qualification}` : "")))]));
   if (o.flags.length) items.push(box("", "Compliance flags", [h("ul", {}, o.flags.map((x) => h("li", {}, x)))]));
   if (b.compliance?.disclosure) items.push(box("", "Disclosure", [h("p", { class: "hint" }, b.compliance.disclosure)]));
@@ -324,7 +324,7 @@ function renderResults() {
   clear(root).append(
     h("div", { class: "head" }, h("div", {}, h("h1", {}, b.product?.name ?? "Your brief"), h("div", { class: "meta" },
       h("span", { class: "pill " + (partial ? "warn" : "ok") }, partial ? "Partial draft" : "Complete"), h("span", { class: "pill" }, `${b.input.platform} · ${b.script?.target_seconds ?? b.input.duration_s}s`),
-      h("span", { class: "pill " + (b.meta.creator_ready ? "ok" : "warn") }, b.meta.creator_ready ? "No blockers" : "Needs review"), data.edited ? h("span", { class: "pill hyp" }, "Edited") : null,
+      h("span", { class: "pill " + (b.meta.creator_ready ? "ok" : "warn") }, b.meta.status_label || (b.meta.creator_ready ? "No blockers" : "Needs review")), data.edited ? h("span", { class: "pill hyp" }, "Edited") : null,
       data.mock ? h("span", { class: "pill hyp" }, "Offline sample") : null, h("span", { class: "pill" }, `${b.meta.elapsed_s}s to generate`))),
       h("div", { class: "bar" }, h("a", { class: "btn sec", href: "#/" }, "New brief"))),
     partial ? h("p", { class: "err" }, data.job.error?.message || "Some sections didn't finish.") : null,

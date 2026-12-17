@@ -25,7 +25,7 @@ const LISTED_PRICE: RegExp[] = [/\blist(?:ed|ing)\b/i, /\bprice\b/i, /\bright no
 export const expressesListedPrice = (t: string) => LISTED_PRICE.some((re) => re.test(t));
 
 /** The sentence credits a source ("the listing says", "according to the page", "per the product page", "the label states"). */
-export const credits = (s: string) => /\b(?:listing|label|page|site|website|brand|maker|packaging|box|bottle|description|product page)\b[^.!?]{0,50}\b(?:says?|states?|lists?|claims?|reads?|shows?|gives?|mentions?)\b|\b(?:says?|states?|lists?|claims?|reads?)\s+(?:on|in|at)\s+the\s+(?:listing|label|page|site|box|bottle)\b|\baccording to\b|\bper the\b|\bit says\b|\bthey say\b/i.test(s);
+export const credits = (s: string) => /\b(?:listing|label|page|site|website|brand|maker|packaging|box|bottle|description|product page)\b[^.!?]{0,50}\b(?:says?|states?|lists?|claims?|reads?|mentions?)\b|\b(?:the|this) (?:listing|page|site|label)\s+(?:gives|shows)\b|\b(?:says?|states?|lists?|claims?|reads?)\s+(?:on|in|at)\s+the\s+(?:listing|label|page|site|box|bottle)\b|\baccording to\b|\bper the\b|\bit says\b|\bthey say\b/i.test(s);
 
 /** The figure is hedged in the source's own way (approximately, about, around, roughly, up to, nearly). */
 export const hedged = (s: string) => /\b(?:approximately|approx\.?|about|around|roughly|nearly|almost|close to|up to|something like|~)\b|~\s?\d/i.test(s);

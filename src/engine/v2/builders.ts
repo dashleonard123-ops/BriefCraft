@@ -86,7 +86,7 @@ export function buildGuidance(c: { concept: Concept; ledger: readonly ClaimRecor
   used.delete("availability");
   const hasObservation = c.slots.some((s) => s.purpose === "observation");
   const all = [...new Set(c.shots.flatMap((s) => s.props).map((p) => p.trim()).filter(Boolean))];
-  const props = all.filter((p) => !all.some((q) => q !== p && q.toLowerCase().includes(p.toLowerCase())));
+  const props = all.filter((p) => !/^(?:the )?(?:product|item|it)$/i.test(p) && !all.some((q) => q !== p && q.toLowerCase().includes(p.toLowerCase())));
   const dos = [
     sentence(c.concept.demo),
     ...(props.length ? [`Have ready: ${props.join(", ")}.`] : []),
@@ -110,10 +110,12 @@ export function buildGuidance(c: { concept: Concept; ledger: readonly ClaimRecor
 }
 
 // Instructions to whoever reviews the brief, not to the creator on the day. They must never reach the checklist.
-const REVIEWER_NOTE = /\b(en-[a-z]{2}|spelling|vocabulary|ledger|fact id|schema|json|prompt|beat \d|b\d\b|c\d+\b)\b|^(?:verify|confirm|ensure|check that)\b[^.]*\b(fact|claim|stated|says|spelling|text|offer|trial|purchase|availability|mention|result|once|only|empty)\b/i;
+const REVIEWER_NOTE = /\b(en-[a-z]{2}|spelling|vocabulary|ledger|fact id|schema|json|prompt|beat \d|b\d\b|c\d+\b)\b|^(?:verify|confirm|ensure|check)\b[^.]*\b(fact|claim|stated|says|spelling|text|offer|trial|purchase|availability|mention|result|once|only|empty)\b/i;
 
 export function buildChecklist(model: string[], shots: z.infer<typeof Shot>[], hasObservation: boolean, kind = "physical") {
-  const mine = model.map((m) => m.trim()).filter((m) => m && !REVIEWER_NOTE.test(m)).slice(0, 4);
+  // Directions about a bottle or a label make no sense for a product that lives on a screen.
+  const offKind = (m: string) => kind === "software" && /\b(label|bottle|packaging|in hand|natural daylight)\b/i.test(m);
+  const mine = model.map((m) => m.trim()).filter((m) => m && !REVIEWER_NOTE.test(m) && !offKind(m)).slice(0, 4);
   const talks = shots.some((s) => /talk|voice|speak|camera/i.test(s.audio));
   const extra = [
     ...(kind === "software" ? ["Screen recording tool ready; notifications off"] : ["Lens wiped"]),
