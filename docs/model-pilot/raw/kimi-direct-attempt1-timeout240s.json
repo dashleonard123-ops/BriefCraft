@@ -1,0 +1,18 @@
+{
+ "key": "kimi",
+ "job": "direct",
+ "model": "moonshotai/kimi-k3.1-pro",
+ "request_settings": {
+  "temperature": 0.8,
+  "max_tokens": 8000,
+  "chat_template_kwargs": {
+   "enable_thinking": false,
+   "thinking": false
+  },
+  "response_format": {
+   "type": "json_object"
+  }
+ },
+ "ms": 240003,
+ "error": "This operation was aborted"
+}

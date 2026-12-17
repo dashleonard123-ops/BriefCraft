@@ -1,0 +1,269 @@
+[
+ {
+  "n": 1,
+  "key": "control",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "job": "direct",
+  "started": "2026-12-17T08:01:38.824Z",
+  "status": 200,
+  "ms": 19900,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 2167,
+   "completion_tokens": 1568,
+   "total_tokens": 3735,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 2,
+  "key": "kimi",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "job": "write1",
+  "started": "2026-12-17T08:02:00.705Z",
+  "status": 503,
+  "ms": 15404
+ },
+ {
+  "n": 3,
+  "key": "qwen",
+  "model": "qwen/qwen4-35b-a3b",
+  "job": "write1",
+  "started": "2026-12-17T08:02:16.571Z",
+  "status": 200,
+  "ms": 17448,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1547,
+   "completion_tokens": 1671,
+   "total_tokens": 3218,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 4,
+  "key": "kimi",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "job": "write1",
+  "started": "2026-12-17T08:03:28.356Z",
+  "status": 200,
+  "ms": 53253,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1519,
+   "completion_tokens": 1469,
+   "total_tokens": 2988,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 5,
+  "key": "qwen",
+  "model": "qwen/qwen4-35b-a3b",
+  "job": "direct",
+  "started": "2026-12-17T08:04:24.825Z",
+  "status": 200,
+  "ms": 32040,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 2163,
+   "completion_tokens": 3322,
+   "total_tokens": 5485,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 6,
+  "key": "kimi",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "job": "direct",
+  "started": "2026-12-17T08:04:57.334Z",
+  "ms": 240003,
+  "error": "This operation was aborted"
+ },
+ {
+  "n": 7,
+  "key": "control",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "job": "write1",
+  "started": "2026-12-17T08:10:06.383Z",
+  "status": 200,
+  "ms": 9286,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1539,
+   "completion_tokens": 897,
+   "total_tokens": 2436,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 8,
+  "key": "control",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "job": "write2",
+  "started": "2026-12-17T08:10:15.669Z",
+  "status": 200,
+  "ms": 6757,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1539,
+   "completion_tokens": 747,
+   "total_tokens": 2286,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 9,
+  "key": "control",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "job": "writeown",
+  "started": "2026-12-17T08:10:22.482Z",
+  "status": 200,
+  "ms": 6045,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1557,
+   "completion_tokens": 704,
+   "total_tokens": 2261,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 10,
+  "key": "control",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "job": "critic",
+  "started": "2026-12-17T08:10:28.528Z",
+  "status": 200,
+  "ms": 11307,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1470,
+   "completion_tokens": 614,
+   "total_tokens": 2084,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 11,
+  "key": "qwen",
+  "model": "qwen/qwen4-35b-a3b",
+  "job": "write2",
+  "started": "2026-12-17T08:10:41.376Z",
+  "status": 200,
+  "ms": 13358,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1547,
+   "completion_tokens": 1635,
+   "total_tokens": 3182,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 12,
+  "key": "qwen",
+  "model": "qwen/qwen4-35b-a3b",
+  "job": "critic",
+  "started": "2026-12-17T08:10:54.763Z",
+  "status": 200,
+  "ms": 7445,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1436,
+   "completion_tokens": 780,
+   "total_tokens": 2216,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 13,
+  "key": "qwen",
+  "model": "qwen/qwen4-35b-a3b",
+  "job": "writeown",
+  "started": "2026-12-17T08:11:29.264Z",
+  "status": 200,
+  "ms": 17201,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 2000,
+   "completion_tokens": 1698,
+   "total_tokens": 3698,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ {
+  "n": 14,
+  "key": "kimi",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "job": "direct",
+  "started": "2026-12-17T08:11:53.040Z",
+  "status": 503,
+  "ms": 15372
+ },
+ {
+  "n": 15,
+  "key": "kimi",
+  "model": "moonshotai/kimi-k3.1-pro",
+  "job": "write2",
+  "started": "2026-12-17T08:14:11.829Z",
+  "status": 503,
+  "ms": 15645
+ }
+]

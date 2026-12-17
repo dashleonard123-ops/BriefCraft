@@ -1,0 +1,33 @@
+{
+ "key": "control",
+ "job": "critic",
+ "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+ "request_settings": {
+  "temperature": 0.2,
+  "max_tokens": 8000,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "response_format": {
+   "type": "json_object"
+  }
+ },
+ "status": 200,
+ "ms": 11307,
+ "raw_body": "{\"id\":\"chatcmpl-fa28ce82-4198-4f6e-9ddf-bf60fc275b25\",\"choices\":[{\"index\":0,\"message\":{\"content\":\"{\\\"verdicts\\\": [{\\\"criterion\\\": \\\"hook_curiosity\\\", \\\"verdict\\\": \\\"pass\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"Hook invites viewer to verify the bottle's own numbers.\\\", \\\"fix_hint\\\": \\\"\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}, {\\\"criterion\\\": \\\"promise_delivered\\\", \\\"verdict\\\": \\\"pass\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"Script explains the 1050ml bottle, 35ml per load, and approximately 30 washes before the final beat.\\\", \\\"fix_hint\\\": \\\"\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}, {\\\"criterion\\\": \\\"beat_logic\\\", \\\"verdict\\\": \\\"pass\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"Beats progress logically from hook to product setup to proof to calculation to CTA.\\\", \\\"fix_hint\\\": \\\"\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}, {\\\"criterion\\\": \\\"sounds_spoken\\\", \\\"verdict\\\": \\\"pass\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"Sentences are short and conversational for phone video.\\\", \\\"fix_hint\\\": \\\"\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}, {\\\"criterion\\\": \\\"product_natural\\\", \\\"verdict\\\": \\\"pass\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"Product is introduced as the subject of the demonstration.\\\", \\\"fix_hint\\\": \\\"\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}, {\\\"criterion\\\": \\\"filmable\\\", \\\"verdict\\\": \\\"pass\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"Measuring 35ml and showing a bottle can be filmed on a phone within the time.\\\", \\\"fix_hint\\\": \\\"\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}, {\\\"criterion\\\": \\\"earns_place\\\", \\\"verdict\\\": \\\"weak\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"B2 adds little beyond restating bottle size already implied by the hook.\\\", \\\"fix_hint\\\": \\\"Trim or merge B2 to tighten pacing.\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}, {\\\"criterion\\\": \\\"benefits_supported\\\", \\\"verdict\\\": \\\"pass\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"All stated claims map to c2, c3, c10 and d1 without overstating.\\\", \\\"fix_hint\\\": \\\"\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}, {\\\"criterion\\\": \\\"cta_reason\\\", \\\"verdict\\\": \\\"weak\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"B5 references \\\\\\\"that same maths\\\\\\\" which B4 never speaks aloud.\\\", \\\"fix_hint\\\": \\\"Have B4 state the calculation so B5's reference lands.\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}, {\\\"criterion\\\": \\\"lesson_applied\\\", \\\"verdict\\\": \\\"pass\\\", \\\"quote\\\": \\\"\\\", \\\"reason\\\": \\\"B4 shows 1050ml ÷ 35ml = 30 as a repeatable calculation.\\\", \\\"fix_hint\\\": \\\"\\\", \\\"evidence\\\": [], \\\"missing\\\": \\\"\\\"}]}\",\"refusal\":null,\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"logprobs\":null}],\"created\":1797495028,\"model\":\"private/nvidia/nemotron-3.5-super-120b-a12b\",\"object\":\"chat.completion\",\"usage\":{\"prompt_tokens\":1470,\"completion_tokens\":614,\"total_tokens\":2084,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0}}}",
+ "text": "{\"verdicts\": [{\"criterion\": \"hook_curiosity\", \"verdict\": \"pass\", \"quote\": \"\", \"reason\": \"Hook invites viewer to verify the bottle's own numbers.\", \"fix_hint\": \"\", \"evidence\": [], \"missing\": \"\"}, {\"criterion\": \"promise_delivered\", \"verdict\": \"pass\", \"quote\": \"\", \"reason\": \"Script explains the 1050ml bottle, 35ml per load, and approximately 30 washes before the final beat.\", \"fix_hint\": \"\", \"evidence\": [], \"missing\": \"\"}, {\"criterion\": \"beat_logic\", \"verdict\": \"pass\", \"quote\": \"\", \"reason\": \"Beats progress logically from hook to product setup to proof to calculation to CTA.\", \"fix_hint\": \"\", \"evidence\": [], \"missing\": \"\"}, {\"criterion\": \"sounds_spoken\", \"verdict\": \"pass\", \"quote\": \"\", \"reason\": \"Sentences are short and conversational for phone video.\", \"fix_hint\": \"\", \"evidence\": [], \"missing\": \"\"}, {\"criterion\": \"product_natural\", \"verdict\": \"pass\", \"quote\": \"\", \"reason\": \"Product is introduced as the subject of the demonstration.\", \"fix_hint\": \"\", \"evidence\": [], \"missing\": \"\"}, {\"criterion\": \"filmable\", \"verdict\": \"pass\", \"quote\": \"\", \"reason\": \"Measuring 35ml and showing a bottle can be filmed on a phone within the time.\", \"fix_hint\": \"\", \"evidence\": [], \"missing\": \"\"}, {\"criterion\": \"earns_place\", \"verdict\": \"weak\", \"quote\": \"\", \"reason\": \"B2 adds little beyond restating bottle size already implied by the hook.\", \"fix_hint\": \"Trim or merge B2 to tighten pacing.\", \"evidence\": [], \"missing\": \"\"}, {\"criterion\": \"benefits_supported\", \"verdict\": \"pass\", \"quote\": \"\", \"reason\": \"All stated claims map to c2, c3, c10 and d1 without overstating.\", \"fix_hint\": \"\", \"evidence\": [], \"missing\": \"\"}, {\"criterion\": \"cta_reason\", \"verdict\": \"weak\", \"quote\": \"\", \"reason\": \"B5 references \\\"that same maths\\\" which B4 never speaks aloud.\", \"fix_hint\": \"Have B4 state the calculation so B5's reference lands.\", \"evidence\": [], \"missing\": \"\"}, {\"criterion\": \"lesson_applied\", \"verdict\": \"pass\", \"quote\": \"\", \"reason\": \"B4 shows 1050ml ÷ 35ml = 30 as a repeatable calculation.\", \"fix_hint\": \"\", \"evidence\": [], \"missing\": \"\"}]}",
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 1470,
+  "completion_tokens": 614,
+  "total_tokens": 2084,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0
+  }
+ },
+ "reasoning_present": false,
+ "served_model": "private/nvidia/nemotron-3.5-super-120b-a12b"
+}

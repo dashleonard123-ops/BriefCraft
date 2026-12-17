@@ -1,0 +1,704 @@
+{
+ "control-write1": {
+  "key": "control",
+  "job": "write1",
+  "status": 200,
+  "ms": 9286,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1539,
+   "completion_tokens": 897,
+   "total_tokens": 2436,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false,
+  "engine": {
+   "stages": {
+    "research": "ok",
+    "strategy": "ok",
+    "script": "ok",
+    "review": "ok",
+    "rewrite": "no recorded reply for the rewrite step",
+    "hooks": "ok"
+   },
+   "status": "needs_creative_editing",
+   "blockers": [
+    "Beat 6 gives the viewer no next step.",
+    "Beat 3 is a fragment, not a sentence a person would say (\"1050 divided by 35 equals 30.\").",
+    "reads like the product page rather than a person talking (\"the listing says\" or similar 2 times; say it once and put the source on screen).",
+    "Beat 2 is a run of specifications with no reason given (\"The bottle holds 1050 millilitres. The listing says never more than 35\").",
+    "Beat 3 is a run of specifications with no reason given (\"1050 divided by 35 equals 30. The listing says approximately 30 washes\").",
+    "Shot 2 holds one framing for 19 seconds, too long without a change."
+   ],
+   "flags": [
+    "creative: Beat 6 gives the viewer no next step.",
+    "creative: Beat 3 is a fragment, not a sentence a person would say (\"1050 divided by 35 equals 30.\").",
+    "creative: reads like the product page rather than a person talking (\"the listing says\" or similar 2 times; say it once and put the source on screen).",
+    "creative: Beat 2 is a run of specifications with no reason given (\"The bottle holds 1050 millilitres. The listing says never more than 35\").",
+    "creative: Beat 3 is a run of specifications with no reason given (\"1050 divided by 35 equals 30. The listing says approximately 30 washes\").",
+    "creative: Shot 2 holds one framing for 19 seconds, too long without a change."
+   ],
+   "words": [
+    {
+     "w": 7
+    },
+    {
+     "w": 15
+    },
+    {
+     "w": 12
+    },
+    {
+     "w": 10
+    },
+    {
+     "w": 0
+    },
+    {
+     "w": 10
+    }
+   ],
+   "shots": 4
+  },
+  "brief_keys": [
+   "schema_version",
+   "meta",
+   "input",
+   "lead_hook_index",
+   "usage_rights",
+   "product",
+   "evidence",
+   "assumptions",
+   "ledger",
+   "concept",
+   "alternates",
+   "hooks",
+   "script",
+   "shots",
+   "filming_checklist",
+   "claims",
+   "creator_guidance",
+   "audience",
+   "strategy",
+   "testing_recommendations",
+   "compliance"
+  ]
+ },
+ "control-write2": {
+  "key": "control",
+  "job": "write2",
+  "status": 200,
+  "ms": 6757,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1539,
+   "completion_tokens": 747,
+   "total_tokens": 2286,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false,
+  "engine": {
+   "stages": {
+    "research": "ok",
+    "strategy": "ok",
+    "script": "ok",
+    "review": "ok",
+    "rewrite": "no recorded reply for the rewrite step",
+    "hooks": "ok"
+   },
+   "status": "needs_creative_editing",
+   "blockers": [
+    "Beat 4 is a fragment, not a sentence a person would say (\"1050 divided by 35 equals 30.\").",
+    "Beat 6 ends on a generic next step (\"Check the sum yourself on the product page.\") that does not follow from what was shown."
+   ],
+   "flags": [
+    "creative: Beat 4 is a fragment, not a sentence a person would say (\"1050 divided by 35 equals 30.\").",
+    "creative: Beat 6 ends on a generic next step (\"Check the sum yourself on the product page.\") that does not follow from what was shown."
+   ],
+   "words": [
+    {
+     "w": 7
+    },
+    {
+     "w": 10
+    },
+    {
+     "w": 12
+    },
+    {
+     "w": 6
+    },
+    {
+     "w": 0
+    },
+    {
+     "w": 8
+    }
+   ],
+   "shots": 5
+  },
+  "brief_keys": [
+   "schema_version",
+   "meta",
+   "input",
+   "lead_hook_index",
+   "usage_rights",
+   "product",
+   "evidence",
+   "assumptions",
+   "ledger",
+   "concept",
+   "alternates",
+   "hooks",
+   "script",
+   "shots",
+   "filming_checklist",
+   "claims",
+   "creator_guidance",
+   "audience",
+   "strategy",
+   "testing_recommendations",
+   "compliance"
+  ]
+ },
+ "control-writeown": {
+  "key": "control",
+  "job": "writeown",
+  "status": 200,
+  "ms": 6045,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1557,
+   "completion_tokens": 704,
+   "total_tokens": 2261,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false,
+  "engine": {
+   "stages": {
+    "research": "ok",
+    "strategy": "ok",
+    "hook_fix": "no recorded reply for the hookfix step",
+    "script": "ok",
+    "review": "ok",
+    "rewrite": "no recorded reply for the rewrite step",
+    "hooks": "ok"
+   },
+   "status": "needs_factual_review",
+   "blockers": [
+    "Beat 3 says \"50\", which no supplied fact supports."
+   ],
+   "flags": [
+    "factual: Beat 3 says \"50\", which no supplied fact supports.",
+    "creative: No contractions: it may read stiffly aloud."
+   ],
+   "words": [
+    {
+     "w": 7
+    },
+    {
+     "w": 10
+    },
+    {
+     "w": 10
+    },
+    {
+     "w": 0
+    },
+    {
+     "w": 10
+    },
+    {
+     "w": 7
+    }
+   ],
+   "shots": 4
+  },
+  "brief_keys": [
+   "schema_version",
+   "meta",
+   "input",
+   "lead_hook_index",
+   "usage_rights",
+   "product",
+   "evidence",
+   "assumptions",
+   "ledger",
+   "concept",
+   "alternates",
+   "hooks",
+   "script",
+   "shots",
+   "filming_checklist",
+   "claims",
+   "creator_guidance",
+   "audience",
+   "strategy",
+   "testing_recommendations",
+   "compliance"
+  ]
+ },
+ "control-direct": {
+  "key": "control",
+  "job": "direct",
+  "status": 200,
+  "ms": 19900,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 2167,
+   "completion_tokens": 1568,
+   "total_tokens": 3735,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false
+ },
+ "control-critic": {
+  "key": "control",
+  "job": "critic",
+  "status": 200,
+  "ms": 11307,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1470,
+   "completion_tokens": 614,
+   "total_tokens": 2084,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false
+ },
+ "kimi-write1": {
+  "key": "kimi",
+  "job": "write1",
+  "status": 200,
+  "ms": 53253,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1519,
+   "completion_tokens": 1469,
+   "total_tokens": 2988,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false,
+  "engine": {
+   "stages": {
+    "research": "ok",
+    "strategy": "ok",
+    "script": "ok",
+    "review": "ok",
+    "rewrite": "no recorded reply for the rewrite step",
+    "hooks": "ok"
+   },
+   "status": "needs_factual_review",
+   "blockers": [
+    "Beat 3 says \"every load\", a result no supplied fact states. Describe what the creator does and leave the result to the footage.",
+    "Beat 3 says \"50\", which no supplied fact supports."
+   ],
+   "flags": [
+    "factual: Beat 3 says \"every load\", a result no supplied fact states. Describe what the creator does and leave the result to the footage.",
+    "factual: Beat 3 says \"50\", which no supplied fact supports.",
+    "creative: Shot 4 places the product in the bottom fifth (\"Machine controls and hands in the upper-middle of frame; cap\"), where platform buttons cover it."
+   ],
+   "words": [
+    {
+     "w": 7
+    },
+    {
+     "w": 14
+    },
+    {
+     "w": 15
+    },
+    {
+     "w": 12
+    },
+    {
+     "w": 0
+    },
+    {
+     "w": 14
+    }
+   ],
+   "shots": 5
+  },
+  "brief_keys": [
+   "schema_version",
+   "meta",
+   "input",
+   "lead_hook_index",
+   "usage_rights",
+   "product",
+   "evidence",
+   "assumptions",
+   "ledger",
+   "concept",
+   "alternates",
+   "hooks",
+   "script",
+   "shots",
+   "filming_checklist",
+   "claims",
+   "creator_guidance",
+   "audience",
+   "strategy",
+   "testing_recommendations",
+   "compliance"
+  ]
+ },
+ "kimi-write2": {
+  "key": "kimi",
+  "job": "write2",
+  "status": 503,
+  "ms": 15645
+ },
+ "kimi-direct": {
+  "key": "kimi",
+  "job": "direct",
+  "status": 503,
+  "ms": 15372
+ },
+ "qwen-write1": {
+  "key": "qwen",
+  "job": "write1",
+  "status": 200,
+  "ms": 17448,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1547,
+   "completion_tokens": 1671,
+   "total_tokens": 3218,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false,
+  "engine": {
+   "stages": {
+    "research": "ok",
+    "strategy": "ok",
+    "script": "ok",
+    "review": "ok",
+    "rewrite": "no recorded reply for the rewrite step",
+    "hooks": "ok"
+   },
+   "status": "needs_factual_review",
+   "blockers": [
+    "Beat 3 says \"50\", which no supplied fact supports."
+   ],
+   "flags": [
+    "factual: Beat 3 says \"50\", which no supplied fact supports.",
+    "creative: Beat 6 gives the viewer no next step.",
+    "creative: Beat 4 is a fragment, not a sentence a person would say (\"Most loads might need less.\").",
+    "creative: Shot 2 places the product in the bottom fifth (\"Jug centred on bench. Phone screen tilted toward camera when\"), where platform buttons cover it."
+   ],
+   "words": [
+    {
+     "w": 7
+    },
+    {
+     "w": 12
+    },
+    {
+     "w": 13
+    },
+    {
+     "w": 8
+    },
+    {
+     "w": 0
+    },
+    {
+     "w": 9
+    }
+   ],
+   "shots": 5
+  },
+  "brief_keys": [
+   "schema_version",
+   "meta",
+   "input",
+   "lead_hook_index",
+   "usage_rights",
+   "product",
+   "evidence",
+   "assumptions",
+   "ledger",
+   "concept",
+   "alternates",
+   "hooks",
+   "script",
+   "shots",
+   "filming_checklist",
+   "claims",
+   "creator_guidance",
+   "audience",
+   "strategy",
+   "testing_recommendations",
+   "compliance"
+  ]
+ },
+ "qwen-write2": {
+  "key": "qwen",
+  "job": "write2",
+  "status": 200,
+  "ms": 13358,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1547,
+   "completion_tokens": 1635,
+   "total_tokens": 3182,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false,
+  "engine": {
+   "stages": {
+    "research": "ok",
+    "strategy": "ok",
+    "script": "ok",
+    "review": "ok",
+    "rewrite": "no recorded reply for the rewrite step",
+    "hooks": "ok"
+   },
+   "status": "needs_factual_review",
+   "blockers": [
+    "Beat 2 says \"15\", \"50\", which no supplied fact supports.",
+    "Beat 3 says \"50\", which no supplied fact supports."
+   ],
+   "flags": [
+    "factual: Beat 2 says \"15\", \"50\", which no supplied fact supports.",
+    "factual: Beat 3 says \"50\", which no supplied fact supports.",
+    "creative: Shot 2 places the product in the bottom fifth (\"Bottle and jug side by side in centre frame, label legible, \"), where platform buttons cover it.",
+    "creative: Shot 3 places the product in the bottom fifth (\"Jug centred, phone calculator held just above jug so both ar\"), where platform buttons cover it.",
+    "creative: Shot 5 places the product in the bottom fifth (\"Machine control panel and door in frame; hands entering from\"), where platform buttons cover it."
+   ],
+   "words": [
+    {
+     "w": 7
+    },
+    {
+     "w": 15
+    },
+    {
+     "w": 20
+    },
+    {
+     "w": 9
+    },
+    {
+     "w": 0
+    },
+    {
+     "w": 9
+    }
+   ],
+   "shots": 6
+  },
+  "brief_keys": [
+   "schema_version",
+   "meta",
+   "input",
+   "lead_hook_index",
+   "usage_rights",
+   "product",
+   "evidence",
+   "assumptions",
+   "ledger",
+   "concept",
+   "alternates",
+   "hooks",
+   "script",
+   "shots",
+   "filming_checklist",
+   "claims",
+   "creator_guidance",
+   "audience",
+   "strategy",
+   "testing_recommendations",
+   "compliance"
+  ]
+ },
+ "qwen-writeown": {
+  "key": "qwen",
+  "job": "writeown",
+  "status": 200,
+  "ms": 17201,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 2000,
+   "completion_tokens": 1698,
+   "total_tokens": 3698,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false,
+  "engine": {
+   "stages": {
+    "research": "ok",
+    "strategy": "ok",
+    "hook_fix": "no recorded reply for the hookfix step",
+    "script": "ok",
+    "review": "ok",
+    "rewrite": "no recorded reply for the rewrite step",
+    "hooks": "ok"
+   },
+   "status": "needs_factual_review",
+   "blockers": [
+    "Beat 3 says \"50\", which no supplied fact supports."
+   ],
+   "flags": [
+    "factual: Beat 3 says \"50\", which no supplied fact supports.",
+    "creative: Beat 7 has 16 words in 5s (about 10), more than its time comfortably allows.",
+    "creative: Shot 1 describes no action the creator performs (\"Creator at the kitchen bench, bottle and phone side by side\").",
+    "creative: Shot 2 places the product in the bottom fifth (\"Label fills centre frame, text readable, bottle not touching\"), where platform buttons cover it."
+   ],
+   "words": [
+    {
+     "w": 8
+    },
+    {
+     "w": 10
+    },
+    {
+     "w": 16
+    },
+    {
+     "w": 6
+    },
+    {
+     "w": 0
+    },
+    {
+     "w": 15
+    },
+    {
+     "w": 16
+    }
+   ],
+   "shots": 6
+  },
+  "brief_keys": [
+   "schema_version",
+   "meta",
+   "input",
+   "lead_hook_index",
+   "usage_rights",
+   "product",
+   "evidence",
+   "assumptions",
+   "ledger",
+   "concept",
+   "alternates",
+   "hooks",
+   "script",
+   "shots",
+   "filming_checklist",
+   "claims",
+   "creator_guidance",
+   "audience",
+   "strategy",
+   "testing_recommendations",
+   "compliance"
+  ]
+ },
+ "qwen-direct": {
+  "key": "qwen",
+  "job": "direct",
+  "status": 200,
+  "ms": 32040,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 2163,
+   "completion_tokens": 3322,
+   "total_tokens": 5485,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false
+ },
+ "qwen-critic": {
+  "key": "qwen",
+  "job": "critic",
+  "status": 200,
+  "ms": 7445,
+  "finish": "stop",
+  "usage": {
+   "prompt_tokens": 1436,
+   "completion_tokens": 780,
+   "total_tokens": 2216,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "json_valid_raw": true,
+  "json_extractable": true,
+  "fenced": false
+ }
+}

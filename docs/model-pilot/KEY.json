@@ -1,0 +1,14 @@
+{
+ "note": "Do not open until scoring is committed to SCORES.md",
+ "key": {
+  "Script A": "control-writeown",
+  "Script B": "qwen-writeown",
+  "Script C": "control-write2",
+  "Script D": "qwen-write1",
+  "Script E": "kimi-write1",
+  "Script F": "qwen-write2",
+  "Script G": "control-write1",
+  "Review 1": "control-critic",
+  "Review 2": "qwen-critic"
+ }
+}
