@@ -15,3 +15,5 @@
 **Also recorded.** Which entries and examples were offered and which the model actually used; examples borrowed (the contamination flag); extra input tokens per generation; the promise-record and feature-to-benefit completion rate (does the model fill them at all); wall time.
 
 **Not in scope.** Other models, other prompts, approval of any entry, production use, pricing. Firecrawl is not used: product information is supplied directly.
+
+**Update after the example-coverage investigation (still not run).** `EXAMPLE_COVERAGE_INVESTIGATION.md` recommends configuration E (refined tier 1 plus a general lesson, tier 2 off) over configuration D for the treatment arm. The comparison above stays A versus one treatment; if you want D and E as separate arms, that is 5 × 3 × 4 = 60 requests and the hard stop would rise to 72, which needs a separate approval.

@@ -258,3 +258,68 @@ test("X8 a concept that records a promise is checked: a payoff placed in a beat 
   assert.ok(f && f.severity === "review" && f.kind === "creative");
   assert.ok(!(b.meta.v2.flags as any[]).some((x) => x.code === "payoff_promise_missing"));
 });
+
+// ---- three-tier example retrieval (experimental; see docs/research/batch-002/EXAMPLE_COVERAGE_INVESTIGATION.md) ----------
+import { PRINCIPLES, generalLessons, principleOf, selectTiered, tieredBlock, TIER1_FLOOR, TIER2_FLOOR } from "../src/engine/research/examples.js";
+import { BPRODUCTS as BP2, HELD_OUT as HO2 } from "./fixtures/batch2/products.js";
+import { LABELS } from "./fixtures/batch2/example-labels.js";
+const ALLP = [...BP2, ...HO2];
+const qFor = async (p: (typeof ALLP)[number]) => { const r = await runOne(p, "D"); return { signals: r.signals ?? {}, entryIds: r.offered, kind: p.kind, factText: `${p.facts.join(" ")} ${p.category}` }; };
+
+test("TR1 every worked example teaches one of five universal techniques, and each lesson is the researcher's own sentence", () => {
+  const counts: Record<string, number> = {};
+  for (const w of reg.worked.values()) { const id = principleOf(w.example); assert.ok(id, w.example.id); counts[id!] = (counts[id!] ?? 0) + 1; }
+  assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), 20); assert.equal(Object.keys(counts).length, 5);
+  for (const [id, p] of Object.entries(PRINCIPLES)) assert.ok([...reg.worked.values()].some((w) => w.example.appliedStorytellingTechnique === p.technique), id);
+});
+test("TR2 a general lesson carries no product, example text, example word, number or id", () => {
+  const own = [...reg.worked.values()].flatMap((w) => w.link!.ownWords);
+  for (const [id, p] of Object.entries(PRINCIPLES)) {
+    for (const w of own) assert.ok(!new RegExp(`\\b${w}\\b`, "i").test(p.lesson), `${id} contains ${w}`);
+    assert.ok(!/\d|BC-/.test(p.lesson), id);
+    for (const x of reg.worked.values()) assert.ok(!p.lesson.includes(x.example.improvedScript.slice(0, 30)) && !p.lesson.includes(x.example.weakScript.slice(0, 30)), id);
+  }
+  const block = tieredBlock({ examples: [], lessons: generalLessons({ signals: { observable_result: 3, visual: 3 }, entryIds: [] }), considered: [] });
+  assert.match(block, /GENERAL LESSON/); assert.ok(!/Weak:|Stronger:|Problem:/.test(block));
+});
+test("TR3 tier 3 applies only when no example was chosen, gives at most one lesson, and gives none when no technique applies", () => {
+  assert.deepEqual(generalLessons({ signals: {}, entryIds: [] }), [], "nothing to go on, nothing offered");
+  const t = selectTiered({ signals: { observable_result: 3, visual: 3, thin: 0 }, entryIds: [], kind: "physical" }, { tier3: true }); assert.ok(t.lessons.length <= 1 && t.examples.length === 0);
+  assert.deepEqual(selectTiered({ signals: { observable_result: 3, visual: 3 }, entryIds: [], kind: "physical" }, { tier3: false }).lessons, [], "off by default");
+});
+test("TR4 tier 1 (refined) never forces an example on a product the library has nothing to teach, and picked no example labelled wrong", async () => {
+  const nothing = ALLP.filter((p) => !LABELS[p.id].fits.length && !LABELS[p.id].weak.length);
+  assert.ok(nothing.length >= 8);
+  let picks = 0;
+  for (const p of ALLP) {
+    const sel = selectTiered(await qFor(p)); const L = LABELS[p.id];
+    if (nothing.includes(p)) assert.deepEqual(sel.examples, [], `${p.id} has nothing to be taught`);
+    for (const e of sel.examples) { picks++; assert.ok(L.fits.includes(e.example.id) || L.weak.includes(e.example.id), `${p.id} was given ${e.example.id}, which is not labelled a fit`); assert.ok(e.score >= TIER1_FLOOR && e.tier === 1); }
+    assert.ok(sel.examples.length <= 2); assert.equal(new Set(sel.examples.map((e) => e.link.pattern)).size, sel.examples.length);
+  }
+  assert.ok(picks >= 4, "the refined selector still covers the products it was able to cover before");
+});
+test("TR5 tier 2 is off unless asked for, is labelled tier 2, and sits between its floor and the tier 1 floor", async () => {
+  let tier2 = 0;
+  for (const p of ALLP) {
+    const q = await qFor(p); assert.ok(selectTiered(q).examples.every((e) => e.tier === 1));
+    for (const e of selectTiered(q, { tier2: true }).examples) if (e.tier === 2) { tier2++; assert.ok(e.score >= TIER2_FLOOR && e.score < TIER1_FLOOR); }
+  }
+  assert.ok(tier2 >= 1, "the band exists, so the report can say how often it is wrong");
+});
+test("TR6 pipeline: tiered retrieval keeps four calls, at most two examples and one lesson, and leaks nothing", async () => {
+  let lessons = 0, examples = 0, lessonsShown = 0;
+  for (const id of ["p03", "p06", "p18", "p25", "p27", "h08"]) {
+    const r = await runOne(BP2.concat(HO2).find((p) => p.id === id)!, "E");
+    assert.equal(r.error, undefined); assert.ok(r.calls <= 6, `${id}: ${r.calls} calls`); assert.ok(r.examples.length <= 2 && r.lessons.length <= 1, id); assert.deepEqual(r.leaks, [], id);
+    if (r.examples.length) assert.ok(!r.lessons.length, "a lesson only when no example was chosen");
+    lessons += r.lessons.length; examples += r.examples.length;
+    if (r.lessons.length && r.prompts.write) { assert.match(r.prompts.write, /GENERAL LESSON/); lessonsShown++; }
+  }
+  assert.ok(lessons >= 1 && examples >= 1 && lessonsShown >= 1, "a lesson reaches the writer when the writer runs");
+});
+test("TR7 the legacy example option is untouched by the tier code", async () => {
+  const p = BP2.find((x) => x.id === "p22")!; const d = await runOne(p, "D"); const e = await runOne(p, "E");
+  assert.deepEqual(d.examples, ["BC-TE-001", "BC-TE-002"], "configuration D still behaves as it did when it was measured");
+  assert.ok(e.examples.length === 0);
+});

@@ -12,16 +12,17 @@ import type { BP } from "./products.js";
  * product and generic valid replies after that, and records every prompt. What it measures is what code decided and what each prompt
  * carried. It says nothing about how well any model writes.
  */
-export type ConfigId = "A" | "B" | "C" | "D";
+export type ConfigId = "A" | "B" | "C" | "D" | "E";
 export const CONFIGS: Record<ConfigId, { label: string; research?: object; intelligence?: object }> = {
   A: { label: "original V2, no research" },
   B: { label: "V2 + Batch 001", research: { experimental: true, batches: ["BC-BATCH-001"] } },
   C: { label: "V2 + Batch 001 + Batch 002", research: { experimental: true } },
   D: { label: "C + worked teaching examples, dialogue, payoff and translation", research: { experimental: true }, intelligence: { examples: true, dialogue: true, payoff: true, translation: true } },
+  E: { label: "D with three-tier example retrieval (tier 1 + general lessons)", research: { experimental: true }, intelligence: { exampleTiers: { tier3: true }, dialogue: true, payoff: true, translation: true } },
 };
 export type Run = {
-  id: string; config: ConfigId; calls: number; prompts: Record<string, string>; promptTokens: number; offered: string[]; offeredB2: string[]; examples: string[];
-  frameworks: string[]; leaks: string[]; intelligence?: any; error?: string;
+  id: string; config: ConfigId; calls: number; prompts: Record<string, string>; promptTokens: number; offered: string[]; offeredB2: string[]; examples: string[]; lessons: string[];
+  frameworks: string[]; leaks: string[]; intelligence?: any; signals?: Record<string, number>; error?: string;
 };
 function capture(p: BP, sink: Record<string, string>): Provider {
   const mock = mockProviderV2();
@@ -53,19 +54,19 @@ export async function runOne(p: BP, config: ConfigId): Promise<Run> {
     const all = Object.values(sink).join("\n");
     const ids = (b.meta.v2.research?.offered ?? []).map((o: any) => o.id) as string[];
     const leaks = [...bad.brands.filter((n) => all.includes(n)), ...bad.lines.filter((l) => all.includes(l)).map((l) => `line:${l.slice(0, 30)}`)];
-    return { id: p.id, config, calls: b.meta.v2.calls.length, prompts: sink, promptTokens: estimateTokens(sink.direct ?? "") + estimateTokens(sink.write ?? ""), offered: ids, offeredB2: ids.filter((i) => i.startsWith("BC-") && registry().byId.get(i)?.batchId === "BC-BATCH-002"), examples: b.meta.v2.research?.intelligence?.examples_supplied ?? [], frameworks: b.meta.v2.frameworks_offered ?? [], leaks, intelligence: b.meta.v2.research?.intelligence };
-  } catch (e) { return { id: p.id, config, calls: 0, prompts: sink, promptTokens: 0, offered: [], offeredB2: [], examples: [], frameworks: [], leaks: [], error: String((e as Error).message ?? e).slice(0, 200) }; }
+    return { id: p.id, config, calls: b.meta.v2.calls.length, prompts: sink, promptTokens: estimateTokens(sink.direct ?? "") + estimateTokens(sink.write ?? ""), offered: ids, offeredB2: ids.filter((i) => i.startsWith("BC-") && registry().byId.get(i)?.batchId === "BC-BATCH-002"), examples: b.meta.v2.research?.intelligence?.examples_supplied ?? [], lessons: b.meta.v2.research?.intelligence?.lessons_supplied ?? [], frameworks: b.meta.v2.frameworks_offered ?? [], leaks, intelligence: b.meta.v2.research?.intelligence, signals: b.meta.v2.signals };
+  } catch (e) { return { id: p.id, config, calls: 0, prompts: sink, promptTokens: 0, offered: [], offeredB2: [], examples: [], lessons: [], frameworks: [], leaks: [], error: String((e as Error).message ?? e).slice(0, 200) }; }
 }
 export async function runComparison(products: readonly BP[]): Promise<Run[]> {
   const out: Run[] = [];
-  for (const p of products) for (const c of ["A", "B", "C", "D"] as ConfigId[]) out.push(await runOne(p, c));
+  for (const p of products) for (const c of Object.keys(CONFIGS) as ConfigId[]) out.push(await runOne(p, c));
   return out;
 }
 export function summarise(runs: Run[], products: readonly BP[]) {
   const by = (c: ConfigId) => runs.filter((r) => r.config === c);
   const P = new Map(products.map((p) => [p.id, p]));
   const out: Record<string, any> = {};
-  for (const c of ["A", "B", "C", "D"] as ConfigId[]) {
+  for (const c of Object.keys(CONFIGS) as ConfigId[]) {
     const rs = by(c); const tech = rs.flatMap((r) => r.offered.map((id) => ({ id, p: P.get(r.id)! })));
     const count: Record<string, number> = {}; for (const t of tech) count[t.id] = (count[t.id] ?? 0) + 1;
     const unsupported = tech.filter((t) => t.p.mustNot.includes(t.id));

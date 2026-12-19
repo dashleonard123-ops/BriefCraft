@@ -1,0 +1,4580 @@
+{
+ "note": "Offline. Labels are my judgements, written before tiered retrieval was built. Offline retrieval relevance is not a measure of how a model writes.",
+ "strategies": {
+  "Current (technique + signal, floor 4)": {
+   "all": {
+    "products": 38,
+    "productsWithExample": 5,
+    "productsWithExampleOrLesson": 5,
+    "examples": 8,
+    "exFit": 4,
+    "exWeak": 0,
+    "exWrong": 4,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 0,
+    "lessonApplicable": 0,
+    "lessonNotLabelledApplicable": 0,
+    "exPrecisionStrict": 0.5,
+    "exPrecisionAcceptable": 0.5,
+    "recallOfProductsWithAFit": "4/24",
+    "recallOfProductsWithFitOrWeak": "4/29",
+    "meanTokensPerProduct": 0,
+    "detail": {
+     "p01": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p02": {
+      "examples": [
+       "BC-TE-008"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1
+      ]
+     },
+     "p03": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p07": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [
+       "BC-TE-012"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1
+      ]
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p22": {
+      "examples": [
+       "BC-TE-001",
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "p23": {
+      "examples": [
+       "BC-TE-014",
+       "BC-TE-016"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "p24": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p30": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h01": {
+      "examples": [
+       "BC-TE-003",
+       "BC-TE-017"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   },
+   "tuned": {
+    "products": 30,
+    "productsWithExample": 4,
+    "productsWithExampleOrLesson": 4,
+    "examples": 6,
+    "exFit": 3,
+    "exWeak": 0,
+    "exWrong": 3,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 0,
+    "lessonApplicable": 0,
+    "lessonNotLabelledApplicable": 0,
+    "exPrecisionStrict": 0.5,
+    "exPrecisionAcceptable": 0.5,
+    "recallOfProductsWithAFit": "3/20",
+    "recallOfProductsWithFitOrWeak": "3/24",
+    "meanTokensPerProduct": 0,
+    "detail": {
+     "p01": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p02": {
+      "examples": [
+       "BC-TE-008"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1
+      ]
+     },
+     "p03": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p07": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [
+       "BC-TE-012"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1
+      ]
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p22": {
+      "examples": [
+       "BC-TE-001",
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "p23": {
+      "examples": [
+       "BC-TE-014",
+       "BC-TE-016"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "p24": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p30": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   },
+   "heldOut": {
+    "products": 8,
+    "productsWithExample": 1,
+    "productsWithExampleOrLesson": 1,
+    "examples": 2,
+    "exFit": 1,
+    "exWeak": 0,
+    "exWrong": 1,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 0,
+    "lessonApplicable": 0,
+    "lessonNotLabelledApplicable": 0,
+    "exPrecisionStrict": 0.5,
+    "exPrecisionAcceptable": 0.5,
+    "recallOfProductsWithAFit": "1/4",
+    "recallOfProductsWithFitOrWeak": "1/5",
+    "meanTokensPerProduct": 0,
+    "detail": {
+     "h01": {
+      "examples": [
+       "BC-TE-003",
+       "BC-TE-017"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   }
+  },
+  "Current + tier 3 lessons": {
+   "all": {
+    "products": 38,
+    "productsWithExample": 5,
+    "productsWithExampleOrLesson": 37,
+    "examples": 8,
+    "exFit": 4,
+    "exWeak": 0,
+    "exWrong": 4,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 32,
+    "lessonApplicable": 23,
+    "lessonNotLabelledApplicable": 9,
+    "exPrecisionStrict": 0.5,
+    "exPrecisionAcceptable": 0.5,
+    "recallOfProductsWithAFit": "4/24",
+    "recallOfProductsWithFitOrWeak": "4/29",
+    "meanTokensPerProduct": 0,
+    "detail": {
+     "p01": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p02": {
+      "examples": [
+       "BC-TE-008"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1
+      ]
+     },
+     "p03": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [
+       "BC-TE-012"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1
+      ]
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p22": {
+      "examples": [
+       "BC-TE-001",
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "p23": {
+      "examples": [
+       "BC-TE-014",
+       "BC-TE-016"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "p24": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p30": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h01": {
+      "examples": [
+       "BC-TE-003",
+       "BC-TE-017"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   },
+   "tuned": {
+    "products": 30,
+    "productsWithExample": 4,
+    "productsWithExampleOrLesson": 30,
+    "examples": 6,
+    "exFit": 3,
+    "exWeak": 0,
+    "exWrong": 3,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 26,
+    "lessonApplicable": 20,
+    "lessonNotLabelledApplicable": 6,
+    "exPrecisionStrict": 0.5,
+    "exPrecisionAcceptable": 0.5,
+    "recallOfProductsWithAFit": "3/20",
+    "recallOfProductsWithFitOrWeak": "3/24",
+    "meanTokensPerProduct": 0,
+    "detail": {
+     "p01": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p02": {
+      "examples": [
+       "BC-TE-008"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1
+      ]
+     },
+     "p03": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [
+       "BC-TE-012"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1
+      ]
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p22": {
+      "examples": [
+       "BC-TE-001",
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "p23": {
+      "examples": [
+       "BC-TE-014",
+       "BC-TE-016"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "p24": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p30": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   },
+   "heldOut": {
+    "products": 8,
+    "productsWithExample": 1,
+    "productsWithExampleOrLesson": 7,
+    "examples": 2,
+    "exFit": 1,
+    "exWeak": 0,
+    "exWrong": 1,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 6,
+    "lessonApplicable": 3,
+    "lessonNotLabelledApplicable": 3,
+    "exPrecisionStrict": 0.5,
+    "exPrecisionAcceptable": 0.5,
+    "recallOfProductsWithAFit": "1/4",
+    "recallOfProductsWithFitOrWeak": "1/5",
+    "meanTokensPerProduct": 0,
+    "detail": {
+     "h01": {
+      "examples": [
+       "BC-TE-003",
+       "BC-TE-017"
+      ],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": [
+       1,
+       1
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   }
+  },
+  "Tier 1 refined (challenge-confirmed, floor 6)": {
+   "all": {
+    "products": 38,
+    "productsWithExample": 5,
+    "productsWithExampleOrLesson": 5,
+    "examples": 5,
+    "exFit": 4,
+    "exWeak": 1,
+    "exWrong": 0,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 0,
+    "lessonApplicable": 0,
+    "lessonNotLabelledApplicable": 0,
+    "exPrecisionStrict": 0.8,
+    "exPrecisionAcceptable": 1,
+    "recallOfProductsWithAFit": "4/24",
+    "recallOfProductsWithFitOrWeak": "5/29",
+    "meanTokensPerProduct": 24,
+    "detail": {
+     "p01": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p02": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p03": {
+      "examples": [
+       "BC-TE-007"
+      ],
+      "lessons": [],
+      "tokens": 182,
+      "tiers": [
+       1
+      ]
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [
+       "BC-TE-015"
+      ],
+      "lessons": [],
+      "tokens": 175,
+      "tiers": [
+       1
+      ]
+     },
+     "p07": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [
+       "BC-TE-001"
+      ],
+      "lessons": [],
+      "tokens": 191,
+      "tiers": [
+       1
+      ]
+     },
+     "p22": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p23": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p24": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p30": {
+      "examples": [
+       "BC-TE-019"
+      ],
+      "lessons": [],
+      "tokens": 176,
+      "tiers": [
+       1
+      ]
+     },
+     "h01": {
+      "examples": [
+       "BC-TE-003"
+      ],
+      "lessons": [],
+      "tokens": 181,
+      "tiers": [
+       1
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   },
+   "tuned": {
+    "products": 30,
+    "productsWithExample": 4,
+    "productsWithExampleOrLesson": 4,
+    "examples": 4,
+    "exFit": 3,
+    "exWeak": 1,
+    "exWrong": 0,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 0,
+    "lessonApplicable": 0,
+    "lessonNotLabelledApplicable": 0,
+    "exPrecisionStrict": 0.75,
+    "exPrecisionAcceptable": 1,
+    "recallOfProductsWithAFit": "3/20",
+    "recallOfProductsWithFitOrWeak": "4/24",
+    "meanTokensPerProduct": 24,
+    "detail": {
+     "p01": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p02": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p03": {
+      "examples": [
+       "BC-TE-007"
+      ],
+      "lessons": [],
+      "tokens": 182,
+      "tiers": [
+       1
+      ]
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [
+       "BC-TE-015"
+      ],
+      "lessons": [],
+      "tokens": 175,
+      "tiers": [
+       1
+      ]
+     },
+     "p07": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [
+       "BC-TE-001"
+      ],
+      "lessons": [],
+      "tokens": 191,
+      "tiers": [
+       1
+      ]
+     },
+     "p22": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p23": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p24": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "p30": {
+      "examples": [
+       "BC-TE-019"
+      ],
+      "lessons": [],
+      "tokens": 176,
+      "tiers": [
+       1
+      ]
+     }
+    }
+   },
+   "heldOut": {
+    "products": 8,
+    "productsWithExample": 1,
+    "productsWithExampleOrLesson": 1,
+    "examples": 1,
+    "exFit": 1,
+    "exWeak": 0,
+    "exWrong": 0,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 0,
+    "lessonApplicable": 0,
+    "lessonNotLabelledApplicable": 0,
+    "exPrecisionStrict": 1,
+    "exPrecisionAcceptable": 1,
+    "recallOfProductsWithAFit": "1/4",
+    "recallOfProductsWithFitOrWeak": "1/5",
+    "meanTokensPerProduct": 23,
+    "detail": {
+     "h01": {
+      "examples": [
+       "BC-TE-003"
+      ],
+      "lessons": [],
+      "tokens": 181,
+      "tiers": [
+       1
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   }
+  },
+  "Tier 1 refined + tier 3": {
+   "all": {
+    "products": 38,
+    "productsWithExample": 5,
+    "productsWithExampleOrLesson": 37,
+    "examples": 5,
+    "exFit": 4,
+    "exWeak": 1,
+    "exWrong": 0,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 32,
+    "lessonApplicable": 23,
+    "lessonNotLabelledApplicable": 9,
+    "exPrecisionStrict": 0.8,
+    "exPrecisionAcceptable": 1,
+    "recallOfProductsWithAFit": "4/24",
+    "recallOfProductsWithFitOrWeak": "5/29",
+    "meanTokensPerProduct": 59,
+    "detail": {
+     "p01": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 39,
+      "tiers": []
+     },
+     "p02": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 39,
+      "tiers": []
+     },
+     "p03": {
+      "examples": [
+       "BC-TE-007"
+      ],
+      "lessons": [],
+      "tokens": 182,
+      "tiers": [
+       1
+      ]
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [
+       "BC-TE-015"
+      ],
+      "lessons": [],
+      "tokens": 175,
+      "tiers": [
+       1
+      ]
+     },
+     "p07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 39,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [
+       "BC-TE-001"
+      ],
+      "lessons": [],
+      "tokens": 191,
+      "tiers": [
+       1
+      ]
+     },
+     "p22": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p23": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p24": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p30": {
+      "examples": [
+       "BC-TE-019"
+      ],
+      "lessons": [],
+      "tokens": 176,
+      "tiers": [
+       1
+      ]
+     },
+     "h01": {
+      "examples": [
+       "BC-TE-003"
+      ],
+      "lessons": [],
+      "tokens": 181,
+      "tiers": [
+       1
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   },
+   "tuned": {
+    "products": 30,
+    "productsWithExample": 4,
+    "productsWithExampleOrLesson": 30,
+    "examples": 4,
+    "exFit": 3,
+    "exWeak": 1,
+    "exWrong": 0,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 26,
+    "lessonApplicable": 20,
+    "lessonNotLabelledApplicable": 6,
+    "exPrecisionStrict": 0.75,
+    "exPrecisionAcceptable": 1,
+    "recallOfProductsWithAFit": "3/20",
+    "recallOfProductsWithFitOrWeak": "4/24",
+    "meanTokensPerProduct": 60,
+    "detail": {
+     "p01": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 39,
+      "tiers": []
+     },
+     "p02": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 39,
+      "tiers": []
+     },
+     "p03": {
+      "examples": [
+       "BC-TE-007"
+      ],
+      "lessons": [],
+      "tokens": 182,
+      "tiers": [
+       1
+      ]
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [
+       "BC-TE-015"
+      ],
+      "lessons": [],
+      "tokens": 175,
+      "tiers": [
+       1
+      ]
+     },
+     "p07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 39,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [
+       "BC-TE-001"
+      ],
+      "lessons": [],
+      "tokens": 191,
+      "tiers": [
+       1
+      ]
+     },
+     "p22": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p23": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p24": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p30": {
+      "examples": [
+       "BC-TE-019"
+      ],
+      "lessons": [],
+      "tokens": 176,
+      "tiers": [
+       1
+      ]
+     }
+    }
+   },
+   "heldOut": {
+    "products": 8,
+    "productsWithExample": 1,
+    "productsWithExampleOrLesson": 7,
+    "examples": 1,
+    "exFit": 1,
+    "exWeak": 0,
+    "exWrong": 0,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 6,
+    "lessonApplicable": 3,
+    "lessonNotLabelledApplicable": 3,
+    "exPrecisionStrict": 1,
+    "exPrecisionAcceptable": 1,
+    "recallOfProductsWithAFit": "1/4",
+    "recallOfProductsWithFitOrWeak": "1/5",
+    "meanTokensPerProduct": 54,
+    "detail": {
+     "h01": {
+      "examples": [
+       "BC-TE-003"
+      ],
+      "lessons": [],
+      "tokens": 181,
+      "tiers": [
+       1
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   }
+  },
+  "Tier 1 + tier 2 (floor 5) + tier 3": {
+   "all": {
+    "products": 38,
+    "productsWithExample": 15,
+    "productsWithExampleOrLesson": 37,
+    "examples": 21,
+    "exFit": 9,
+    "exWeak": 4,
+    "exWrong": 8,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 22,
+    "lessonApplicable": 15,
+    "lessonNotLabelledApplicable": 7,
+    "exPrecisionStrict": 0.43,
+    "exPrecisionAcceptable": 0.62,
+    "recallOfProductsWithAFit": "9/24",
+    "recallOfProductsWithFitOrWeak": "12/29",
+    "meanTokensPerProduct": 119,
+    "detail": {
+     "p01": {
+      "examples": [
+       "BC-TE-003",
+       "BC-TE-008"
+      ],
+      "lessons": [],
+      "tokens": 331,
+      "tiers": [
+       2,
+       2
+      ]
+     },
+     "p02": {
+      "examples": [
+       "BC-TE-008"
+      ],
+      "lessons": [],
+      "tokens": 188,
+      "tiers": [
+       2
+      ]
+     },
+     "p03": {
+      "examples": [
+       "BC-TE-007",
+       "BC-TE-015"
+      ],
+      "lessons": [],
+      "tokens": 319,
+      "tiers": [
+       1,
+       2
+      ]
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [
+       "BC-TE-015"
+      ],
+      "lessons": [],
+      "tokens": 175,
+      "tiers": [
+       1
+      ]
+     },
+     "p07": {
+      "examples": [
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 188,
+      "tiers": [
+       2
+      ]
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 39,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [
+       "BC-TE-019"
+      ],
+      "lessons": [],
+      "tokens": 176,
+      "tiers": [
+       2
+      ]
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [
+       "BC-TE-012"
+      ],
+      "lessons": [],
+      "tokens": 177,
+      "tiers": [
+       2
+      ]
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [
+       "BC-TE-001"
+      ],
+      "lessons": [],
+      "tokens": 191,
+      "tiers": [
+       1
+      ]
+     },
+     "p22": {
+      "examples": [
+       "BC-TE-001",
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 342,
+      "tiers": [
+       2,
+       2
+      ]
+     },
+     "p23": {
+      "examples": [
+       "BC-TE-014",
+       "BC-TE-016"
+      ],
+      "lessons": [],
+      "tokens": 323,
+      "tiers": [
+       2,
+       2
+      ]
+     },
+     "p24": {
+      "examples": [
+       "BC-TE-013"
+      ],
+      "lessons": [],
+      "tokens": 170,
+      "tiers": [
+       2
+      ]
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [
+       "BC-TE-014"
+      ],
+      "lessons": [],
+      "tokens": 179,
+      "tiers": [
+       2
+      ]
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [
+       "BC-TE-001",
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 342,
+      "tiers": [
+       2,
+       2
+      ]
+     },
+     "p30": {
+      "examples": [
+       "BC-TE-019"
+      ],
+      "lessons": [],
+      "tokens": 176,
+      "tiers": [
+       1
+      ]
+     },
+     "h01": {
+      "examples": [
+       "BC-TE-003",
+       "BC-TE-017"
+      ],
+      "lessons": [],
+      "tokens": 322,
+      "tiers": [
+       1,
+       2
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   },
+   "tuned": {
+    "products": 30,
+    "productsWithExample": 14,
+    "productsWithExampleOrLesson": 30,
+    "examples": 19,
+    "exFit": 8,
+    "exWeak": 4,
+    "exWrong": 7,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 16,
+    "lessonApplicable": 12,
+    "lessonNotLabelledApplicable": 4,
+    "exPrecisionStrict": 0.42,
+    "exPrecisionAcceptable": 0.63,
+    "recallOfProductsWithAFit": "8/20",
+    "recallOfProductsWithFitOrWeak": "11/24",
+    "meanTokensPerProduct": 131,
+    "detail": {
+     "p01": {
+      "examples": [
+       "BC-TE-003",
+       "BC-TE-008"
+      ],
+      "lessons": [],
+      "tokens": 331,
+      "tiers": [
+       2,
+       2
+      ]
+     },
+     "p02": {
+      "examples": [
+       "BC-TE-008"
+      ],
+      "lessons": [],
+      "tokens": 188,
+      "tiers": [
+       2
+      ]
+     },
+     "p03": {
+      "examples": [
+       "BC-TE-007",
+       "BC-TE-015"
+      ],
+      "lessons": [],
+      "tokens": 319,
+      "tiers": [
+       1,
+       2
+      ]
+     },
+     "p04": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p05": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p06": {
+      "examples": [
+       "BC-TE-015"
+      ],
+      "lessons": [],
+      "tokens": 175,
+      "tiers": [
+       1
+      ]
+     },
+     "p07": {
+      "examples": [
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 188,
+      "tiers": [
+       2
+      ]
+     },
+     "p08": {
+      "examples": [],
+      "lessons": [
+       "extend_scene"
+      ],
+      "tokens": 44,
+      "tiers": []
+     },
+     "p09": {
+      "examples": [],
+      "lessons": [
+       "prediction_reveal"
+      ],
+      "tokens": 39,
+      "tiers": []
+     },
+     "p10": {
+      "examples": [
+       "BC-TE-019"
+      ],
+      "lessons": [],
+      "tokens": 176,
+      "tiers": [
+       2
+      ]
+     },
+     "p11": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p12": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "p13": {
+      "examples": [
+       "BC-TE-012"
+      ],
+      "lessons": [],
+      "tokens": 177,
+      "tiers": [
+       2
+      ]
+     },
+     "p14": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p15": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p16": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p17": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p18": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p19": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p20": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p21": {
+      "examples": [
+       "BC-TE-001"
+      ],
+      "lessons": [],
+      "tokens": 191,
+      "tiers": [
+       1
+      ]
+     },
+     "p22": {
+      "examples": [
+       "BC-TE-001",
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 342,
+      "tiers": [
+       2,
+       2
+      ]
+     },
+     "p23": {
+      "examples": [
+       "BC-TE-014",
+       "BC-TE-016"
+      ],
+      "lessons": [],
+      "tokens": 323,
+      "tiers": [
+       2,
+       2
+      ]
+     },
+     "p24": {
+      "examples": [
+       "BC-TE-013"
+      ],
+      "lessons": [],
+      "tokens": 170,
+      "tiers": [
+       2
+      ]
+     },
+     "p25": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "p26": {
+      "examples": [
+       "BC-TE-014"
+      ],
+      "lessons": [],
+      "tokens": 179,
+      "tiers": [
+       2
+      ]
+     },
+     "p27": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p28": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "p29": {
+      "examples": [
+       "BC-TE-001",
+       "BC-TE-002"
+      ],
+      "lessons": [],
+      "tokens": 342,
+      "tiers": [
+       2,
+       2
+      ]
+     },
+     "p30": {
+      "examples": [
+       "BC-TE-019"
+      ],
+      "lessons": [],
+      "tokens": 176,
+      "tiers": [
+       1
+      ]
+     }
+    }
+   },
+   "heldOut": {
+    "products": 8,
+    "productsWithExample": 1,
+    "productsWithExampleOrLesson": 7,
+    "examples": 2,
+    "exFit": 1,
+    "exWeak": 0,
+    "exWrong": 1,
+    "exForcedOnProductWithNothingToTeach": 0,
+    "lessons": 6,
+    "lessonApplicable": 3,
+    "lessonNotLabelledApplicable": 3,
+    "exPrecisionStrict": 0.5,
+    "exPrecisionAcceptable": 0.5,
+    "recallOfProductsWithAFit": "1/4",
+    "recallOfProductsWithFitOrWeak": "1/5",
+    "meanTokensPerProduct": 72,
+    "detail": {
+     "h01": {
+      "examples": [
+       "BC-TE-003",
+       "BC-TE-017"
+      ],
+      "lessons": [],
+      "tokens": 322,
+      "tiers": [
+       1,
+       2
+      ]
+     },
+     "h02": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h03": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h04": {
+      "examples": [],
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
+      "tiers": []
+     },
+     "h05": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "h06": {
+      "examples": [],
+      "lessons": [
+       "words_direct"
+      ],
+      "tokens": 45,
+      "tiers": []
+     },
+     "h07": {
+      "examples": [],
+      "lessons": [
+       "reference_state"
+      ],
+      "tokens": 43,
+      "tiers": []
+     },
+     "h08": {
+      "examples": [],
+      "lessons": [],
+      "tokens": 0,
+      "tiers": []
+     }
+    }
+   }
+  }
+ },
+ "forcedSweep": {
+  "signals-or-technique, floor 0.1": {
+   "productsWithExample": 32,
+   "exFit": 10,
+   "exWeak": 3,
+   "exWrong": 24,
+   "forced": 5,
+   "precisionAcceptable": 0.35
+  },
+  "signals-or-technique, floor 1.5": {
+   "productsWithExample": 32,
+   "exFit": 10,
+   "exWeak": 3,
+   "exWrong": 24,
+   "forced": 5,
+   "precisionAcceptable": 0.35
+  },
+  "signals-or-technique, floor 3": {
+   "productsWithExample": 24,
+   "exFit": 10,
+   "exWeak": 3,
+   "exWrong": 16,
+   "forced": 2,
+   "precisionAcceptable": 0.45
+  },
+  "signals-or-technique, floor 4.5": {
+   "productsWithExample": 5,
+   "exFit": 4,
+   "exWeak": 0,
+   "exWrong": 4,
+   "forced": 0,
+   "precisionAcceptable": 0.5
+  }
+ },
+ "causes": {
+  "fit | restrictive: below the floor": 9,
+  "weak | restrictive: below the floor": 9,
+  "fit | restrictive: no link signal matches (signal extraction or link too narrow)": 3,
+  "weak | restrictive: a linked technique is eligible but was not offered": 4,
+  "fit | restrictive: the link names techniques this product can never use": 11,
+  "fit | restrictive: a linked technique is eligible but was not offered": 2,
+  "weak | restrictive: the link names techniques this product can never use": 16,
+  "weak | restrictive: no link signal matches (signal extraction or link too narrow)": 5,
+  "fit | selected": 4
+ },
+ "productsWithNothingInTheLibraryToTeachThem": [
+  "p18",
+  "p19",
+  "p20",
+  "p25",
+  "p27",
+  "p28",
+  "h03",
+  "h06",
+  "h08"
+ ],
+ "table": [
+  {
+   "id": "p01",
+   "name": "Tilly self-draining herb planter",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "prediction_reveal"
+   ],
+   "reasons": {
+    "below the relevance floor": 2,
+    "no specific product signal in common": 14,
+    "neither a shared technique nor two shared challenge words in the product's facts": 4
+   },
+   "closest": "BC-TE-003 (score 5.0; shares technique BC-CP-006; same product signals: capacity; same challenge words: stay) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-003"
+   ],
+   "labelledWeak": [
+    "BC-TE-008"
+   ],
+   "principleCouldApply": [
+    "reference_state",
+    "words_direct"
+   ],
+   "engineLesson": [
+    "prediction_reveal"
+   ]
+  },
+  {
+   "id": "p02",
+   "name": "Stackwell stacking pantry tubs",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [
+    "BC-TE-008"
+   ],
+   "selectedTiered": [],
+   "lesson": [
+    "prediction_reveal"
+   ],
+   "reasons": {
+    "below the relevance floor": 3,
+    "no specific product signal in common": 10,
+    "neither a shared technique nor two shared challenge words in the product's facts": 7
+   },
+   "closest": "BC-TE-008 (score 5.5; shares technique BC-CP-006, BC-AF-006; same product signals: choice_options) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-003",
+    "BC-TE-009",
+    "BC-TE-005"
+   ],
+   "labelledWeak": [
+    "BC-TE-004",
+    "BC-TE-007"
+   ],
+   "principleCouldApply": [
+    "prediction_reveal",
+    "reference_state"
+   ],
+   "engineLesson": [
+    "prediction_reveal"
+   ]
+  },
+  {
+   "id": "p03",
+   "name": "Dripaway wall-mounted toothbrush holder",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [
+    "BC-TE-007"
+   ],
+   "lesson": [],
+   "reasons": {
+    "below the relevance floor": 3,
+    "no specific product signal in common": 12,
+    "neither a shared technique nor two shared challenge words in the product's facts": 4
+   },
+   "closest": "BC-TE-007 (score 6.5; shares technique BC-AF-003; same product signals: reset_work; same challenge words: tray, pull) - labelled weak",
+   "labelledFits": [
+    "BC-TE-010"
+   ],
+   "labelledWeak": [
+    "BC-TE-007"
+   ],
+   "principleCouldApply": [
+    "extend_scene",
+    "words_direct"
+   ],
+   "engineLesson": []
+  },
+  {
+   "id": "p04",
+   "name": "Pairup mesh sock bags",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "extend_scene"
+   ],
+   "reasons": {
+    "below the relevance floor": 1,
+    "neither a shared technique nor two shared challenge words in the product's facts": 11,
+    "no specific product signal in common": 8
+   },
+   "closest": "BC-TE-009 (score 4.5; same product signals: finite_count; same challenge words: each, pair) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-009"
+   ],
+   "labelledWeak": [
+    "BC-TE-004"
+   ],
+   "principleCouldApply": [
+    "prediction_reveal",
+    "words_direct"
+   ],
+   "engineLesson": [
+    "extend_scene"
+   ]
+  },
+  {
+   "id": "p05",
+   "name": "Cloudline washable duvet",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "reference_state"
+   ],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 7,
+    "no specific product signal in common": 13
+   },
+   "closest": "BC-TE-015 (score 3.0; same product signals: reset_work, constraint) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [
+    "BC-TE-014"
+   ],
+   "principleCouldApply": [
+    "evidence_stop",
+    "words_direct"
+   ],
+   "engineLesson": [
+    "reference_state"
+   ]
+  },
+  {
+   "id": "p06",
+   "name": "Margin lay-flat sketchbook",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [
+    "BC-TE-015"
+   ],
+   "lesson": [],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 6,
+    "no specific product signal in common": 13
+   },
+   "closest": "BC-TE-015 (score 9.0; same product signals: constraint; same challenge words: perforat, page, tear, bind) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-015"
+   ],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "reference_state",
+    "extend_scene"
+   ],
+   "engineLesson": []
+  },
+  {
+   "id": "p07",
+   "name": "Ridgeback two-person tent",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "reference_state"
+   ],
+   "reasons": {
+    "below the relevance floor": 2,
+    "no specific product signal in common": 14,
+    "neither a shared technique nor two shared challenge words in the product's facts": 4
+   },
+   "closest": "BC-TE-002 (score 5.0; shares technique BC-CP-004; same product signals: measured; same challenge words: instruction) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-001",
+    "BC-TE-005"
+   ],
+   "labelledWeak": [
+    "BC-TE-003"
+   ],
+   "principleCouldApply": [
+    "reference_state",
+    "prediction_reveal"
+   ],
+   "engineLesson": [
+    "reference_state"
+   ]
+  },
+  {
+   "id": "p08",
+   "name": "Whirl manual salad spinner",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "extend_scene"
+   ],
+   "reasons": {
+    "below the relevance floor": 3,
+    "no specific product signal in common": 14,
+    "neither a shared technique nor two shared challenge words in the product's facts": 3
+   },
+   "closest": "BC-TE-007 (score 4.5; same product signals: reset_work; same challenge words: lift, tool) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-010"
+   ],
+   "labelledWeak": [
+    "BC-TE-002",
+    "BC-TE-017"
+   ],
+   "principleCouldApply": [
+    "extend_scene",
+    "reference_state"
+   ],
+   "engineLesson": [
+    "extend_scene"
+   ]
+  },
+  {
+   "id": "p09",
+   "name": "Pebble Pals wooden stacking toy",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "prediction_reveal"
+   ],
+   "reasons": {
+    "below the relevance floor": 2,
+    "neither a shared technique nor two shared challenge words in the product's facts": 4,
+    "no specific product signal in common": 14
+   },
+   "closest": "BC-TE-004 (score 3.5; shares technique BC-HP-003; same product signals: finite_count) - labelled weak",
+   "labelledFits": [],
+   "labelledWeak": [
+    "BC-TE-009",
+    "BC-TE-004"
+   ],
+   "principleCouldApply": [
+    "prediction_reveal"
+   ],
+   "engineLesson": [
+    "prediction_reveal"
+   ]
+  },
+  {
+   "id": "p10",
+   "name": "Skipwise weighted skipping rope",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "words_direct"
+   ],
+   "reasons": {
+    "below the relevance floor": 1,
+    "neither a shared technique nor two shared challenge words in the product's facts": 3,
+    "no specific product signal in common": 16
+   },
+   "closest": "BC-TE-019 (score 5.0; shares technique BC-VS-006; same product signals: moving_path; same challenge words: guid) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-019"
+   ],
+   "labelledWeak": [
+    "BC-TE-001"
+   ],
+   "principleCouldApply": [
+    "words_direct",
+    "extend_scene"
+   ],
+   "engineLesson": [
+    "words_direct"
+   ]
+  },
+  {
+   "id": "p11",
+   "name": "Quill markdown notes app",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "no specific product signal in common": 17,
+    "below the relevance floor": 1,
+    "neither a shared technique nor two shared challenge words in the product's facts": 2
+   },
+   "closest": "BC-TE-020 (score 6.5; shares technique BC-CW-008; same challenge words: export, stay, plan) - labelled weak",
+   "labelledFits": [
+    "BC-TE-006"
+   ],
+   "labelledWeak": [
+    "BC-TE-020"
+   ],
+   "principleCouldApply": [
+    "words_direct",
+    "evidence_stop"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p12",
+   "name": "Snapfold batch photo resizer",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "words_direct"
+   ],
+   "reasons": {
+    "no specific product signal in common": 20
+   },
+   "closest": "BC-TE-018 (score 6.5; shares technique BC-CW-008; same challenge words: preview, befor, crop) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-018"
+   ],
+   "labelledWeak": [
+    "BC-TE-020"
+   ],
+   "principleCouldApply": [
+    "words_direct",
+    "evidence_stop"
+   ],
+   "engineLesson": [
+    "words_direct"
+   ]
+  },
+  {
+   "id": "p13",
+   "name": "Pennywise envelope budgeting app",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [
+    "BC-TE-012"
+   ],
+   "selectedTiered": [],
+   "lesson": [
+    "extend_scene"
+   ],
+   "reasons": {
+    "below the relevance floor": 2,
+    "no specific product signal in common": 14,
+    "neither a shared technique nor two shared challenge words in the product's facts": 4
+   },
+   "closest": "BC-TE-012 (score 5.0; shares technique BC-CP-005; same product signals: recurring_use, reset_work) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-012"
+   ],
+   "labelledWeak": [
+    "BC-TE-020",
+    "BC-TE-006"
+   ],
+   "principleCouldApply": [
+    "extend_scene",
+    "words_direct"
+   ],
+   "engineLesson": [
+    "extend_scene"
+   ]
+  },
+  {
+   "id": "p14",
+   "name": "Billwise quick quotes tool",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "no specific product signal in common": 20
+   },
+   "closest": "BC-TE-013 (score 1.5; same challenge words: work) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-020"
+   ],
+   "labelledWeak": [
+    "BC-TE-006",
+    "BC-TE-018"
+   ],
+   "principleCouldApply": [
+    "words_direct",
+    "evidence_stop"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p15",
+   "name": "Parlo beginner Spanish practice app",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "no specific product signal in common": 20
+   },
+   "closest": "BC-TE-001 (score 0.0; nothing in common) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [
+    "BC-TE-006"
+   ],
+   "principleCouldApply": [
+    "words_direct",
+    "extend_scene"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p16",
+   "name": "Framed Lane custom print service",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "below the relevance floor": 1,
+    "no specific product signal in common": 18,
+    "neither a shared technique nor two shared challenge words in the product's facts": 1
+   },
+   "closest": "BC-TE-008 (score 3.5; shares technique BC-CP-006; same product signals: choice_options) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-018"
+   ],
+   "labelledWeak": [
+    "BC-TE-014"
+   ],
+   "principleCouldApply": [
+    "evidence_stop",
+    "words_direct"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p17",
+   "name": "Weeknight Box three-meal kit",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 3,
+    "no specific product signal in common": 17
+   },
+   "closest": "BC-TE-018 (score 3.0; same product signals: finite_count; same challenge words: choos) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-014"
+   ],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "prediction_reveal",
+    "evidence_stop"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p18",
+   "name": "Mendly appliance repair booking",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "below the relevance floor": 1,
+    "neither a shared technique nor two shared challenge words in the product's facts": 3,
+    "no specific product signal in common": 16
+   },
+   "closest": "BC-TE-006 (score 3.5; shares technique BC-CP-003; same product signals: delay_record) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "evidence_stop",
+    "extend_scene"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p19",
+   "name": "Numberbridge online maths tutoring",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "no specific product signal in common": 20
+   },
+   "closest": "BC-TE-014 (score 3.0; same challenge words: availabl, record) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "evidence_stop",
+    "words_direct"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p20",
+   "name": "Pawloop neighbourhood dog walking",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "no specific product signal in common": 20
+   },
+   "closest": "BC-TE-008 (score 1.5; same challenge words: befor) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "evidence_stop",
+    "extend_scene"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p21",
+   "name": "Torq 12V cordless screwdriver set",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [
+    "BC-TE-001"
+   ],
+   "lesson": [],
+   "reasons": {
+    "below the relevance floor": 2,
+    "neither a shared technique nor two shared challenge words in the product's facts": 3,
+    "no specific product signal in common": 14
+   },
+   "closest": "BC-TE-001 (score 6.5; shares technique BC-CW-008; same product signals: measured; same challenge words: weigh, tool) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-001"
+   ],
+   "labelledWeak": [
+    "BC-TE-005"
+   ],
+   "principleCouldApply": [
+    "reference_state",
+    "prediction_reveal"
+   ],
+   "engineLesson": []
+  },
+  {
+   "id": "p22",
+   "name": "Brewhaus 4-cup pour over kettle",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [
+    "BC-TE-001",
+    "BC-TE-002"
+   ],
+   "selectedTiered": [],
+   "lesson": [
+    "reference_state"
+   ],
+   "reasons": {
+    "below the relevance floor": 3,
+    "no specific product signal in common": 11,
+    "neither a shared technique nor two shared challenge words in the product's facts": 6
+   },
+   "closest": "BC-TE-001 (score 5.0; shares technique BC-CW-008; same product signals: measured, capacity) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-002"
+   ],
+   "labelledWeak": [
+    "BC-TE-017"
+   ],
+   "principleCouldApply": [
+    "words_direct",
+    "reference_state"
+   ],
+   "engineLesson": [
+    "reference_state"
+   ]
+  },
+  {
+   "id": "p23",
+   "name": "Glowpoint 3-pack smart plugs",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [
+    "BC-TE-014",
+    "BC-TE-016"
+   ],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "below the relevance floor": 2,
+    "neither a shared technique nor two shared challenge words in the product's facts": 5,
+    "no specific product signal in common": 13
+   },
+   "closest": "BC-TE-014 (score 5.0; shares technique BC-CW-003; same product signals: constraint, condition) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-016"
+   ],
+   "labelledWeak": [
+    "BC-TE-004"
+   ],
+   "principleCouldApply": [
+    "evidence_stop",
+    "prediction_reveal"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p24",
+   "name": "Halo clip-on bike light set",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "reference_state"
+   ],
+   "reasons": {
+    "below the relevance floor": 3,
+    "neither a shared technique nor two shared challenge words in the product's facts": 8,
+    "no specific product signal in common": 9
+   },
+   "closest": "BC-TE-013 (score 5.0; shares technique BC-VS-003; same product signals: small_visible; same challenge words: clip) - labelled weak",
+   "labelledFits": [
+    "BC-TE-005"
+   ],
+   "labelledWeak": [
+    "BC-TE-013",
+    "BC-TE-016"
+   ],
+   "principleCouldApply": [
+    "evidence_stop",
+    "reference_state"
+   ],
+   "engineLesson": [
+    "reference_state"
+   ]
+  },
+  {
+   "id": "p25",
+   "name": "Hearth & Hush cedar and fig candle",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "reference_state"
+   ],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 4,
+    "no specific product signal in common": 16
+   },
+   "closest": "BC-TE-001 (score 1.5; same product signals: measured) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "words_direct",
+    "evidence_stop"
+   ],
+   "engineLesson": [
+    "reference_state"
+   ]
+  },
+  {
+   "id": "p26",
+   "name": "Everhem linen shirt",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "extend_scene"
+   ],
+   "reasons": {
+    "below the relevance floor": 5,
+    "neither a shared technique nor two shared challenge words in the product's facts": 6,
+    "no specific product signal in common": 9
+   },
+   "closest": "BC-TE-014 (score 5.0; shares technique BC-CP-006; same product signals: constraint; same challenge words: availabl) - labelled weak",
+   "labelledFits": [],
+   "labelledWeak": [
+    "BC-TE-014",
+    "BC-TE-018"
+   ],
+   "principleCouldApply": [
+    "reference_state",
+    "prediction_reveal"
+   ],
+   "engineLesson": [
+    "extend_scene"
+   ]
+  },
+  {
+   "id": "p27",
+   "name": "Zephyr carry pouch",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 3,
+    "no specific product signal in common": 17
+   },
+   "closest": "BC-TE-014 (score 1.5; same product signals: constraint) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "evidence_stop"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p28",
+   "name": "Cobalt dashboard",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "no specific product signal in common": 20
+   },
+   "closest": "BC-TE-006 (score 1.5; same challenge words: team) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "evidence_stop"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "p29",
+   "name": "Gaplock under-bed storage boxes",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "extend_scene"
+   ],
+   "reasons": {
+    "below the relevance floor": 4,
+    "neither a shared technique nor two shared challenge words in the product's facts": 7,
+    "no specific product signal in common": 9
+   },
+   "closest": "BC-TE-001 (score 5.0; shares technique BC-CW-008; same product signals: measured; same challenge words: removabl) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-005",
+    "BC-TE-003"
+   ],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "reference_state",
+    "extend_scene"
+   ],
+   "engineLesson": [
+    "extend_scene"
+   ]
+  },
+  {
+   "id": "p30",
+   "name": "Coilmate 15m hose reel",
+   "held": false,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [
+    "BC-TE-019"
+   ],
+   "lesson": [],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 2,
+    "no specific product signal in common": 17
+   },
+   "closest": "BC-TE-019 (score 6.5; shares technique BC-VS-006; same product signals: moving_path; same challenge words: guid, move) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-019"
+   ],
+   "labelledWeak": [
+    "BC-TE-013"
+   ],
+   "principleCouldApply": [
+    "extend_scene",
+    "words_direct"
+   ],
+   "engineLesson": []
+  },
+  {
+   "id": "h01",
+   "name": "Sieveo fold-flat colander",
+   "held": true,
+   "considered": 20,
+   "selectedNow": [
+    "BC-TE-003",
+    "BC-TE-017"
+   ],
+   "selectedTiered": [
+    "BC-TE-003"
+   ],
+   "lesson": [],
+   "reasons": {
+    "below the relevance floor": 6,
+    "no specific product signal in common": 9,
+    "neither a shared technique nor two shared challenge words in the product's facts": 4
+   },
+   "closest": "BC-TE-003 (score 8.5; shares technique BC-CP-006, BC-AF-003; same product signals: capacity; same challenge words: fold, stay) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-003",
+    "BC-TE-010"
+   ],
+   "labelledWeak": [
+    "BC-TE-007"
+   ],
+   "principleCouldApply": [
+    "reference_state",
+    "extend_scene"
+   ],
+   "engineLesson": []
+  },
+  {
+   "id": "h02",
+   "name": "Streakly daily habit tracker",
+   "held": true,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "below the relevance floor": 1,
+    "neither a shared technique nor two shared challenge words in the product's facts": 1,
+    "no specific product signal in common": 18
+   },
+   "closest": "BC-TE-012 (score 3.5; shares technique BC-CP-005; same product signals: recurring_use) - labelled a fit",
+   "labelledFits": [
+    "BC-TE-012"
+   ],
+   "labelledWeak": [
+    "BC-TE-006"
+   ],
+   "principleCouldApply": [
+    "extend_scene",
+    "words_direct"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "h03",
+   "name": "Rollup mobile car wash",
+   "held": true,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 7,
+    "no specific product signal in common": 13
+   },
+   "closest": "BC-TE-002 (score 3.0; same product signals: measured; same challenge words: wash) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "evidence_stop",
+    "extend_scene"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "h04",
+   "name": "Crayon Cove 24 colour crayon tin",
+   "held": true,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "evidence_stop"
+   ],
+   "reasons": {
+    "no specific product signal in common": 16,
+    "neither a shared technique nor two shared challenge words in the product's facts": 4
+   },
+   "closest": "BC-TE-012 (score 1.5; same challenge words: doubl) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [
+    "BC-TE-009"
+   ],
+   "principleCouldApply": [
+    "prediction_reveal"
+   ],
+   "engineLesson": [
+    "evidence_stop"
+   ]
+  },
+  {
+   "id": "h05",
+   "name": "Pebblebeat clip speaker",
+   "held": true,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "words_direct"
+   ],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 3,
+    "no specific product signal in common": 17
+   },
+   "closest": "BC-TE-001 (score 3.0; same product signals: measured; same challenge words: weigh) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-016"
+   ],
+   "labelledWeak": [
+    "BC-TE-013",
+    "BC-TE-005"
+   ],
+   "principleCouldApply": [
+    "evidence_stop",
+    "reference_state"
+   ],
+   "engineLesson": [
+    "words_direct"
+   ]
+  },
+  {
+   "id": "h06",
+   "name": "Marrow & Moss roasted barley tea",
+   "held": true,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "words_direct"
+   ],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 7,
+    "no specific product signal in common": 13
+   },
+   "closest": "BC-TE-008 (score 3.0; same product signals: sensory; same challenge words: pack) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "evidence_stop",
+    "words_direct"
+   ],
+   "engineLesson": [
+    "words_direct"
+   ]
+  },
+  {
+   "id": "h07",
+   "name": "Slidecart three-tier rolling cart",
+   "held": true,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [
+    "reference_state"
+   ],
+   "reasons": {
+    "neither a shared technique nor two shared challenge words in the product's facts": 4,
+    "below the relevance floor": 2,
+    "no specific product signal in common": 14
+   },
+   "closest": "BC-TE-002 (score 4.5; same product signals: measured, capacity; same challenge words: basket) - labelled NOT a fit",
+   "labelledFits": [
+    "BC-TE-005"
+   ],
+   "labelledWeak": [
+    "BC-TE-007"
+   ],
+   "principleCouldApply": [
+    "reference_state",
+    "extend_scene"
+   ],
+   "engineLesson": [
+    "reference_state"
+   ]
+  },
+  {
+   "id": "h08",
+   "name": "Nimbus",
+   "held": true,
+   "considered": 20,
+   "selectedNow": [],
+   "selectedTiered": [],
+   "lesson": [],
+   "reasons": {
+    "no specific product signal in common": 20
+   },
+   "closest": "BC-TE-007 (score 1.5; same challenge words: limit) - labelled NOT a fit",
+   "labelledFits": [],
+   "labelledWeak": [],
+   "principleCouldApply": [
+    "evidence_stop"
+   ],
+   "engineLesson": []
+  }
+ ],
+ "entryGap": [
+  {
+   "id": "BC-HP-003",
+   "name": "Withhold the members of a known count",
+   "role": "technique",
+   "eligibleFor": 12,
+   "linkedExamples": 2
+  },
+  {
+   "id": "BC-CW-008",
+   "name": "Keep voice and picture on one question",
+   "role": "craft",
+   "eligibleFor": 7,
+   "linkedExamples": 5
+  },
+  {
+   "id": "BC-CW-006",
+   "name": "Interrupt a specification with a short aside",
+   "role": "craft",
+   "eligibleFor": 6,
+   "linkedExamples": 0
+  },
+  {
+   "id": "BC-CP-006",
+   "name": "Let taste enter after utility",
+   "role": "technique",
+   "eligibleFor": 5,
+   "linkedExamples": 3
+  },
+  {
+   "id": "BC-AF-003",
+   "name": "Tell the aftermath",
+   "role": "technique",
+   "eligibleFor": 5,
+   "linkedExamples": 5
+  },
+  {
+   "id": "BC-VS-004",
+   "name": "Use the body to motivate a cut",
+   "role": "craft",
+   "eligibleFor": 5,
+   "linkedExamples": 1
+  },
+  {
+   "id": "BC-VS-006",
+   "name": "Give movement a clear background",
+   "role": "craft",
+   "eligibleFor": 5,
+   "linkedExamples": 1
+  },
+  {
+   "id": "BC-AF-006",
+   "name": "Change scale at the end of a list",
+   "role": "technique",
+   "eligibleFor": 3,
+   "linkedExamples": 1
+  },
+  {
+   "id": "BC-VS-005",
+   "name": "Inspect the trace left after use",
+   "role": "craft",
+   "eligibleFor": 3,
+   "linkedExamples": 2
+  },
+  {
+   "id": "BC-CV-005",
+   "name": "Match the ask to the evidence ceiling",
+   "role": "closing",
+   "eligibleFor": 3,
+   "linkedExamples": 3
+  },
+  {
+   "id": "BC-CP-004",
+   "name": "Leave room for a beginner",
+   "role": "technique",
+   "eligibleFor": 2,
+   "linkedExamples": 1
+  },
+  {
+   "id": "BC-CP-005",
+   "name": "Make repetition a clue",
+   "role": "technique",
+   "eligibleFor": 2,
+   "linkedExamples": 1
+  },
+  {
+   "id": "BC-VS-003",
+   "name": "Reconnect detail to working distance",
+   "role": "craft",
+   "eligibleFor": 2,
+   "linkedExamples": 3
+  },
+  {
+   "id": "BC-CV-004",
+   "name": "Separate offer eligibility from value",
+   "role": "closing",
+   "eligibleFor": 2,
+   "linkedExamples": 0
+  },
+  {
+   "id": "BC-CP-003",
+   "name": "Put a duration on the inconvenience",
+   "role": "technique",
+   "eligibleFor": 1,
+   "linkedExamples": 1
+  },
+  {
+   "id": "BC-AF-004",
+   "name": "Build a comic reversal in three beats",
+   "role": "technique",
+   "eligibleFor": 1,
+   "linkedExamples": 0
+  },
+  {
+   "id": "BC-AF-005",
+   "name": "Separate the label answer from the lived question",
+   "role": "technique",
+   "eligibleFor": 1,
+   "linkedExamples": 0
+  },
+  {
+   "id": "BC-HP-006",
+   "name": "Earn a second question",
+   "role": "technique",
+   "eligibleFor": 1,
+   "linkedExamples": 2
+  },
+  {
+   "id": "BC-CW-003",
+   "name": "Use a spoken pivot to rank two thoughts",
+   "role": "craft",
+   "eligibleFor": 1,
+   "linkedExamples": 2
+  },
+  {
+   "id": "BC-CW-005",
+   "name": "Allow an unscripted response slot",
+   "role": "craft",
+   "eligibleFor": 1,
+   "linkedExamples": 1
+  },
+  {
+   "id": "BC-CW-007",
+   "name": "Hand the sentence to a prop",
+   "role": "craft",
+   "eligibleFor": 1,
+   "linkedExamples": 0
+  },
+  {
+   "id": "BC-CV-003",
+   "name": "Deliver the CTA over fresh evidence",
+   "role": "closing",
+   "eligibleFor": 1,
+   "linkedExamples": 0
+  },
+  {
+   "id": "BC-HP-004",
+   "name": "Ask about a behaviour people recognise",
+   "role": "technique",
+   "eligibleFor": 0,
+   "linkedExamples": 1
+  },
+  {
+   "id": "BC-HP-005",
+   "name": "Invite a search within the scene",
+   "role": "technique",
+   "eligibleFor": 0,
+   "linkedExamples": 3
+  },
+  {
+   "id": "BC-CW-004",
+   "name": "Change sentence length when the hands take over",
+   "role": "craft",
+   "eligibleFor": 0,
+   "linkedExamples": 2
+  }
+ ],
+ "examplesPerUniversalTechnique": {
+  "reference_state": 6,
+  "words_direct": 4,
+  "prediction_reveal": 5,
+  "extend_scene": 3,
+  "evidence_stop": 2
+ }
+}
