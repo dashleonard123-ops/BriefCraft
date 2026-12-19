@@ -73,6 +73,8 @@ const T: Record<string, (q: string) => string> = {
 };
 
 const CREATIVE = new Set(["ai_ad_language", "forced_enthusiasm", "forced_slang", "flat_rhythm", "listing_heavy", "feature_without_situation", "observation_slot_written", "borrowed_example", "timing_short", "timing_total", "beat_over_budget", "beat_rushed", "hook_no_payoff", "hook_unresolved", "not_filmable", "demo_missing", "shots_few", "shots_many", "shot_too_long", "shot_repeats", "shot_generic", "shot_off_concept", "shot_bottom_fifth", "screen_missing", "fragment_line", "doc_voice", "spec_list", "beat_adds_nothing", "cta_dangling", "cta_generic", "missing_cta", "banned_phrase", "critic_fail", "critic_weak", "speech_note", "lead_hook_failed", "hook_failed_gate", "lesson_not_visible"]);
+/** Experimental modules register the wording of their own findings here, so the ledger stays the one place a creator-facing sentence is built. */
+export function registerCreativeFlags(text: Record<string, (q: string) => string>) { Object.assign(T, text); for (const k of Object.keys(text)) CREATIVE.add(k); }
 const INFO = new Set(["thin_information"]);
 const TECHNICAL = new Set(["stage_missing"]);
 export const kindOf = (code: string): Kind => (CREATIVE.has(code) ? "creative" : INFO.has(code) ? "info" : TECHNICAL.has(code) ? "technical" : "factual");

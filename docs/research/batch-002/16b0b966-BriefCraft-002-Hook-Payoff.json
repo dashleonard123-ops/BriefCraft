@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "BC-BATCH-002",
+  "reviewStatus": "draft_pending_human_review",
+  "policy": "Run all checks for each promise. Any failed check blocks a ready verdict. An honestly reported negative result can satisfy the question. Missing evidence remains pending. Human approval is separate.",
+  "rules": [
+    {
+      "id": "BC-HR-001",
+      "name": "Define the promise",
+      "check": "Record the subject, action, conditions and answer type before scripting.",
+      "failWhen": "No concrete answer can be described",
+      "action": "rewrite_hook"
+    },
+    {
+      "id": "BC-HR-002",
+      "name": "Match the evidence",
+      "check": "Require the same object, state, scope, comparator and units in proof and question.",
+      "failWhen": "Different comparison or a wider promise than evidence",
+      "action": "narrow_or_retest"
+    },
+    {
+      "id": "BC-HR-003",
+      "name": "Make a proof appointment",
+      "check": "Allocate a shot or spoken explanation before the first closing request. Allow reading time at normal phone size.",
+      "failWhen": "The answer exists only behind a click or in an unreadable flash",
+      "action": "reschedule"
+    },
+    {
+      "id": "BC-HR-004",
+      "name": "Protect continuity",
+      "check": "Flag missing elapsed time, changed samples, filters and off-camera manipulation when these affect the answer.",
+      "failWhen": "Edit could alter the result",
+      "action": "hold_for_review"
+    },
+    {
+      "id": "BC-HR-005",
+      "name": "Handle uncertainty",
+      "check": "Use a genuine question and supply pass, fail and inconclusive lines. Select only after capture.",
+      "failWhen": "Outcome unknown but positive verdict already voiced",
+      "action": "pending_capture"
+    },
+    {
+      "id": "BC-HR-006",
+      "name": "Separate inference",
+      "check": "Label personal preference, illustration and observed results separately.",
+      "failWhen": "Emotion, mechanism or testimonial asserted without basis",
+      "action": "remove_claim"
+    },
+    {
+      "id": "BC-HR-007",
+      "name": "Close every loop",
+      "check": "Map every new question to an answer beat. Return to the opening before the CTA.",
+      "failWhen": "A new reveal displaced a previous answer",
+      "action": "resolve_or_delete"
+    },
+    {
+      "id": "BC-HR-008",
+      "name": "Check commercial continuity",
+      "check": "Ask for a supported next step, with real terms and a verified destination where needed.",
+      "failWhen": "Urgency, destination or incentive lacks evidence",
+      "action": "replace_cta"
+    }
+  ],
+  "originalScenarios": [
+    {
+      "id": "BC-HX-001",
+      "classification": "weak",
+      "hook": "Can this folder hold all twelve dividers?",
+      "proposedPayoff": "It’s made for organised people.",
+      "assessment": "No visible count or closure.",
+      "direction": "Show all twelve tabs and close the folder."
+    },
+    {
+      "id": "BC-HX-002",
+      "classification": "unrelated",
+      "hook": "Can I open this umbrella in the narrow doorway?",
+      "proposedPayoff": "It comes in four colours.",
+      "assessment": "A palette cannot answer a clearance question.",
+      "direction": "Measure the open span and compare with the clear opening without obstructing anyone."
+    },
+    {
+      "id": "BC-HX-003",
+      "classification": "satisfying",
+      "hook": "Does Thursday’s note survive the PDF export?",
+      "proposedPayoff": "In this sample, Thursday’s note is here on page two.",
+      "assessment": "The same dummy note appears before and after export.",
+      "direction": "Use only if the recorded document really shows it. Hold the matching text."
+    },
+    {
+      "id": "BC-HX-004",
+      "classification": "unknown",
+      "hook": "Will both jars stand up in this drawer?",
+      "proposedPayoff": "Let’s put both in and check the top edge.",
+      "assessment": "The question can resolve either way.",
+      "direction": "If clear, show both upright and the drawer closing. If blocked, show the gap without forcing it. If obscured, say the view is inconclusive and reshoot."
+    },
+    {
+      "id": "BC-HX-005",
+      "classification": "failed",
+      "hook": "Can the folded mat fit under this bench?",
+      "proposedPayoff": "The strap catches. The mat clears, but the buckle doesn’t.",
+      "assessment": "Illustrative failure identifies a purchasing constraint.",
+      "direction": "Only if captured. Show the obstruction and measure the usable gap. Do not imply other benches fit."
+    }
+  ],
+  "sourceAssessments": [
+    {
+      "adId": "BC-AD-006",
+      "sourceId": "S06V",
+      "inferredPromise": "Is it better for work?",
+      "informationDeferred": "The ranking criterion and final letter",
+      "interimRewards": [
+        {
+          "window": "3–5",
+          "observation": "Personal work framing, still addressing lens."
+        },
+        {
+          "window": "8–11",
+          "observation": "Adds effort, hours and tone to request while voice lists images and documents."
+        },
+        {
+          "window": "13–15",
+          "observation": "Fast lavender scroll over subject and draft letter, speaker low left."
+        }
+      ],
+      "payoffAssessment": "Informational, partial",
+      "answer": "A prompt appears, but the returned text and cost comparison cannot settle that.",
+      "storyAndEmotionalResolution": "Competitor challenge → professional identification → demo → price pivot → install. The emotionally risky request is a stronger hinge than the model label. A short draft excerpt could turn anxiety into control. The actual finish leaves the superiority question open.",
+      "ctaRelationship": "Spoken command about 16–19.93 with rolling captions. A sensible install objective but no confirmed store or route in the asset. Preserve the draft, then invite a review of one line. A price claim needs like-for-like dated terms.",
+      "transfer": "A cooking tool could show the one stubborn corner it reaches before switching back to the cook."
+    },
+    {
+      "adId": "BC-AD-007",
+      "sourceId": "S07V",
+      "inferredPromise": "What might help next time?",
+      "informationDeferred": "The technician’s advice and the replacement routine",
+      "interimRewards": [
+        {
+          "window": "6.5–7.5",
+          "observation": "Voice breaks, percussive accent, cut to bright kitchen. Orange box lands on dark counter."
+        },
+        {
+          "window": "11–12.5",
+          "observation": "Points down and names the replacement chore."
+        },
+        {
+          "window": "15–18",
+          "observation": "Grey dirty surface fills portrait. Narration links blockage to failure."
+        },
+        {
+          "window": "22–24",
+          "observation": "Brand is audible around transition. Porch pickup, white emphasis marks and shipping claim."
+        },
+        {
+          "window": "28.5–31",
+          "observation": "Subscription saving, pointing and filter-to-lens wipe near equipment."
+        }
+      ],
+      "payoffAssessment": "Practical and educational, partial",
+      "answer": "The chore and supply option are clear. Avoiding the next breakdown is unproved.",
+      "storyAndEmotionalResolution": "Breakdown → wait → advice → dirty detail → recurring delivery. A human cost gives the unboxing a reason. The emotional peak is the wait, the practical payoff is remembering the job. Predictable replenishment can answer that, even if a failure diagnosis cannot.",
+      "ctaRelationship": "About 31–34.57 spoken order request with Filterbuy.com on screen and upbeat sign-off. Matches purchase intent but compresses renewal complexity. Put a size check before the order and distinguish one-time from recurring supply.",
+      "transfer": "A printer supplier could ask viewers to photograph the cartridge number at removal."
+    },
+    {
+      "adId": "BC-AD-008",
+      "sourceId": "S08V",
+      "inferredPromise": "Why reach for this shape again?",
+      "informationDeferred": "The reason for the repeated choice",
+      "interimRewards": [
+        {
+          "window": "5–9",
+          "observation": "Repeated reach-for-it phrasing, hands pinch and lift, closer crop."
+        },
+        {
+          "window": "11–16",
+          "observation": "White tee and pale trousers, tucks then approaches low fixed bedroom phone. Voice names V-neck and describes feel."
+        },
+        {
+          "window": "21–25.5",
+          "observation": "White ensemble, walks, hands near waist. Narrates errands, children and activity over stacked subtitles."
+        },
+        {
+          "window": "29–34",
+          "observation": "Reaches toward lens, olive shirt with denim. Shows tucked then loose hem during list of pairings."
+        },
+        {
+          "window": "37–39.5",
+          "observation": "Walks to lens, URL in dark pill while purchase line starts."
+        }
+      ],
+      "payoffAssessment": "Visual and practical, substantial",
+      "answer": "Styling range is visible, easier mornings and universal fit are not.",
+      "storyAndEmotionalResolution": "Everyday identity → repeated choice → why → wardrobe montage → incentive. The reveal is how the top can be worn. The jacket at checkout is a last piece of evidence. A parent’s time saving remains an inference.",
+      "ctaRelationship": "About 37–43.07 spoken purchase and written freshcleanthreads.com then a 15% new-customer code. A shopper gets a route while still seeing a pairing. Verify any current offer. A size reference could help more than a second universal endorsement.",
+      "transfer": "An organiser could stay on the same shelf while a creator changes from craft tools to charging cables."
+    },
+    {
+      "adId": "BC-AD-009",
+      "sourceId": "S09V",
+      "inferredPromise": "Why avoid it?",
+      "informationDeferred": "Which faults the list will actually reveal",
+      "interimRewards": [
+        {
+          "window": "4–7",
+          "observation": "Back to stern presenter, overhead bowl view, practicality complaint. Red button appears."
+        },
+        {
+          "window": "11–16",
+          "observation": "Portrait protests brevity. Hat, glasses and blue halo punctuate a smell joke."
+        },
+        {
+          "window": "22–28",
+          "observation": "Third count about bulk, strained face beside packet on shelf."
+        }
+      ],
+      "payoffAssessment": "Visual and emotional, strong",
+      "answer": "The supposed faults are jokes. Foam and shelf make two legible, cleaning remains uncertain.",
+      "storyAndEmotionalResolution": "Numbered warning → visible reversals → emphatic storage struggle → affectionate reversal. The shelf is the cheapest proof to understand. Foam makes a joke legible but cannot demonstrate descaling.",
+      "ctaRelationship": "Order button in German by 7 through end card, French inverse instruction about 28–33. The reveal resolves tone, yet language mismatch and unknown landing page weaken purchase continuity. Check the actual served locale.",
+      "transfer": "Show the supposedly enormous travel brush against a passport pocket, then let it fit or fail."
+    },
+    {
+      "adId": "BC-AD-010",
+      "sourceId": "S10V",
+      "inferredPromise": "Can being active feel like play?",
+      "informationDeferred": "The next activity and whether the attempt works",
+      "interimRewards": [
+        {
+          "window": "9–12",
+          "observation": "Orange top, rope arcs through same vertical framing."
+        },
+        {
+          "window": "16–18",
+          "observation": "Hoops fall around feet, looks down then smiles and gestures as beat opens up."
+        },
+        {
+          "window": "21–26",
+          "observation": "Wide side view on grass, reaches for feet then kneels and stretches."
+        },
+        {
+          "window": "31–34",
+          "observation": "Dome stands, arms spread then seated at doorway."
+        }
+      ],
+      "payoffAssessment": "Emotional and visual, strong",
+      "answer": "The missed hoop and change of games answer before the store invitation.",
+      "storyAndEmotionalResolution": "Boredom challenge → rapid alternatives → familiar childhood failure → change of setting → shelter. The tent shifts from exercise to a day outside. Trying becomes the common thread. End one activity earlier if the invitation needs longer.",
+      "ctaRelationship": "Roughly 34–36, written invitation to visit Decathlon over shelter, no verified URL or store. A light discovery ask fits the montage. Allow more reading time and offer a concrete activity to browse.",
+      "transfer": "A digital drawing tool could keep the first wobbly line in a sketch challenge."
+    },
+    {
+      "adId": "BC-AD-011",
+      "sourceId": "S11V",
+      "inferredPromise": "What was worth trying?",
+      "informationDeferred": "The contents, ice result and cleanup",
+      "interimRewards": [
+        {
+          "window": "8–13",
+          "observation": "Bubble wrap slides off, unit turns in sunlight. Choice described as difficult."
+        },
+        {
+          "window": "18–22",
+          "observation": "Lid, button lights, contents swirl to tan. Coffee text and emphatic surprise."
+        },
+        {
+          "window": "25–30",
+          "observation": "Lid off, straw and window-side selfie sip. Lists work, gym, pool."
+        }
+      ],
+      "payoffAssessment": "Practical and visual, partial",
+      "answer": "The drink and cleanup show a reason. No evidence of universal ease or speed.",
+      "storyAndEmotionalResolution": "Social discovery → personal choice → coffee transformation → second obstacle after enjoyment. Washing up matters because it can veto repeat use. Cupboard return gives a tangible finish.",
+      "ctaRelationship": "No clear purchase direction. Around 30–39 instructions double as consideration content, then shelf close. An invitation to check care requirements would follow naturally. No offer or destination established.",
+      "transfer": "A paint roller film can follow the final stroke all the way to storage."
+    },
+    {
+      "adId": "BC-AD-012",
+      "sourceId": "S12V",
+      "inferredPromise": "Can a single action secure everything?",
+      "informationDeferred": "The trick and scope of protection",
+      "interimRewards": [
+        {
+          "window": "6–12",
+          "observation": "Presenter shrinks over repeated card rows, prize lure, shoe listing and delivery message. Threat list."
+        },
+        {
+          "window": "19–24",
+          "observation": "Reassurance, blue fingerprint logo, angled phone by window. Names service."
+        },
+        {
+          "window": "27–32",
+          "observation": "Scanner field and example text lead to coloured risk assessment. Brief breath before next feature."
+        },
+        {
+          "window": "36–40",
+          "observation": "Portrait returns for free-check invitation."
+        }
+      ],
+      "payoffAssessment": "Informational, unresolved",
+      "answer": "A check and alerts illustrate a narrower task. The guarantee remains unsupported.",
+      "storyAndEmotionalResolution": "Fear → accumulating examples → relief → tour → diagnosis. The concrete delivery message offers a better story than broad protection. The result switches contexts and dilutes relief.",
+      "ctaRelationship": "Spoken free check around 36–40, scan button about 43–45.74. Destination functionality and terms unverified. A score replaces the opening promise. Narrow the invitation to inspect a sample explanation.",
+      "transfer": "A budgeting tool can show which line triggered a duplicate flag without promising perfect books."
+    },
+    {
+      "adId": "BC-AD-013",
+      "sourceId": "S13V",
+      "inferredPromise": "What goes into this loaf?",
+      "informationDeferred": "The two ingredients and what eating it is like",
+      "interimRewards": [
+        {
+          "window": "6–9",
+          "observation": "Looks down to spread topping. Purple-highlight word captions follow sourcing list."
+        },
+        {
+          "window": "11–14",
+          "observation": "Looks away, creases eyebrows and covers mouth, louder exclamation."
+        }
+      ],
+      "payoffAssessment": "Informational then emotional, good",
+      "answer": "Pair named around 10. Taste remains personal. The close favours taste over ingredients.",
+      "storyAndEmotionalResolution": "Count → credentials → ingredient answer → taste → packaging detour → taste again. The moment between bite and judgement gives the second question room. Move the answer earlier if the credential list costs attention.",
+      "ctaRelationship": "Spoken discovery push in last second or so with subtitles, urgent filler but no visible offer or confirmed route. Let the viewer read the loaf label as an unhurried finish.",
+      "transfer": "A two-part shelf kit can inventory the pieces before showing it assembled."
+    },
+    {
+      "adId": "BC-AD-014",
+      "sourceId": "S14V",
+      "inferredPromise": "Can I see it when the dog moves?",
+      "informationDeferred": "Where the light appears during movement",
+      "interimRewards": [
+        {
+          "window": "6–11",
+          "observation": "Dog swims towards lens, glow varies with angle under a broad visibility claim."
+        },
+        {
+          "window": "15–20",
+          "observation": "Back in shallows, head lowers as voice moves to preferred mode and battery."
+        }
+      ],
+      "payoffAssessment": "Participatory and practical, partial",
+      "answer": "Sometimes visible. Close view identifies the light but cannot answer for every angle.",
+      "storyAndEmotionalResolution": "Qualify owner → action at distance → close identification → charging detail → portrait. The named dog anchors affection. A shifting bright spot creates a search task. The final pose is easier than movement and cannot settle visibility under all conditions.",
+      "ctaRelationship": "Roughly 21–25.47 spoken recommendation and caption, no explicit destination. Returns to audience question but leaves fit unresolved. Invite checking the attachment on an unworn collar.",
+      "transfer": "Test a tiny travel tag across a luggage carousel then show its stitching close up."
+    },
+    {
+      "adId": "BC-AD-015",
+      "sourceId": "S15V",
+      "inferredPromise": "What helps in this camper?",
+      "informationDeferred": "The named solution and actual outcome",
+      "interimRewards": [
+        {
+          "window": "6–9",
+          "observation": "Pale trigger bottle beside face, upward glance, brand and approval."
+        }
+      ],
+      "payoffAssessment": "Emotional claim, unresolved",
+      "answer": "A product is named. Outcome is asserted without demonstration.",
+      "storyAndEmotionalResolution": "A travelling family encounters a recurring concern. A bottle replaces tension with approval. The setting makes it imaginable, but the discovery jumps over the mechanism. Finish on verified label suitability or remove the outcome.",
+      "ctaRelationship": "No explicit ask. Closing 9–14.21 is an endorsement. Awareness may benefit from holding the label still. Offer a route to approved use information only when available.",
+      "transfer": "A boot-care film can show the approved material list before any application."
+    }
+  ]
+}

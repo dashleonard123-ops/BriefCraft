@@ -11,17 +11,20 @@
     "library:check": "tsx --test evals/library.test.ts evals/techniques.test.ts",
     "test:brief": "tsx --test evals/brief.test.ts evals/craft.test.ts evals/reliability.test.ts evals/creative.test.ts evals/rewrite.test.ts evals/writing.test.ts evals/library.test.ts evals/techniques.test.ts",
     "typecheck": "tsc --noEmit",
-    "test:all": "npm run typecheck && npm run test:brief && npm run library:check && npm run test:app && npm run test:foundations && npm run test:v2 && npm run test:research && npm run test:direction",
+    "test:all": "npm run typecheck && npm run test:brief && npm run library:check && npm run test:app && npm run test:foundations && npm run test:v2 && npm run test:research && npm run test:direction && npm run test:intelligence",
     "app": "tsx src/server/index.ts",
     "test:app": "tsx --test evals/app.test.ts",
     "test:foundations": "tsx --test evals/foundations.test.ts",
     "test:v2": "tsx --test evals/v2.test.ts evals/v2-products.test.ts evals/v2-fixes.test.ts evals/v2-live-replay.test.ts evals/v2-checker-fixes.test.ts",
     "v2:matrix": "tsx evals/v2-matrix.ts",
-    "test:research": "tsx --test evals/research-library.test.ts evals/research-retrieval.test.ts evals/research-batch2.test.ts",
+    "test:research": "tsx --test evals/research-library.test.ts evals/research-retrieval.test.ts evals/research-batch2.test.ts evals/research-batch002.test.ts",
     "test:direction": "tsx --test evals/direction.test.ts evals/voice-editor.test.ts",
     "research:check": "tsx evals/research-check.ts",
     "research:audit": "tsx evals/research-binding-audit.ts",
-    "direction:audit": "tsx evals/direction-audit.ts"
+    "direction:audit": "tsx evals/direction-audit.ts",
+    "test:intelligence": "tsx --test evals/intelligence.test.ts",
+    "research:audit-b2": "tsx evals/research-batch2-audit.ts",
+    "research:compare-b2": "tsx evals/batch2-compare.ts"
   },
   "repository": {
     "type": "git",

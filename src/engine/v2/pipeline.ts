@@ -27,8 +27,13 @@ import { deriveFacts } from "./derive.js";
 import { cleanEvidence, factCard } from "./facts.js";
 import { flag, visibleFlags, type Flag } from "./flags.js";
 import { applicationSketch, cardBlock, pickCards } from "./lessons.js";
-import { borrowedFlags, classifyRisk, ctaGuidance, isClosing, modeOf, selectTechniques, techniqueBlock, writerCard, type Offer, type ResearchOptions } from "../research/retrieve.js";
+import { borrowedFlags, classifyRisk, ctaGuidance, isClosing, isConceptTechnique, isCraft, modeOf, selectTechniques, techniqueBlock, writerCard, type Offer, type ResearchOptions } from "../research/retrieve.js";
 import { registry } from "../research/registry.js";
+import { ALL_ON, selectKnowledge, type IntelligenceOptions, type KnowledgeSelection } from "../intelligence/select.js";
+import { dialogueFindings } from "../intelligence/dialogue.js";
+import { payoffFlags, promiseFindings } from "../intelligence/payoff.js";
+import { chainFindings, chainFlags, spokenHypothesisFindings } from "../intelligence/translate.js";
+import { exampleContamination } from "../research/examples.js";
 import { selectVoice, voiceBlock } from "../voice/voice.js";
 import { voiceFlags } from "../voice/checks.js";
 import { eligibleMotivations, familiesOf, menuBlock, motivationMenu, type MotivationOffer } from "../direction/motivation.js";
@@ -49,7 +54,9 @@ export type V2Options = { fetchPage?: typeof fetchProductPage; maxCalls?: number
   /** Writing voice (opt-in, experimental): a selectable approach for how the creator sounds. true picks one from the product, audience, objective and the customer's style wording; { id } forces one. */
   voice?: boolean | { id?: string };
   /** Creative editor (opt-in, experimental): the same single review call, with twelve creative questions and one factual one; every criticism must quote dialogue or a filming instruction. */
-  editor?: boolean };
+  editor?: boolean;
+  /** Research Batch 002 intelligence (opt-in, experimental, needs the research option): worked examples, hook-to-payoff, feature-to-benefit and dialogue guidance, under a context budget. Absent keeps the engine exactly as before. */
+  intelligence?: boolean | IntelligenceOptions };
 class StageFailed extends Error {}
 
 const ReadOut = ResearchOut.extend({ interesting: zod.array(zod.string()).default([]) });
@@ -199,20 +206,24 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     }
     const dirOn = menu.length > 0;
     let offers: Offer[] = [];
+    let know: KnowledgeSelection | undefined;
+    const io: IntelligenceOptions | undefined = options.research && options.intelligence ? (options.intelligence === true ? ALL_ON : options.intelligence) : undefined;
     if (options.research) {
       try {
         const ro: ResearchOptions = options.research === true ? {} : options.research;
-        offers = selectTechniques({ signals, kind: kindEarly, objective: input.objective, audience: input.audience, hasDestination: !/^none supplied/.test(destinationFor(input)), vocab, risk: riskClasses, frameworks: offered.map((f) => f.id) }, ro);
+        const rctx = { signals, kind: kindEarly, objective: input.objective, audience: input.audience, hasDestination: !/^none supplied/.test(destinationFor(input)), hasOffer: !!input.offer?.trim(), vocab, risk: riskClasses, frameworks: offered.map((f) => f.id) };
+        if (io) { know = selectKnowledge(rctx, ro, io, { motivations: menu.map((m) => m.m.id), lessonIds: picks.map((p) => p.card.id) }); offers = know.offers; } else offers = selectTechniques(rctx, ro);
         if (modeOf(ro) === "experimental" && offers.length) brief.meta.warnings.push("Experimental research mode: the techniques offered to the writer include entries still awaiting human review.");
-        v2.research = { mode: modeOf(ro), offered: offers.map((o) => ({ id: o.r.entry.id, batch: o.r.batchId, status: o.r.status, evidence_best: o.r.evidence.best, score: Math.round(o.score * 100) / 100, reasons: o.reasons })), registry_errors: registry().errors.length };
+        v2.research = { mode: modeOf(ro), offered: offers.map((o) => ({ id: o.r.entry.id, batch: o.r.batchId, status: o.r.status, evidence_best: o.r.evidence.best, score: Math.round(o.score * 100) / 100, reasons: o.reasons })), registry_errors: registry().errors.length, ...(know ? { intelligence: { ...know.meta, mode: "experimental" } } : {}) };
       } catch (e) { v2.research = { offered: [], error: String((e as Error)?.message ?? e).slice(0, 200) }; }
     }
     onProgress("Finding creative angles");
-    const lessonText = picks.map((pk) => { const s = applicationSketch(pk.card, brief.ledger!, derived); return `${cardBlock(pk)}${s ? `\n  For this product: ${s}.` : ""}`; }).join("\n");
-    const direct = await callJson("strategy", directPrompt({ direction: dirOn ? { menu: menuBlock(menu), families: familiesOf(menu).size } : undefined, techniques: offers.length ? techniqueBlock(offers, vocab) : undefined, settings, market: marketBlock(market.profile), card, frameworks: offered, lessons: lessonText, seconds: input.duration_s, spelling: market.profile.spelling, objective: input.objective }), DirectOut, {
+    const lessonPicks = picks.filter((pk) => !know?.dropLessons.includes(pk.card.id));
+    const lessonText = lessonPicks.map((pk) => { const s = applicationSketch(pk.card, brief.ledger!, derived); return `${cardBlock(pk)}${s ? `\n  For this product: ${s}.` : ""}`; }).join("\n");
+    const direct = await callJson("strategy", directPrompt({ intel: io ? { payoff: !!io.payoff, translation: !!io.translation } : undefined, direction: dirOn ? { menu: menuBlock(menu), families: familiesOf(menu).size } : undefined, techniques: offers.some(isConceptTechnique) ? techniqueBlock(offers.filter(isConceptTechnique), vocab) : undefined, settings, market: marketBlock(market.profile), card, frameworks: offered, lessons: lessonText, seconds: input.duration_s, spelling: market.profile.spelling, objective: input.objective }), DirectOut, {
       temperature: 0.8, reserve: 1, attempts: 2, topKeys: ["concepts", "recommended", "hooks"],
       normalize: (raw) => { const n = normaliseDirect(raw); return { value: n.value, note: n.note }; },
-      check: (d) => validateConcepts(d, supportedIds, new Set(offered.map((f) => f.id)), new Set(picks.map((p) => p.card.id)), new Set(offers.filter((o) => !isClosing(o)).map((o) => o.r.entry.id)), dirOn ? menu : undefined),
+      check: (d) => validateConcepts(d, supportedIds, new Set(offered.map((f) => f.id)), new Set(lessonPicks.map((p) => p.card.id)), new Set(offers.filter(isConceptTechnique).map((o) => o.r.entry.id)), dirOn ? menu : undefined),
     }) as DirectOut;
     if (v2.strategy_unresolved) brief.meta.warnings.push(`direct: some concept checks were not met after a retry (${(v2.strategy_unresolved as string[]).join(" | ")}).`);
     let chosen = direct.concepts.find((c) => c.id === direct.recommended) ?? direct.concepts[0];
@@ -305,7 +316,9 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const allowSlang = /slang|gen ?z/i.test(input.creator_style ?? "");
     const minS = minShots(input.duration_s), maxS = maxShots(input.duration_s);
     const single = !!(concept as { single_take?: string }).single_take;
-    const written = await callJson("script", writePrompt({ voice: voicePick ? voiceBlock(voicePick.voice) : undefined, technique: techniqueText, concept, hook: lead, card: wCard, slots, seconds: input.duration_s, settings, market: marketBlock(market.profile), lessonCard: lessonLine, minShots: minS, maxShots: maxS, kind }), WriteOut, {
+    const craftText = offers.filter(isCraft).map((o) => `${o.r.entry.techniqueName}: ${o.r.entry.stepByStepApplication.slice(0, 2).join(" → ")}.${o.r.binding.guardrails.length ? ` ${o.r.binding.guardrails.join(" ")}` : ""}`).join("\n  ");
+    const extraText = [craftText ? `WRITING AND FILMING AIDS (use only if they fit this concept; never required):\n  ${craftText}` : "", know?.blocks.dialogue ?? "", know?.blocks.examples ?? ""].filter(Boolean).join("\n") || undefined;
+    const written = await callJson("script", writePrompt({ extra: extraText, voice: voicePick ? voiceBlock(voicePick.voice) : undefined, technique: techniqueText, concept, hook: lead, card: wCard, slots, seconds: input.duration_s, settings, market: marketBlock(market.profile), lessonCard: lessonLine, minShots: minS, maxShots: maxS, kind }), WriteOut, {
       temperature: 0.7, reserve: 1, attempts: 2, topKeys: ["beats", "shots", "checklist"],
       check: (w) => {
         const p: string[] = [];
@@ -332,7 +345,24 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const discarded: Record<string, string> = Object.fromEntries(slots.filter((sl) => sl.purpose === "observation").map((sl) => [sl.id, (written.beats.find((b) => b.id === sl.id)?.says ?? "").trim()]).filter(([, t]) => t));
     if (Object.keys(discarded).length) v2.observation_discarded = discarded;
     const obsFlags: Flag[] = Object.entries(discarded).map(([id, t]) => flag("observation_slot_written", "note", id, `${t.split(/\s+/).length} words`));
-    const collect = (rows: BeatRow[]): Flag[] => [...obsFlags, ...hardFlags({ beats: rows, ...ctx() }), ...dialogueFlags(rows, concept, `${spokenFacts.join(" ")} ${derived.map((d) => d.statement).join(" ")}`.toLowerCase()), ...shotFlags(shotLines, { concept, beats: rows, seconds: input.duration_s, name: read.product.name }), ...demoFlags(shotLines, rows, concept, kind), ...(offers.length ? borrowedFlags(rows, offers.map((o) => o.r.entry.id), vocab) : []), ...(voicePick ? voiceFlags(rows, { allowSlang, voiceId: voicePick.voice.id }) : [])];
+    // Experimental intelligence checks (all code, all review-level; none changes readiness by itself).
+    const intelFacts = `${spokenFacts.join(" ")} ${derived.map((d) => d.statement).join(" ")}`.toLowerCase();
+    const intelFlags = (rows: BeatRow[]): Flag[] => {
+      if (!io) return [];
+      const out: Flag[] = [];
+      if (io.dialogue) for (const f of dialogueFindings(rows.map((r) => ({ id: r.id, says: r.says, purpose: r.purpose })), { factText: intelFacts, testimonySupplied: /\b(i|my|we)\b/i.test(input.notes ?? "") })) out.push(flag(f.code, f.code === "unsupported_personal_testimony" ? "block" : "review", f.target, f.quote));
+      if (io.payoff) {
+        const cta = [...rows].reverse().find((r) => r.purpose === "next_step");
+        out.push(...payoffFlags(promiseFindings(concept.promise, { hook: lead?.says ?? "", rows: rows.map((r) => ({ id: r.id, says: r.says, purpose: r.purpose, on_screen_text: r.on_screen_text })), shots: written.shots.map((x) => ({ covers: x.covers, action: x.action })), ctaId: cta?.id })));
+      }
+      if (io.translation && concept.f2b) {
+        out.push(...chainFlags(chainFindings(concept.f2b, { factIds: supportedIds, factText: intelFacts })));
+        for (const h of spokenHypothesisFindings(concept.f2b, rows, intelFacts)) out.push(flag("hypothesis_spoken_as_fact", "review", h.id, h.quote));
+      }
+      if (know?.examples.chosen.length) for (const c of exampleContamination(rows.map((r) => r.says).join(" "), know.examples.chosen, vocab)) out.push(flag("example_contamination", "review", "brief", c.detail));
+      return out;
+    };
+    const collect = (rows: BeatRow[]): Flag[] => [...obsFlags, ...hardFlags({ beats: rows, ...ctx() }), ...dialogueFlags(rows, concept, `${spokenFacts.join(" ")} ${derived.map((d) => d.statement).join(" ")}`.toLowerCase()), ...shotFlags(shotLines, { concept, beats: rows, seconds: input.duration_s, name: read.product.name }), ...demoFlags(shotLines, rows, concept, kind), ...(offers.length ? borrowedFlags(rows, offers.map((o) => o.r.entry.id), vocab) : []), ...(voicePick ? voiceFlags(rows, { allowSlang, voiceId: voicePick.voice.id }) : []), ...intelFlags(rows)];
     let flags: Flag[] = collect(rows3);
     hasScript = true;
 

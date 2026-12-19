@@ -1,0 +1,454 @@
+{
+ "schemaVersion": "1.0.0",
+ "batchId": "BC-BATCH-002",
+ "links": [
+  {
+   "id": "BC-TE-001",
+   "pattern": "reference_state_change",
+   "entryIds": [
+    "BC-VS-003",
+    "BC-CW-008"
+   ],
+   "signals": [
+    "measured",
+    "capacity"
+   ],
+   "motivations": [
+    "curiosity",
+    "confidence"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "drill",
+    "drills",
+    "chuck"
+   ],
+   "rationale": "Teaches the creative challenge 'show working weight'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-002",
+   "pattern": "dose_uncertainty",
+   "entryIds": [
+    "BC-CW-008",
+    "BC-CP-004"
+   ],
+   "signals": [
+    "measured",
+    "capacity"
+   ],
+   "motivations": [
+    "frustration_avoidance",
+    "confidence"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "laundry",
+    "detergent",
+    "cap",
+    "concentrate"
+   ],
+   "rationale": "Teaches the creative challenge 'show dose uncertainty'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-003",
+   "pattern": "tradeoff_visible",
+   "entryIds": [
+    "BC-CP-006",
+    "BC-AF-003"
+   ],
+   "signals": [
+    "capacity",
+    "visual"
+   ],
+   "motivations": [
+    "purchase_uncertainty",
+    "organisation"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "packing cube",
+    "jumper"
+   ],
+   "rationale": "Teaches the creative challenge 'show packing trade-off'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-004",
+   "pattern": "recognition_prediction",
+   "entryIds": [
+    "BC-HP-003",
+    "BC-HP-005"
+   ],
+   "signals": [
+    "small_visible",
+    "finite_count"
+   ],
+   "motivations": [
+    "curiosity",
+    "organisation"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "cable tie",
+    "cable ties",
+    "charger"
+   ],
+   "rationale": "Teaches the creative challenge 'show recognition'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-005",
+   "pattern": "clearance_check",
+   "entryIds": [
+    "BC-HP-005",
+    "BC-VS-003"
+   ],
+   "signals": [
+    "capacity",
+    "small_visible"
+   ],
+   "motivations": [
+    "organisation",
+    "purchase_uncertainty"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "fishing",
+    "lure",
+    "lures",
+    "tray"
+   ],
+   "rationale": "Teaches the creative challenge 'show fit uncertainty'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-006",
+   "pattern": "recovery_inspection",
+   "entryIds": [
+    "BC-CW-008",
+    "BC-CP-003"
+   ],
+   "signals": [
+    "delay_record",
+    "recurring_use"
+   ],
+   "motivations": [
+    "frustration_avoidance",
+    "confidence"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "note app",
+    "deadline"
+   ],
+   "rationale": "Teaches the creative challenge 'show recovery'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-007",
+   "pattern": "interruption_sequence",
+   "entryIds": [
+    "BC-AF-003",
+    "BC-HP-006"
+   ],
+   "signals": [
+    "steps",
+    "reset_work"
+   ],
+   "motivations": [
+    "frustration_avoidance",
+    "organisation"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "drawer",
+    "cups"
+   ],
+   "rationale": "Teaches the creative challenge 'show interruption'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-008",
+   "pattern": "small_ritual_choice",
+   "entryIds": [
+    "BC-CP-006",
+    "BC-AF-006"
+   ],
+   "signals": [
+    "choice_options",
+    "sensory"
+   ],
+   "motivations": [
+    "enjoyment",
+    "personal_preferences"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "snack box",
+    "lunch"
+   ],
+   "rationale": "Teaches the creative challenge 'show small ritual'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-009",
+   "pattern": "matching_prediction",
+   "entryIds": [
+    "BC-HP-003",
+    "BC-HP-005"
+   ],
+   "signals": [
+    "finite_count",
+    "small_visible"
+   ],
+   "motivations": [
+    "curiosity",
+    "enjoyment"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "socks",
+    "sock"
+   ],
+   "rationale": "Teaches the creative challenge 'show matching'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-010",
+   "pattern": "aftermath_residue",
+   "entryIds": [
+    "BC-AF-003",
+    "BC-VS-005"
+   ],
+   "signals": [
+    "reset_work",
+    "visual"
+   ],
+   "motivations": [
+    "frustration_avoidance",
+    "convenience"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "toothbrush"
+   ],
+   "rationale": "Teaches the creative challenge 'show aftermath'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-011",
+   "pattern": "access_prediction",
+   "entryIds": [
+    "BC-HP-004",
+    "BC-VS-004"
+   ],
+   "signals": [
+    "placement",
+    "steps"
+   ],
+   "motivations": [
+    "convenience",
+    "identity"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "dog",
+    "walk",
+    "pouch"
+   ],
+   "rationale": "Teaches the creative challenge 'show access'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-012",
+   "pattern": "future_self_find",
+   "entryIds": [
+    "BC-CP-005",
+    "BC-HP-006"
+   ],
+   "signals": [
+    "recurring_use",
+    "reset_work"
+   ],
+   "motivations": [
+    "frustration_avoidance",
+    "convenience"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "coffee",
+    "scoop"
+   ],
+   "rationale": "Teaches the creative challenge 'show future self'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-013",
+   "pattern": "small_movement_control",
+   "entryIds": [
+    "BC-CW-005",
+    "BC-VS-003"
+   ],
+   "signals": [
+    "placement",
+    "small_visible"
+   ],
+   "motivations": [
+    "confidence",
+    "convenience"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "running belt",
+    "keys"
+   ],
+   "rationale": "Teaches the creative challenge 'show control'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-014",
+   "pattern": "constraint_inspection",
+   "entryIds": [
+    "BC-CP-006",
+    "BC-CW-003"
+   ],
+   "signals": [
+    "constraint",
+    "condition"
+   ],
+   "motivations": [
+    "purchase_uncertainty",
+    "simplicity"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "recipe",
+    "dinner"
+   ],
+   "rationale": "Teaches the creative challenge 'show constraint'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-015",
+   "pattern": "remainder_care",
+   "entryIds": [
+    "BC-AF-003",
+    "BC-CW-004"
+   ],
+   "signals": [
+    "reset_work",
+    "constraint"
+   ],
+   "motivations": [
+    "simplicity",
+    "convenience"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "notebook",
+    "sheet"
+   ],
+   "rationale": "Teaches the creative challenge 'show care for remainder'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-016",
+   "pattern": "preparation_fit_stop",
+   "entryIds": [
+    "BC-CW-003",
+    "BC-CV-005"
+   ],
+   "signals": [
+    "condition",
+    "constraint"
+   ],
+   "motivations": [
+    "purchase_uncertainty",
+    "simplicity"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "speaker",
+    "connector"
+   ],
+   "rationale": "Teaches the creative challenge 'show preparation'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-017",
+   "pattern": "overlooked_level_check",
+   "entryIds": [
+    "BC-VS-005",
+    "BC-AF-003"
+   ],
+   "signals": [
+    "measured",
+    "reset_work"
+   ],
+   "motivations": [
+    "frustration_avoidance",
+    "organisation"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "soap",
+    "dispenser"
+   ],
+   "rationale": "Teaches the creative challenge 'show overlooked detail'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-018",
+   "pattern": "decision_aid_stop",
+   "entryIds": [
+    "BC-CW-008",
+    "BC-CV-005"
+   ],
+   "signals": [
+    "condition",
+    "small_visible",
+    "finite_count"
+   ],
+   "motivations": [
+    "purchase_uncertainty",
+    "confidence"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "print",
+    "prints",
+    "frame"
+   ],
+   "rationale": "Teaches the creative challenge 'show decision aid'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-019",
+   "pattern": "winding_trajectory",
+   "entryIds": [
+    "BC-VS-006",
+    "BC-CW-004"
+   ],
+   "signals": [
+    "moving_path",
+    "steps"
+   ],
+   "motivations": [
+    "organisation",
+    "enjoyment"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "hose",
+    "reel"
+   ],
+   "rationale": "Teaches the creative challenge 'show trajectory'; selected by the technique and product signals it shares with a concept, never by industry."
+  },
+  {
+   "id": "BC-TE-020",
+   "pattern": "handoff_check",
+   "entryIds": [
+    "BC-CW-008",
+    "BC-CV-005"
+   ],
+   "signals": [
+    "condition",
+    "derivable",
+    "choice_options"
+   ],
+   "motivations": [
+    "confidence",
+    "simplicity"
+   ],
+   "shapes": [],
+   "ownWords": [
+    "invoice"
+   ],
+   "rationale": "Teaches the creative challenge 'show handoff'; selected by the technique and product signals it shares with a concept, never by industry."
+  }
+ ]
+}

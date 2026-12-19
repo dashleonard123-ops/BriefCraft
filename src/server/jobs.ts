@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { generateBrief, isComplete } from "../engine/pipeline.js";
 import { generateBriefV2 } from "../engine/v2/pipeline.js";
 import { researchFromEnv } from "../engine/research/retrieve.js";
+import { intelligenceFromEnv } from "../engine/intelligence/select.js";
 import { ProviderError, type Provider } from "../engine/llm.js";
 import type { Brief, BriefInput } from "../engine/schema.js";
 
@@ -128,7 +129,7 @@ export class Jobs {
     let lastProviderError: unknown;
     const recorded: Provider = { name: provider.name, model: provider.model, chat: async (m, o) => { try { return await provider.chat(m, o); } catch (e) { lastProviderError = e; throw e; } } };
     try {
-      const brief = this.opts.engine === "v2" ? await generateBriefV2(input, recorded, push, { research: researchFromEnv(), direction: process.env.BRIEFCRAFT_DIRECTION === "on", voice: process.env.BRIEFCRAFT_VOICE === "on", editor: process.env.BRIEFCRAFT_EDITOR === "on" }) : await generateBrief(input, recorded, push);
+      const brief = this.opts.engine === "v2" ? await generateBriefV2(input, recorded, push, { research: researchFromEnv(), direction: process.env.BRIEFCRAFT_DIRECTION === "on", voice: process.env.BRIEFCRAFT_VOICE === "on", editor: process.env.BRIEFCRAFT_EDITOR === "on", intelligence: intelligenceFromEnv() }) : await generateBrief(input, recorded, push);
       if (!brief.meta.stages.research?.ok) {
         // Nothing usable came back, so this is a failure rather than a partial draft.
         state.job.status = "failed"; state.job.error = friendly(lastProviderError ?? new Error("Generation failed."));

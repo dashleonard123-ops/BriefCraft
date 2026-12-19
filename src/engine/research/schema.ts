@@ -40,9 +40,9 @@ export const Batch = z.object({
 export type Batch = z.infer<typeof Batch>;
 
 /** When a technique is worth offering. Written by engineering, one per entry, kept apart from the research. */
-export const SIGNALS = ["choice_options", "instruction", "quantity", "capacity", "measured", "derivable", "price", "condition", "visual", "constraint", "steps", "variants", "placement", "observable_result", "ingredients", "surprising", "user_comparison", "supplied_before_after", "stated_myth", "user_alt_use", "rich_facts"] as const;
+export const SIGNALS = ["sensory", "reset_work", "finite_count", "small_visible", "audible", "moving_path", "modes", "beginner", "delay_record", "recurring_use", "choice_options", "instruction", "quantity", "capacity", "measured", "derivable", "price", "condition", "visual", "constraint", "steps", "variants", "placement", "observable_result", "ingredients", "surprising", "user_comparison", "supplied_before_after", "stated_myth", "user_alt_use", "rich_facts"] as const;
 export const KINDS = ["physical", "software", "service"] as const;
-export const RISKS = ["health", "cleaning", "beauty", "children", "food"] as const;
+export const RISKS = ["health", "cleaning", "beauty", "children", "food", "security", "safety"] as const;
 export const FRAMEWORK_IDS = ["curiosity_reveal", "prediction_demo", "honest_test", "everyday_inconvenience", "cost_breakdown", "comparison", "objection", "educational_discovery", "visual_transformation", "product_exploration", "unexpected_use", "myth_test", "scenario", "claim_check"] as const;
 /** One way a technique can qualify. A binding qualifies when ANY rule is satisfied. */
 export const Rule = z.object({
@@ -55,9 +55,9 @@ export const Rule = z.object({
 export const Binding = z.object({
   id: str,
   /** The story shape this technique produces; used for diversity (no two offered techniques share a shape). */
-  structureFamily: z.enum(["moment_first", "checklist", "guess_then_reveal", "first_impression", "objection_then_evidence", "side_by_side", "explain", "decision_helper", "visual_first", "outcome_first", "object_trace", "occasions", "next_action"]),
+  structureFamily: z.enum(["moment_first", "checklist", "guess_then_reveal", "first_impression", "objection_then_evidence", "side_by_side", "explain", "decision_helper", "visual_first", "outcome_first", "object_trace", "occasions", "next_action", "delay_story", "beginner_attempt", "repetition_clue", "taste_after_utility", "aftermath", "comic_reversal", "label_then_feel", "list_scale", "count_reveal", "search_scene", "second_question", "pivot", "rhythm_shift", "response_slot", "aside", "prop_handoff", "voice_picture", "working_distance", "body_cut", "trace_inspection", "clear_motion", "cta_evidence", "offer_terms", "evidence_ceiling"]),
   /** "technique" competes for one of the offered slots. "closing" is offered alongside, in addition to the techniques, and never takes a slot. */
-  role: z.enum(["technique", "closing"]).default("technique"),
+  role: z.enum(["technique", "closing", "craft"]).default("technique"),
   motivations: strs.default([]),
   kinds: z.array(z.enum(KINDS)).default(["physical", "software", "service"]),
   /** Legacy single rule: at least one of anyOf, all of allOf. Used when `rules` is empty. */
@@ -74,6 +74,10 @@ export const Binding = z.object({
   ctaPolicy: z.enum(["none", "continue_demo"]).default("none"),
   /** BriefCraft-specific rules added to the card's own restrictions, because the research's cross-industry examples can imply something BriefCraft must not write. */
   guardrails: strs.default([]),
+  /** Product facts that must exist beyond signals: a customer-supplied offer, or a destination. */
+  needs: z.array(z.enum(["offer", "destination"])).default([]),
+  /** The V2 lesson card this overlaps. When both are offered, the technique stands and the card is dropped from the offer. */
+  lessonOverlap: z.array(z.string()).default([]),
   /** Which generation stages may be offered this entry. The strategy step reads direct, the writer reads write, the editor reads edit. */
   stages: z.array(z.enum(["direct", "write", "edit"])).default(["direct", "write"]),
   /** Why this binding was chosen. Plain words, for the person reviewing the library. */
@@ -105,3 +109,39 @@ export const TeachingExample = z.object({
 export const TeachingFile = z.object({ schemaVersion: str, batchId: str, examples: z.array(TeachingExample).min(1) }).passthrough();
 export const Benchmark = z.object({ id: z.string(), entryIds: strs.default([]), origin: z.enum(["manual", "research_exemplar"]), lines: z.array(z.string()).min(1), product: str.optional() }).passthrough();
 export const BenchmarkFile = z.object({ schemaVersion: str, batchId: str, neverShownToModels: z.literal(true), benchmarks: z.array(Benchmark).min(1) }).passthrough();
+
+/**
+ * Batch 002 worked teaching examples, in the shape delivered by the researcher. They are stored unchanged under teaching/ and read
+ * through this schema. They carry no technique ids, so engineering adds links (links/) saying which creative challenge each one teaches.
+ */
+export const WorkedExample = z.object({
+  id: z.string().regex(/^BC-TE-\d{3,}$/), product: str, productFacts: strs.min(1), creativeChallenge: str, targetViewer: str, consumerMotivation: str,
+  weakScript: str, improvedScript: str, explanationOfImprovements: strs.min(1), appliedPsychologicalPrinciple: str, appliedStorytellingTechnique: str, appliedVisualTechnique: str,
+  requiredEvidence: str, transferRestrictions: str,
+  featureToBenefit: z.object({ feature: str, functionalConsequence: str, relevantCustomerSituation: str, potentialCustomerBenefit: str, emotionalRelevance: str, observableDemonstration: str }).passthrough(),
+  reviewStatus: ReviewStatus,
+}).passthrough();
+export type WorkedExample = z.infer<typeof WorkedExample>;
+export const WorkedExampleFile = z.object({ schemaVersion: str, batchId: str, purpose: str, evidenceByStep: z.record(z.string(), z.string()).optional(), examples: z.array(WorkedExample).min(1) }).passthrough();
+
+/** Engineering links for a worked example: which shared creative challenge it teaches, so selection is by challenge and not by industry. */
+export const ExampleLink = z.object({
+  id: z.string(), pattern: z.string().regex(/^[a-z_]+$/), entryIds: strs.default([]),
+  /** Story shapes and motivations the lesson transfers to. Empty means any. */
+  shapes: strs.default([]), motivations: strs.default([]),
+  /** Product signals this challenge shows up with (any of). Used with the shared technique ids; never the industry. */
+  signals: z.array(z.enum(SIGNALS)).default([]),
+  /** Words that name this example's own product and setting. They are never to appear in a script for another product. */
+  ownWords: strs.default([]),
+  rationale: str.default(""),
+}).passthrough();
+export const ExampleLinkFile = z.object({ schemaVersion: str, batchId: str, links: z.array(ExampleLink).min(1) }).passthrough();
+
+export const HookPayoffRule = z.object({ id: z.string().regex(/^BC-HR-\d{3}$/), name: str, check: str, failWhen: str, action: str }).passthrough();
+export const HookPayoffScenario = z.object({ id: z.string().regex(/^BC-HX-\d{3}$/), classification: z.enum(["weak", "unrelated", "satisfying", "unknown", "failed"]), hook: str, proposedPayoff: str, assessment: str, direction: str }).passthrough();
+export const HookPayoffFile = z.object({
+  schemaVersion: str, batchId: str, reviewStatus: ReviewStatus, policy: str, rules: z.array(HookPayoffRule).min(1), originalScenarios: z.array(HookPayoffScenario).min(1), sourceAssessments: z.array(z.object({ adId: str, sourceId: str }).passthrough()).default([]),
+}).passthrough();
+export type ExampleLink = z.infer<typeof ExampleLink>;
+export type HookPayoffRule = z.infer<typeof HookPayoffRule>;
+export type HookPayoffScenario = z.infer<typeof HookPayoffScenario>;

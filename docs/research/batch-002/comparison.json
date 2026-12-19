@@ -1,0 +1,1599 @@
+{
+ "note": "Offline capture-only comparison. It measures what code selected and how large each prompt was. It does not measure writing quality.",
+ "products": 38,
+ "summary": {
+  "A": {
+   "label": "original V2, no research",
+   "products": 38,
+   "errors": 0,
+   "maxCalls": 5,
+   "meanCalls": 4.03,
+   "productsWithAnyTechnique": 0,
+   "techniquesOffered": 0,
+   "distinctTechniques": 0,
+   "mostOftenOffered": [],
+   "maxShareOfProducts": 0,
+   "unsupportedMatches": 0,
+   "unsupportedList": [],
+   "batch002Offered": 0,
+   "batch002DistinctOffered": 0,
+   "batch002Coverage": 0,
+   "examplesShown": 0,
+   "productsWithNoExample": 38,
+   "examplesLabelledGood": 0,
+   "examplesLabelledBad": 0,
+   "examplesUnlabelled": 0,
+   "meanPromptTokens": 2466,
+   "extraTokensVsA": 0,
+   "maxExtraTokensVsA": 0,
+   "frameworkDistinct": 8,
+   "leaks": []
+  },
+  "B": {
+   "label": "V2 + Batch 001",
+   "products": 38,
+   "errors": 0,
+   "maxCalls": 5,
+   "meanCalls": 4.03,
+   "productsWithAnyTechnique": 38,
+   "techniquesOffered": 78,
+   "distinctTechniques": 8,
+   "mostOftenOffered": [
+    "BC-CV-002 x38",
+    "BC-HP-001 x9",
+    "BC-CV-001 x8"
+   ],
+   "maxShareOfProducts": 1,
+   "unsupportedMatches": 0,
+   "unsupportedList": [],
+   "batch002Offered": 0,
+   "batch002DistinctOffered": 0,
+   "batch002Coverage": 0,
+   "examplesShown": 0,
+   "productsWithNoExample": 38,
+   "examplesLabelledGood": 0,
+   "examplesLabelledBad": 0,
+   "examplesUnlabelled": 0,
+   "meanPromptTokens": 2896,
+   "extraTokensVsA": 429,
+   "maxExtraTokensVsA": 922,
+   "frameworkDistinct": 8,
+   "leaks": []
+  },
+  "C": {
+   "label": "V2 + Batch 001 + Batch 002",
+   "products": 38,
+   "errors": 0,
+   "maxCalls": 5,
+   "meanCalls": 4.03,
+   "productsWithAnyTechnique": 38,
+   "techniquesOffered": 120,
+   "distinctTechniques": 26,
+   "mostOftenOffered": [
+    "BC-CV-002 x36",
+    "BC-HP-001 x9",
+    "BC-CV-001 x8"
+   ],
+   "maxShareOfProducts": 0.95,
+   "unsupportedMatches": 0,
+   "unsupportedList": [],
+   "batch002Offered": 47,
+   "batch002DistinctOffered": 18,
+   "batch002Coverage": 0.72,
+   "examplesShown": 0,
+   "productsWithNoExample": 38,
+   "examplesLabelledGood": 0,
+   "examplesLabelledBad": 0,
+   "examplesUnlabelled": 0,
+   "meanPromptTokens": 3012,
+   "extraTokensVsA": 545,
+   "maxExtraTokensVsA": 1013,
+   "frameworkDistinct": 8,
+   "leaks": []
+  },
+  "D": {
+   "label": "C + worked teaching examples, dialogue, payoff and translation",
+   "products": 38,
+   "errors": 0,
+   "maxCalls": 5,
+   "meanCalls": 4.03,
+   "productsWithAnyTechnique": 38,
+   "techniquesOffered": 120,
+   "distinctTechniques": 26,
+   "mostOftenOffered": [
+    "BC-CV-002 x36",
+    "BC-HP-001 x9",
+    "BC-CV-001 x8"
+   ],
+   "maxShareOfProducts": 0.95,
+   "unsupportedMatches": 0,
+   "unsupportedList": [],
+   "batch002Offered": 47,
+   "batch002DistinctOffered": 18,
+   "batch002Coverage": 0.72,
+   "examplesShown": 8,
+   "productsWithNoExample": 33,
+   "examplesLabelledGood": 3,
+   "examplesLabelledBad": 0,
+   "examplesUnlabelled": 5,
+   "meanPromptTokens": 3615,
+   "extraTokensVsA": 1149,
+   "maxExtraTokensVsA": 1928,
+   "frameworkDistinct": 8,
+   "leaks": []
+  }
+ },
+ "perProduct": [
+  {
+   "id": "p01",
+   "config": "B",
+   "offered": [
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3115,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p01",
+   "config": "C",
+   "offered": [
+    "BC-CP-001",
+    "BC-CP-006",
+    "BC-CV-002",
+    "BC-VS-004"
+   ],
+   "examples": [],
+   "promptTokens": 3350,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p01",
+   "config": "D",
+   "offered": [
+    "BC-CP-001",
+    "BC-CP-006",
+    "BC-CV-002",
+    "BC-VS-004"
+   ],
+   "examples": [],
+   "promptTokens": 3923,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p02",
+   "config": "B",
+   "offered": [
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2884,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p02",
+   "config": "C",
+   "offered": [
+    "BC-AF-006",
+    "BC-CP-006",
+    "BC-CP-001",
+    "BC-CV-002",
+    "BC-VS-005",
+    "BC-VS-004"
+   ],
+   "examples": [],
+   "promptTokens": 3352,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p02",
+   "config": "D",
+   "offered": [
+    "BC-AF-006",
+    "BC-CP-006",
+    "BC-CP-001",
+    "BC-CV-002",
+    "BC-VS-005",
+    "BC-VS-004"
+   ],
+   "examples": [
+    "BC-TE-008"
+   ],
+   "promptTokens": 4114,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p03",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2729,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p03",
+   "config": "C",
+   "offered": [
+    "BC-AF-003",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3012,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p03",
+   "config": "D",
+   "offered": [
+    "BC-AF-003",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3586,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p04",
+   "config": "B",
+   "offered": [
+    "BC-CV-001",
+    "BC-CP-002",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3325,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p04",
+   "config": "C",
+   "offered": [
+    "BC-CV-001",
+    "BC-CP-002",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3325,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p04",
+   "config": "D",
+   "offered": [
+    "BC-CV-001",
+    "BC-CP-002",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3899,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p05",
+   "config": "B",
+   "offered": [
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2838,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p05",
+   "config": "C",
+   "offered": [
+    "BC-CV-001",
+    "BC-CV-002",
+    "BC-CW-006"
+   ],
+   "examples": [],
+   "promptTokens": 2895,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p05",
+   "config": "D",
+   "offered": [
+    "BC-CV-001",
+    "BC-CV-002",
+    "BC-CW-006"
+   ],
+   "examples": [],
+   "promptTokens": 3469,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p06",
+   "config": "B",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3058,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p06",
+   "config": "C",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3058,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p06",
+   "config": "D",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3632,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p07",
+   "config": "B",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3280,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p07",
+   "config": "C",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CP-004",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3470,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p07",
+   "config": "D",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CP-004",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 4044,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p08",
+   "config": "B",
+   "offered": [
+    "BC-AF-001",
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3622,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p08",
+   "config": "C",
+   "offered": [
+    "BC-AF-001",
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-008",
+    "BC-VS-005"
+   ],
+   "examples": [],
+   "promptTokens": 3725,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p08",
+   "config": "D",
+   "offered": [
+    "BC-AF-001",
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-008",
+    "BC-VS-005"
+   ],
+   "examples": [],
+   "promptTokens": 4299,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p09",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2525,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p09",
+   "config": "C",
+   "offered": [
+    "BC-HP-003",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2791,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p09",
+   "config": "D",
+   "offered": [
+    "BC-HP-003",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3365,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p10",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2716,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p10",
+   "config": "C",
+   "offered": [
+    "BC-CP-004",
+    "BC-CV-002",
+    "BC-VS-006",
+    "BC-CW-005"
+   ],
+   "examples": [],
+   "promptTokens": 3113,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p10",
+   "config": "D",
+   "offered": [
+    "BC-CP-004",
+    "BC-CV-002",
+    "BC-VS-006",
+    "BC-CW-005"
+   ],
+   "examples": [],
+   "promptTokens": 3688,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p11",
+   "config": "B",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3338,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p11",
+   "config": "C",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-008"
+   ],
+   "examples": [],
+   "promptTokens": 3402,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p11",
+   "config": "D",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-008"
+   ],
+   "examples": [],
+   "promptTokens": 3976,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p12",
+   "config": "B",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3249,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p12",
+   "config": "C",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-006",
+    "BC-CW-008"
+   ],
+   "examples": [],
+   "promptTokens": 3350,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p12",
+   "config": "D",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-006",
+    "BC-CW-008"
+   ],
+   "examples": [],
+   "promptTokens": 3924,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p13",
+   "config": "B",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3294,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p13",
+   "config": "C",
+   "offered": [
+    "BC-AF-001",
+    "BC-CP-005",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-008"
+   ],
+   "examples": [],
+   "promptTokens": 3537,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p13",
+   "config": "D",
+   "offered": [
+    "BC-AF-001",
+    "BC-CP-005",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-008"
+   ],
+   "examples": [
+    "BC-TE-012"
+   ],
+   "promptTokens": 4288,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p14",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2541,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p14",
+   "config": "C",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2541,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p14",
+   "config": "D",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3116,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p15",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2557,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p15",
+   "config": "C",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2557,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p15",
+   "config": "D",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3131,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p16",
+   "config": "B",
+   "offered": [
+    "BC-VS-002",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2852,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p16",
+   "config": "C",
+   "offered": [
+    "BC-VS-002",
+    "BC-CP-006",
+    "BC-CV-002",
+    "BC-VS-004"
+   ],
+   "examples": [],
+   "promptTokens": 3085,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p16",
+   "config": "D",
+   "offered": [
+    "BC-VS-002",
+    "BC-CP-006",
+    "BC-CV-002",
+    "BC-VS-004"
+   ],
+   "examples": [],
+   "promptTokens": 3660,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p17",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2620,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p17",
+   "config": "C",
+   "offered": [
+    "BC-AF-006",
+    "BC-CV-004"
+   ],
+   "examples": [],
+   "promptTokens": 2849,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p17",
+   "config": "D",
+   "offered": [
+    "BC-AF-006",
+    "BC-CV-004"
+   ],
+   "examples": [],
+   "promptTokens": 3423,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p18",
+   "config": "B",
+   "offered": [
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3091,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p18",
+   "config": "C",
+   "offered": [
+    "BC-CV-001",
+    "BC-CP-003",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3283,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p18",
+   "config": "D",
+   "offered": [
+    "BC-CV-001",
+    "BC-CP-003",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3858,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p19",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2521,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p19",
+   "config": "C",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2521,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p19",
+   "config": "D",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3095,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p20",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2479,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p20",
+   "config": "C",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2479,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p20",
+   "config": "D",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3053,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p21",
+   "config": "B",
+   "offered": [
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3682,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p21",
+   "config": "C",
+   "offered": [
+    "BC-AF-006",
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-002",
+    "BC-CW-008",
+    "BC-CW-006"
+   ],
+   "examples": [],
+   "promptTokens": 3750,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p21",
+   "config": "D",
+   "offered": [
+    "BC-AF-006",
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-002",
+    "BC-CW-008",
+    "BC-CW-006"
+   ],
+   "examples": [],
+   "promptTokens": 4324,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p22",
+   "config": "B",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3610,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p22",
+   "config": "C",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-002",
+    "BC-CW-008",
+    "BC-CW-007"
+   ],
+   "examples": [],
+   "promptTokens": 3719,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p22",
+   "config": "D",
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-002",
+    "BC-CW-008",
+    "BC-CW-007"
+   ],
+   "examples": [
+    "BC-TE-001",
+    "BC-TE-002"
+   ],
+   "promptTokens": 4634,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p23",
+   "config": "B",
+   "offered": [
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2925,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p23",
+   "config": "C",
+   "offered": [
+    "BC-CV-001",
+    "BC-CV-002",
+    "BC-CW-003"
+   ],
+   "examples": [],
+   "promptTokens": 2997,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p23",
+   "config": "D",
+   "offered": [
+    "BC-CV-001",
+    "BC-CV-002",
+    "BC-CW-003"
+   ],
+   "examples": [
+    "BC-TE-014",
+    "BC-TE-016"
+   ],
+   "promptTokens": 3895,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p24",
+   "config": "B",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CP-002",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3417,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p24",
+   "config": "C",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CP-002",
+    "BC-CV-002",
+    "BC-CW-006",
+    "BC-VS-003"
+   ],
+   "examples": [],
+   "promptTokens": 3512,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p24",
+   "config": "D",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CP-002",
+    "BC-CV-002",
+    "BC-CW-006",
+    "BC-VS-003"
+   ],
+   "examples": [],
+   "promptTokens": 4086,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p25",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 1216,
+   "calls": 3,
+   "trimmed": []
+  },
+  {
+   "id": "p25",
+   "config": "C",
+   "offered": [
+    "BC-AF-005",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 1502,
+   "calls": 3,
+   "trimmed": []
+  },
+  {
+   "id": "p25",
+   "config": "D",
+   "offered": [
+    "BC-AF-005",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 1829,
+   "calls": 3,
+   "trimmed": []
+  },
+  {
+   "id": "p26",
+   "config": "B",
+   "offered": [
+    "BC-VS-002",
+    "BC-CV-001",
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3635,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p26",
+   "config": "C",
+   "offered": [
+    "BC-CP-006",
+    "BC-VS-002",
+    "BC-CV-001",
+    "BC-CV-002",
+    "BC-VS-004",
+    "BC-VS-005"
+   ],
+   "examples": [],
+   "promptTokens": 3680,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p26",
+   "config": "D",
+   "offered": [
+    "BC-CP-006",
+    "BC-VS-002",
+    "BC-CV-001",
+    "BC-CV-002",
+    "BC-VS-004",
+    "BC-VS-005"
+   ],
+   "examples": [],
+   "promptTokens": 4254,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p27",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2352,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p27",
+   "config": "C",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2352,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p27",
+   "config": "D",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2926,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p28",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2341,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p28",
+   "config": "C",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2341,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p28",
+   "config": "D",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2916,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p29",
+   "config": "B",
+   "offered": [
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3188,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p29",
+   "config": "C",
+   "offered": [
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-008",
+    "BC-VS-006"
+   ],
+   "examples": [],
+   "promptTokens": 3288,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p29",
+   "config": "D",
+   "offered": [
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-CW-008",
+    "BC-VS-006"
+   ],
+   "examples": [],
+   "promptTokens": 3863,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p30",
+   "config": "B",
+   "offered": [
+    "BC-CP-002",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2866,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p30",
+   "config": "C",
+   "offered": [
+    "BC-CP-002",
+    "BC-CV-002",
+    "BC-VS-006"
+   ],
+   "examples": [],
+   "promptTokens": 2923,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "p30",
+   "config": "D",
+   "offered": [
+    "BC-CP-002",
+    "BC-CV-002",
+    "BC-VS-006"
+   ],
+   "examples": [],
+   "promptTokens": 3497,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h01",
+   "config": "B",
+   "offered": [
+    "BC-HP-001",
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3245,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h01",
+   "config": "C",
+   "offered": [
+    "BC-CP-006",
+    "BC-HP-001",
+    "BC-AF-003",
+    "BC-CV-002",
+    "BC-VS-004"
+   ],
+   "examples": [],
+   "promptTokens": 3428,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h01",
+   "config": "D",
+   "offered": [
+    "BC-CP-006",
+    "BC-HP-001",
+    "BC-AF-003",
+    "BC-CV-002",
+    "BC-VS-004"
+   ],
+   "examples": [
+    "BC-TE-003",
+    "BC-TE-017"
+   ],
+   "promptTokens": 4324,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h02",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2546,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h02",
+   "config": "C",
+   "offered": [
+    "BC-CP-005",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2829,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h02",
+   "config": "D",
+   "offered": [
+    "BC-CP-005",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3404,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h03",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2561,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h03",
+   "config": "C",
+   "offered": [
+    "BC-CV-004"
+   ],
+   "examples": [],
+   "promptTokens": 2494,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h03",
+   "config": "D",
+   "offered": [
+    "BC-CV-004"
+   ],
+   "examples": [],
+   "promptTokens": 3068,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h04",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2576,
+   "calls": 5,
+   "trimmed": []
+  },
+  {
+   "id": "h04",
+   "config": "C",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2576,
+   "calls": 5,
+   "trimmed": []
+  },
+  {
+   "id": "h04",
+   "config": "D",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3150,
+   "calls": 5,
+   "trimmed": []
+  },
+  {
+   "id": "h05",
+   "config": "B",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2924,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h05",
+   "config": "C",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-002",
+    "BC-CW-006"
+   ],
+   "examples": [],
+   "promptTokens": 2981,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h05",
+   "config": "D",
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-002",
+    "BC-CW-006"
+   ],
+   "examples": [],
+   "promptTokens": 3555,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h06",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2672,
+   "calls": 5,
+   "trimmed": []
+  },
+  {
+   "id": "h06",
+   "config": "C",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2672,
+   "calls": 5,
+   "trimmed": []
+  },
+  {
+   "id": "h06",
+   "config": "D",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3247,
+   "calls": 5,
+   "trimmed": []
+  },
+  {
+   "id": "h07",
+   "config": "B",
+   "offered": [
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 3305,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h07",
+   "config": "C",
+   "offered": [
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-VS-006"
+   ],
+   "examples": [],
+   "promptTokens": 3362,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h07",
+   "config": "D",
+   "offered": [
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-002",
+    "BC-VS-006"
+   ],
+   "examples": [],
+   "promptTokens": 3937,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h08",
+   "config": "B",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2345,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h08",
+   "config": "C",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2345,
+   "calls": 4,
+   "trimmed": []
+  },
+  {
+   "id": "h08",
+   "config": "D",
+   "offered": [
+    "BC-CV-002"
+   ],
+   "examples": [],
+   "promptTokens": 2919,
+   "calls": 4,
+   "trimmed": []
+  }
+ ]
+}

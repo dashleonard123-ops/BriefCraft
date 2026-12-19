@@ -1,0 +1,955 @@
+{
+ "schemaVersion": "1.0.0",
+ "batchId": "BC-BATCH-002",
+ "bindings": [
+  {
+   "id": "BC-CP-003",
+   "structureFamily": "delay_story",
+   "role": "technique",
+   "motivations": [
+    "frustration_avoidance",
+    "saving_time"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "delay_record"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: a dated wait record and permission. Only fires on a customer-supplied record of a real delay (customer notes), never on a product claiming speed. Rare by design.",
+   "guardrails": [
+    "Use the customer's recorded duration and date exactly; never estimate a wait, never imply the viewer will wait that long, never use the delay as a fear."
+   ],
+   "blockedWhen": [
+    "health",
+    "safety",
+    "security"
+   ],
+   "overlapsFramework": "everyday_inconvenience",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-CP-004",
+   "structureFamily": "beginner_attempt",
+   "role": "technique",
+   "motivations": [
+    "confidence",
+    "enjoyment",
+    "curiosity"
+   ],
+   "rules": [
+    {
+     "anyOf": [
+      "beginner"
+     ],
+     "allOf": [
+      "observable_result"
+     ],
+     "minStrength": 2,
+     "kinds": [
+      "physical"
+     ]
+    },
+    {
+     "anyOf": [
+      "beginner"
+     ],
+     "allOf": [
+      "steps"
+     ],
+     "minStrength": 2,
+     "kinds": [
+      "software",
+      "service"
+     ]
+    }
+   ],
+   "rationale": "Research: a safe activity with a visible result where a first attempt is believable. Needs a stated beginner/first-time context AND something visible to attempt. Blocked where failure could be dangerous or humiliating.",
+   "guardrails": [
+    "The attempt must be a real, uncoached attempt by the creator; never stage a failure, never imply the viewer will succeed, never mock the beginner."
+   ],
+   "blockedWhen": [
+    "health",
+    "children",
+    "safety",
+    "security"
+   ],
+   "overlapsFramework": "scenario",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-CP-005",
+   "structureFamily": "repetition_clue",
+   "role": "technique",
+   "motivations": [
+    "identity",
+    "personal_preferences",
+    "convenience"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "recurring_use"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: a real routine record, or an explicitly staged illustration with no history claim. Fires only when customer notes state a recurring use.",
+   "guardrails": [
+    "Never state a frequency or length of use the customer did not supply; a staged illustration must be labelled as staged."
+   ],
+   "blockedWhen": [
+    "health",
+    "children"
+   ],
+   "overlapsFramework": "scenario",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-CP-006",
+   "structureFamily": "taste_after_utility",
+   "role": "technique",
+   "motivations": [
+    "personal_preferences",
+    "identity",
+    "enjoyment"
+   ],
+   "rules": [
+    {
+     "anyOf": [
+      "measured",
+      "capacity",
+      "constraint",
+      "steps",
+      "reset_work",
+      "instruction",
+      "placement",
+      "visual"
+     ],
+     "allOf": [
+      "choice_options"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: optional finishes or modes AFTER the practical case is made. Needs three or more real options in the facts.",
+   "guardrails": [
+    "Name only options present in the facts, include any price difference, never let a colour or finish stand in for a safety or state signal."
+   ],
+   "blockedWhen": [
+    "safety"
+   ],
+   "overlapsFramework": "comparison",
+   "lessonOverlap": [
+    "choice"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-AF-003",
+   "structureFamily": "aftermath",
+   "role": "technique",
+   "motivations": [
+    "frustration_avoidance",
+    "simplicity",
+    "convenience"
+   ],
+   "rules": [
+    {
+     "anyOf": [
+      "steps",
+      "observable_result"
+     ],
+     "allOf": [
+      "reset_work"
+     ],
+     "minStrength": 2,
+     "kinds": [
+      "physical"
+     ]
+    }
+   ],
+   "rationale": "Research: a task that leaves residue or reset work with a known care sequence. Needs the product's own after-use step in the facts.",
+   "guardrails": [
+    "Show the actual remaining work; never claim less work than shown, never imply a hazardous residue is safe."
+   ],
+   "blockedWhen": [
+    "health",
+    "cleaning",
+    "children"
+   ],
+   "overlapsFramework": "everyday_inconvenience",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-AF-004",
+   "structureFamily": "comic_reversal",
+   "role": "technique",
+   "motivations": [
+    "enjoyment",
+    "curiosity"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "observable_result",
+      "visual"
+     ],
+     "kinds": [
+      "physical"
+     ],
+     "minStrength": 3
+    }
+   ],
+   "rationale": "Research: self-evident low-stakes physical facts, set up with a plain statement then reversed. Blocked for anything about health, security, cost or instructions.",
+   "guardrails": [
+    "The joke must be about a visible, literal fact; no irony about safety, cost or instructions, and a plain literal correction must follow."
+   ],
+   "blockedWhen": [
+    "health",
+    "security",
+    "children",
+    "safety",
+    "cleaning"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-AF-005",
+   "structureFamily": "label_then_feel",
+   "role": "technique",
+   "motivations": [
+    "personal_preferences",
+    "purchase_uncertainty",
+    "curiosity"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "sensory",
+      "measured"
+     ],
+     "minStrength": 2
+    },
+    {
+     "anyOf": [],
+     "allOf": [
+      "sensory",
+      "derivable"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: a checkable fact AND a sensory decision. Both must be in the facts: the label answer, and a feel the creator can report. Not fired on a sensory word alone.",
+   "guardrails": [
+    "Read the label fact exactly; the felt reaction is the creator's own observation, never an outcome claim."
+   ],
+   "blockedWhen": [
+    "health",
+    "food"
+   ],
+   "lessonOverlap": [
+    "label-read"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-AF-006",
+   "structureFamily": "list_scale",
+   "role": "technique",
+   "motivations": [
+    "enjoyment",
+    "curiosity",
+    "identity"
+   ],
+   "rules": [
+    {
+     "anyOf": [
+      "variants",
+      "choice_options",
+      "ingredients"
+     ],
+     "allOf": [
+      "finite_count"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: several short examples that lead to a physical scene. Needs a real finite set of items in the facts.",
+   "guardrails": [
+    "Every item in the list must be a real item; the finishing scene must relate to the same occasion, never be an unrelated spectacle."
+   ],
+   "blockedWhen": [
+    "health",
+    "children"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-HP-003",
+   "structureFamily": "count_reveal",
+   "role": "technique",
+   "motivations": [
+    "curiosity",
+    "enjoyment"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "finite_count"
+     ],
+     "minStrength": 3
+    }
+   ],
+   "rationale": "Research: a short finite inventory with an exact count and inclusion rule. Needs the count stated at least twice or listed.",
+   "guardrails": [
+    "State the exact count; every named member must appear; never leave an open-ended result."
+   ],
+   "blockedWhen": [
+    "health"
+   ],
+   "overlapsFramework": "prediction_demo",
+   "lessonOverlap": [
+    "prediction"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-HP-004",
+   "structureFamily": "pivot",
+   "role": "technique",
+   "motivations": [
+    "identity",
+    "social_connection",
+    "convenience"
+   ],
+   "rules": [
+    {
+     "anyOf": [
+      "steps",
+      "placement"
+     ],
+     "allOf": [
+      "recurring_use"
+     ],
+     "minStrength": 2
+    },
+    {
+     "anyOf": [
+      "steps",
+      "placement"
+     ],
+     "allOf": [],
+     "minStrength": 3
+    }
+   ],
+   "rationale": "Research: a recurring use with a recognisable trigger. The trigger must come from the product's own use facts, not a stereotype.",
+   "guardrails": [
+    "Ask about a behaviour, never a group; the question must be answered by what is shown."
+   ],
+   "blockedWhen": [
+    "health",
+    "children"
+   ],
+   "needsAudienceText": true,
+   "overlapsFramework": "scenario",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-HP-005",
+   "structureFamily": "search_scene",
+   "role": "technique",
+   "motivations": [
+    "curiosity",
+    "enjoyment"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "small_visible",
+      "visual"
+     ],
+     "minStrength": 3
+    }
+   ],
+   "rationale": "Research: the object stays visible at natural scale in the wide shot. Needs a small visible detail and a visual product.",
+   "guardrails": [
+    "Never hide the object artificially; the original wide capture must exist, and the reveal must match the wide shot."
+   ],
+   "kinds": [
+    "physical"
+   ],
+   "blockedWhen": [
+    "health",
+    "cleaning"
+   ],
+   "lessonOverlap": [
+    "same-detail"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-HP-006",
+   "structureFamily": "second_question",
+   "role": "technique",
+   "motivations": [
+    "curiosity",
+    "problem_solving"
+   ],
+   "rules": [
+    {
+     "anyOf": [
+      "steps",
+      "reset_work"
+     ],
+     "allOf": [
+      "observable_result"
+     ],
+     "minStrength": 3
+    }
+   ],
+   "rationale": "Research: the first payoff changes the scene so a second, adjacent question appears. Needs a strong visible result and a sequence.",
+   "guardrails": [
+    "The first question must be fully resolved before the second opens; never stack unresolved claims."
+   ],
+   "blockedWhen": [
+    "health",
+    "children",
+    "beauty"
+   ],
+   "overlapsFramework": "curiosity_reveal",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "stages": [
+    "direct",
+    "write"
+   ]
+  },
+  {
+   "id": "BC-CW-003",
+   "structureFamily": "pivot",
+   "role": "craft",
+   "motivations": [
+    "purchase_uncertainty",
+    "personal_preferences"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "constraint",
+      "condition"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: two relevant facts compete and the creator ranks them aloud. Writing aid: needs two real facts that compete.",
+   "guardrails": [
+    "Do not pretend a scripted ranking was spontaneous; frame the preference as the creator's question if unverified."
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "BC-CW-004",
+   "structureFamily": "rhythm_shift",
+   "role": "craft",
+   "motivations": [
+    "simplicity",
+    "convenience"
+   ],
+   "rules": [
+    {
+     "anyOf": [
+      "steps",
+      "instruction"
+     ],
+     "allOf": [],
+     "minStrength": 3
+    }
+   ],
+   "rationale": "Research: sequential visible operations. Writing aid: sentence length drops when the hands take over. Needs three or more steps.",
+   "guardrails": [
+    "Do not shorten away a prerequisite; every step stated must be visible."
+   ],
+   "blockedWhen": [
+    "health"
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "BC-CW-005",
+   "structureFamily": "response_slot",
+   "role": "craft",
+   "motivations": [
+    "confidence",
+    "personal_preferences"
+   ],
+   "rules": [
+    {
+     "anyOf": [
+      "sensory",
+      "beginner"
+     ],
+     "allOf": [],
+     "minStrength": 3
+    }
+   ],
+   "rationale": "Research: a real sensory or skill decision the creator makes unscripted. Writing aid: leave a slot for the creator's own response.",
+   "guardrails": [
+    "Never write the creator's reaction for them; the slot is theirs and nothing is scripted into it."
+   ],
+   "blockedWhen": [
+    "health",
+    "food"
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "BC-CW-006",
+   "structureFamily": "aside",
+   "role": "craft",
+   "motivations": [
+    "simplicity",
+    "purchase_uncertainty"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "modes"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: multiple modes and one visible difference. Writing aid: a short aside breaks a specification run.",
+   "guardrails": [
+    "Use only verified mode names; never invent a preference."
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "BC-CW-007",
+   "structureFamily": "prop_handoff",
+   "role": "craft",
+   "motivations": [
+    "enjoyment",
+    "curiosity"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "audible"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: a reveal that can be heard or seen. Writing aid: the line hands over to the sound or prop.",
+   "guardrails": [
+    "Only a real recorded sound; never add a sound effect that suggests a mechanical result."
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "BC-CW-008",
+   "structureFamily": "voice_picture",
+   "role": "craft",
+   "motivations": [
+    "curiosity",
+    "simplicity"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "observable_result"
+     ],
+     "kinds": [
+      "software"
+     ],
+     "minStrength": 3
+    },
+    {
+     "anyOf": [],
+     "allOf": [
+      "observable_result",
+      "visual"
+     ],
+     "kinds": [
+      "physical"
+     ],
+     "minStrength": 3
+    }
+   ],
+   "rationale": "Research: a visible transformation needing inspection. Writing aid: voice and picture stay on one question.",
+   "guardrails": [
+    "The line must ask a question the picture answers; no atmospheric montage lines."
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "BC-VS-003",
+   "structureFamily": "working_distance",
+   "role": "craft",
+   "motivations": [
+    "confidence",
+    "curiosity"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "small_visible"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: small objects used at a distance. Filming aid: reconnect detail to working distance.",
+   "guardrails": [
+    "Same object, same environment and exposure in both shots."
+   ],
+   "kinds": [
+    "physical"
+   ],
+   "lessonOverlap": [
+    "same-detail"
+   ],
+   "stages": [
+    "write"
+   ]
+  },
+  {
+   "id": "BC-VS-004",
+   "structureFamily": "body_cut",
+   "role": "craft",
+   "motivations": [
+    "personal_preferences",
+    "purchase_uncertainty"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "choice_options"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: multiple staged alternatives. Filming aid: use the body to motivate a cut between them.",
+   "guardrails": [
+    "Matched start and finish positions; label each variant."
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "BC-VS-005",
+   "structureFamily": "trace_inspection",
+   "role": "craft",
+   "motivations": [
+    "curiosity",
+    "frustration_avoidance"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "reset_work",
+      "visual"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: a visible ordinary trace after use. Filming aid: inspect the trace left behind.",
+   "guardrails": [
+    "Unaltered sample; never infer a mechanical or medical cause from the trace."
+   ],
+   "kinds": [
+    "physical"
+   ],
+   "blockedWhen": [
+    "health",
+    "beauty",
+    "cleaning"
+   ],
+   "stages": [
+    "write"
+   ]
+  },
+  {
+   "id": "BC-VS-006",
+   "structureFamily": "clear_motion",
+   "role": "craft",
+   "motivations": [
+    "curiosity",
+    "enjoyment"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "moving_path"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: a visible path or moving detail. Filming aid: give the movement a clear background.",
+   "guardrails": [
+    "Unmodified real motion; never use a colour change to exaggerate."
+   ],
+   "kinds": [
+    "physical"
+   ],
+   "stages": [
+    "write"
+   ]
+  },
+  {
+   "id": "BC-CV-003",
+   "structureFamily": "cta_evidence",
+   "role": "closing",
+   "motivations": [
+    "convenience",
+    "simplicity"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "instruction"
+     ],
+     "minStrength": 2
+    },
+    {
+     "anyOf": [],
+     "allOf": [
+      "steps"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: a close with one low-effort variant and a verified destination. Closing aid; no concept slot.",
+   "guardrails": [
+    "Name only the customer-supplied destination; deliver the CTA over a fresh, distinct final example."
+   ],
+   "needs": [
+    "destination"
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "BC-CV-004",
+   "structureFamily": "offer_terms",
+   "role": "closing",
+   "motivations": [
+    "saving_money",
+    "purchase_uncertainty"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "price"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: a documented conditional offer. Closing aid: keep eligibility apart from value. Needs a customer-supplied offer.",
+   "guardrails": [
+    "State terms exactly as supplied with dates and scope; never invent an offer or a deadline."
+   ],
+   "needs": [
+    "offer"
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "BC-CV-005",
+   "structureFamily": "evidence_ceiling",
+   "role": "closing",
+   "motivations": [
+    "purchase_uncertainty"
+   ],
+   "rules": [
+    {
+     "anyOf": [],
+     "allOf": [
+      "rich_facts"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "rationale": "Research: visible identity with unresolved suitability. Closing aid: the ask must match what the evidence supports.",
+   "guardrails": [
+    "Never use urgency to hide a missing proof; state known limits."
+   ],
+   "needs": [
+    "destination"
+   ],
+   "stages": [
+    "write"
+   ],
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  }
+ ]
+}

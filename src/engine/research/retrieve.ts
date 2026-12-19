@@ -12,6 +12,8 @@ export type ResearchOptions = {
   experimental?: boolean;
   /** Override the allowed statuses (tests, tooling). Rejected and needs_changes are never allowed unless named here. */
   statuses?: ReviewStatus[];
+  /** How many craft aids (writing, filming, closing craft) the writer is offered. */
+  maxCraft?: number;
   /** How many techniques to offer (the closing technique does not count). */
   max?: number;
   /** Techniques below this score are not offered, so a thin match leaves a slot empty rather than filling it. */
@@ -20,6 +22,8 @@ export type ResearchOptions = {
   recent?: string[];
   /** Offer only entries bound to this stage (the strategy step, the writer or the editor). Absent: every stage. */
   stage?: "direct" | "write" | "edit";
+  /** Offer only entries from these batches (for comparing libraries). Absent: every loaded batch. */
+  batches?: string[];
 };
 export type Ctx = {
   signals: Signals; kind: "physical" | "software" | "service"; objective?: string; audience?: string;
@@ -28,6 +32,8 @@ export type Ctx = {
   risk?: readonly string[];
   /** Strategy frameworks already on offer for this product. A technique that overlaps one adds less, so it ranks lower. */
   frameworks?: readonly string[];
+  /** The customer supplied an offer (with terms). */
+  hasOffer?: boolean;
 };
 export type Offer = { r: Resolved; score: number; reasons: string[] };
 
@@ -39,23 +45,26 @@ export const DEFAULT_MIN_SCORE = 2.5;
 
 /** Product risk classes from the product's own words. They come from the research entries' "inappropriate situations": tests, stunts or comparisons that would imply a result on health, cleaning, beauty, children or food. */
 export function classifyRisk(text: string): string[] {
-  const t = text.toLowerCase(); const out: string[] = [];
+  // Care wording on an ordinary product ("dishwasher safe", "machine washable") does not make the product a cleaning product.
+  const t = text.toLowerCase().replace(/dishwasher[- ]safe|machine[- ]washable|washable|wash(?:ed)? (?:at|in) \d+|hand wash/g, " ").replace(/\b(?:dishwasher|microwave|freezer)[- ]safe\b/g, " "); const out: string[] = [];
   if (/\b(supplement|vitamin|protein|probiotic|medicine|medical|therap\w*|clinical|dermatolog\w*|skin ?care|serum|moisturi[sz]er|sunscreen|spf|acne|eczema|sensitive skin|allerg\w*|weight loss|health\w*|nutrition)\b/.test(t)) out.push("health");
   if (/\b(cleaner|cleaning|laundry|detergent|wash(?:es|ing)?|stain|disinfect\w*|sanitis\w*|sanitiz\w*|dish ?wash\w*|bleach|scrub\w*)\b/.test(t)) out.push("cleaning");
   if (/\b(skin ?care|serum|cosmetic|makeup|eyeliner|lipstick|foundation|shampoo|conditioner|moisturi[sz]er|sunscreen|beauty)\b/.test(t)) out.push("beauty");
   if (/\b(toy|toys|kids?|children|child|baby|babies|infant|toddler|ages? \d+)\b/.test(t)) out.push("children");
+  if (/\b(lock|padlock|alarm|security|secure|safes?)\b/.test(t) && !/\bsafe (?:for|to|with|in)\b/.test(t) || /\b(?:home|fire|wall|floor) safes?\b/.test(t)) out.push("security");
+  if (/\b(helmet|harness|safety|protective|ppe|hi-?vis|child seat|life ?jacket|reflective|bike lights?|power tool|cordless (?:drill|saw|screwdriver)|screwdriver|drill|chainsaw|blade|knife|ladder|heater|kettle|boiling|mains)\b/.test(t)) out.push("safety");
   if (/\b(food|snack|meal|recipe|sauce|passata|spice|pasta|cereal|bread|juice|beverage|drink|tea|coffee|supplement|protein)\b/.test(t) || /\b(allerg\w*|contains (?:milk|nuts?|gluten|soy|egg)|gluten|vegan|halal|kosher)\b/.test(t)) out.push("food");
   return out;
 }
 
 const OBJECTIVE_ALIASES: Record<string, string[]> = {
-  awareness: ["awareness", "reach", "brand"], discovery: ["discovery", "discover", "browse", "product discovery", "website visit", "traffic"],
+  awareness: ["awareness", "reach", "brand"], education: ["education", "educate", "tutorial", "how-to"], discovery: ["discovery", "discover", "browse", "product discovery", "website visit", "traffic"],
   consideration: ["consideration", "consider", "evaluation"], sales: ["sales", "sale", "conversion", "conversions", "purchase", "direct sales"],
   installs: ["installs", "install", "app download"], trials: ["trials", "trial", "sample"], engagement: ["engagement", "engage", "comments"],
   activation: ["activation"], "lead-generation": ["lead", "lead generation", "leads"],
 };
 /** Objectives that sit next to another: a trial or install campaign is a conversion step after consideration. */
-const ADJACENT: Record<string, string[]> = { trials: ["consideration", "sales"], installs: ["consideration", "sales"], "lead-generation": ["consideration"], activation: ["consideration", "trials"], discovery: ["awareness", "consideration"], engagement: ["awareness", "discovery"], sales: ["consideration"], awareness: ["discovery"] };
+const ADJACENT: Record<string, string[]> = { education: ["consideration", "trials"], trials: ["consideration", "sales"], installs: ["consideration", "sales"], "lead-generation": ["consideration"], activation: ["consideration", "trials"], discovery: ["awareness", "consideration"], engagement: ["awareness", "discovery"], sales: ["consideration"], awareness: ["discovery"] };
 export function objectiveKeys(objective?: string): string[] {
   const o = (objective ?? "").toLowerCase();
   return Object.entries(OBJECTIVE_ALIASES).filter(([, words]) => words.some((w) => o.includes(w))).map(([k]) => k);
@@ -91,16 +100,21 @@ export function rankTechniques(ctx: Ctx, opts: ResearchOptions = {}, reg: Regist
   const out: Offer[] = [];
   for (const r of reg.entries) {
     if (!allowed.has(r.status)) continue;
+    if (opts.batches && !opts.batches.includes(r.batchId)) continue;
     const b = r.binding; const reasons: string[] = [];
     if (!b.kinds.includes(ctx.kind)) continue;
     if (opts.stage && !b.stages.includes(opts.stage)) continue;
     if (b.needsAudienceText && (ctx.audience ?? "").trim().split(/\s+/).filter(Boolean).length < 3) continue;
     if (b.blockedBy.some((k) => strength(ctx.signals, k))) continue;
     if (b.blockedWhen.some((x) => ctx.risk?.includes(x))) continue;
+    if (b.needs.includes("offer") && !ctx.hasOffer) continue;
+    if (b.needs.includes("destination") && !ctx.hasDestination) continue;
     const q = qualifies(b, ctx);
     if (!q && (b.rules.length || b.anyOf.length || b.allOf.length)) continue;
     let score = 0;
     for (const [k, n] of q?.matched ?? []) { score += n * 0.5; reasons.push(`${k} ${n}`); }
+    // A record the customer wrote themselves is the strongest evidence a history technique can have; the page can never supply one.
+    if ((q?.matched ?? []).some(([k]) => k === "delay_record" || k === "recurring_use")) { score += 1.5; reasons.push("customer-supplied record"); }
     const tagHits = new Set(Object.keys(ctx.signals).filter((k) => strength(ctx.signals, k)).flatMap((k) => SIGNAL_TAGS[k] ?? []).filter((t) => r.entry.retrievalTags.includes(t)));
     if (tagHits.size) { score += Math.min(2, tagHits.size * 0.4); reasons.push(`tags ${[...tagHits].slice(0, 3).join("/")}`); }
     const suit = r.entry.suitableCampaignObjectives.map((x) => x.toLowerCase());
@@ -139,9 +153,14 @@ export function selectTechniques(ctx: Ctx, opts: ResearchOptions = {}, reg: Regi
   }
   if (picked.length < max) for (const o of techniques) { if (picked.length >= max) break; if (!picked.includes(o) && !picked.some((p) => p.r.binding.structureFamily === o.r.binding.structureFamily)) picked.push(o); }
   const closing = all.find((o) => o.r.binding.role === "closing");
-  return closing ? [...picked, closing] : picked;
+  // Craft aids (writing, filming and closing craft) take no concept slot; the writer sees up to two, from different shapes.
+  const craft: Offer[] = [];
+  for (const o of all.filter((x) => x.r.binding.role === "craft")) { if (craft.length >= (opts.maxCraft ?? 2)) break; if (!craft.some((c) => c.r.binding.structureFamily === o.r.binding.structureFamily)) craft.push(o); }
+  return [...picked, ...(closing ? [closing] : []), ...craft];
 }
 export const isClosing = (o: Offer) => o.r.binding.role === "closing";
+export const isCraft = (o: Offer) => o.r.binding.role === "craft";
+export const isConceptTechnique = (o: Offer) => o.r.binding.role === "technique";
 
 const STOP_SURFACE = new Set(["with", "that", "this", "your", "from", "have", "what", "which", "about", "there", "before", "after", "first", "again", "every", "other", "their", "these", "those", "could", "would", "should", "while", "where", "when", "then", "than", "into", "over", "same", "back", "here", "just", "like", "make", "keep", "show", "look", "take", "pick", "open", "check", "step"]);
 /** The words and objects of a card's own examples. A script for another product must not reuse them. */
@@ -205,4 +224,20 @@ export const RESEARCH_ENV = "BRIEFCRAFT_RESEARCH";
 export function researchFromEnv(): ResearchOptions | undefined {
   const v = (process.env[RESEARCH_ENV] ?? "").toLowerCase();
   return v === "experimental" ? { experimental: true } : v === "on" || v === "approved" || v === "production" ? {} : undefined;
+}
+
+/** Why an entry was NOT offered for this product, in the order the gates run. Used to record declined entries; mirrors rankTechniques. */
+export function declineReason(r: Resolved, ctx: Ctx, opts: ResearchOptions = {}): string | undefined {
+  const allowed = new Set(allowedStatuses(opts)); const b = r.binding;
+  if (!allowed.has(r.status)) return `review status ${r.status} is not allowed in ${modeOf(opts)} mode`;
+  if (opts.batches && !opts.batches.includes(r.batchId)) return "outside the batches selected";
+  if (!b.kinds.includes(ctx.kind)) return `not for ${ctx.kind} products`;
+  if (opts.stage && !b.stages.includes(opts.stage)) return `not bound to the ${opts.stage} stage`;
+  if (b.needsAudienceText && (ctx.audience ?? "").trim().split(/\s+/).filter(Boolean).length < 3) return "needs an audience statement";
+  if (b.blockedBy.some((k) => strength(ctx.signals, k))) return "blocked by a product signal";
+  const risk = b.blockedWhen.find((x) => ctx.risk?.includes(x)); if (risk) return `blocked for ${risk} products`;
+  if (b.needs.includes("offer") && !ctx.hasOffer) return "needs a customer-supplied offer";
+  if (b.needs.includes("destination") && !ctx.hasDestination) return "needs a customer-supplied destination";
+  if (!qualifies(b, ctx) && (b.rules.length || b.anyOf.length || b.allOf.length)) return "the product facts do not open its required signals";
+  return undefined;
 }

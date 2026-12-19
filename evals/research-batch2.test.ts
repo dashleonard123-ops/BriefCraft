@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { loadRegistry, registry, RESEARCH_DIR } from "../src/engine/research/registry.js";
 import { rankTechniques } from "../src/engine/research/retrieve.js";
 
-const clone = () => { const d = mkdtempSync(join(tmpdir(), "research-b2-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.ts$/.test(s) }); return d; };
+const clone = () => { const d = mkdtempSync(join(tmpdir(), "research-b2-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.ts$/.test(s) && !/BC-BATCH-002\.json$/.test(s) }); return d; };
 const b1 = JSON.parse(readFileSync(join(RESEARCH_DIR, "batches", "BC-BATCH-001.json"), "utf8"));
 const batch = (over: Record<string, unknown> = {}, entry: Record<string, unknown> = {}, source: Record<string, unknown> = {}) => ({
   schemaVersion: "1.1.0", batchId: "BC-BATCH-002", accessedOn: "2026-12-30",
@@ -16,9 +16,9 @@ const batch = (over: Record<string, unknown> = {}, entry: Record<string, unknown
 });
 const put = (d: string, sub: string, name: string, body: unknown) => writeFileSync(join(d, sub, name), JSON.stringify(body));
 
-test("B1 the real library has no batch-002 content: nothing was invented", () => {
-  assert.deepEqual(readdirSync(join(RESEARCH_DIR, "batches")), ["BC-BATCH-001.json"]);
-  for (const sub of ["teaching", "benchmarks"]) assert.deepEqual(readdirSync(join(RESEARCH_DIR, sub)).filter((f) => f !== ".gitkeep"), [], sub);
+test("B1 the real library holds exactly the two delivered batches, stored byte-for-byte, with no errors or warnings", () => {
+  assert.deepEqual(readdirSync(join(RESEARCH_DIR, "batches")).sort(), ["BC-BATCH-001.json", "BC-BATCH-002.json"]);
+  assert.deepEqual(readdirSync(join(RESEARCH_DIR, "benchmarks")).filter((f) => f !== ".gitkeep"), [], "no benchmark file holds any batch 002 text");
   assert.deepEqual(registry().errors, []); assert.deepEqual(registry().warnings, []);
 });
 test("B2 the new categories are known and mapped to stages, so batch 002 entries are not rejected as unknown", () => {
@@ -71,6 +71,6 @@ test("B6 a benchmark that is flagged shown-to-models, or shares a line with a te
   rmSync(d, { recursive: true });
 });
 test("B7 batch 001 still loads exactly as before: 12 entries, no errors, no warnings", () => {
-  const r = loadRegistry(); assert.equal(r.entries.length, 12); assert.deepEqual(r.errors, []); assert.deepEqual(r.warnings, []);
-  assert.ok(r.entries.every((e) => e.binding.stages.includes("direct")));
+  const r = loadRegistry(); const one = r.entries.filter((e) => e.batchId === "BC-BATCH-001"); assert.equal(one.length, 12); assert.equal(r.entries.length, 37); assert.deepEqual(r.errors, []); assert.deepEqual(r.warnings, []);
+  assert.ok(one.every((e) => e.binding.stages.includes("direct")));
 });

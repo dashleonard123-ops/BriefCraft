@@ -11,16 +11,17 @@ import { replayProvider } from "../src/engine/v2/replay.js";
 import { CASES } from "./v2-harness.js";
 
 const reg = registry();
-const clone = () => { const d = mkdtempSync(join(tmpdir(), "research-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.(ts)$/.test(s) }); return d; };
+const clone = () => { const d = mkdtempSync(join(tmpdir(), "research-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.ts$/.test(s) && !/BC-BATCH-002\.json$/.test(s) }); return d; };
 const sig = (o: Record<string, number>): Ctx["signals"] => o;
 const base = (o: Partial<Ctx> = {}): Ctx => ({ signals: sig({}), kind: "physical", objective: "Consideration", audience: "Anglers choosing a lure", hasDestination: false, ...o });
 
 test("batch 001 loads cleanly: 12 entries, 15 sources, every entry bound, five exemplars, no errors", () => {
   assert.deepEqual(reg.errors, []);
-  assert.equal(reg.entries.length, 12);
-  assert.equal(reg.batches[0].sources, 15);
-  assert.ok(reg.entries.every((e) => e.bound), "every batch-001 entry has a binding");
-  assert.equal(reg.exemplars.size, 5);
+  const one = reg.entries.filter((e) => e.batchId === "BC-BATCH-001");
+  assert.equal(one.length, 12);
+  assert.equal(reg.batches.find((b) => b.batchId === "BC-BATCH-001")!.sources, 15);
+  assert.ok(one.every((e) => e.bound), "every batch-001 entry has a binding");
+  assert.equal([...reg.exemplars.keys()].filter((k) => /^BC-UGC-00[1-5]$/.test(k)).length, 5);
   assert.deepEqual(reg.warnings, []);
 });
 
@@ -35,7 +36,7 @@ test("evidence grades are carried from the cited sources, and nothing is present
   assert.equal(cp1.evidence.worst, "B"); assert.equal(hp2.evidence.worst, "D"); assert.equal(cv1.evidence.best, "D");
   assert.equal(reg.byId.get("BC-AF-002")!.evidence.unresolved, true, "the Zespri file match is unresolved and the entry says so");
   assert.equal(cp1.entry.confidenceLevel, "low");
-  assert.ok(reg.entries.every((e) => /No isolated causal/.test(e.entry.evidenceStrength)));
+  assert.ok(reg.entries.filter((e) => e.batchId === "BC-BATCH-001").every((e) => /No isolated causal/.test(e.entry.evidenceStrength)));
   assert.ok(reg.entries.every((e) => e.status === "draft_pending_human_review"), "all 12 start as drafts");
 });
 
@@ -202,7 +203,7 @@ test("default engine is unchanged: no research option means no research block, n
   assert.equal(b.meta.v2.research, undefined); assert.equal(b.meta.v2.calls.length, 4);
 });
 test("research on: offered techniques appear in the strategy prompt and the meta, with the same four calls", async () => {
-  const { b, rp } = await run({ experimental: true } as any);
+  const { b, rp } = await run({ experimental: true, batches: ["BC-BATCH-001"] } as any);
   const p = rp.seen.find((s) => s.stage === "direct")!.prompt;
   assert.match(p, /RESEARCH TECHNIQUES OFFERED/); assert.match(p, /technique_use/);
   assert.ok(b.meta.v2.research.offered.length >= 1 && b.meta.v2.research.offered.every((o: any) => o.batch === "BC-BATCH-001" && o.status === "draft_pending_human_review"));
@@ -210,7 +211,7 @@ test("research on: offered techniques appear in the strategy prompt and the meta
   assert.equal(b.meta.v2.research.chosen, "none");
 });
 test("a concept that builds on an offered technique reaches the writer with its steps and restrictions", async () => {
-  const EXP = { experimental: true } as any;
+  const EXP = { experimental: true, batches: ["BC-BATCH-001"] } as any;
   const first = (await run(EXP)).b.meta.v2.research.offered.find((o: any) => o.id !== "BC-CV-002").id as string;
   const { b, rp } = await run(EXP, (fx) => { fx.direct.concepts[0].technique_use = { technique: first, applies_as: "check the claim with a visible sum" }; });
   assert.equal(b.meta.v2.research.chosen, first);
@@ -218,7 +219,7 @@ test("a concept that builds on an offered technique reaches the writer with its 
   assert.match(w, /TECHNIQUE TO APPLY/); assert.match(w, /Never:/);
 });
 test("a concept naming a technique that was not offered is sent back once, with the reason", async () => {
-  const { rp } = await run({ experimental: true } as any, (fx) => { fx.direct.concepts[0].technique_use = { technique: "BC-ZZ-999", applies_as: "x" }; });
+  const { rp } = await run({ experimental: true, batches: ["BC-BATCH-001"] } as any, (fx) => { fx.direct.concepts[0].technique_use = { technique: "BC-ZZ-999", applies_as: "x" }; });
   const directs = rp.seen.filter((s) => s.stage === "direct");
   assert.ok(directs.length >= 2 && /technique "BC-ZZ-999" was not offered/.test(directs[1].prompt));
 });

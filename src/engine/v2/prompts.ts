@@ -44,7 +44,10 @@ REPLY LAYOUT (exactly these four keys, side by side; "evidence" is NOT inside "p
   "interesting": ["e1"]
 }`;
 
-export type DirectCtx = { direction?: { menu: string; families: number }; techniques?: string; settings: string; market: string; card: string; frameworks: Framework[]; lessons: string; seconds: number; spelling: string; objective?: string };
+/** Experimental intelligence: what each concept must also say about its promise and about how a feature becomes a benefit. */
+const INTEL_PAYOFF_LINE = `- "promise": for each concept add {"opening_promise": "<what the opening sets up>", "viewer_question": "<the question the viewer now has>", "why_continue": "<why they keep watching>", "answer_evidence": "<what on camera can answer it>", "intended_payoff": "<the answer, or what will be recorded>", "payoff_beat": "<the beat id that delivers it, before the final step>", "if_it_fails": "<what the film does if the demonstration fails or is inconclusive>", "result_unknown": <true when nobody knows the result before filming>}. A hook does not prove its own answer, and repeating the hook's words is not an answer.`;
+const INTEL_F2B_LINE = `- "f2b": for the concept's main feature add {"feature": "<a supplied feature>", "fact_ids": ["<fact id>"], "functional_consequence": "<what the feature does, in words the facts already use>", "customer_situation": "<when it matters>", "potential_benefit": "<a possibility, phrased with may or might>", "emotional_relevance": "<a possibility>", "demonstration": "<what the camera shows, not its result>", "status": "verified" or "hypothesis", "test_plan": "<how the film would check a hypothesis>"}. A consequence the facts do not state is a hypothesis. Lightweight does not mean less tiring, concentrated does not mean cleaner, a feature does not mean time saved.`;
+export type DirectCtx = { intel?: { payoff: boolean; translation: boolean }; direction?: { menu: string; families: number }; techniques?: string; settings: string; market: string; card: string; frameworks: Framework[]; lessons: string; seconds: number; spelling: string; objective?: string };
 
 export const directPrompt = (c: DirectCtx) => `TASK 2 of 4: DIRECT. Choose the creative direction before any dialogue exists.
 
@@ -76,7 +79,7 @@ Write up to THREE concepts (one per offered angle if fewer than three are offere
 - "product_entry": where and how the product appears. "cta_reason": why the next step follows from the tension. "may_not_claim": what this concept must not say.
 ${c.techniques ? "- \"technique_use\": optionally add {\"technique\": \"<an offered technique id, or none>\", \"applies_as\": \"<what it means for THIS product>\"} when one offered technique fits the concept. It is never required.\n" : ""}- "lesson_use": choose one OFFERED lesson id and say what it means for this product, or answer "none" and give a full-sentence reason. Using a lesson is welcome when it fits; it is never required.
 ${c.direction ? `- Hooks: 10 words or fewer, a line a person says: a question, a challenge, a contrast, an unexpected detail or an honest uncertainty. It need not name the product: the situation, or the product on screen, can carry that. Plain words, one idea. Three hooks for a concept must differ in kind (for example one question, one challenge, one unexpected detail), and a hook is not a restatement of a listing figure.` : `- Hooks: 8 words or fewer, a line a person says (a question, a test, or a fact attributed to the listing), never a title or a label. Name what is being tested, use plain words, one idea.`} Five different reasons to watch. "on_screen_text" adds to the line. Never invent history, proof, urgency or a result.
-- Add "single_take": "<why>" to a concept only if one continuous take is the whole idea; otherwise leave it out.
+${c.intel?.payoff ? INTEL_PAYOFF_LINE + "\n" : ""}${c.intel?.translation ? INTEL_F2B_LINE + "\n" : ""}- Add "single_take": "<why>" to a concept only if one continuous take is the whole idea; otherwise leave it out.
 - Write in ${c.spelling}. The video is ${c.seconds} seconds.${c.objective ? ` Campaign objective: ${c.objective}.` : ""}
 
 REPLY LAYOUT (replace every <...> with your own content):
@@ -86,7 +89,7 @@ REPLY LAYOUT (replace every <...> with your own content):
   "hooks": [{${c.direction ? '"concept": "<concept id>", ' : ""}"angle": "<>", "says": "<>", "camera": "<>", "on_screen_text": "<>"}]
 }`;
 
-export type WriteCtx = { voice?: string; technique?: string; concept: Concept; hook: { says: string; camera: string; on_screen_text: string }; card: string; slots: Slot[]; seconds: number; settings: string; market: string; lessonCard: string; minShots: number; maxShots: number; kind: string };
+export type WriteCtx = { extra?: string; voice?: string; technique?: string; concept: Concept; hook: { says: string; camera: string; on_screen_text: string }; card: string; slots: Slot[]; seconds: number; settings: string; market: string; lessonCard: string; minShots: number; maxShots: number; kind: string };
 
 export const writePrompt = (c: WriteCtx) => `TASK 3 of 4: WRITE the script and shots.
 
@@ -95,7 +98,7 @@ ${c.market}
 
 CONCEPT (follow it from first beat to last)
 ${JSON.stringify({ viewer: c.concept.viewer, tension: c.concept.tension, technique: c.concept.technique, interesting: c.concept.interesting_because, product_entry: c.concept.product_entry, demo: c.concept.demo, left_open: c.concept.left_open, payoff: c.concept.payoff, cta_reason: c.concept.cta_reason, may_not_claim: c.concept.may_not_claim })}
-${c.lessonCard ? `PRINCIPLE TO APPLY (in your own words, for this product): ${c.lessonCard}\n` : ""}${c.technique ? `TECHNIQUE TO APPLY (in your own words, for this product):\n${c.technique}\n` : ""}
+${c.extra ? c.extra + "\n" : ""}${c.lessonCard ? `PRINCIPLE TO APPLY (in your own words, for this product): ${c.lessonCard}\n` : ""}${c.technique ? `TECHNIQUE TO APPLY (in your own words, for this product):\n${c.technique}\n` : ""}
 ${c.card}
 
 THE HOOK (beat B1 uses these exact words): ${JSON.stringify(c.hook.says)}

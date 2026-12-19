@@ -48,6 +48,19 @@ export function extractSignals(ledger: readonly ClaimRecord[], derived: readonly
   const actions = new Set((actionText.toLowerCase().match(new RegExp(ACTION_WORD.source, "gi")) ?? []));
   put("observable_result", actions.size >= 2 || (actions.size >= 1 && content >= 3) || s.quantity ? 3 : kind !== "service" && ((s.visual ?? 0) >= 2 || s.capacity) ? 2 : 0);
   put("ingredients", ok.filter((c) => c.kinds.includes("ingredient")).length * 2);
+  // Signals used by research batch 002. Each is a plain lexical reading of the SUPPORTED facts or the customer's own notes; none is a claim.
+  put("sensory", has(/\b(scent|fragrance|aroma|flavou?r|taste|texture|sound|quiet|soft|smooth|crunch\w*|creamy|sweet|salty|finish|feel)\b/i, text));
+  put("reset_work", has(/\b(clean(?:ing)?|rins\w*|wash(?:able)?|dishwasher|empty|refill|reset|residue|wipe|dispos\w+|unload|descale|care instructions?|detach(?:able)?|removable|replaceable)\b/i, text));
+  const COUNT_WORD = "\\d+|two|three|four|five|six|seven|eight|nine|ten|twelve";
+  put("finite_count", new RegExp(`\\b(?:set|pack|kit|box|bundle|pair|bag)s? of (?:${COUNT_WORD})\\b|\\b(?:comes with|includes) (?:${COUNT_WORD})\\b|\\b(?:${COUNT_WORD}) (?:pieces|parts|items|tools|bits|dividers|ingredients|modes|tabs|cards|slots|compartments|hooks|clips|bags|toothbrushes|stones|boxes|tubs|plugs)\\b`, "i").test(text) ? 3 : 0);
+  put("small_visible", has(/\b(tag|reflective|badge|pin|marker|charm|tracker|collar|bead|stud|clasp|engraved|etched|notch|dial|buckle)\b/i, text));
+  put("audible", has(/\b(?:click(?:s|ed|ing|y)?|snap(?:s|ped|ping)?(?!-on)|rattl(?:e|es|ing)|whistl(?:e|es|ing)|beep(?:s|ed|ing)?|buzz(?:es|ed|ing)?|chime(?:s|d)?|squeak(?:s|y|ing)?|crunch(?:y|es|ing)?|pop(?:s|ped|ping)|ratchet(?:s|ing)?)\b|\bsounds?\b/i, text));
+  put("moving_path", has(/\b(cast|swing|spin|roll|bounce|throw|fly|glide|swim|rope|hoop|arc|pendulum|slide|rotate|spool|wind|reel|trajectory|orbit)\w*\b/i, text));
+  put("modes", (() => { const kinds2 = new Set((text.toLowerCase().match(/\b(modes?|settings?|levels?|speeds?|presets?|profiles?|programmes?|programs?)\b/g) ?? []).map((w) => w.replace(/s$/, ""))); const counted = /\b(?:two|three|four|five|six|seven|eight|\d+)\s+(?:\w+\s+)?(?:modes?|settings?|levels?|speeds?|presets?|programmes?|programs?)\b|\b(?:presets?|modes?|settings?) (?:for|of) (?:two|three|four|five|six|seven|eight|\d+)\b/i.test(text); return counted ? 3 : kinds2.size >= 1 && /\b(?:high|low|medium|eco|auto|pulse|mode)\b/i.test(text) ? 2 : 0; })());
+  put("beginner", has(/\b(beginners?|starter|first[- ]time|learn\w*|practice|trainer|intro\w*|novices?)\b/i, text));
+  // Customer-supplied history: only what the customer wrote in the notes counts. A product page cannot supply a delay or a routine.
+  put("delay_record", /\b(waited|a wait of|days? without|out of action|downtime|repair took|delay)\b/i.test(input.notes ?? "") ? 3 : 0);
+  put("recurring_use", /\b(every (?:day|morning|evening|night|weekend|week)|daily|each (?:morning|evening|night)|weekly|regularly|routine|every time)\b/i.test(input.notes ?? "") ? 3 : 0);
   // Taste or fit options a viewer could choose between (colours, fonts, widths, flavours, sizes). Unlike "variants", these are
   // preference choices: the research's choice technique is about exactly this. Needs a count or a choose/available cue.
   const dims = new Set((text.toLowerCase().match(/\b(colou?rs?|colou?rways?|finish(?:es)?|fonts?|widths?|lengths?|sizes?|flavou?rs?|scents?|patterns?|styles?|shades?|models?|editions?|materials?)\b/g) ?? []).map((w) => w.replace(/(?:es|s)$/, "").replace(/colou?r.*/, "color").replace(/flavou?r/, "flavor")));

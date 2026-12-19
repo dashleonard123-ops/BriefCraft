@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "BC-BATCH-002",
+  "purpose": "Fictional training illustrations. Keep out of evaluation, benchmark prompts and direct script retrieval. Weak lines are negative examples. Verify every assumption before production.",
+  "evidenceByStep": {
+    "feature": "Require product documentation for this model and market.",
+    "functionalConsequence": "Confirm mechanism and dependencies by inspection or approved test.",
+    "relevantCustomerSituation": "Hypothesis unless supported by interviews or observed workflow.",
+    "potentialCustomerBenefit": "Check under named conditions. Do not extend to speed, savings or reliability.",
+    "emotionalRelevance": "Possible motivation only. No attributed feeling or testimonial.",
+    "observableDemonstration": "Keep the actual outcome, conditions and a failure branch. Never synthesise proof."
+  },
+  "examples": [
+    {
+      "id": "BC-TE-001",
+      "product": "Compact drill",
+      "productFacts": [
+        "Published tool-only mass and removable battery"
+      ],
+      "creativeChallenge": "Show working weight without relying on this unsupported shortcut — Its lightweight design stops fatigue.",
+      "targetViewer": "Apprentice packing a small kit",
+      "consumerMotivation": "Choose what goes in the bag. Possible emotional reward — control over the load.",
+      "weakScript": "Its lightweight design stops fatigue.",
+      "improvedScript": "What are you actually carrying? Put the battery on, then weigh the whole kit.",
+      "explanationOfImprovements": [
+        "The missing battery changes the quantity",
+        "A scale answers the packing question without a health claim."
+      ],
+      "appliedPsychologicalPrinciple": "Control over the load through a specific decision about working weight.",
+      "appliedStorytellingTechnique": "Place a visible reference, change one state and inspect what moved.",
+      "appliedVisualTechnique": "Weigh the bare tool and complete kit on a tared scale",
+      "requiredEvidence": "Exact variant, calibrated scale, battery and bit list",
+      "transferRestrictions": "No fatigue or comfort guarantees",
+      "featureToBenefit": {
+        "feature": "Published tool-only mass and removable battery",
+        "functionalConsequence": "Battery choice changes assembled weight",
+        "relevantCustomerSituation": "Apprentice packing a small kit",
+        "potentialCustomerBenefit": "Choose what goes in the bag",
+        "emotionalRelevance": "Control over the load",
+        "observableDemonstration": "Weigh the bare tool and complete kit on a tared scale"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-002",
+      "product": "Laundry concentrate",
+      "productFacts": [
+        "Labelled dose for normal soil and specified load"
+      ],
+      "creativeChallenge": "Show dose uncertainty without relying on this unsupported shortcut — Concentrated means it cleans better.",
+      "targetViewer": "Housemate facing a full wash basket",
+      "consumerMotivation": "Avoid guessing where to stop. Possible emotional reward — confidence in the routine.",
+      "weakScript": "Concentrated means it cleans better.",
+      "improvedScript": "A full cap? Check the line for this load first. That’s where you stop.",
+      "explanationOfImprovements": [
+        "Names the tempting mistake, ties the measure to conditions and removes comparative efficacy."
+      ],
+      "appliedPsychologicalPrinciple": "Confidence in the routine through a specific decision about dose uncertainty.",
+      "appliedStorytellingTechnique": "Let the words direct attention to the next inspection.",
+      "appliedVisualTechnique": "Show the relevant instruction and matching graduation",
+      "requiredEvidence": "Current label, water and soil conditions, matching measure",
+      "transferRestrictions": "Never treat an unspecified cap as a dose",
+      "featureToBenefit": {
+        "feature": "Labelled dose for normal soil and specified load",
+        "functionalConsequence": "One marked amount can be measured",
+        "relevantCustomerSituation": "Housemate facing a full wash basket",
+        "potentialCustomerBenefit": "Avoid guessing where to stop",
+        "emotionalRelevance": "Confidence in the routine",
+        "observableDemonstration": "Show the relevant instruction and matching graduation"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-003",
+      "product": "Packing cube",
+      "productFacts": [
+        "Expansion zip around three sides"
+      ],
+      "creativeChallenge": "Show packing trade-off without relying on this unsupported shortcut — Double the space in any bag.",
+      "targetViewer": "Traveller returning with folded layers",
+      "consumerMotivation": "Assess room for a jumper. Possible emotional reward — relief from last-minute repacking.",
+      "weakScript": "Double the space in any bag.",
+      "improvedScript": "Same jumper, same cube. Open the second zip and watch the side seam.",
+      "explanationOfImprovements": [
+        "A controlled reference exposes a mechanism",
+        "Extra depth can consume suitcase space."
+      ],
+      "appliedPsychologicalPrinciple": "Relief from last-minute repacking through a specific decision about packing trade-off.",
+      "appliedStorytellingTechnique": "Place a visible reference, change one state and inspect what moved.",
+      "appliedVisualTechnique": "Hold the same folded stack while opening the gusset",
+      "requiredEvidence": "Physical dimensions in both states and same contents",
+      "transferRestrictions": "No airline or capacity guarantees",
+      "featureToBenefit": {
+        "feature": "Expansion zip around three sides",
+        "functionalConsequence": "Sidewall depth changes",
+        "relevantCustomerSituation": "Traveller returning with folded layers",
+        "potentialCustomerBenefit": "Assess room for a jumper",
+        "emotionalRelevance": "Relief from last-minute repacking",
+        "observableDemonstration": "Hold the same folded stack while opening the gusset"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-004",
+      "product": "Cable tie",
+      "productFacts": [
+        "Reusable tab with a label window"
+      ],
+      "creativeChallenge": "Show recognition without relying on this unsupported shortcut — Never lose a cable again.",
+      "targetViewer": "Editor sharing identical leads",
+      "consumerMotivation": "Identify which cable to return. Possible emotional reward — less uncertainty in a shared space.",
+      "weakScript": "Never lose a cable again.",
+      "improvedScript": "Which one belongs to the monitor? Turn the tab over. There’s the label.",
+      "explanationOfImprovements": [
+        "Moves from impossible prevention to a named identification task and visible answer."
+      ],
+      "appliedPsychologicalPrinciple": "Less uncertainty in a shared space through a specific decision about recognition.",
+      "appliedStorytellingTechnique": "Ask for a prediction and reveal the detail needed to judge it.",
+      "appliedVisualTechnique": "Mark the leads, mix, then read the tabs",
+      "requiredEvidence": "Legible sample and correct cable mapping",
+      "transferRestrictions": "No guarantee against loss",
+      "featureToBenefit": {
+        "feature": "Reusable tab with a label window",
+        "functionalConsequence": "Cable purpose can travel with the lead",
+        "relevantCustomerSituation": "Editor sharing identical leads",
+        "potentialCustomerBenefit": "Identify which cable to return",
+        "emotionalRelevance": "Less uncertainty in a shared space",
+        "observableDemonstration": "Mark the leads, mix, then read the tabs"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-005",
+      "product": "Fishing tray",
+      "productFacts": [
+        "Moveable divider"
+      ],
+      "creativeChallenge": "Show fit uncertainty without relying on this unsupported shortcut — Fits every lure you own.",
+      "targetViewer": "Angler packing a longer hook-free lure body",
+      "consumerMotivation": "Check clearance before closing. Possible emotional reward — order before departure.",
+      "weakScript": "Fits every lure you own.",
+      "improvedScript": "Where does the tail catch? Move that divider one slot and try the lid again.",
+      "explanationOfImprovements": [
+        "A precise obstruction explains why adjustability matters",
+        "Repeating the test permits failure."
+      ],
+      "appliedPsychologicalPrinciple": "Order before departure through a specific decision about fit uncertainty.",
+      "appliedStorytellingTechnique": "Extend the scene until the next practical question has an answer.",
+      "appliedVisualTechnique": "Position divider and close clear lid over actual sample",
+      "requiredEvidence": "Exact tray, inert sample and unobstructed side view",
+      "transferRestrictions": "Do not generalise fit or stage unsafe handling",
+      "featureToBenefit": {
+        "feature": "Moveable divider",
+        "functionalConsequence": "One bay changes length",
+        "relevantCustomerSituation": "Angler packing a longer hook-free lure body",
+        "potentialCustomerBenefit": "Check clearance before closing",
+        "emotionalRelevance": "Order before departure",
+        "observableDemonstration": "Position divider and close clear lid over actual sample"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-006",
+      "product": "Note app",
+      "productFacts": [
+        "Per-page history"
+      ],
+      "creativeChallenge": "Show recovery without relying on this unsupported shortcut — You’ll never lose work.",
+      "targetViewer": "Team member after a shared edit",
+      "consumerMotivation": "Find a removed deadline. Possible emotional reward — regain control of a mistake.",
+      "weakScript": "You’ll never lose work.",
+      "improvedScript": "That date was here yesterday. Open yesterday’s version and look under Friday.",
+      "explanationOfImprovements": [
+        "Defines the missing detail, establishes time and asks for evidence of visibility only."
+      ],
+      "appliedPsychologicalPrinciple": "Regain control of a mistake through a specific decision about recovery.",
+      "appliedStorytellingTechnique": "Let the words direct attention to the next inspection.",
+      "appliedVisualTechnique": "Use dummy notes and open dated snapshots",
+      "requiredEvidence": "Plan entitlement, retention period and approved dummy history",
+      "transferRestrictions": "Inspection does not imply restore or permanent backup",
+      "featureToBenefit": {
+        "feature": "Per-page history",
+        "functionalConsequence": "A previous page state can be inspected",
+        "relevantCustomerSituation": "Team member after a shared edit",
+        "potentialCustomerBenefit": "Find a removed deadline",
+        "emotionalRelevance": "Regain control of a mistake",
+        "observableDemonstration": "Use dummy notes and open dated snapshots"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-007",
+      "product": "Desk drawer",
+      "productFacts": [
+        "Tray lifts out"
+      ],
+      "creativeChallenge": "Show interruption without relying on this unsupported shortcut — Instantly declutter your life.",
+      "targetViewer": "Maker with papers under small tools",
+      "consumerMotivation": "Reach a sheet without emptying each cup. Possible emotional reward — satisfaction of a clear sequence.",
+      "weakScript": "Instantly declutter your life.",
+      "improvedScript": "The envelope’s underneath. Can the pens stay where they are? Lift the tray.",
+      "explanationOfImprovements": [
+        "A small retrieval problem replaces a lifestyle promise",
+        "The pens give the viewer something to track."
+      ],
+      "appliedPsychologicalPrinciple": "Satisfaction of a clear sequence through a specific decision about interruption.",
+      "appliedStorytellingTechnique": "Ask for a prediction and reveal the detail needed to judge it.",
+      "appliedVisualTechnique": "Pull tray up with cups still in view",
+      "requiredEvidence": "Load limit, clearance and a continuous take",
+      "transferRestrictions": "No promise of time saved",
+      "featureToBenefit": {
+        "feature": "Tray lifts out",
+        "functionalConsequence": "Lower compartment becomes visible",
+        "relevantCustomerSituation": "Maker with papers under small tools",
+        "potentialCustomerBenefit": "Reach a sheet without emptying each cup",
+        "emotionalRelevance": "Satisfaction of a clear sequence",
+        "observableDemonstration": "Pull tray up with cups still in view"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-008",
+      "product": "Snack box",
+      "productFacts": [
+        "Removable internal cup"
+      ],
+      "creativeChallenge": "Show small ritual without relying on this unsupported shortcut — Perfectly crisp all day, leakproof too.",
+      "targetViewer": "Commuter packing crackers and dip",
+      "consumerMotivation": "Assemble a snack at lunch. Possible emotional reward — anticipation of a chosen texture.",
+      "weakScript": "Perfectly crisp all day, leakproof too.",
+      "improvedScript": "Keep the dip in this little cup. At lunch, lift it out before you start dipping.",
+      "explanationOfImprovements": [
+        "Makes the use sequence specific and removes untested transport and texture guarantees."
+      ],
+      "appliedPsychologicalPrinciple": "Anticipation of a chosen texture through a specific decision about small ritual.",
+      "appliedStorytellingTechnique": "Extend the scene until the next practical question has an answer.",
+      "appliedVisualTechnique": "Lift cup out and arrange components just before serving",
+      "requiredEvidence": "Verified food contact, fit and applicable care instructions",
+      "transferRestrictions": "No freshness, shelf-life or spill claims",
+      "featureToBenefit": {
+        "feature": "Removable internal cup",
+        "functionalConsequence": "Two foods can be placed in different sections",
+        "relevantCustomerSituation": "Commuter packing crackers and dip",
+        "potentialCustomerBenefit": "Assemble a snack at lunch",
+        "emotionalRelevance": "Anticipation of a chosen texture",
+        "observableDemonstration": "Lift cup out and arrange components just before serving"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-009",
+      "product": "Socks",
+      "productFacts": [
+        "Distinct stitch inside each size"
+      ],
+      "creativeChallenge": "Show matching without relying on this unsupported shortcut — Laundry takes half the time.",
+      "targetViewer": "Family folding similar dark socks",
+      "consumerMotivation": "Identify one matching pair. Possible emotional reward — small satisfaction of finishing.",
+      "weakScript": "Laundry takes half the time.",
+      "improvedScript": "Two black socks. Same size? Fold back the cuffs and compare the stitches.",
+      "explanationOfImprovements": [
+        "The visible choice and tiny reveal replace an unmeasured speed claim."
+      ],
+      "appliedPsychologicalPrinciple": "Small satisfaction of finishing through a specific decision about matching.",
+      "appliedStorytellingTechnique": "Ask for a prediction and reveal the detail needed to judge it.",
+      "appliedVisualTechnique": "Mix two labelled sizes and turn back one cuff at a time",
+      "requiredEvidence": "Verified marking key and sizes",
+      "transferRestrictions": "No extrapolation to sorting speed",
+      "featureToBenefit": {
+        "feature": "Distinct stitch inside each size",
+        "functionalConsequence": "Pairs can be sorted by mark",
+        "relevantCustomerSituation": "Family folding similar dark socks",
+        "potentialCustomerBenefit": "Identify one matching pair",
+        "emotionalRelevance": "Small satisfaction of finishing",
+        "observableDemonstration": "Mix two labelled sizes and turn back one cuff at a time"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-010",
+      "product": "Toothbrush case",
+      "productFacts": [
+        "Detachable inner cradle"
+      ],
+      "creativeChallenge": "Show aftermath without relying on this unsupported shortcut — Keeps every germ away.",
+      "targetViewer": "Traveller unpacking at home",
+      "consumerMotivation": "See where moisture remains. Possible emotional reward — confidence around cleanup.",
+      "weakScript": "Keeps every germ away.",
+      "improvedScript": "Before you put the case away, lift this bit out. Look underneath.",
+      "explanationOfImprovements": [
+        "Provides a timing cue and visible inspection",
+        "A clean appearance cannot establish sanitation."
+      ],
+      "appliedPsychologicalPrinciple": "Confidence around cleanup through a specific decision about aftermath.",
+      "appliedStorytellingTechnique": "Place a visible reference, change one state and inspect what moved.",
+      "appliedVisualTechnique": "Remove cradle and inspect both sides in neutral light",
+      "requiredEvidence": "Approved removal and care directions",
+      "transferRestrictions": "No hygiene efficacy or health promises",
+      "featureToBenefit": {
+        "feature": "Detachable inner cradle",
+        "functionalConsequence": "Inner surface can be accessed separately",
+        "relevantCustomerSituation": "Traveller unpacking at home",
+        "potentialCustomerBenefit": "See where moisture remains",
+        "emotionalRelevance": "Confidence around cleanup",
+        "observableDemonstration": "Remove cradle and inspect both sides in neutral light"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-011",
+      "product": "Dog pouch",
+      "productFacts": [
+        "Separate roll opening"
+      ],
+      "creativeChallenge": "Show access without relying on this unsupported shortcut — Walks are completely stress-free.",
+      "targetViewer": "Walker packing treats and bags",
+      "consumerMotivation": "Retrieve one without opening the main pocket. Possible emotional reward — readiness at the door.",
+      "weakScript": "Walks are completely stress-free.",
+      "improvedScript": "Can I pull one bag out and leave the treats zipped up? Watch the zip.",
+      "explanationOfImprovements": [
+        "An unchanged zipper is a visible success criterion",
+        "The broader outing remains uncertain."
+      ],
+      "appliedPsychologicalPrinciple": "Readiness at the door through a specific decision about access.",
+      "appliedStorytellingTechnique": "Ask for a prediction and reveal the detail needed to judge it.",
+      "appliedVisualTechnique": "Show closed main zip throughout one pull",
+      "requiredEvidence": "Compatible roll and genuine feed test",
+      "transferRestrictions": "Avoid safety and behavioural claims",
+      "featureToBenefit": {
+        "feature": "Separate roll opening",
+        "functionalConsequence": "A bag can feed through a slot",
+        "relevantCustomerSituation": "Walker packing treats and bags",
+        "potentialCustomerBenefit": "Retrieve one without opening the main pocket",
+        "emotionalRelevance": "Readiness at the door",
+        "observableDemonstration": "Show closed main zip throughout one pull"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-012",
+      "product": "Coffee scoop",
+      "productFacts": [
+        "Handle doubles as bag clip"
+      ],
+      "creativeChallenge": "Show future self without relying on this unsupported shortcut — Locks in freshness for weeks.",
+      "targetViewer": "Shared kitchen at breakfast",
+      "consumerMotivation": "Find it with the next bag opening. Possible emotional reward — relief from the morning search.",
+      "weakScript": "Locks in freshness for weeks.",
+      "improvedScript": "Where’s the scoop tomorrow morning? It clips back onto the fold.",
+      "explanationOfImprovements": [
+        "Turns a storage location into a return visit and removes a preservation claim."
+      ],
+      "appliedPsychologicalPrinciple": "Relief from the morning search through a specific decision about future self.",
+      "appliedStorytellingTechnique": "Extend the scene until the next practical question has an answer.",
+      "appliedVisualTechnique": "Clip on folded pack and reopen next scene",
+      "requiredEvidence": "Compatible bag thickness and real clip",
+      "transferRestrictions": "No airtightness or freshness inference",
+      "featureToBenefit": {
+        "feature": "Handle doubles as bag clip",
+        "functionalConsequence": "Scoop can be stored on the packet",
+        "relevantCustomerSituation": "Shared kitchen at breakfast",
+        "potentialCustomerBenefit": "Find it with the next bag opening",
+        "emotionalRelevance": "Relief from the morning search",
+        "observableDemonstration": "Clip on folded pack and reopen next scene"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-013",
+      "product": "Running belt",
+      "productFacts": [
+        "Separate key tether"
+      ],
+      "creativeChallenge": "Show control without relying on this unsupported shortcut — Impossible to lose your keys.",
+      "targetViewer": "Runner looking for a card",
+      "consumerMotivation": "Access card separately. Possible emotional reward — confidence in a small hand movement.",
+      "weakScript": "Impossible to lose your keys.",
+      "improvedScript": "Take the card out. See what’s still clipped inside?",
+      "explanationOfImprovements": [
+        "Replaces guaranteed security with a physical relationship visible at the end."
+      ],
+      "appliedPsychologicalPrinciple": "Confidence in a small hand movement through a specific decision about control.",
+      "appliedStorytellingTechnique": "Let the words direct attention to the next inspection.",
+      "appliedVisualTechnique": "Show card removal over table with key still clipped",
+      "requiredEvidence": "Working clip and compatible ring",
+      "transferRestrictions": "No security, theft or loss claim",
+      "featureToBenefit": {
+        "feature": "Separate key tether",
+        "functionalConsequence": "Key remains attached while pocket opens",
+        "relevantCustomerSituation": "Runner looking for a card",
+        "potentialCustomerBenefit": "Access card separately",
+        "emotionalRelevance": "Confidence in a small hand movement",
+        "observableDemonstration": "Show card removal over table with key still clipped"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-014",
+      "product": "Recipe subscription",
+      "productFacts": [
+        "Filter by available cooking equipment"
+      ],
+      "creativeChallenge": "Show constraint without relying on this unsupported shortcut — Every dinner sorted in seconds.",
+      "targetViewer": "Renter with a single hob",
+      "consumerMotivation": "Inspect feasible dinner ideas. Possible emotional reward — agency within constraints.",
+      "weakScript": "Every dinner sorted in seconds.",
+      "improvedScript": "One hob, no oven. Tick that filter. Does the recipe still ask for a baking tray?",
+      "explanationOfImprovements": [
+        "A plausible exception creates a useful check",
+        "It permits the tag to be wrong."
+      ],
+      "appliedPsychologicalPrinciple": "Agency within constraints through a specific decision about constraint.",
+      "appliedStorytellingTechnique": "Ask for a prediction and reveal the detail needed to judge it.",
+      "appliedVisualTechnique": "Record the filter and check equipment in one result",
+      "requiredEvidence": "Live plan access and full selected instructions",
+      "transferRestrictions": "No universal recipe suitability",
+      "featureToBenefit": {
+        "feature": "Filter by available cooking equipment",
+        "functionalConsequence": "Results narrow to tagged recipes",
+        "relevantCustomerSituation": "Renter with a single hob",
+        "potentialCustomerBenefit": "Inspect feasible dinner ideas",
+        "emotionalRelevance": "Agency within constraints",
+        "observableDemonstration": "Record the filter and check equipment in one result"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-015",
+      "product": "Notebook",
+      "productFacts": [
+        "Perforated pages"
+      ],
+      "creativeChallenge": "Show care for remainder without relying on this unsupported shortcut — Perfect pages every time.",
+      "targetViewer": "Colleague sharing a sketch",
+      "consumerMotivation": "Hand over one sheet. Possible emotional reward — ease of a small collaboration.",
+      "weakScript": "Perfect pages every time.",
+      "improvedScript": "This sketch goes with you. Let’s see what happens to the page behind it.",
+      "explanationOfImprovements": [
+        "Shifts the stake to what stays behind, allowing an imperfect edge."
+      ],
+      "appliedPsychologicalPrinciple": "Ease of a small collaboration through a specific decision about care for remainder.",
+      "appliedStorytellingTechnique": "Place a visible reference, change one state and inspect what moved.",
+      "appliedVisualTechnique": "Tear one sample and inspect the adjacent binding",
+      "requiredEvidence": "Unedited tear, current binding and paper",
+      "transferRestrictions": "No guarantees across all pages",
+      "featureToBenefit": {
+        "feature": "Perforated pages",
+        "functionalConsequence": "A page can separate along a line",
+        "relevantCustomerSituation": "Colleague sharing a sketch",
+        "potentialCustomerBenefit": "Hand over one sheet",
+        "emotionalRelevance": "Ease of a small collaboration",
+        "observableDemonstration": "Tear one sample and inspect the adjacent binding"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-016",
+      "product": "Portable speaker",
+      "productFacts": [
+        "Printed input labels"
+      ],
+      "creativeChallenge": "Show preparation without relying on this unsupported shortcut — Pairs with everything instantly.",
+      "targetViewer": "Host checking an existing lead",
+      "consumerMotivation": "Assess connector shape. Possible emotional reward — reduced setup uncertainty.",
+      "weakScript": "Pairs with everything instantly.",
+      "improvedScript": "Before you pack the lead, compare this end with the input in the guide.",
+      "explanationOfImprovements": [
+        "Physical shape becomes a preliminary check and avoids claiming protocol compatibility."
+      ],
+      "appliedPsychologicalPrinciple": "Reduced setup uncertainty through a specific decision about preparation.",
+      "appliedStorytellingTechnique": "Stop at the last decision the evidence supports.",
+      "appliedVisualTechnique": "Put disconnected lead by labelled port and show model guide",
+      "requiredEvidence": "Exact model and compatibility documentation",
+      "transferRestrictions": "Matching shape alone cannot establish function",
+      "featureToBenefit": {
+        "feature": "Printed input labels",
+        "functionalConsequence": "Ports can be identified visually",
+        "relevantCustomerSituation": "Host checking an existing lead",
+        "potentialCustomerBenefit": "Assess connector shape",
+        "emotionalRelevance": "Reduced setup uncertainty",
+        "observableDemonstration": "Put disconnected lead by labelled port and show model guide"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-017",
+      "product": "Refillable soap dispenser",
+      "productFacts": [
+        "Transparent side strip"
+      ],
+      "creativeChallenge": "Show overlooked detail without relying on this unsupported shortcut — Never run out again.",
+      "targetViewer": "Householder planning a refill",
+      "consumerMotivation": "Check the level before starting. Possible emotional reward — fewer surprises in a routine.",
+      "weakScript": "Never run out again.",
+      "improvedScript": "From the front, can you tell how much is left? Turn it just a bit.",
+      "explanationOfImprovements": [
+        "A small discovery rewards looking",
+        "The visible level supports an estimate only."
+      ],
+      "appliedPsychologicalPrinciple": "Fewer surprises in a routine through a specific decision about overlooked detail.",
+      "appliedStorytellingTechnique": "Place a visible reference, change one state and inspect what moved.",
+      "appliedVisualTechnique": "Rotate bottle until level is visible against plain card",
+      "requiredEvidence": "Real container and representative fill under normal light",
+      "transferRestrictions": "No exact volume without calibration",
+      "featureToBenefit": {
+        "feature": "Transparent side strip",
+        "functionalConsequence": "Liquid level can be seen from one angle",
+        "relevantCustomerSituation": "Householder planning a refill",
+        "potentialCustomerBenefit": "Check the level before starting",
+        "emotionalRelevance": "Fewer surprises in a routine",
+        "observableDemonstration": "Rotate bottle until level is visible against plain card"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-018",
+      "product": "Photo service",
+      "productFacts": [
+        "Watermarked preview"
+      ],
+      "creativeChallenge": "Show decision aid without relying on this unsupported shortcut — Guaranteed perfect prints.",
+      "targetViewer": "Parent choosing a print crop",
+      "consumerMotivation": "Check who is inside the frame. Possible emotional reward — avoid disappointment over a crop.",
+      "weakScript": "Guaranteed perfect prints.",
+      "improvedScript": "Look at the far left. Are both shoulders inside the print line?",
+      "explanationOfImprovements": [
+        "One edge creates a meaningful decision",
+        "The preview cannot establish print quality."
+      ],
+      "appliedPsychologicalPrinciple": "Avoid disappointment over a crop through a specific decision about decision aid.",
+      "appliedStorytellingTechnique": "Stop at the last decision the evidence supports.",
+      "appliedVisualTechnique": "Show consented sample preview and print boundary",
+      "requiredEvidence": "Accurate aspect ratio, bleed guidance and sample permission",
+      "transferRestrictions": "No promise of colour accuracy",
+      "featureToBenefit": {
+        "feature": "Watermarked preview",
+        "functionalConsequence": "Composition can be inspected before ordering",
+        "relevantCustomerSituation": "Parent choosing a print crop",
+        "potentialCustomerBenefit": "Check who is inside the frame",
+        "emotionalRelevance": "Avoid disappointment over a crop",
+        "observableDemonstration": "Show consented sample preview and print boundary"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-019",
+      "product": "Garden hose reel",
+      "productFacts": [
+        "Guide moves along the spool"
+      ],
+      "creativeChallenge": "Show trajectory without relying on this unsupported shortcut — No more tangles, ever.",
+      "targetViewer": "Gardener putting hose away",
+      "consumerMotivation": "Observe how one layer winds. Possible emotional reward — satisfaction in an orderly finish.",
+      "weakScript": "No more tangles, ever.",
+      "improvedScript": "Watch the second row. Where does the next loop land as the guide moves?",
+      "explanationOfImprovements": [
+        "Sets a narrow observable event and drops a lifetime reliability claim."
+      ],
+      "appliedPsychologicalPrinciple": "Satisfaction in an orderly finish through a specific decision about trajectory.",
+      "appliedStorytellingTechnique": "Place a visible reference, change one state and inspect what moved.",
+      "appliedVisualTechnique": "With approved setup show one full traverse at real speed",
+      "requiredEvidence": "Safe operating instructions and uninterrupted pass",
+      "transferRestrictions": "No guarantee against kinks or future tangles",
+      "featureToBenefit": {
+        "feature": "Guide moves along the spool",
+        "functionalConsequence": "Feed position can be changed",
+        "relevantCustomerSituation": "Gardener putting hose away",
+        "potentialCustomerBenefit": "Observe how one layer winds",
+        "emotionalRelevance": "Satisfaction in an orderly finish",
+        "observableDemonstration": "With approved setup show one full traverse at real speed"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    },
+    {
+      "id": "BC-TE-020",
+      "product": "Invoice template",
+      "productFacts": [
+        "Optional purchase order field"
+      ],
+      "creativeChallenge": "Show handoff without relying on this unsupported shortcut — Get paid faster automatically.",
+      "targetViewer": "Freelancer serving a client with a reference requirement",
+      "consumerMotivation": "Check a reference before sending. Possible emotional reward — confidence before handoff.",
+      "weakScript": "Get paid faster automatically.",
+      "improvedScript": "The client asked for a PO number. Can you find it on the PDF before you send it?",
+      "explanationOfImprovements": [
+        "A visible output closes the request",
+        "Payment speed depends on factors outside the template."
+      ],
+      "appliedPsychologicalPrinciple": "Confidence before handoff through a specific decision about handoff.",
+      "appliedStorytellingTechnique": "Let the words direct attention to the next inspection.",
+      "appliedVisualTechnique": "Enter dummy reference and hold exported page",
+      "requiredEvidence": "Actual export, applicable plan and fictional client data",
+      "transferRestrictions": "No payment outcome or acceptance guarantee",
+      "featureToBenefit": {
+        "feature": "Optional purchase order field",
+        "functionalConsequence": "Reference can appear on the export",
+        "relevantCustomerSituation": "Freelancer serving a client with a reference requirement",
+        "potentialCustomerBenefit": "Check a reference before sending",
+        "emotionalRelevance": "Confidence before handoff",
+        "observableDemonstration": "Enter dummy reference and hold exported page"
+      },
+      "reviewStatus": "draft_pending_human_review"
+    }
+  ]
+}

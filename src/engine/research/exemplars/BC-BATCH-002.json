@@ -1,0 +1,685 @@
+{
+ "schemaVersion": "1.0.0",
+ "batchId": "BC-BATCH-002",
+ "kind": "exemplars",
+ "note": "Fictional creator handoffs transcribed from BriefCraft-002-Scripts.pdf by a script (docs/research/batch-002/parse_scripts.py). Products, copy and footage are invented. The PDF states that each exercise is separate from benchmarks and is not approved advertising. They are never shown to a model and are not teaching examples.",
+ "sourceFile": "docs/research/batch-002/BriefCraft-002-Scripts.pdf",
+ "disclosure": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA.",
+ "exemplars": [
+  {
+   "id": "BC-UGC-006",
+   "product": "MarginMark / Trial — Which coffee just got a lot more expensive?",
+   "description": "Proofing app that highlights differences in two menus. Requires an actual comparison build and a verified sample mode.",
+   "audience": "Café manager checking small changes before printing • Trial • one consequence, one output",
+   "psychology": "A small public mistake makes a screen worth reading. Keep voice on the price instead of listing AI features.",
+   "hooks": [
+    "Which coffee just got a lot more expensive?",
+    "One decimal moved. Can you see it?",
+    "Would you print this menu yet?",
+    "That’s a pricey flat white.",
+    "Check the price before you check the spelling."
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 29,
+   "script": "Which coffee just got a lot more expensive? Here’s the old menu, and here’s the one about to go up. I’ll put the two drafts through MarginMark. The flat white. Four fifty’s turned into forty-five dollars. I’d fix that one before anyone sees the lunch board. Try the sample menu and see what you catch.",
+   "lineage": [
+    "BC-CW-008"
+   ],
+   "sourceAd": "S06V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "Which coffee just got a lot more expensive?",
+     "picture": "Hold two sample menus at chest level. Look down at the prices.",
+     "onScreen": "Sample menus"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "Here’s the old menu, and here’s the one about to go up.",
+     "picture": "Locked overhead on both rows. Let the viewer search.",
+     "onScreen": "Find one change"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "I’ll put the two drafts through MarginMark.",
+     "picture": "Cut to clean recording of the file selections. Mark any omitted wait.",
+     "onScreen": "Compare drafts"
+    },
+    {
+     "seconds": "14–19",
+     "spoken": "The flat white. Four fifty’s turned into forty-five dollars.",
+     "picture": "Hold real output with no presenter overlay. Give it two quiet seconds.",
+     "onScreen": "Flat white"
+    },
+    {
+     "seconds": "19–24",
+     "spoken": "I’d fix that one before anyone sees the lunch board.",
+     "picture": "Return to the original pair with a fine pointer.",
+     "onScreen": "Check the original"
+    },
+    {
+     "seconds": "24–29",
+     "spoken": "Try the sample menu and see what you catch.",
+     "picture": "Hold verified sample option. End on the two documents.",
+     "onScreen": "Try the sample"
+    }
+   ],
+   "camera": "Use two fictional menus. The flat white changes from $4.50 to $45.00 in a deliberate sample error. Record at phone size. No client files. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 2.40 words per second. Rehearse with the prop and extend the shot if needed.",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "Try the sample menu and see what you catch.",
+   "plannedWords": 55,
+   "inspiration": "Keep a single price comparison in view. Hold on the actual marked row. If trial access is unverified, invite a second look at the menu instead.",
+   "failureLine": "If it misses, say “It missed this price. Check the two originals side by side.” Drop the trial ask."
+  },
+  {
+   "id": "BC-UGC-007",
+   "product": "RollCall / Consideration — Don’t bin that empty roll just yet.",
+   "description": "Printable label rolls with a reorder code inside the core. Verify the code against the size guide.",
+   "audience": "Small shop dispatching parcels • Consideration • interruption to useful habit",
+   "psychology": "A bare roll is a precise interruption. Giving the viewer an action at that moment makes the brand useful.",
+   "hooks": [
+    "Don’t bin that empty roll just yet.",
+    "The last label has one more job.",
+    "Can you tell these rolls apart?",
+    "Which roll did the printer take again?",
+    "Here’s the number worth keeping."
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 29,
+   "script": "Don’t bin that empty roll just yet. I’ve got the next parcel here. Which size goes back in? With RollCall, it’s printed inside the cardboard. Right here. Take a photo while you’ve still got it. See? Same code on the new box. Check yours against the size guide before you reorder.",
+   "lineage": [
+    "BC-CP-003",
+    "BC-CW-007",
+    "BC-CV-004"
+   ],
+   "sourceAd": "S07V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "Don’t bin that empty roll just yet.",
+     "picture": "Freeze the hand over a clean recycling box. Direct glance.",
+     "onScreen": "Keep the core"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "I’ve got the next parcel here. Which size goes back in?",
+     "picture": "Widen to blank parcel and idle printer. Let the core tap the bench.",
+     "onScreen": "Which size?"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "With RollCall, it’s printed inside the cardboard. Right here.",
+     "picture": "Rotate core towards window light. Tap the printed area once.",
+     "onScreen": "Inside the roll"
+    },
+    {
+     "seconds": "14–19",
+     "spoken": "Take a photo while you’ve still got it.",
+     "picture": "Show phone framing just the code. Allow shutter sound.",
+     "onScreen": "Save the code"
+    },
+    {
+     "seconds": "19–24",
+     "spoken": "See? Same code on the new box.",
+     "picture": "Bring in the pack. Hold numbers side by side only if matched.",
+     "onScreen": "Match both"
+    },
+    {
+     "seconds": "24–29",
+     "spoken": "Check yours against the size guide before you reorder.",
+     "picture": "Frame the verified guide and end on the relevant row.",
+     "onScreen": "Check size first"
+    }
+   ],
+   "camera": "Use spent and full rolls with matching numbers. Keep customer information off camera. Capture the hollow tap. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 2.20 words per second. Rehearse with the prop and extend the shot if needed. If the code is unreadable, show where to find the pack specification instead. Never infer printer",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "Check yours against the size guide before you reorder.",
+   "plannedWords": 51,
+   "inspiration": "Let a spent core interrupt the job. If documented, test a real delay in the opening pause. For an offer test, use separate approved single and recurring prices in the guide. Never infer a discount.",
+   "failureLine": "If the code is unreadable, show where to find the pack specification instead. Never infer printer compatibility."
+  },
+  {
+   "id": "BC-UGC-008",
+   "product": "ShiftPocket / Product discovery — Where does the pencil go when you sit?",
+   "description": "Workshop apron with adjustable waist tie and two pocket heights. Verify dimensions, fit and care tag.",
+   "audience": "Weekend makers switching between bench and stool • Product discovery • reversible fit check",
+   "psychology": "A change in posture gives the hand a reason to return to the same pocket. The final invitation retains a new angle.",
+   "hooks": [
+    "Where does the pencil go when you sit?",
+    "What happens to this pocket when you sit?",
+    "Try the apron on a stool.",
+    "Which pocket can you reach without looking?",
+    "Watch the lower pocket as I sit."
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 30,
+   "script": "Where does the pencil go when you sit? Start with the bottom pocket on this ShiftPocket apron. Hang on. Let’s put it up here instead. Back on the stool. Where’s my elbow this time? Here are the two reaches, side by side. Check the pocket heights against the apron you already wear.",
+   "lineage": [
+    "BC-CP-005",
+    "BC-HP-004",
+    "BC-CW-003",
+    "BC-VS-004"
+   ],
+   "sourceAd": "S08V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "Where does the pencil go when you sit?",
+     "picture": "Start standing with pencil visible. Sit naturally in profile.",
+     "onScreen": "The stool test"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "Start with the bottom pocket on this ShiftPocket apron.",
+     "picture": "Show pocket opening relative to knee. Keep hands away briefly.",
+     "onScreen": "Lower pocket"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "Hang on. Let’s put it up here instead.",
+     "picture": "Move the same pencil to upper pocket in a continuous shot.",
+     "onScreen": "Same pencil"
+    },
+    {
+     "seconds": "14–19",
+     "spoken": "Back on the stool. Where’s my elbow this time?",
+     "picture": "Repeat movement, same phone mark. Avoid implied result.",
+     "onScreen": "Upper pocket"
+    },
+    {
+     "seconds": "19–24",
+     "spoken": "Here are the two reaches, side by side.",
+     "picture": "Two labelled takes side by side. No speed change.",
+     "onScreen": "Compare the reach"
+    },
+    {
+     "seconds": "24–30",
+     "spoken": "Check the pocket heights against the apron you already wear.",
+     "picture": "Finish on a ruler beside the apron as the creator stands.",
+     "onScreen": "Measure from the waist"
+    }
+   ],
+   "camera": "Phone at elbow height with stool clear and no active machinery. Use pencil only. Keep hem and knees visible. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 2.00 words per second. Rehearse with the prop and extend the shot if needed.",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "Check the pocket heights against the apron you already wear.",
+   "plannedWords": 52,
+   "inspiration": "Record a natural reach twice. A spoken pivot can introduce the second pocket. Keep the seated position and ruler visible when asking for a measurement.",
+   "failureLine": "Show the actual seated fit, even if it bunches. Invite measurement without claiming comfort."
+  },
+  {
+   "id": "BC-UGC-009",
+   "product": "TinyRail / Discovery — There goes my excuse for a bigger desk.",
+   "description": "Fold-down desk hook for over-ear headphones. Check clamp range, supported load and folded depth.",
+   "audience": "Student sharing a narrow desk • Discovery • playful reversal",
+   "psychology": "Aim the joke at an excuse. The literal fold, a wide clearance check and a measured figure keep it intelligible on mute.",
+   "hooks": [
+    "There goes my excuse for a bigger desk.",
+    "The desk ends right about here.",
+    "Can the drawer still open?",
+    "Guess where the headphones are going.",
+    "That tiny hinge has one important job."
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 29,
+   "script": "There goes my excuse for a bigger desk. This is TinyRail. The headphones hang off the side. But the drawer’s right underneath. So, headphones off. Fold this up. Now for the drawer. It clears by this much on this desk. Measure yours before you pick a spot.",
+   "lineage": [
+    "BC-AF-004"
+   ],
+   "sourceAd": "S09V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "There goes my excuse for a bigger desk.",
+     "picture": "Wide desk, headphones covering notebook. Point at the narrow edge.",
+     "onScreen": "A crowded desk"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "This is TinyRail. The headphones hang off the side.",
+     "picture": "Follow hand from book to installed hook. Keep load in view.",
+     "onScreen": "Side hook"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "But the drawer’s right underneath. So, headphones off.",
+     "picture": "Tilt towards drawer. Remove headset in one motion.",
+     "onScreen": "Mind the drawer"
+    },
+    {
+     "seconds": "14–19",
+     "spoken": "Fold this up. Now for the drawer.",
+     "picture": "Close on hinge then wide enough for uninterrupted drawer test.",
+     "onScreen": "Check the gap"
+    },
+    {
+     "seconds": "19–24",
+     "spoken": "It clears by this much on this desk.",
+     "picture": "Use a ruler at the narrowest point. Show the actual reading.",
+     "onScreen": "This desk only"
+    },
+    {
+     "seconds": "24–29",
+     "spoken": "Measure yours before you pick a spot.",
+     "picture": "End with finger tracing the relevant edge. Leave numbers clear.",
+     "onScreen": "Check clearance"
+    }
+   ],
+   "camera": "Use a stable approved installation. Clear the area, keep the hook unloaded while folding. Record natural hinge sound. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 2.00 words per second. Rehearse with the prop and extend the shot if needed.",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "Measure yours before you pick a spot.",
+   "plannedWords": 47,
+   "inspiration": "Aim irony at the desk excuse. The drawer becomes the test. The last line can mention dimensions only after the measurement is visible.",
+   "failureLine": "If the drawer catches, stop. Show the collision and give the actual clearance needed."
+  },
+  {
+   "id": "BC-UGC-010",
+   "product": "LoopLeaf / Engagement — Can you draw a leaf without lifting this?",
+   "description": "Reusable water drawing board with a refillable brush. Confirm approved fill method, marks and care.",
+   "audience": "Adults wanting a low-pressure drawing break • Engagement • first attempt challenge",
+   "psychology": "Keep the whole motion. A slightly wobbly petal has the same editorial value as a clean one.",
+   "hooks": [
+    "Can you draw a leaf without lifting this?",
+    "Where would you start the stem?",
+    "One line. No erasing.",
+    "Try following that edge with your eyes.",
+    "What does your first attempt look like?"
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 30,
+   "script": "Can you draw a leaf without lifting this? It’s a water brush and a LoopLeaf board. I’m starting at the stem. Round the outside… And back through the middle. There’s the first go. Have a look at that bend. What would you try in one line?",
+   "lineage": [
+    "BC-CP-004",
+    "BC-AF-006",
+    "BC-CW-005",
+    "BC-VS-006"
+   ],
+   "sourceAd": "S10V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "Can you draw a leaf without lifting this?",
+     "picture": "Brush poised above empty board, leaf beside it. Show full outline.",
+     "onScreen": "One line"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "It’s a water brush and a LoopLeaf board.",
+     "picture": "Tilt briefly to show the filled brush and return overhead.",
+     "onScreen": "Water brush"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "I’m starting at the stem. Round the outside…",
+     "picture": "Start drawing at real speed. Follow the hand without zooming.",
+     "onScreen": "Start here"
+    },
+    {
+     "seconds": "14–20",
+     "spoken": "And back through the middle.",
+     "picture": "Stay silent after the phrase. Keep the full attempt, including any lift.",
+     "onScreen": "Keep watching"
+    },
+    {
+     "seconds": "20–25",
+     "spoken": "There’s the first go. Have a look at that bend.",
+     "picture": "Show where the real curve turned. Record an honest observation if different.",
+     "onScreen": "First attempt"
+    },
+    {
+     "seconds": "25–30",
+     "spoken": "What would you try in one line?",
+     "picture": "Rest brush by the reference and leave space for an answer.",
+     "onScreen": "Your shape?"
+    }
+   ],
+   "camera": "Overhead phone on a stand. Keep the drawing surface clear of glare. Let the creator pick the reference leaf. Retain first take. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 2.00 words per second. Rehearse with the prop and extend the shot if needed. If the brush leaves no visible line, say so and check setup before reshooting. Never composite a",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "What would you try in one line?",
+   "plannedWords": 46,
+   "inspiration": "Frame a whole attempt. A wider view of the finished drawing can break a list of smaller strokes. Do not script the outcome.",
+   "failureLine": "If the brush leaves no visible line, say so and check setup before reshooting. Never composite a mark."
+  },
+  {
+   "id": "BC-UGC-011",
+   "product": "InkNest / Consideration — Last card done. Can we have the table back?",
+   "description": "Hand stamp set with a removable washable tray and individual stamp slots. Check the ink type and approved cleaning protocol.",
+   "audience": "Craft seller packing a small run • Consideration • the job after the job",
+   "psychology": "The reward is the printed card. Following the mess gives the viewer another reason to watch and a reason to consider storage.",
+   "hooks": [
+    "Last card done. Can we have the table back?",
+    "What happens after the last stamp?",
+    "Here’s the part after the pretty bit.",
+    "Where does the inky tray go?",
+    "How much of this actually comes apart?"
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 30,
+   "script": "Last card done. Can we have the table back? That bit’s going in the post. This bit’s staying with me. Luckily, the whole tray comes out of the InkNest box. I’ll give it a wash. Keep an eye on that corner. Once it’s dry, the stamps go back in these little slots. Check the care notes for the ink you use.",
+   "lineage": [
+    "BC-AF-003",
+    "BC-HP-006",
+    "BC-VS-005"
+   ],
+   "sourceAd": "S11V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "Last card done. Can we have the table back?",
+     "picture": "Press and lift. Let the print fill the first shot.",
+     "onScreen": "The last card"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "That bit’s going in the post. This bit’s staying with me.",
+     "picture": "Pan to tray, blocks and residue. Pause after the pan.",
+     "onScreen": "After printing"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "Luckily, the whole tray comes out of the InkNest box.",
+     "picture": "Lift the insert without hiding the underside.",
+     "onScreen": "Removable tray"
+    },
+    {
+     "seconds": "14–20",
+     "spoken": "I’ll give it a wash. Keep an eye on that corner.",
+     "picture": "Keep corner in view through approved wash. Mark elapsed time.",
+     "onScreen": "Check the corner"
+    },
+    {
+     "seconds": "20–25",
+     "spoken": "Once it’s dry, the stamps go back in these little slots.",
+     "picture": "Label time change. Set stamps into fitted positions. Preserve actual marks.",
+     "onScreen": "After drying"
+    },
+    {
+     "seconds": "25–30",
+     "spoken": "Check the care notes for the ink you use.",
+     "picture": "Finish with approved ink and guide beside the box.",
+     "onScreen": "Match your ink"
+    }
+   ],
+   "camera": "Light from the side. Use approved washable ink, a dedicated work area and care instructions. Capture the stamp sound. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 2.25 words per second. Rehearse with the prop and extend the shot if needed. If ink remains, show the mark and say “There’s still ink in this corner.” Do not promise effortless",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "Check the care notes for the ink you use.",
+   "plannedWords": 61,
+   "inspiration": "Follow the ink back to its tray. Let the second question arise from residue. Make dry time and any remaining stain visible.",
+   "failureLine": "If ink remains, show the mark and say “There’s still ink in this corner.” Do not promise effortless cleaning."
+  },
+  {
+   "id": "BC-UGC-012",
+   "product": "DueSoon / Trial — Why’s Tuesday got a stripe through it?",
+   "description": "Calendar extension that flags overlapping events in a sample week. Requires documented sample environment and explanations.",
+   "audience": "Freelancer coordinating calls between projects • Trial • warning with a bounded answer",
+   "psychology": "A recognisable conflict creates tension. The ad promises one explanation and avoids implying the calendar manages everything.",
+   "hooks": [
+    "Why’s Tuesday got a stripe through it?",
+    "Which call needs to move?",
+    "Two calls, one awkward half hour.",
+    "Can you see the clash before I zoom in?",
+    "Look where the blue block ends."
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 29,
+   "script": "Why’s Tuesday got a stripe through it? That blue one’s a client call. It finishes at eleven. The next one starts at ten thirty. See the problem? Tap the stripe in DueSoon. Read the reason with me. That’s half an hour booked for two different people. Open the sample week and check Wednesday yourself.",
+   "lineage": [
+    "BC-CW-006"
+   ],
+   "sourceAd": "S12V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "Why’s Tuesday got a stripe through it?",
+     "picture": "Screen recording of real sample indicator. Hold cursor still.",
+     "onScreen": "Sample week"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "That blue one’s a client call. It finishes at eleven.",
+     "picture": "Enlarge the selected appointment without covering the end time.",
+     "onScreen": "Ends 11am"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "The next one starts at ten thirty. See the problem?",
+     "picture": "Reveal second appointment in same time scale.",
+     "onScreen": "Starts 10.30am"
+    },
+    {
+     "seconds": "14–19",
+     "spoken": "Tap the stripe in DueSoon. Read the reason with me.",
+     "picture": "Show actual explanation. Let the text sit.",
+     "onScreen": "Overlap details"
+    },
+    {
+     "seconds": "19–24",
+     "spoken": "That’s half an hour booked for two different people.",
+     "picture": "Bracket overlap in a labelled annotation. Keep events unchanged.",
+     "onScreen": "30 minutes"
+    },
+    {
+     "seconds": "24–29",
+     "spoken": "Open the sample week and check Wednesday yourself.",
+     "picture": "Hold verified demo entry and next day. No real account data.",
+     "onScreen": "Try Wednesday"
+    }
+   ],
+   "camera": "Use a dedicated offline example calendar. No client names or real appointments. Enlarge the warning reason. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 2.00 words per second. Rehearse with the prop and extend the shot if needed. If the flag is missing or wrong, show the two slots manually. Remove the feature and trial claims",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "Open the sample week and check Wednesday yourself.",
+   "plannedWords": 54,
+   "inspiration": "Keep the exact two events visible before presenting their overlap. If the explanation is unclear, let the presenter define one icon and stop there.",
+   "failureLine": "If the flag is missing or wrong, show the two slots manually. Remove the feature and trial claims pending investigation."
+  },
+  {
+   "id": "BC-UGC-013",
+   "product": "ClipFold / Product discovery — Two flat pieces. Where’s the hinge?",
+   "description": "Fold-flat wooden book stand supplied in two interlocking panels. Confirm supported dimensions and load.",
+   "audience": "Cook following a recipe book on a cramped bench • Product discovery • count to personal judgement",
+   "psychology": "The two pieces give a finite answer. A second, practical question lets the viewer judge page visibility independently.",
+   "hooks": [
+    "Two flat pieces. Where’s the hinge?",
+    "Which piece holds the book up?",
+    "Can these two boards stand on their own?",
+    "Watch that little notch.",
+    "How much of the recipe stays visible?"
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 29,
+   "script": "Two flat pieces. Where’s the hinge? There isn’t one. ClipFold uses these two slots. Slide this one down. That’s the stand. All right, where’s the last step in the recipe? Can you still read it above that little lip? Compare that edge with the margins in your book.",
+   "lineage": [
+    "BC-AF-005",
+    "BC-HP-003",
+    "BC-CW-004"
+   ],
+   "sourceAd": "S13V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "Two flat pieces. Where’s the hinge?",
+     "picture": "Show both panels edge-on. Turn them towards lens.",
+     "onScreen": "Two panels"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "There isn’t one. ClipFold uses these two slots.",
+     "picture": "Point at both slots in the same shot.",
+     "onScreen": "Slot meets slot"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "Slide this one down. That’s the stand.",
+     "picture": "Fit as directed, continuous overhead. Let the sound through.",
+     "onScreen": "Side view"
+    },
+    {
+     "seconds": "14–19",
+     "spoken": "All right, where’s the last step in the recipe?",
+     "picture": "Set down one supported book. Cut to the reader’s position.",
+     "onScreen": "One cookbook"
+    },
+    {
+     "seconds": "19–24",
+     "spoken": "Can you still read it above that little lip?",
+     "picture": "Keep the last line and lip sharp. Allow inspection.",
+     "onScreen": "Check the last line"
+    },
+    {
+     "seconds": "24–29",
+     "spoken": "Compare that edge with the margins in your book.",
+     "picture": "Bring a scale alongside. Hold actual measured height.",
+     "onScreen": "Check your margins"
+    }
+   ],
+   "camera": "Lock the phone for the build. Use your own printed recipe without third-party imagery. Keep food and heat away. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 1.80 words per second. Rehearse with the prop and extend the shot if needed.",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "Compare that edge with the margins in your book.",
+   "plannedWords": 48,
+   "inspiration": "Let viewers count the panels. Give them time to see the joint before asking whether the result suits their cookbook.",
+   "failureLine": "If the page falls shut, show it. Remove implied support and explain the tested book’s dimensions."
+  },
+  {
+   "id": "BC-UGC-014",
+   "product": "TrackTab / Consideration — Which case has the orange loop?",
+   "description": "Bright removable fabric marker for a suitcase handle. Check attachment and compatibility on the selected handle.",
+   "audience": "Traveller finding a case in a shared hallway • Consideration • search at real distance",
+   "psychology": "The viewer can play before the product is named. Distance and a final wide view prevent the macro shot doing all the work.",
+   "hooks": [
+    "Which case has the orange loop?",
+    "Can you see it from the door?",
+    "Three dark bags. One small difference.",
+    "What gave that case away?",
+    "Check the handle on the middle one."
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 29,
+   "script": "Which case has the orange loop? Take a second. They’re all pretty similar from back here. Here it is. This little strip is TrackTab. See how it wraps around the grip? Now I’m back at the door. Any easier to spot? Check how much grip your handle has to spare.",
+   "lineage": [
+    "BC-HP-005",
+    "BC-VS-003"
+   ],
+   "sourceAd": "S14V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "Which case has the orange loop?",
+     "picture": "Three cases in one wide frame. No early arrow or product close-up.",
+     "onScreen": "Pick one"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "Take a second. They’re all pretty similar from back here.",
+     "picture": "Stay put. Pause for a real search before indicating the actual location.",
+     "onScreen": "Look again"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "Here it is. This little strip is TrackTab.",
+     "picture": "Move close and tilt towards the attachment. Keep case seam visible.",
+     "onScreen": "Handle marker"
+    },
+    {
+     "seconds": "14–19",
+     "spoken": "See how it wraps around the grip?",
+     "picture": "Show real closure from the side. No added click.",
+     "onScreen": "How it fits"
+    },
+    {
+     "seconds": "19–24",
+     "spoken": "Now I’m back at the door. Any easier to spot?",
+     "picture": "Return to marked position with all cases undisturbed.",
+     "onScreen": "Original view"
+    },
+    {
+     "seconds": "24–29",
+     "spoken": "Check how much grip your handle has to spare.",
+     "picture": "Frame the width guide beside an empty handle.",
+     "onScreen": "Measure the grip"
+    }
+   ],
+   "camera": "Use consenting friends’ unmarked cases at home. Keep exposure locked. Record actual distance and show any occlusion. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 2.00 words per second. Rehearse with the prop and extend the shot if needed.",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "Check how much grip your handle has to spare.",
+   "plannedWords": 50,
+   "inspiration": "Give the audience a fair unmarked search. Return to original distance, then show the attachment. Do not let the close-up stand in for distance.",
+   "failureLine": "If the tab disappears behind the handle, report that angle. Do not brighten or reposition it mid-test."
+  },
+  {
+   "id": "BC-UGC-015",
+   "product": "ParkPatch / Sample request — Which grey works in this tiny van?",
+   "description": "Removable fabric swatch kit for choosing a camper curtain. Verify textile codes, sample size and order route.",
+   "audience": "Van owner choosing between shades • Sample request • situation to informed choice",
+   "psychology": "The van motivates the comparison. Real changes in light replace unsupported assurances about comfort or performance.",
+   "hooks": [
+    "Which grey works in this tiny van?",
+    "Same window. Why do these look different?",
+    "Hold that sample up by the bunk.",
+    "Can you spot the warmer grey?",
+    "Before you choose curtains, open the door."
+   ],
+   "recommendedHook": 1,
+   "plannedSeconds": 29,
+   "script": "Which grey works in this tiny van? Here are the ParkPatch samples beside the window. I’ll bring them down here where the pillow goes. Which one would you put next to that timber? I’d want to see them in the actual van. Ask for both samples and try them by your own window.",
+   "lineage": [
+    "BC-CP-006",
+    "BC-CV-003",
+    "BC-CV-005"
+   ],
+   "sourceAd": "S15V",
+   "filming": [
+    {
+     "seconds": "0–4",
+     "spoken": "Which grey works in this tiny van?",
+     "picture": "Wide bunk and window. Hold both coded swatches together.",
+     "onScreen": "Two greys"
+    },
+    {
+     "seconds": "4–9",
+     "spoken": "Here are the ParkPatch samples beside the window.",
+     "picture": "Keep identifiers visible and hold the pair still.",
+     "onScreen": "Window light"
+    },
+    {
+     "seconds": "9–14",
+     "spoken": "I’ll bring them down here where the pillow goes.",
+     "picture": "Follow the pair without swapping sides. Avoid colour effects.",
+     "onScreen": "Beside the bunk"
+    },
+    {
+     "seconds": "14–19",
+     "spoken": "Which one would you put next to that timber?",
+     "picture": "Pause near timber. Leave preference open.",
+     "onScreen": "Same swatches"
+    },
+    {
+     "seconds": "19–24",
+     "spoken": "I’d want to see them in the actual van.",
+     "picture": "Return to neutral daylight. Show labels clearly.",
+     "onScreen": "Screens vary"
+    },
+    {
+     "seconds": "24–29",
+     "spoken": "Ask for both samples and try them by your own window.",
+     "picture": "End on verified request option and identifiers. Do not imply free.",
+     "onScreen": "Request samples"
+    }
+   ],
+   "camera": "Park securely. Keep the phone fixed inside. Disable automatic white balance changes. Record actual lighting conditions. Explain the task, then let the creator choose their wording and eyeline. Verify every result-dependent line against the uncut take. If inconclusive, state what is still unknown.",
+   "edit": "Vertical 9:16. Keep critical details clear of platform controls. Use ambient sound around the answer. Do not cut across proof if sequence or timing matters. Peak planned rate is 2.20 words per second. Rehearse with the prop and extend the shot if needed. If the shades look identical on screen, say so. Recommend comparing real samples in the intended",
+   "verification": "Confirm the real variant and approved use, permissions, paid disclosure, result and CTA. Deliver a clean vertical master, captioned version and uncut evidence take. This fictional exercise is separate from benchmarks and is not approved advertising.",
+   "closing": "Ask for both samples and try them by your own window.",
+   "plannedWords": 53,
+   "inspiration": "Use the room to decide between samples. Reserve preference for the viewer. If verified, show the request option as a small overlay while the samples return to the window.",
+   "failureLine": "If the shades look identical on screen, say so. Recommend comparing real samples in the intended space."
+  }
+ ]
+}

@@ -74,6 +74,8 @@ export const Concept = z.object({
   /** Direction mode only: the four axes that make concepts genuinely different, and a viewer moment phrased as a question or hypothesis. */
   title: z.string().optional(), motivation_id: z.string().optional(), viewer_moment: z.string().optional(), story_shape: z.string().optional(), opening_family: z.string().optional(), payoff_type: z.string().optional(),
   technique_use: z.object({ technique: z.string(), applies_as: z.string().default("") }).optional(),
+  /** Experimental intelligence only: the hook-to-payoff promise record and the feature-to-benefit chain. Absent in the default engine. */
+  promise: PromiseRecord.optional(), f2b: Chain.optional(),
 });
 export type Concept = z.infer<typeof Concept>;
 
@@ -85,6 +87,8 @@ export const DirectOut = z.object({
 export type DirectOut = z.infer<typeof DirectOut>;
 
 import { hasAction } from "../craft.js";
+import { PromiseRecord } from "../intelligence/payoff.js";
+import { Chain } from "../intelligence/translate.js";
 import { checkDiversity, type DConcept } from "../direction/diversity.js";
 import type { MotivationOffer } from "../direction/motivation.js";
 

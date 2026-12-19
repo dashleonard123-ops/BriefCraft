@@ -50,3 +50,15 @@ npm run test:research    # library and integration tests (offline)
 ## Preparing for research batch 002
 
 Batch 002 is expected to bring natural dialogue principles, emotional storytelling, feature-to-benefit translation, hook-to-payoff relationships, worked teaching examples and creator performance techniques. The architecture is ready; **no batch-002 content exists**. See `docs/research/BATCH_002_ARCHITECTURE.md`. In short: `categories.json` maps categories to stages; bindings have `stages`; `teaching/` holds original worked examples (origin `manual` or a named preserved excerpt); `benchmarks/` holds evaluation examples that must declare `neverShownToModels: true` and may not share text with a teaching example; a source needs a real locator and an access date.
+
+## Batch 002 additions (experimental)
+
+Batch 002 added three more kinds of file, all read by the same registry and all kept apart from the knowledge entries:
+
+| File | What it is | Edited by |
+|---|---|---|
+| `teaching/BC-BATCH-NNN.json` | Worked teaching examples in the researcher's shape (`weakScript`, `improvedScript`, reasons, restrictions). Never benchmarks | The researcher |
+| `links/BC-BATCH-NNN.json` | Engineering links: which shared creative **challenge** each worked example teaches (pattern, techniques, specific product signals, its own words). Selection is by challenge, never by industry | Engineering |
+| `hookpayoff/BC-BATCH-NNN.json` | Hook-to-payoff rules and scenarios used by the experimental payoff checks | The researcher |
+
+Bindings gained `role: "craft"` (writer/filming aids), `needs` (offer, destination), `lessonOverlap` (a V2 lesson card the technique stands in for) and `stages`. See `docs/research/batch-002/REPORT.md`, `BINDING_REVIEW.md` and `LIVE_EXPERIMENT_PLAN.md`. The runtime pieces live in `src/engine/research/examples.ts` and `src/engine/intelligence/`, and switch on only with `V2Options.intelligence` (or `BRIEFCRAFT_INTELLIGENCE=experimental`) together with the research option.
