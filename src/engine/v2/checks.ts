@@ -6,6 +6,7 @@ import type { BriefInput } from "../schema.js";
 import type { Derived } from "./derive.js";
 import { flag, type Flag } from "./flags.js";
 import { inventedExperience, splitSentences } from "./speech.js";
+import { stripQualifiedMaximum, usesDerived } from "./semantics.js";
 import { credits, expressesListedPrice, expressesMaximum, expressesPerUse, hedged, performsArithmetic, promisesToViewer } from "./semantics.js";
 import { MARKETING } from "./facts.js";
 import { recommendedDuration, slotsWindow, wordsIn, type Slot } from "./timing.js";
@@ -14,18 +15,8 @@ export type BeatRow = { id: string; start: number; end: number; delivery: string
 export type HookRow = { says: string; camera: string; on_screen_text: string };
 export type ShotRow = { n: number; action: string; edit_note?: string; start?: number };
 
-const UNITS_W: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
-const TENS_W: Record<string, number> = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
-const NUM_WORD = new RegExp(`\\b(?:(?:${Object.keys(UNITS_W).join("|")}|${Object.keys(TENS_W).join("|")})(?:[- ](?:${Object.keys(UNITS_W).slice(1, 10).join("|")}))?(?: hundred(?:(?: and)? (?:${Object.keys(UNITS_W).join("|")}|${Object.keys(TENS_W).join("|")})(?:[- ](?:${Object.keys(UNITS_W).slice(1, 10).join("|")}))?)?)?|hundred)\\b`, "gi");
-const small = (w: string): number => { const [a, b] = w.split(/[- ]/); return (TENS_W[a] ?? UNITS_W[a] ?? 0) + (b ? UNITS_W[b] ?? 0 : 0); };
-/** Spoken numbers to digits: "thirty" 30, "twenty five" 25, "five hundred" 500, "a hundred and twenty" is left alone. */
-export const digits = (s: string) => s.replace(NUM_WORD, (m) => {
-  const lower = m.toLowerCase();
-  const h = lower.match(/^(.+?) hundred(?: (?:and )?(.+))?$/);
-  if (h) return String(small(h[1]) * 100 + (h[2] ? small(h[2]) : 0));
-  if (lower === "hundred") return "100";
-  return String(small(lower));
-}).replace(/(\d+) point (\d)\b/gi, "$1.$2");
+export { digits, knownNumbers } from "./numbers.js";
+import { digits, knownNumbers } from "./numbers.js";
 
 const CONTAINER = /\b(?:one|a|an|1|half a|two|2|a couple of)\s+((?:\w+\s+){0,2})(cap(?:ful)?s?|scoops?(?:ful)?|squirts?|pumps?|spoonfuls?|teaspoons?|tablespoons?|cups?|lids?|dollops?|glugs?|splash(?:es)?)\b/i;
 /** A measured amount in any common spelling of the unit ("35ml", "1 litre", "250 grams", "8 fl oz"). */
@@ -63,7 +54,7 @@ export function interpretationFlags(strings: Strings, beats: BeatRow[], ledger: 
   for (const { target, text, kind } of strings) {
     const m = text.match(CONTAINER);
     if (m && hasMeasure && !MEASURING.test(m[1]) && !new RegExp(`\\b${m[2].replace(/s$/, "")}`, "i").test(facts)) out.push(flag("unsupported_dosage", kind === "direction" ? "review" : "block", target, m[0]));
-    for (const i of interpretationIssues([{ says: text }], ledger))
+    for (const i of interpretationIssues([{ says: stripQualifiedMaximum(text) }], ledger))
       if (i.code === "unsupported_performance" || i.code === "unsupported_availability") out.push(flag(i.code, kind === "direction" ? "review" : "block", target, (i.message.match(/"([^"]+)"/) ?? [])[1] ?? text));
     for (const s of statements(digits(text))) {
       for (const c of quantity) {
@@ -98,7 +89,8 @@ export function interpretationFlags(strings: Strings, beats: BeatRow[], ledger: 
     const others = (d.statement.match(/\d+(?:\.\d+)?/g) ?? []).filter((x) => x !== d.value);
     const hasValue = (s: string) => new RegExp(`(?<![\\d.])${d.value.replace(".", "\\.")}(?![\\d])`).test(s);
     const spokenCalc = statements(digits(spokenAll)).some((s) => hasValue(s) && performsArithmetic(s));
-    const shownCalc = beats.some((b) => /[÷×=]|\bdivid/i.test(b.on_screen_text) && hasValue(digits(b.on_screen_text)));
+    // The calculation counts as shown only when it is THIS figure's own sum: its operands, or its result beside one operand. A price sum is not the size-and-dose sum.
+    const shownCalc = beats.some((b) => /[÷×=]|\bdivid/i.test(b.on_screen_text) && hasValue(digits(b.on_screen_text)) && usesDerived(d, b.on_screen_text));
     const used = d.kind === "uses_from_size_and_dose" ? spokenCalc || shownCalc : /\b(cents?|pence)\b|\b0\.\d{2}\b/i.test(digits(spokenAll)) && d.kind === "cost_per_use";
     const met = d.qualifier === "maximum" ? expressesMaximum(everything) : d.qualifier === "per_use" ? expressesPerUse(everything) : expressesListedPrice(everything);
     if (used && !met && !new RegExp(d.qualifier_pattern, "i").test(everything)) out.push(flag("derived_unqualified", "block", "brief", d.statement));
@@ -121,7 +113,7 @@ export function hookGate(says: string, vocab: Set<string>, facts: string[], inpu
   const simple = fourS(plain, vocab).simple;
   if (!simple) reasons.push("words are not plain enough");
   if (!f.superClear) reasons.push("carries more than one idea");
-  if (unsupportedClaims(digits(says), facts).length) reasons.push("claims something no fact supports");
+  if (unsupportedClaims(digits(says, knownNumbers(facts.join(" "))), facts).length) reasons.push("claims something no fact supports");
   if (inventedExperience(says).length || checkInventedTestimonials([{ says }], input).length || checkInventedUrgency([{ says }], input).length || checkInventedResults([{ says }], input).length) reasons.push("invents history, proof, urgency or a result");
   return { pass: reasons.length === 0, reasons, stakes: f.stakes };
 }
@@ -130,14 +122,17 @@ export function hookGate(says: string, vocab: Set<string>, facts: string[], inpu
 export function hardFlags(c: { beats: BeatRow[]; hooks: HookRow[]; shots: ShotRow[]; ledger: readonly ClaimRecord[]; derived: readonly Derived[]; input: BriefInput; seconds: number; slots: Slot[]; leadOk: boolean; ledgerProblems?: string[]; proof?: string }): Flag[] {
   const out: Flag[] = [];
   const idOf = (n: number) => c.beats[n - 1]?.id ?? "brief";
-  const asLine = (b: BeatRow) => ({ says: digits(b.says), start: b.start, end: b.end, delivery: b.delivery as "to_camera", camera: b.camera, on_screen_text: b.on_screen_text, broll: "", delivery_notes: "" });
+  const known = knownNumbers([...c.ledger.filter((x) => x.status === "verified" || x.status === "customer_supplied").map((x) => `${x.statement} ${x.evidence.quote}`), ...c.derived.map((d) => d.statement)].join(" "));
+  const asLine = (b: BeatRow) => ({ says: digits(b.says, known), start: b.start, end: b.end, delivery: b.delivery as "to_camera", camera: b.camera, on_screen_text: b.on_screen_text, broll: "", delivery_notes: "" });
   const lines = c.beats.map(asLine);
   const spoken = c.beats.filter((b) => b.says.trim());
   const facts = c.ledger.filter((x) => x.status === "verified" || x.status === "customer_supplied").map((x) => x.statement);
 
   out.push(...interpretationFlags(allStrings(c.beats, c.hooks, c.shots), c.beats, c.ledger, c.derived));
   // The legacy precision guards, kept: unsupported product claims in dialogue.
-  for (const i of checkDialogueClaims(lines, facts)) out.push(flag("unsupported_claim", "block", idOf(Number(i.message.match(/^Beat (\d+)/)?.[1])), i.message.match(/says (.+?), which/)?.[1] ?? ""));
+  // A figure the code calculated (with its qualifications checked separately) is supported, so quoting it is not an unsupported claim.
+  const supportedFacts = [...facts, ...c.derived.map((d) => d.statement)];
+  for (const i of checkDialogueClaims(lines, supportedFacts)) out.push(flag("unsupported_claim", "block", idOf(Number(i.message.match(/^Beat (\d+)/)?.[1])), i.message.match(/says (.+?), which/)?.[1] ?? ""));
   for (const b of spoken) {
     for (const m of inventedExperience(b.says)) out.push(flag("invented_experience", "block", b.id, m));
     const one = [{ says: b.says }];

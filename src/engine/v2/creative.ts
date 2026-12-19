@@ -82,14 +82,24 @@ export function demoFlags(shots: ShotLine[], beats: BeatRow[], concept: Concept,
   return out;
 }
 
-export function dialogueFlags(beats: BeatRow[], concept: Concept): Flag[] {
+/** A command is a sentence: "Type your own guess." */
+const IMPERATIVE = /^(?:go|type|pour|tip|write|read|check|mark|keep|flip|tell|grab|open|hold|try|run|measure|add|put|start|press|look|pick|find|choose|compare|do|take|use|fold|clip|tap|scan|set|turn|watch|stop|leave|click|share|save|send|plug|fill|wipe)\b/i;
+/** "1050 divided by 35 equals 30" has its verb in the operator. */
+const COPULA_MATH = /\b(?:equals?|divided by|multiplied by|times|plus|minus|adds? up to|comes? to|works? out)\b/i;
+/** A short label line is a read list item only when the sentence before it opens a reading ("here's the list", "it says:"). */
+const READ_LEAD = /\b(?:list|label|ingredients?|reads?|says?|includes?|contains?)\b|:\s*$/i;
+const FACT_STOP = new Set(["the", "a", "an", "and", "or", "of", "for", "to", "in", "on", "is", "it", "its"]);
+/** A short noun phrase that reproduces the supplied facts' own words is a read label line ("Rain water."), not a broken sentence. */
+const quotesFacts = (s: string, factText: string) => { if (!factText) return false; const w = s.toLowerCase().match(/[a-z]+/g)?.filter((x) => !FACT_STOP.has(x)) ?? []; return w.length > 0 && w.length <= 6 && w.every((x) => factText.includes(x.replace(/s$/, ""))); };
+
+export function dialogueFlags(beats: BeatRow[], concept: Concept, factText = ""): Flag[] {
   const out: Flag[] = [];
   const spoken = beats.filter((b) => b.says.trim() && b.purpose !== "hook");
   for (const b of spoken) {
     const sentences = splitSentences(b.says);
-    for (const s of sentences) {
+    for (const [si, s] of sentences.entries()) {
       const w = wordsIn(s);
-      if (w > 0 && w <= 7 && !/\?\s*$/.test(s.trim()) && !PRONOUN.test(s) && !VERB.test(s) && !CONNECTIVE.test(s.trim())) out.push(flag("fragment_line", "review", b.id, s.trim()));
+      if (w > 0 && w <= 7 && !/\?\s*$/.test(s.trim()) && !PRONOUN.test(s) && !VERB.test(s) && !CONNECTIVE.test(s.trim()) && !IMPERATIVE.test(s.trim()) && !COPULA_MATH.test(s) && !(si > 0 && READ_LEAD.test(sentences[si - 1]) && quotesFacts(s, factText))) out.push(flag("fragment_line", "review", b.id, s.trim()));
     }
   }
   const m = speechMetrics(beats.map((b) => ({ id: b.id, says: b.says, start: b.start, end: b.end })));

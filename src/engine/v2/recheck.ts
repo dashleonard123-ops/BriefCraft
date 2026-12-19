@@ -22,7 +22,7 @@ export function recheckV2(b: Brief) {
   const supported = (b.ledger ?? []).filter((c) => c.status === "verified" || c.status === "customer_supplied").map((c) => c.statement);
   const vocab = productVocabulary({ name: b.product?.name, brand: b.product?.brand, category: b.product?.category, facts: supported });
   const lead = b.hooks![b.lead_hook_index];
-  const leadOk = !!lead && hookGate(lead.says, vocab, supported, b.input, [...new Set(`${b.product?.brand ?? ""} ${b.product?.name ?? ""}`.match(/[A-Z][A-Za-z-]{3,}/g) ?? [])].filter((w) => !(b.product?.category ?? "").toLowerCase().includes(w.toLowerCase()))).pass;
+  const leadOk = !!lead && hookGate(lead.says, vocab, [...supported, ...(v.derived ?? []).map((d) => d.statement)], b.input, [...new Set(`${b.product?.brand ?? ""} ${b.product?.name ?? ""}`.match(/[A-Z][A-Za-z-]{3,}/g) ?? [])].filter((w) => !(b.product?.category ?? "").toLowerCase().includes(w.toLowerCase()))).pass;
   const concept = b.concept ? Concept.safeParse(b.concept) : undefined;
   const shotRows = b.shots!.map((s) => ({ n: s.n, action: s.action, edit_note: s.edit_note, start: Number(s.timestamp.split("-")[0]) }));
   let flags: Flag[] = hardFlags({
@@ -32,7 +32,7 @@ export function recheckV2(b: Brief) {
   if (concept?.success) {
     const kind = productKind(b.product?.name ?? "", supported.join(" "), b.product?.category ?? "");
     const lines: ShotLine[] = b.shots!.map((s) => { const [x, y] = s.timestamp.replace("s", "").split("-").map(Number); return { n: s.n, start: x, end: y, action: s.action, framing: s.framing, placement: s.product_placement, props: s.props }; });
-    flags = [...flags, ...dialogueFlags(rows, concept.data), ...shotFlags(lines, { concept: concept.data, beats: rows, seconds: b.script!.target_seconds, name: b.product?.name ?? "" }), ...demoFlags(lines, rows, concept.data, kind), ...borrowedFlags(rows, (v.research?.offered ?? []).map((o) => o.id), vocab)];
+    flags = [...flags, ...dialogueFlags(rows, concept.data, supported.join(" ").toLowerCase()), ...shotFlags(lines, { concept: concept.data, beats: rows, seconds: b.script!.target_seconds, name: b.product?.name ?? "" }), ...demoFlags(lines, rows, concept.data, kind), ...borrowedFlags(rows, (v.research?.offered ?? []).map((o) => o.id), vocab)];
   }
   // Editor notes stay only while the words they quoted are still in the script.
   const text = rows.map((r) => `${r.says} ${r.on_screen_text}`).join(" ").toLowerCase();

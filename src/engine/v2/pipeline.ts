@@ -205,7 +205,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     // ---- hooks: eligibility first, then ranking. An invalid hook never ships because five were asked for. -------------
     onProgress("Writing hooks");
     const hookGateFull = (says: string, h?: HookRow) => {
-      const g = hookGate(says, vocab, spokenFacts, input, brandWords);
+      const g = hookGate(says, vocab, [...spokenFacts, ...derived.map((d) => d.statement)], input, brandWords);
       const reasons = [...g.reasons];
       if (readsLikeATitle(says)) reasons.push("reads like a title, not something a person says");
       const extra = interpretationFlags(allStrings([], [{ says, camera: h?.camera ?? "", on_screen_text: h?.on_screen_text ?? "" }], []), [], brief.ledger!, derived);
@@ -261,6 +261,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
         if (w.beats.map((b) => b.id).join() !== slots.map((s) => s.id).join()) p.push(`Return exactly these beat ids in order: ${slots.map((s) => s.id).join(", ")}.`);
         if (!single && w.shots.length < minS) p.push(`You gave ${w.shots.length} shot${w.shots.length === 1 ? "" : "s"}. Give ${minS} to ${maxS}, each with a different job, together showing the demonstration step by step.`);
         if (w.shots.length > maxS) p.push(`You gave ${w.shots.length} shots. Give at most ${maxS}.`);
+        for (const sl of slots) if (sl.purpose === "observation" && (w.beats.find((b) => b.id === sl.id)?.says ?? "").trim()) p.push(`${sl.id} is the creator's own words, said after the demonstration. Leave "says" empty for ${sl.id}.`);
         return p;
       },
     }) as z.infer<typeof WriteOut>;
@@ -276,7 +277,11 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const shotLines: ShotLine[] = shots.map((s) => { const [a, b] = s.timestamp.replace("s", "").split("-").map(Number); return { n: s.n, start: a, end: b, action: s.action, framing: s.framing, placement: s.product_placement, props: s.props }; });
     const ctx = () => ({ hooks: hookRows, shots: shots.map((s) => ({ n: s.n, action: s.action, edit_note: s.edit_note, start: Number(s.timestamp.split("-")[0]) })), ledger: brief.ledger!, derived, input, seconds: input.duration_s, slots, leadOk, ledgerProblems: brief.meta.ledger_problems, proof: concept.demo });
     /** Everything code can check about a script: facts first, then the writing, the shots and the demonstration. */
-    const collect = (rows: BeatRow[]): Flag[] => [...hardFlags({ beats: rows, ...ctx() }), ...dialogueFlags(rows, concept), ...shotFlags(shotLines, { concept, beats: rows, seconds: input.duration_s, name: read.product.name }), ...demoFlags(shotLines, rows, concept, kind), ...(offers.length ? borrowedFlags(rows, offers.map((o) => o.r.entry.id), vocab) : [])];
+    // What the model wrote in a slot reserved for the creator is set aside, never shown as dialogue, but it is recorded and flagged so it is not silently lost.
+    const discarded: Record<string, string> = Object.fromEntries(slots.filter((sl) => sl.purpose === "observation").map((sl) => [sl.id, (written.beats.find((b) => b.id === sl.id)?.says ?? "").trim()]).filter(([, t]) => t));
+    if (Object.keys(discarded).length) v2.observation_discarded = discarded;
+    const obsFlags: Flag[] = Object.entries(discarded).map(([id, t]) => flag("observation_slot_written", "note", id, `${t.split(/\s+/).length} words`));
+    const collect = (rows: BeatRow[]): Flag[] => [...obsFlags, ...hardFlags({ beats: rows, ...ctx() }), ...dialogueFlags(rows, concept, `${spokenFacts.join(" ")} ${derived.map((d) => d.statement).join(" ")}`.toLowerCase()), ...shotFlags(shotLines, { concept, beats: rows, seconds: input.duration_s, name: read.product.name }), ...demoFlags(shotLines, rows, concept, kind), ...(offers.length ? borrowedFlags(rows, offers.map((o) => o.r.entry.id), vocab) : [])];
     let flags: Flag[] = collect(rows3);
     hasScript = true;
 

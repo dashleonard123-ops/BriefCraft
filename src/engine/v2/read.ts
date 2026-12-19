@@ -51,7 +51,11 @@ export function explainSchema(issues: ZodIssue[], raw: unknown, topKeys: readonl
 export function normaliseDirect(raw: unknown): { value: unknown; note?: string } {
   if (!raw || typeof raw !== "object") return { value: raw };
   const r = raw as Record<string, any>;
-  if (!Array.isArray(r.concepts) || r.concepts.length <= 3) return { value: raw };
+  // A story list written as "hook: Creator leans in" is the beat name plus a description; keep the name, record that it was normalised.
+  const BEATS = ["hook", "setup", "proof", "turn", "observation", "payoff", "next_step"];
+  let storyNote: string | undefined;
+  if (Array.isArray(r.concepts)) for (const c of r.concepts) if (c && Array.isArray(c.story)) c.story = c.story.map((x: unknown) => { const m = typeof x === "string" ? x.match(/^\s*([a-z_]+)\s*:/i) : null; if (m && BEATS.includes(m[1].toLowerCase()) && !BEATS.includes(String(x))) { storyNote = "story steps were written as descriptions; the beat names were kept"; return m[1].toLowerCase(); } return x; });
+  if (!Array.isArray(r.concepts) || r.concepts.length <= 3) return { value: raw, ...(storyNote ? { note: storyNote } : {}) };
   const rec = r.concepts.find((c: any) => c?.id === r.recommended) ?? r.concepts[0];
   const rest = r.concepts.filter((c: any) => c !== rec).slice(0, 2);
   return { value: { ...r, concepts: [rec, ...rest] }, note: `${r.concepts.length} concepts were given; the recommended one and the first ${rest.length} others were kept` };

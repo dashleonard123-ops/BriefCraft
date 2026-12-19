@@ -38,3 +38,26 @@ export const promisesToViewer = (s: string) => /\byou(?:'ll| will| are going to|
 
 /** Words an honest creator uses to treat something as a test rather than a result. */
 export const honestTest = (s: string) => /\b(?:let'?s see|let me see|see if|see whether|find out|check (?:if|whether)|i wonder|we'?ll see|test(?:ing)?|try(?:ing)?)\b/i.test(s);
+
+// ---- a stated maximum is not a claim ------------------------------------------------------------------------------------
+/** Absolute claims that stay blocked: "works for every load", "every load comes out clean". */
+const BLOCKED_ABSOLUTE = /\b(?:works?|good|fine|enough|right|suits?)\s+(?:for|on|in)\s+every\s+(?:load|wash|use)\b|\bevery\s+(?:load|wash)\s+(?:comes?|is|gets|will|does)\b|\bcleans?\s+every\b/i;
+/** "...if every load uses the maximum": the listing's own maximum, restated as the condition of a calculation. */
+const QUALIFIED_MAX = /\b(?:if|when|assuming|provided|unless|only if|as long as)\b[^.?!]{0,40}\bevery\s+(?:load|wash|use)\b[^.?!]{0,40}\b(?:uses?|takes?|needs?|is)\b[^.?!]{0,30}\b(?:the\s+)?(?:full\s+|whole\s+)?(?:max(?:imum)?|most|upper limit|\d+\s?ml|[a-z-]+\s?(?:ml|millilit\w+))\b/i;
+export const isQualifiedMaximum = (sentence: string) => QUALIFIED_MAX.test(sentence) && !BLOCKED_ABSOLUTE.test(sentence);
+/** Remove the sentences that only restate the maximum as a condition, before the result-claim check reads the text. */
+export function stripQualifiedMaximum(text: string): string {
+  return (text.match(/[^.!?]+[.!?]*/g) ?? [text]).filter((s) => !isQualifiedMaximum(s)).join("").trim();
+}
+
+/**
+ * A calculated figure is "used" only by its own arithmetic: all its operands, or its result beside at least one operand.
+ * A different sum with a division sign (a price over a count) is not the size-and-dose calculation.
+ */
+export function usesDerived(d: { statement: string }, text: string): boolean {
+  const nums = (d.statement.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  if (nums.length < 2) return true;
+  const result = nums[nums.length - 1], operands = nums.slice(0, -1);
+  const have = new Set((text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number));
+  return operands.every((o) => have.has(o)) || (have.has(result) && operands.some((o) => have.has(o)));
+}
