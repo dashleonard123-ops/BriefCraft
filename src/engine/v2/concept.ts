@@ -71,6 +71,8 @@ export const Concept = z.object({
   may_not_claim: z.array(z.string()).default([]),
   lesson_use: z.object({ lesson: z.string(), principle: z.string().default(""), applies_as: z.string().default(""), shown_in_beat: z.number().int().optional() }),
   /** Optional: a research-library technique the concept builds on. Present only when the research option is on. */
+  /** Direction mode only: the four axes that make concepts genuinely different, and a viewer moment phrased as a question or hypothesis. */
+  motivation_id: z.string().optional(), viewer_moment: z.string().optional(), story_shape: z.string().optional(), opening_family: z.string().optional(), payoff_type: z.string().optional(),
   technique_use: z.object({ technique: z.string(), applies_as: z.string().default("") }).optional(),
 });
 export type Concept = z.infer<typeof Concept>;
@@ -78,19 +80,22 @@ export type Concept = z.infer<typeof Concept>;
 export const DirectOut = z.object({
   concepts: z.array(Concept).min(1).max(3),
   recommended: str,
-  hooks: z.array(z.object({ says: str, camera: str, on_screen_text: z.string().default(""), angle: str })).min(3).max(6),
+  hooks: z.array(z.object({ says: str, camera: str, on_screen_text: z.string().default(""), angle: z.string().default(""), concept: z.string().optional() })).min(3).max(9),
 });
 export type DirectOut = z.infer<typeof DirectOut>;
 
 import { hasAction } from "../craft.js";
+import { checkDiversity, type DConcept } from "../direction/diversity.js";
+import type { MotivationOffer } from "../direction/motivation.js";
 
 /** Structural validation of the model's concepts against the evidence. Returns problems, never prose that reaches a creator. */
-export function validateConcepts(out: DirectOut, validIds: ReadonlySet<string>, offered: ReadonlySet<string>, lessonIds: ReadonlySet<string>, techniqueIds: ReadonlySet<string> = new Set()): string[] {
+export function validateConcepts(out: DirectOut, validIds: ReadonlySet<string>, offered: ReadonlySet<string>, lessonIds: ReadonlySet<string>, techniqueIds: ReadonlySet<string> = new Set(), menu?: readonly MotivationOffer[]): string[] {
   const problems: string[] = [];
   const angles = new Set<string>();
   for (const c of out.concepts) {
     if (!offered.has(c.angle)) problems.push(`Concept ${c.id} uses the angle "${c.angle}", which was not offered for this product. Choose from: ${[...offered].join(", ")}.`);
-    if (angles.has(c.angle)) problems.push(`Concept ${c.id} repeats the angle "${c.angle}". The three concepts must use different angles.`);
+    // In direction mode, difference is judged on motivation, shape, opening and payoff (below), not on the angle label alone.
+    if (angles.has(c.angle) && !menu) problems.push(`Concept ${c.id} repeats the angle "${c.angle}". The three concepts must use different angles.`);
     angles.add(c.angle);
     const bad = c.basis.filter((b) => !validIds.has(b));
     if (bad.length) problems.push(`Concept ${c.id} cites ${bad.join(", ")}, which are not supported facts. Cite only the fact ids you were given.`);
@@ -99,6 +104,7 @@ export function validateConcepts(out: DirectOut, validIds: ReadonlySet<string>, 
     if (c.technique_use && c.technique_use.technique !== "none" && !techniqueIds.has(c.technique_use.technique)) problems.push(`Concept ${c.id}: technique "${c.technique_use.technique}" was not offered. Use an offered technique id or "none".`);
     if (c.story[0] !== "hook" || c.story.at(-1) !== "next_step") problems.push(`Concept ${c.id}: the story must begin with "hook" and end with "next_step".`);
   }
+  if (menu) problems.push(...checkDiversity(out.concepts as unknown as DConcept[], menu));
   if (!out.concepts.some((c) => c.id === out.recommended)) problems.push(`"recommended" must be one of the concept ids.`);
   return problems;
 }

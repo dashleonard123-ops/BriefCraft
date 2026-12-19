@@ -1,0 +1,414 @@
+{
+ "schemaVersion": "1.0.0",
+ "note": "Consumer motivations are hypotheses about a kind of viewer, never facts about a person. Each entry says what verified facts can honestly pay it off, what it may say, and what it must never extend to. Edit this file to add or change a motivation; tests check the shape.",
+ "motivations": [
+  {
+   "id": "saving_money",
+   "name": "Saving money",
+   "family": "money_time",
+   "rational": true,
+   "momentSeeds": [
+    "What does one use actually cost?",
+    "Is the price per use worth working out?"
+   ],
+   "payoff": {
+    "allOf": [
+     "price"
+    ],
+    "anyOf": [
+     "derivable",
+     "quantity"
+    ]
+   },
+   "open": false,
+   "blockedWhen": [],
+   "safeForm": "an on-paper sum from the listed price and the listed count, with every qualification said",
+   "never": "cheap, a deal, better value, a comparison, or any promise that it saves the viewer money",
+   "shapes": [
+    "guess_then_reveal",
+    "explain_to_a_friend"
+   ]
+  },
+  {
+   "id": "saving_time",
+   "name": "Saving time",
+   "family": "money_time",
+   "rational": true,
+   "momentSeeds": [
+    "How long does the real task take?"
+   ],
+   "payoff": [
+    {
+     "anyOf": [
+      "steps",
+      "instruction"
+     ]
+    },
+    {
+     "kinds": [
+      "software"
+     ],
+     "anyOf": [
+      "observable_result"
+     ]
+    }
+   ],
+   "open": true,
+   "blockedWhen": [
+    "health",
+    "children"
+   ],
+   "safeForm": "film the real task with a visible clock and say what the clock shows",
+   "never": "any time saved, or a figure that the facts do not state and the footage does not show",
+   "shapes": [
+    "moment_first",
+    "guess_then_reveal"
+   ]
+  },
+  {
+   "id": "convenience",
+   "name": "Convenience",
+   "family": "ease",
+   "rational": true,
+   "momentSeeds": [
+    "Is there an easier way to do this one step?"
+   ],
+   "payoff": {
+    "anyOf": [
+     "constraint",
+     "placement",
+     "steps",
+     "capacity",
+     "choice_options",
+     "variants"
+    ]
+   },
+   "open": false,
+   "blockedWhen": [],
+   "safeForm": "show one effortless step the facts describe",
+   "never": "easiest, effortless or no work, unless a fact says so",
+   "shapes": [
+    "moment_first",
+    "visual_first"
+   ]
+  },
+  {
+   "id": "frustration_avoidance",
+   "name": "Frustration avoidance",
+   "family": "ease",
+   "rational": true,
+   "momentSeeds": [
+    "Ever not sure about this one step?",
+    "What usually goes wrong here?"
+   ],
+   "payoff": {
+    "anyOf": [
+     "constraint",
+     "quantity",
+     "condition",
+     "steps",
+     "instruction"
+    ]
+   },
+   "open": false,
+   "blockedWhen": [
+    "health",
+    "children"
+   ],
+   "safeForm": "voice the annoyance as a question, then show the stated fact that addresses it",
+   "never": "saying the viewer suffers it, or promising it goes away",
+   "shapes": [
+    "moment_first",
+    "objection_then_evidence"
+   ]
+  },
+  {
+   "id": "curiosity",
+   "name": "Curiosity",
+   "family": "knowledge",
+   "rational": false,
+   "momentSeeds": [
+    "What is the strangest thing in this?",
+    "What is the one detail most people skip?"
+   ],
+   "payoff": {
+    "anyOf": [
+     "surprising",
+     "ingredients",
+     "derivable",
+     "visual",
+     "rich_facts"
+    ]
+   },
+   "open": false,
+   "blockedWhen": [],
+   "safeForm": "a specific unusual detail from the facts, shown and resolved within seconds",
+   "never": "saying what the detail does or means for results",
+   "shapes": [
+    "list_read",
+    "unexpected_detail"
+   ]
+  },
+  {
+   "id": "confidence",
+   "name": "Confidence",
+   "family": "confidence",
+   "rational": false,
+   "momentSeeds": [
+    "What does the label actually say for my situation?"
+   ],
+   "payoff": {
+    "anyOf": [
+     "condition",
+     "ingredients",
+     "measured",
+     "constraint"
+    ]
+   },
+   "open": false,
+   "blockedWhen": [],
+   "safeForm": "read what the label or page says, attributed once, and say what it does not say",
+   "never": "safety, medical or performance meaning",
+   "shapes": [
+    "list_read",
+    "checklist",
+    "explain_to_a_friend"
+   ]
+  },
+  {
+   "id": "identity",
+   "name": "Identity and self-expression",
+   "family": "feeling",
+   "rational": false,
+   "momentSeeds": [
+    "Would you want this to look like you?"
+   ],
+   "payoff": {
+    "anyOf": [
+     "choice_options",
+     "variants",
+     "visual",
+     "ingredients",
+     "condition"
+    ],
+    "needsAudienceText": true
+   },
+   "open": false,
+   "blockedWhen": [
+    "health",
+    "children"
+   ],
+   "safeForm": "speak to a value the customer stated about their audience and show the fact that matches it",
+   "never": "people like you, stereotypes, or a claim about who someone is",
+   "shapes": [
+    "decision_helper",
+    "visual_first"
+   ]
+  },
+  {
+   "id": "comfort",
+   "name": "Comfort",
+   "family": "feeling",
+   "rational": false,
+   "momentSeeds": [
+    "What is it like to have around?"
+   ],
+   "payoff": {
+    "lexicon": "padded|cushion|soft|lightweight|ergonomic|breathable|warm|quiet|smooth|comfortable"
+   },
+   "open": false,
+   "blockedWhen": [
+    "health",
+    "children"
+   ],
+   "safeForm": "the creator's own first impression of a stated comfort feature",
+   "never": "softness, gentleness, skin or health claims",
+   "shapes": [
+    "first_impression"
+   ]
+  },
+  {
+   "id": "organisation",
+   "name": "Organisation",
+   "family": "ease",
+   "rational": true,
+   "momentSeeds": [
+    "Where does this actually go?"
+   ],
+   "payoff": {
+    "anyOf": [
+     "capacity",
+     "constraint",
+     "placement",
+     "variants"
+    ],
+    "lexicon": "storage|pocket|compartment|organis|organiz|tidy|fold|stack|fits|holds"
+   },
+   "open": false,
+   "blockedWhen": [],
+   "safeForm": "show the thing in its place with the stated size or capacity",
+   "never": "space-saving or capacity claims the facts do not state",
+   "shapes": [
+    "moment_first",
+    "checklist"
+   ]
+  },
+  {
+   "id": "enjoyment",
+   "name": "Enjoyment",
+   "family": "feeling",
+   "rational": false,
+   "momentSeeds": [
+    "What is the best part of using it?"
+   ],
+   "payoff": {
+    "lexicon": "scent|fragrance|aroma|flavou?r|taste|texture|finish|sound|colou?r|shade"
+   },
+   "open": true,
+   "blockedWhen": [
+    "health",
+    "children"
+   ],
+   "safeForm": "an unscripted sensory moment; the creator says what they notice",
+   "never": "fresh, clean, long-lasting, or any claim about how it performs",
+   "shapes": [
+    "first_impression",
+    "visual_first"
+   ]
+  },
+  {
+   "id": "simplicity",
+   "name": "Simplicity",
+   "family": "ease",
+   "rational": true,
+   "momentSeeds": [
+    "Can this be one number or one step?"
+   ],
+   "payoff": {
+    "anyOf": [
+     "quantity",
+     "instruction",
+     "steps",
+     "measured"
+    ]
+   },
+   "open": false,
+   "blockedWhen": [],
+   "safeForm": "put the single stated fact on a visible reference",
+   "never": "works for every use, or that it removes the need for judgement",
+   "shapes": [
+    "moment_first",
+    "explain_to_a_friend"
+   ]
+  },
+  {
+   "id": "social_connection",
+   "name": "Social connection",
+   "family": "social",
+   "rational": false,
+   "momentSeeds": [
+    "What would you pick?"
+   ],
+   "payoff": {},
+   "open": true,
+   "blockedWhen": [
+    "children"
+   ],
+   "needsObjective": [
+    "engagement",
+    "awareness",
+    "discovery"
+   ],
+   "safeForm": "an invitation to answer in the comments or compare with a friend",
+   "never": "social proof, popularity, or what other people do",
+   "shapes": [
+    "decision_helper",
+    "first_impression"
+   ]
+  },
+  {
+   "id": "problem_solving",
+   "name": "Problem solving",
+   "family": "ease",
+   "rational": true,
+   "momentSeeds": [
+    "Can it get past this one obstacle?"
+   ],
+   "payoff": {
+    "allOf": [
+     "observable_result"
+    ],
+    "anyOf": [
+     "constraint",
+     "condition"
+    ]
+   },
+   "open": false,
+   "blockedWhen": [
+    "health",
+    "children",
+    "cleaning",
+    "beauty",
+    "food"
+   ],
+   "safeForm": "show the constraint first, then the stated feature that meets it, and report only what happens",
+   "never": "solving anything the facts do not state",
+   "shapes": [
+    "guess_then_reveal",
+    "objection_then_evidence"
+   ]
+  },
+  {
+   "id": "personal_preferences",
+   "name": "Personal preferences",
+   "family": "social",
+   "rational": false,
+   "momentSeeds": [
+    "Which one would you pick?"
+   ],
+   "payoff": {
+    "anyOf": [
+     "choice_options",
+     "variants",
+     "user_comparison"
+    ]
+   },
+   "open": false,
+   "blockedWhen": [],
+   "safeForm": "put the real options under the same conditions and ask which the viewer would choose",
+   "never": "recommending one as better",
+   "shapes": [
+    "decision_helper",
+    "side_by_side"
+   ]
+  },
+  {
+   "id": "purchase_uncertainty",
+   "name": "Purchase uncertainty",
+   "family": "confidence",
+   "rational": true,
+   "momentSeeds": [
+    "What should I check before buying?"
+   ],
+   "payoff": {
+    "anyOf": [
+     "condition",
+     "constraint",
+     "measured",
+     "variants",
+     "choice_options",
+     "price"
+    ]
+   },
+   "open": false,
+   "blockedWhen": [],
+   "safeForm": "a short list of checks ticked against the source, labelled as the brand's wording",
+   "never": "guarantees, returns or policies the facts do not state",
+   "shapes": [
+    "checklist",
+    "objection_then_evidence",
+    "decision_helper"
+   ]
+  }
+ ]
+}

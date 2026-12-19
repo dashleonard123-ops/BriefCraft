@@ -29,6 +29,9 @@ import { flag, visibleFlags, type Flag } from "./flags.js";
 import { applicationSketch, cardBlock, pickCards } from "./lessons.js";
 import { borrowedFlags, classifyRisk, ctaGuidance, isClosing, modeOf, selectTechniques, techniqueBlock, writerCard, type Offer, type ResearchOptions } from "../research/retrieve.js";
 import { registry } from "../research/registry.js";
+import { eligibleMotivations, familiesOf, menuBlock, motivationMenu, type MotivationOffer } from "../direction/motivation.js";
+import { checkDiversity, conceptScore, type DConcept } from "../direction/diversity.js";
+import { hookGateV2, pickDiverse, rankHooksV2 } from "../direction/hooks.js";
 import { SYSTEM, criticPrompt, directPrompt, hookFixPrompt, readPrompt, rewritePrompt, writePrompt } from "./prompts.js";
 import { extractSignals } from "./signals.js";
 import { speechMetrics } from "./speech.js";
@@ -37,7 +40,9 @@ import { windowProductText } from "./window.js";
 
 export type V2Options = { fetchPage?: typeof fetchProductPage; maxCalls?: number; recentFrameworks?: string[];
   /** Research library (opt-in). true or an options object turns it on; absent keeps the engine exactly as before. */
-  research?: boolean | ResearchOptions };
+  research?: boolean | ResearchOptions;
+  /** Creative direction (opt-in): consumer motivation first, a hard diversity check on the concepts, and the revised hook evaluation. Absent keeps the engine exactly as before. */
+  direction?: boolean };
 class StageFailed extends Error {}
 
 const ReadOut = ResearchOut.extend({ interesting: zod.array(zod.string()).default([]) });
@@ -177,25 +182,40 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
 
     // ---- 2. DIRECT -----------------------------------------------------------------------------------------------
     // Research library: offered only when asked for; if it cannot be loaded the brief gets no techniques and still generates.
+    const kindEarly = productKind(read.product.name, spokenFacts.join(" "), read.product.category);
+    const riskClasses = classifyRisk(`${read.product.name} ${read.product.category ?? ""} ${spokenFacts.join(" ")}`);
+    // Creative direction: which consumer motivations the facts can pay off. Offered to the strategy step before any technique.
+    let menu: MotivationOffer[] = [];
+    if (options.direction) {
+      menu = motivationMenu({ signals, kind: kindEarly, factText: `${spokenFacts.join(" ")} ${derived.map((d) => d.statement).join(" ")}`.toLowerCase(), audience: input.audience, objective: input.objective, risk: riskClasses });
+      v2.direction = { menu: menu.map((o) => ({ id: o.m.id, family: o.m.family, matched: o.matched, open: o.open })), families: [...familiesOf(menu)], eligible: eligibleMotivations({ signals, kind: kindEarly, factText: spokenFacts.join(" ").toLowerCase(), audience: input.audience, objective: input.objective, risk: riskClasses }).length };
+    }
+    const dirOn = menu.length > 0;
     let offers: Offer[] = [];
     if (options.research) {
       try {
         const ro: ResearchOptions = options.research === true ? {} : options.research;
-        const kindEarly = productKind(read.product.name, spokenFacts.join(" "), read.product.category);
-        offers = selectTechniques({ signals, kind: kindEarly, objective: input.objective, audience: input.audience, hasDestination: !/^none supplied/.test(destinationFor(input)), vocab, risk: classifyRisk(`${read.product.name} ${read.product.category ?? ""} ${spokenFacts.join(" ")}`), frameworks: offered.map((f) => f.id) }, ro);
+        offers = selectTechniques({ signals, kind: kindEarly, objective: input.objective, audience: input.audience, hasDestination: !/^none supplied/.test(destinationFor(input)), vocab, risk: riskClasses, frameworks: offered.map((f) => f.id) }, ro);
         if (modeOf(ro) === "experimental" && offers.length) brief.meta.warnings.push("Experimental research mode: the techniques offered to the writer include entries still awaiting human review.");
         v2.research = { mode: modeOf(ro), offered: offers.map((o) => ({ id: o.r.entry.id, batch: o.r.batchId, status: o.r.status, evidence_best: o.r.evidence.best, score: Math.round(o.score * 100) / 100, reasons: o.reasons })), registry_errors: registry().errors.length };
       } catch (e) { v2.research = { offered: [], error: String((e as Error)?.message ?? e).slice(0, 200) }; }
     }
     onProgress("Finding creative angles");
     const lessonText = picks.map((pk) => { const s = applicationSketch(pk.card, brief.ledger!, derived); return `${cardBlock(pk)}${s ? `\n  For this product: ${s}.` : ""}`; }).join("\n");
-    const direct = await callJson("strategy", directPrompt({ techniques: offers.length ? techniqueBlock(offers, vocab) : undefined, settings, market: marketBlock(market.profile), card, frameworks: offered, lessons: lessonText, seconds: input.duration_s, spelling: market.profile.spelling, objective: input.objective }), DirectOut, {
+    const direct = await callJson("strategy", directPrompt({ direction: dirOn ? { menu: menuBlock(menu), families: familiesOf(menu).size } : undefined, techniques: offers.length ? techniqueBlock(offers, vocab) : undefined, settings, market: marketBlock(market.profile), card, frameworks: offered, lessons: lessonText, seconds: input.duration_s, spelling: market.profile.spelling, objective: input.objective }), DirectOut, {
       temperature: 0.8, reserve: 1, attempts: 2, topKeys: ["concepts", "recommended", "hooks"],
       normalize: (raw) => { const n = normaliseDirect(raw); return { value: n.value, note: n.note }; },
-      check: (d) => validateConcepts(d, supportedIds, new Set(offered.map((f) => f.id)), new Set(picks.map((p) => p.card.id)), new Set(offers.map((o) => o.r.entry.id))),
+      check: (d) => validateConcepts(d, supportedIds, new Set(offered.map((f) => f.id)), new Set(picks.map((p) => p.card.id)), new Set(offers.filter((o) => !isClosing(o)).map((o) => o.r.entry.id)), dirOn ? menu : undefined),
     }) as DirectOut;
     if (v2.strategy_unresolved) brief.meta.warnings.push(`direct: some concept checks were not met after a retry (${(v2.strategy_unresolved as string[]).join(" | ")}).`);
-    const concept = ConceptSchema.parse(direct.concepts.find((c) => c.id === direct.recommended) ?? direct.concepts[0]);
+    let chosen = direct.concepts.find((c) => c.id === direct.recommended) ?? direct.concepts[0];
+    if (dirOn) {
+      // The model's recommendation counts, but arithmetic-led concepts are its safest pick and lose a point; the rule is visible in the score.
+      const scored = direct.concepts.map((c) => ({ c, s: conceptScore(c as unknown as DConcept, c.id === direct.recommended) })).sort((a, b) => b.s.total - a.s.total);
+      chosen = scored[0].c;
+      Object.assign(v2.direction as Record<string, unknown>, { concept_scores: scored.map((x) => ({ id: x.c.id, motivation: x.c.motivation_id, shape: x.c.story_shape, ...x.s })), recommended_by: chosen.id === direct.recommended ? "model" : "code" });
+    }
+    const concept = ConceptSchema.parse(chosen);
     const alternates = direct.concepts.filter((c) => c.id !== concept.id);
     brief.concept = concept as unknown as Record<string, unknown>;
     brief.alternates = alternates as unknown as Record<string, unknown>[];
@@ -204,10 +224,12 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
 
     // ---- hooks: eligibility first, then ranking. An invalid hook never ships because five were asked for. -------------
     onProgress("Writing hooks");
+    const hookCtx = () => ({ vocab, brandStems: contentStems(brandWords.join(" ")), names: brandWords, facts: [...spokenFacts, ...derived.map((d) => d.statement)], input, moment: `${concept.viewer_moment ?? ""} ${concept.viewer} ${concept.tension} ${concept.demo} ${concept.hook_promise}`, motivation: concept.motivation, promise: concept.hook_promise });
     const hookGateFull = (says: string, h?: HookRow) => {
-      const g = hookGate(says, vocab, [...spokenFacts, ...derived.map((d) => d.statement)], input, brandWords);
+      const g2 = dirOn ? hookGateV2({ says, camera: h?.camera ?? "", on_screen_text: h?.on_screen_text ?? "" }, hookCtx()) : undefined;
+      const g = g2 ? { pass: g2.pass, reasons: g2.reasons, stakes: g2.s.stakes } : hookGate(says, vocab, [...spokenFacts, ...derived.map((d) => d.statement)], input, brandWords);
       const reasons = [...g.reasons];
-      if (readsLikeATitle(says)) reasons.push("reads like a title, not something a person says");
+      if (!dirOn && readsLikeATitle(says)) reasons.push("reads like a title, not something a person says");
       const extra = interpretationFlags(allStrings([], [{ says, camera: h?.camera ?? "", on_screen_text: h?.on_screen_text ?? "" }], []), [], brief.ledger!, derived);
       if (extra.length) reasons.push("says something the product information does not support");
       return { ...g, pass: reasons.length === 0, reasons };
@@ -216,7 +238,8 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
     const judged = (rows: Row[]) => rows.map((h) => ({ h, g: hookGateFull(h.says, h) }));
     const seen = new Set<string>();
-    const first = judged(direct.hooks).filter(({ h }) => { const k = key(h.says); if (seen.has(k)) return false; seen.add(k); return true; });
+    const pool = dirOn ? (() => { const mine = direct.hooks.filter((h) => !h.concept || h.concept === concept.id); return mine.length >= 3 ? mine : direct.hooks; })() : direct.hooks;
+    const first = judged(pool).filter(({ h }) => { const k = key(h.says); if (seen.has(k)) return false; seen.add(k); return true; });
     let passing = first.filter((r) => r.g.pass);
     const rejected: { says: string; reasons: string[] }[] = first.filter((r) => !r.g.pass).map((r) => ({ says: r.h.says, reasons: r.g.reasons }));
     if (passing.length < 3) {
@@ -231,7 +254,8 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     if (!passing.length) { stat("hooks").error = "no valid hook"; throw new StageFailed("hooks: none of the proposed hooks passed the hook checks, so no script was written. Add a clearer product name or a stated detail to give the hooks something to stand on."); }
     const brandStems = contentStems(brandWords.join(" "));
     const supportedText = digits(`${spokenFacts.join(" ")} ${derived.map((d) => d.statement).join(" ")}`);
-    const ranked = rankEligible(passing.map((r) => ({ ...r.h, angle: r.h.angle || concept.angle })), { concept, vocab, brandStems, supportedText });
+    const eligibleHooks = passing.map((r) => ({ ...r.h, angle: r.h.angle || concept.angle }));
+    const ranked = dirOn ? pickDiverse(rankHooksV2(eligibleHooks, hookCtx()), eligibleHooks.length) : rankEligible(eligibleHooks, { concept, vocab, brandStems, supportedText });
     v2.hook_scores = ranked.map((r) => ({ says: r.h.says, total: r.s.total, parts: r.s.parts }));
     brief.hooks = buildHooks(ranked.map((r) => r.h), concept, (s) => hookGateFull(s));
     const leadOk = true;

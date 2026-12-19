@@ -18,14 +18,14 @@ Source documents and checksums live in `docs/research/batch-NNN/`.
 ## What happens at generation time
 
 1. The registry loads every batch, validates it, and applies bindings and reviews.
-2. After the product facts are read, the engine computes the same fact signals it already uses (quantity, steps, variants, and so on). A technique is offered only if its binding's signals are present. A passing mention does not count.
-3. Up to three techniques are offered, each from a different category **and** a different story shape. Objective, recent use, evidence grade and tag matches adjust the ranking.
+2. After the product facts are read, the engine computes the same fact signals it already uses (quantity, steps, variants, choice options, instructions, and so on). A technique is offered only if one of its binding's rules is satisfied, the product's risk class (health, children, cleaning, beauty, food) does not block it, and its score reaches a minimum. A passing mention does not count; a weak match leaves a slot empty.
+3. Up to three techniques are offered, each from a different category **and** a different story shape, plus at most one *closing* technique that takes no slot. Objective, recent use, evidence grade, tag matches and overlap with an angle already on offer adjust the ranking. See `docs/research/batch-001/BINDING_REVIEW.md`.
 4. The strategy prompt shows each technique's idea, steps, one example shape, a "do not borrow" word list, and its restrictions. Exemplar scripts and their brand names are never shown to a model.
 5. A concept may name the technique it builds on (`technique_use`). The writer then gets the steps and restrictions. If the technique's CTA policy is "continue the demonstration", the closing step is guided, and may name only a destination the customer supplied.
 6. A script that reuses three or more of a card's own example words that the product's facts do not contain gets a `borrowed_example` review flag.
 7. Everything offered is recorded in `meta.v2.research` (id, batch, review status, best evidence grade, score, reasons, and which one was chosen).
 
-Review status gate: by default `approved` and `draft_pending_human_review` entries are offered (the library is new). `BRIEFCRAFT_RESEARCH=approved` offers approved entries only. `rejected` and `needs_changes` are never offered.
+Review status gate: **production offers `approved` entries only.** Entries still `draft_pending_human_review` are offered only in the explicit experimental mode (`research: { experimental: true }` or `BRIEFCRAFT_RESEARCH=experimental`), and a brief generated that way carries a warning. `rejected` and `needs_changes` are never offered. Nothing is approved automatically: approval is a line in `reviews.json` written by a person. Until the first approval, production research offers nothing.
 
 If the library cannot load, the brief still generates, with no techniques and the error recorded.
 

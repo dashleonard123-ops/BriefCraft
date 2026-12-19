@@ -128,7 +128,7 @@ export class Jobs {
     let lastProviderError: unknown;
     const recorded: Provider = { name: provider.name, model: provider.model, chat: async (m, o) => { try { return await provider.chat(m, o); } catch (e) { lastProviderError = e; throw e; } } };
     try {
-      const brief = this.opts.engine === "v2" ? await generateBriefV2(input, recorded, push, { research: researchFromEnv() }) : await generateBrief(input, recorded, push);
+      const brief = this.opts.engine === "v2" ? await generateBriefV2(input, recorded, push, { research: researchFromEnv(), direction: process.env.BRIEFCRAFT_DIRECTION === "on" }) : await generateBrief(input, recorded, push);
       if (!brief.meta.stages.research?.ok) {
         // Nothing usable came back, so this is a failure rather than a partial draft.
         state.job.status = "failed"; state.job.error = friendly(lastProviderError ?? new Error("Generation failed."));
