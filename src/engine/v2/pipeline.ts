@@ -21,7 +21,7 @@ import { adoptRewrites, planRewrite } from "./rewrite.js";
 import { computeStatus } from "./status.js";
 import { destinationFor, infoRequests } from "./info.js";
 import { hardFlags, hookGate, interpretationFlags, allStrings, digits, type BeatRow, type HookRow } from "./checks.js";
-import { CriticOut, PLAIN, band, verifyVerdicts } from "./critic.js";
+import { CriticOut, PLAIN, band, verdictType, verifyVerdicts } from "./critic.js";
 import { Concept as ConceptSchema, DirectOut, eligibleFrameworks, shortlist, validateConcepts, FRAMEWORKS } from "./concept.js";
 import { deriveFacts } from "./derive.js";
 import { cleanEvidence, factCard } from "./facts.js";
@@ -29,10 +29,13 @@ import { flag, visibleFlags, type Flag } from "./flags.js";
 import { applicationSketch, cardBlock, pickCards } from "./lessons.js";
 import { borrowedFlags, classifyRisk, ctaGuidance, isClosing, modeOf, selectTechniques, techniqueBlock, writerCard, type Offer, type ResearchOptions } from "../research/retrieve.js";
 import { registry } from "../research/registry.js";
+import { selectVoice, voiceBlock } from "../voice/voice.js";
+import { voiceFlags } from "../voice/checks.js";
 import { eligibleMotivations, familiesOf, menuBlock, motivationMenu, type MotivationOffer } from "../direction/motivation.js";
 import { checkDiversity, conceptScore, type DConcept } from "../direction/diversity.js";
+import { directionCards } from "../direction/choices.js";
 import { hookGateV2, pickDiverse, rankHooksV2 } from "../direction/hooks.js";
-import { SYSTEM, criticPrompt, directPrompt, hookFixPrompt, readPrompt, rewritePrompt, writePrompt } from "./prompts.js";
+import { EDITOR_CRITERIA, SYSTEM, criticPrompt, directPrompt, hookFixPrompt, readPrompt, rewritePrompt, writePrompt } from "./prompts.js";
 import { extractSignals } from "./signals.js";
 import { speechMetrics } from "./speech.js";
 import { allocate, budget, factCapacity, recommendedDuration, wordsIn, type Purpose, type Slot } from "./timing.js";
@@ -42,7 +45,11 @@ export type V2Options = { fetchPage?: typeof fetchProductPage; maxCalls?: number
   /** Research library (opt-in). true or an options object turns it on; absent keeps the engine exactly as before. */
   research?: boolean | ResearchOptions;
   /** Creative direction (opt-in): consumer motivation first, a hard diversity check on the concepts, and the revised hook evaluation. Absent keeps the engine exactly as before. */
-  direction?: boolean };
+  direction?: boolean;
+  /** Writing voice (opt-in, experimental): a selectable approach for how the creator sounds. true picks one from the product, audience, objective and the customer's style wording; { id } forces one. */
+  voice?: boolean | { id?: string };
+  /** Creative editor (opt-in, experimental): the same single review call, with twelve creative questions and one factual one; every criticism must quote dialogue or a filming instruction. */
+  editor?: boolean };
 class StageFailed extends Error {}
 
 const ReadOut = ResearchOut.extend({ interesting: zod.array(zod.string()).default([]) });
@@ -216,6 +223,20 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
       Object.assign(v2.direction as Record<string, unknown>, { concept_scores: scored.map((x) => ({ id: x.c.id, motivation: x.c.motivation_id, shape: x.c.story_shape, ...x.s })), recommended_by: chosen.id === direct.recommended ? "model" : "code" });
     }
     const concept = ConceptSchema.parse(chosen);
+    if (dirOn) {
+      // The cards a customer would choose between, built from what the strategy step already returned (no extra call). Recorded, not yet shown.
+      const hooksByConcept: Record<string, string> = {};
+      for (const c of direct.concepts) {
+        const mine = direct.hooks.filter((h) => h.concept === c.id);
+        const ctxH = { vocab, brandStems: contentStems(brandWords.join(" ")), names: brandWords, facts: [...spokenFacts, ...derived.map((d) => d.statement)], input, moment: `${c.viewer_moment ?? ""} ${c.viewer} ${c.tension} ${c.demo} ${c.hook_promise}`, motivation: c.motivation, promise: c.hook_promise };
+        const ok = mine.filter((h) => hookGateV2({ says: h.says, camera: h.camera, on_screen_text: h.on_screen_text }, ctxH).pass);
+        const best = ok.length ? rankHooksV2(ok, ctxH)[0].h.says : mine[0]?.says;
+        if (best) hooksByConcept[c.id] = best;
+      }
+      const dr = v2.direction as Record<string, unknown>;
+      const rec = (dr.concept_scores as { id: string; parts: Record<string, number> }[] | undefined)?.find((s) => s.id === concept.id);
+      dr.cards = directionCards(direct.concepts as never, { hooks: hooksByConcept, recommendedId: concept.id, recommendedBy: dr.recommended_by as "model" | "code", reasons: rec ? Object.entries(rec.parts).filter(([, n]) => n > 0).map(([k]) => k.replace(/_/g, " ")) : [], voiceCtx: { kind: kindEarly, audience: input.audience, objective: input.objective, creatorStyle: input.creator_style, risk: riskClasses } });
+    }
     const alternates = direct.concepts.filter((c) => c.id !== concept.id);
     brief.concept = concept as unknown as Record<string, unknown>;
     brief.alternates = alternates as unknown as Record<string, unknown>[];
@@ -276,9 +297,15 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const lessonLine = concept.lesson_use.lesson !== "none" ? `${concept.lesson_use.principle}: ${concept.lesson_use.applies_as}` : "";
     const wCard = factCard(subLedger.length ? subLedger : brief.ledger, dUsed);
     const kind = productKind(read.product.name, spokenFacts.join(" "), read.product.category);
+    const voicePick = options.voice ? selectVoice({ kind, audience: input.audience, objective: input.objective, creatorStyle: input.creator_style, storyShape: concept.story_shape, motivationId: concept.motivation_id, risk: riskClasses }, typeof options.voice === "object" ? options.voice.id : undefined) : undefined;
+    if (voicePick) {
+      v2.voice = { id: voicePick.voice.id, name: voicePick.voice.name, status: "experimental", reasons: voicePick.reasons, alternates: voicePick.alternates, ...(voicePick.overridden ? { note: voicePick.overridden } : {}) };
+      brief.meta.warnings.push(`Experimental writing voice: ${voicePick.voice.name}. The voice changes how the creator sounds, never what may be claimed.`);
+    }
+    const allowSlang = /slang|gen ?z/i.test(input.creator_style ?? "");
     const minS = minShots(input.duration_s), maxS = maxShots(input.duration_s);
     const single = !!(concept as { single_take?: string }).single_take;
-    const written = await callJson("script", writePrompt({ technique: techniqueText, concept, hook: lead, card: wCard, slots, seconds: input.duration_s, settings, market: marketBlock(market.profile), lessonCard: lessonLine, minShots: minS, maxShots: maxS, kind }), WriteOut, {
+    const written = await callJson("script", writePrompt({ voice: voicePick ? voiceBlock(voicePick.voice) : undefined, technique: techniqueText, concept, hook: lead, card: wCard, slots, seconds: input.duration_s, settings, market: marketBlock(market.profile), lessonCard: lessonLine, minShots: minS, maxShots: maxS, kind }), WriteOut, {
       temperature: 0.7, reserve: 1, attempts: 2, topKeys: ["beats", "shots", "checklist"],
       check: (w) => {
         const p: string[] = [];
@@ -305,23 +332,24 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const discarded: Record<string, string> = Object.fromEntries(slots.filter((sl) => sl.purpose === "observation").map((sl) => [sl.id, (written.beats.find((b) => b.id === sl.id)?.says ?? "").trim()]).filter(([, t]) => t));
     if (Object.keys(discarded).length) v2.observation_discarded = discarded;
     const obsFlags: Flag[] = Object.entries(discarded).map(([id, t]) => flag("observation_slot_written", "note", id, `${t.split(/\s+/).length} words`));
-    const collect = (rows: BeatRow[]): Flag[] => [...obsFlags, ...hardFlags({ beats: rows, ...ctx() }), ...dialogueFlags(rows, concept, `${spokenFacts.join(" ")} ${derived.map((d) => d.statement).join(" ")}`.toLowerCase()), ...shotFlags(shotLines, { concept, beats: rows, seconds: input.duration_s, name: read.product.name }), ...demoFlags(shotLines, rows, concept, kind), ...(offers.length ? borrowedFlags(rows, offers.map((o) => o.r.entry.id), vocab) : [])];
+    const collect = (rows: BeatRow[]): Flag[] => [...obsFlags, ...hardFlags({ beats: rows, ...ctx() }), ...dialogueFlags(rows, concept, `${spokenFacts.join(" ")} ${derived.map((d) => d.statement).join(" ")}`.toLowerCase()), ...shotFlags(shotLines, { concept, beats: rows, seconds: input.duration_s, name: read.product.name }), ...demoFlags(shotLines, rows, concept, kind), ...(offers.length ? borrowedFlags(rows, offers.map((o) => o.r.entry.id), vocab) : []), ...(voicePick ? voiceFlags(rows, { allowSlang, voiceId: voicePick.voice.id }) : [])];
     let flags: Flag[] = collect(rows3);
     hasScript = true;
 
     // ---- 4. EDIT -------------------------------------------------------------------------------------------------
     onProgress("Checking the claims");
     const metrics = (rows = rows3) => speechMetrics(rows.map((b) => ({ id: b.id, says: b.says, start: b.start, end: b.end })));
-    const texts = (rows = rows3) => [...rows.flatMap((b) => [{ target: b.id, text: b.says }, { target: b.id, text: b.on_screen_text }]), ...brief.hooks!.map((h, i) => ({ target: `H${i + 1}`, text: h.says }))];
+    const texts = (rows = rows3) => [...rows.flatMap((b) => [{ target: b.id, text: b.says }, { target: b.id, text: b.on_screen_text }]), ...brief.hooks!.map((h, i) => ({ target: `H${i + 1}`, text: h.says })), ...(options.editor ? shots.map((s) => ({ target: `S${s.n}`, text: `${s.action} ${s.framing ?? ""} ${s.edit_note ?? ""}` })) : [])];
     const factRefs = (subLedger.length ? subLedger : brief.ledger).filter((c) => c.status === "verified" || c.status === "customer_supplied").map((c) => ({ id: c.id, text: `${c.statement} ${c.evidence.quote}` })).concat(dUsed.map((d) => ({ id: d.id, text: d.statement })));
-    const critic = await callJson("review", criticPrompt({ concept, hooks: brief.hooks.map((h) => h.says), beats: rows3.map((b) => ({ id: b.id, purpose: b.purpose === "observation" ? "creator observation (empty on purpose)" : b.purpose ?? "", says: b.says, on_screen_text: b.on_screen_text })), metrics: metrics(), findings: visibleFlags(flags), card: wCard, objective: input.objective ?? "", destination: destinationFor(input) }), CriticOut, { temperature: 0.2, reserve: 0, attempts: 1, optional: true, topKeys: ["verdicts"] });
+    const editorCtx = options.editor ? { shots: shots.map((s) => ({ id: `S${s.n}`, text: `${s.action}${s.framing ? ` (${s.framing})` : ""}` })), motivation: concept.motivation, viewerMoment: concept.viewer_moment, shape: concept.story_shape, voice: voicePick?.voice.name } : undefined;
+    const critic = await callJson("review", criticPrompt({ editor: editorCtx, concept, hooks: brief.hooks.map((h) => h.says), beats: rows3.map((b) => ({ id: b.id, purpose: b.purpose === "observation" ? "creator observation (empty on purpose)" : b.purpose ?? "", says: b.says, on_screen_text: b.on_screen_text })), metrics: metrics(), findings: visibleFlags(flags), card: wCard, objective: input.objective ?? "", destination: destinationFor(input) }), CriticOut, { temperature: 0.2, reserve: 0, attempts: 1, optional: true, topKeys: ["verdicts"] });
     // A link, offer or destination is not the editor's business, so a NON-PASS verdict about one is out of scope. A pass is never dropped.
     const inScope = (critic?.verdicts ?? []).filter((v) => v.verdict === "pass" || !/\b(destination|link in|promo|discount|code)\b/i.test(`${v.reason} ${v.fix_hint}`));
     const outOfScope = critic ? critic.verdicts.length - inScope.length : 0;
-    let verdicts = critic ? verifyVerdicts(inScope, texts(), { facts: factRefs, lessonNone: concept.lesson_use.lesson === "none" }) : { kept: [], discarded: [], why: [] as string[] };
+    let verdicts = critic ? verifyVerdicts(inScope, texts(), { facts: factRefs, lessonNone: concept.lesson_use.lesson === "none", minQuoteWords: options.editor ? 2 : undefined }) : { kept: [], discarded: [], why: [] as string[] };
     const discardedWhy = [...verdicts.why, ...(outOfScope ? [`${outOfScope} out of scope (a link, offer or destination)`] : [])];
     if (!critic) { stat("review").ok = true; v2.critic_skipped = true; }
-    const criticFlags = (vs: typeof verdicts.kept) => vs.filter((x) => x.verdict !== "pass").map((v) => flag(v.verdict === "fail" ? "critic_fail" : "critic_weak", v.verdict === "fail" ? "review" : "note", (v as { target?: string }).target ?? "brief", `${PLAIN[v.criterion] ?? v.criterion} (“${v.quote}”)`, "critic"));
+    const criticFlags = (vs: typeof verdicts.kept) => vs.filter((x) => x.verdict !== "pass").map((v) => flag(options.editor && verdictType(v.criterion) === "factual" ? "editor_factual" : v.verdict === "fail" ? "critic_fail" : "critic_weak", v.verdict === "fail" ? "review" : "note", (v as { target?: string }).target ?? "brief", `${PLAIN[v.criterion] ?? v.criterion} (“${v.quote}”)`, "critic"));
     const askedQuotes = new Map<string, string[]>();
     for (const v of verdicts.kept.filter((x) => x.verdict === "fail")) { const t = (v as { target?: string }).target; if (t && /^B\d+$/.test(t)) askedQuotes.set(t, [...(askedQuotes.get(t) ?? []), v.quote]); }
 
@@ -349,8 +377,9 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     }
     // Editor findings that no longer match the final words are resolved.
     const dropped = verdicts.discarded.length;
-    verdicts = verifyVerdicts(verdicts.kept, texts(), { facts: factRefs, lessonNone: concept.lesson_use.lesson === "none" });
+    verdicts = verifyVerdicts(verdicts.kept, texts(), { facts: factRefs, lessonNone: concept.lesson_use.lesson === "none", minQuoteWords: options.editor ? 2 : undefined });
     flags.push(...criticFlags(verdicts.kept));
+    if (options.editor) v2.editor = { mode: "creative_editor", status: "experimental", factual: verdicts.kept.filter((x) => x.verdict !== "pass" && verdictType(x.criterion) === "factual").map((x) => ({ criterion: x.criterion, verdict: x.verdict, quote: x.quote, target: (x as { target?: string }).target, evidence: x.evidence, missing: x.missing })), suggestions: verdicts.kept.filter((x) => x.verdict !== "pass" && verdictType(x.criterion) === "creative").map((x) => ({ criterion: x.criterion, verdict: x.verdict, quote: x.quote, target: (x as { target?: string }).target, reason: x.reason, fix_hint: x.fix_hint })), asked: EDITOR_CRITERIA.length };
     v2.critic = { ...band(verdicts.kept), verdicts: verdicts.kept, discarded: dropped + verdicts.discarded.length + outOfScope, discarded_why: discardedWhy };
     // Thin information: say so up front, say exactly what would help, and recommend a shorter video from the words honest facts produced.
     const contentFacts = brief.ledger.filter((c) => (c.status === "verified" || c.status === "customer_supplied") && !c.kinds.some((k) => k === "price" || k === "availability")).length;

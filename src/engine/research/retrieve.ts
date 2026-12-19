@@ -18,6 +18,8 @@ export type ResearchOptions = {
   minScore?: number;
   /** Technique ids used in this customer's recent briefs; offered less often. */
   recent?: string[];
+  /** Offer only entries bound to this stage (the strategy step, the writer or the editor). Absent: every stage. */
+  stage?: "direct" | "write" | "edit";
 };
 export type Ctx = {
   signals: Signals; kind: "physical" | "software" | "service"; objective?: string; audience?: string;
@@ -91,6 +93,7 @@ export function rankTechniques(ctx: Ctx, opts: ResearchOptions = {}, reg: Regist
     if (!allowed.has(r.status)) continue;
     const b = r.binding; const reasons: string[] = [];
     if (!b.kinds.includes(ctx.kind)) continue;
+    if (opts.stage && !b.stages.includes(opts.stage)) continue;
     if (b.needsAudienceText && (ctx.audience ?? "").trim().split(/\s+/).filter(Boolean).length < 3) continue;
     if (b.blockedBy.some((k) => strength(ctx.signals, k))) continue;
     if (b.blockedWhen.some((x) => ctx.risk?.includes(x))) continue;

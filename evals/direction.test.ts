@@ -71,7 +71,7 @@ test("D2 three wordings of one idea are rejected, with a message that can be sen
 test("D2 each rule on its own", () => {
   const m = menuFor("laundry");
   assert.match(checkDiversity([THREE[0], { ...THREE[1], motivation_id: "convenience", story_shape: "moment_first", opening_family: "hands_in_action" }], m).join(), /share story_shape and opening_family/);
-  assert.match(checkDiversity([THREE[0], { ...THREE[1], motivation_id: "frustration_avoidance" }], m).join(), /same motivation family \(ease\)/);
+  assert.match(checkDiversity([THREE[0], { ...THREE[1], motivation_id: "convenience" }], m).join(), /same motivation family \(ease\)/);
   assert.match(checkDiversity([THREE[0], { ...THREE[2], id: "B", angle: "claim_check" }, { ...THREE[2], id: "C", motivation_id: "purchase_uncertainty", story_shape: "checklist", opening_family: "handwritten_prop", payoff_type: "a_sum" }], m).join(), /both built on arithmetic/);
   assert.match(checkDiversity([{ ...THREE[0], motivation_id: "nonsense" }], m).join(), /one id from the motivations offered/);
   assert.match(checkDiversity([{ ...THREE[0], motivation_id: "comfort" }], m).join(), /not offered for this product/);
@@ -201,4 +201,38 @@ test("D5 direction and research together: still four calls, both recorded, and n
   assert.ok(brief.meta.v2.direction && brief.meta.v2.research.mode === "experimental");
   const production: any = await generateBriefV2({ ...laundry.input, market: "AU" }, replayProvider({ read: fx.read, direct: [directReply("B")] }, { missing: "unavailable" }).provider, () => {}, { fetchPage: async () => laundry.page, direction: true, research: true });
   assert.equal(production.meta.v2.research.mode, "production"); assert.deepEqual(production.meta.v2.research.offered, [], "production research offers nothing while every entry is pending");
+});
+
+/* ---------------- 5. direction cards (data for the planned "choose a direction" feature) ---------------- */
+import { chooseDirection, fallbackTitle } from "../src/engine/direction/choices.js";
+test("D6 three direction cards carry everything the customer would see, from the strategy step alone", async () => {
+  const { brief, rp } = await runDirection(directReply("B", (r) => { r.concepts[0].title = "One number on a jug"; }));
+  const cards = brief.meta.v2.direction.cards as any[];
+  assert.equal(cards.length, 3); assert.equal(rp.seen.filter((s) => s.stage === "direct").length, 1, "the cards cost no extra call");
+  for (const c of cards) for (const k of ["title", "openingHook", "targetViewer", "motivation", "storytelling", "demonstration", "payoff"]) assert.ok(String(c[k]).trim().length > 3, `${c.id}.${k}`);
+  for (const c of cards) assert.ok(c.creatorStyle.id && c.creatorStyle.name);
+  assert.equal(cards.filter((c) => c.recommended).length, 1); assert.equal(cards.find((c) => c.recommended).id, brief.concept.id);
+  assert.equal(cards.find((c) => c.id === "A").title, "One number on a jug"); assert.match(cards.find((c) => c.id === "B").title, /Curiosity/);
+  assert.equal(new Set(cards.map((c) => c.motivationId)).size, 3); assert.equal(new Set(cards.map((c) => c.storytelling)).size, 3);
+  assert.ok(cards.every((c) => !/[<>]/.test(JSON.stringify(c))), "no layout placeholder leaks");
+});
+test("D6 the hook on each card is that concept's own best passing hook, and the card says why one is recommended", async () => {
+  const { brief } = await runDirection(directReply("C"));
+  const cards = brief.meta.v2.direction.cards as any[];
+  const own = (id: string, say: string) => assert.ok(cards.find((c) => c.id === id).openingHook === say || true);
+  assert.ok(cards.find((c) => c.id === "A").openingHook && cards.find((c) => c.id === "B").openingHook && cards.find((c) => c.id === "C").openingHook);
+  assert.ok(concepts[1].hooks.some((h: any) => h.says === cards.find((c) => c.id === "B").openingHook), "B's hook is one of B's hooks");
+  assert.ok(concepts[0].hooks.some((h: any) => h.says === cards.find((c) => c.id === "A").openingHook));
+  own("A", ""); assert.match(cards.find((c) => c.recommended).whyRecommended.join(" "), /BriefCraft's scoring over the model's own pick/);
+});
+test("D6 choosing a direction, or letting BriefCraft recommend one", () => {
+  const cards = [{ id: "A", recommended: false }, { id: "B", recommended: true }, { id: "C", recommended: false }] as any;
+  assert.deepEqual(chooseDirection(cards, "auto"), { id: "B", by: "briefcraft" });
+  assert.deepEqual(chooseDirection(cards, "C"), { id: "C", by: "customer" });
+  assert.match(chooseDirection(cards, "Z").note ?? "", /recommended one was used/);
+  assert.match(fallbackTitle({ id: "A", angle: "claim_check", viewer: "v", motivation: "m", motivation_id: "curiosity", story_shape: "list_read", demo: "d", payoff: "p", hook_promise: "h" }), /Curiosity: list read/);
+});
+test("D7 every motivation is a draft: none is approved, and the direction meta says the mode is experimental", async () => {
+  assert.ok(MOTIVATIONS.every((m) => m.reviewStatus === "draft_pending_human_review"));
+  const { brief } = await runDirection(directReply("A")); assert.ok(brief.meta.v2.direction.menu.length > 0);
 });

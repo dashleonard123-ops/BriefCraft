@@ -43,7 +43,7 @@ test("evidence grades are carried from the cited sources, and nothing is present
 const batch2 = (over: Record<string, unknown> = {}, entryOver: Record<string, unknown> = {}) => {
   const b1 = JSON.parse(readFileSync(join(RESEARCH_DIR, "batches", "BC-BATCH-001.json"), "utf8"));
   const e = { ...b1.entries[0], id: "BC-CP-101", techniqueName: "A future technique", sourceReferences: [{ sourceId: "T01" }], ...entryOver };
-  return { schemaVersion: "1.1.0", batchId: "BC-BATCH-002", sources: [{ id: "T01", title: "t", url: "https://example.test", assetGrade: "C", servedEditMatchUnresolved: false }], entries: [e], futureColumn: { anything: true }, ...over };
+  return { schemaVersion: "1.1.0", batchId: "BC-BATCH-002", sources: [{ id: "T01", title: "t", url: "https://www.tiktok.com/business/test-source", accessedOn: "2026-12-30", assetGrade: "C", servedEditMatchUnresolved: false }], entries: [e], futureColumn: { anything: true }, ...over };
 };
 test("a second batch is picked up by adding one file; unbound entries load with a warning and default rules", () => {
   const d = clone(); writeFileSync(join(d, "batches", "BC-BATCH-002.json"), JSON.stringify(batch2()));

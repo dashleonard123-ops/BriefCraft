@@ -11,7 +11,7 @@
   "BC-CW-002": 3,
   "BC-VS-001": 9,
   "BC-VS-002": 6,
-  "BC-CV-001": 12,
+  "BC-CV-001": 11,
   "BC-CV-002": 29
  },
  "offered": {
@@ -25,10 +25,11 @@
   "BC-CW-002": 0,
   "BC-VS-001": 8,
   "BC-VS-002": 4,
-  "BC-CV-001": 7,
+  "BC-CV-001": 6,
   "BC-CV-002": 29
  },
  "withNoTechnique": [
+  "toy",
   "feeder",
   "candle",
   "bikelight",
@@ -37,13 +38,13 @@
   "sunscreen",
   "tea"
  ],
- "meanTechniquesPerProduct": 1.69,
+ "meanTechniquesPerProduct": 1.66,
  "distinctOfferSets": 19,
  "mostCommonSet": [
   "",
-  7
+  8
  ],
- "meanDistinctShapesPerProduct": 1.69,
+ "meanDistinctShapesPerProduct": 1.66,
  "shareOfOffersAddingANewShape": 0.27,
  "maxShareOfProductsOneTechniqueIsOffered": 0.3448275862068966,
  "rows": [
@@ -329,16 +330,12 @@
     "children"
    ],
    "eligible": [
-    "BC-CV-001",
     "BC-CV-002"
    ],
    "offered": [
-    "BC-CV-001",
     "BC-CV-002"
    ],
-   "techniques": [
-    "BC-CV-001"
-   ]
+   "techniques": []
   },
   {
    "id": "feeder",

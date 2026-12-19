@@ -1,6 +1,6 @@
 {
  "schemaVersion": "1.0.0",
- "note": "Consumer motivations are hypotheses about a kind of viewer, never facts about a person. Each entry says what verified facts can honestly pay it off, what it may say, and what it must never extend to. Edit this file to add or change a motivation; tests check the shape.",
+ "note": "Consumer motivations are hypotheses about a kind of viewer, never facts about a person. Each entry says what verified facts can honestly pay it off, what it may say, and what it must never extend to. Edit this file to add or change a motivation; tests check the shape. Every entry is a draft until a person reviews it; direction mode is experimental for that reason.",
  "motivations": [
   {
    "id": "saving_money",
@@ -11,15 +11,27 @@
     "What does one use actually cost?",
     "Is the price per use worth working out?"
    ],
-   "payoff": {
-    "allOf": [
-     "price"
-    ],
-    "anyOf": [
-     "derivable",
-     "quantity"
-    ]
-   },
+   "payoff": [
+    {
+     "allOf": [
+      "price"
+     ],
+     "anyOf": [
+      "derivable",
+      "quantity"
+     ]
+    },
+    {
+     "allOf": [
+      "price",
+      "variants"
+     ],
+     "kinds": [
+      "software",
+      "service"
+     ]
+    }
+   ],
    "open": false,
    "blockedWhen": [],
    "safeForm": "an on-paper sum from the listed price and the listed count, with every qualification said",
@@ -27,7 +39,8 @@
    "shapes": [
     "guess_then_reveal",
     "explain_to_a_friend"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "saving_time",
@@ -63,7 +76,8 @@
    "shapes": [
     "moment_first",
     "guess_then_reveal"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "convenience",
@@ -75,13 +89,11 @@
    ],
    "payoff": {
     "anyOf": [
-     "constraint",
      "placement",
      "steps",
-     "capacity",
-     "choice_options",
-     "variants"
-    ]
+     "instruction"
+    ],
+    "lexicon": "portable|compact|foldable|folds|one-handed|quick-release|tool-free|without tools|rechargeable|usb"
    },
    "open": false,
    "blockedWhen": [],
@@ -90,12 +102,13 @@
    "shapes": [
     "moment_first",
     "visual_first"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "frustration_avoidance",
    "name": "Frustration avoidance",
-   "family": "ease",
+   "family": "task",
    "rational": true,
    "momentSeeds": [
     "Ever not sure about this one step?",
@@ -120,7 +133,8 @@
    "shapes": [
     "moment_first",
     "objection_then_evidence"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "curiosity",
@@ -131,15 +145,22 @@
     "What is the strangest thing in this?",
     "What is the one detail most people skip?"
    ],
-   "payoff": {
-    "anyOf": [
-     "surprising",
-     "ingredients",
-     "derivable",
-     "visual",
-     "rich_facts"
-    ]
-   },
+   "payoff": [
+    {
+     "anyOf": [
+      "surprising",
+      "ingredients",
+      "derivable",
+      "visual"
+     ]
+    },
+    {
+     "anyOf": [
+      "rich_facts"
+     ],
+     "minStrength": 3
+    }
+   ],
    "open": false,
    "blockedWhen": [],
    "safeForm": "a specific unusual detail from the facts, shown and resolved within seconds",
@@ -147,7 +168,8 @@
    "shapes": [
     "list_read",
     "unexpected_detail"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "confidence",
@@ -173,7 +195,8 @@
     "list_read",
     "checklist",
     "explain_to_a_friend"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "identity",
@@ -203,7 +226,8 @@
    "shapes": [
     "decision_helper",
     "visual_first"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "comfort",
@@ -225,12 +249,13 @@
    "never": "softness, gentleness, skin or health claims",
    "shapes": [
     "first_impression"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "organisation",
    "name": "Organisation",
-   "family": "ease",
+   "family": "task",
    "rational": true,
    "momentSeeds": [
     "Where does this actually go?"
@@ -238,9 +263,7 @@
    "payoff": {
     "anyOf": [
      "capacity",
-     "constraint",
-     "placement",
-     "variants"
+     "placement"
     ],
     "lexicon": "storage|pocket|compartment|organis|organiz|tidy|fold|stack|fits|holds"
    },
@@ -251,7 +274,8 @@
    "shapes": [
     "moment_first",
     "checklist"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "enjoyment",
@@ -274,7 +298,8 @@
    "shapes": [
     "first_impression",
     "visual_first"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "simplicity",
@@ -288,8 +313,7 @@
     "anyOf": [
      "quantity",
      "instruction",
-     "steps",
-     "measured"
+     "steps"
     ]
    },
    "open": false,
@@ -299,7 +323,8 @@
    "shapes": [
     "moment_first",
     "explain_to_a_friend"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "social_connection",
@@ -324,12 +349,13 @@
    "shapes": [
     "decision_helper",
     "first_impression"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "problem_solving",
    "name": "Problem solving",
-   "family": "ease",
+   "family": "task",
    "rational": true,
    "momentSeeds": [
     "Can it get past this one obstacle?"
@@ -356,7 +382,8 @@
    "shapes": [
     "guess_then_reveal",
     "objection_then_evidence"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "personal_preferences",
@@ -380,7 +407,8 @@
    "shapes": [
     "decision_helper",
     "side_by_side"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   },
   {
    "id": "purchase_uncertainty",
@@ -396,8 +424,7 @@
      "constraint",
      "measured",
      "variants",
-     "choice_options",
-     "price"
+     "choice_options"
     ]
    },
    "open": false,
@@ -408,7 +435,8 @@
     "checklist",
     "objection_then_evidence",
     "decision_helper"
-   ]
+   ],
+   "reviewStatus": "draft_pending_human_review"
   }
  ]
 }

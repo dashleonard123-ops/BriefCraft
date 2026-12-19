@@ -2,7 +2,8 @@
  * The vocabulary of creative direction. Four axes describe what makes two concepts genuinely different; the validator
  * checks them in code. Adding a value is a data change here plus a line in the prompt, and a test.
  */
-export const MOTIVATION_FAMILIES = ["money_time", "ease", "knowledge", "confidence", "feeling", "social"] as const;
+/** "ease" is convenience and simplicity; "task" is frustration, problem solving and organisation. They were one family, which crowded the menu. */
+export const MOTIVATION_FAMILIES = ["money_time", "ease", "task", "knowledge", "confidence", "feeling", "social"] as const;
 export type MotivationFamily = (typeof MOTIVATION_FAMILIES)[number];
 
 export const STORY_SHAPES = ["moment_first", "list_read", "checklist", "guess_then_reveal", "first_impression", "objection_then_evidence", "side_by_side", "explain_to_a_friend", "decision_helper", "visual_first", "unexpected_detail", "myth_test"] as const;

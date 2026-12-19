@@ -72,7 +72,7 @@ export const Concept = z.object({
   lesson_use: z.object({ lesson: z.string(), principle: z.string().default(""), applies_as: z.string().default(""), shown_in_beat: z.number().int().optional() }),
   /** Optional: a research-library technique the concept builds on. Present only when the research option is on. */
   /** Direction mode only: the four axes that make concepts genuinely different, and a viewer moment phrased as a question or hypothesis. */
-  motivation_id: z.string().optional(), viewer_moment: z.string().optional(), story_shape: z.string().optional(), opening_family: z.string().optional(), payoff_type: z.string().optional(),
+  title: z.string().optional(), motivation_id: z.string().optional(), viewer_moment: z.string().optional(), story_shape: z.string().optional(), opening_family: z.string().optional(), payoff_type: z.string().optional(),
   technique_use: z.object({ technique: z.string(), applies_as: z.string().default("") }).optional(),
 });
 export type Concept = z.infer<typeof Concept>;

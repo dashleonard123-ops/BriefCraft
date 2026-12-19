@@ -4,13 +4,15 @@ import { MOTIVATION_FAMILIES, type MotivationFamily } from "./taxonomy.js";
 import type { Signals } from "../v2/signals.js";
 
 const Payoff = z.object({
-  allOf: z.array(z.string()).default([]), anyOf: z.array(z.string()).default([]), lexicon: z.string().optional(),
+  allOf: z.array(z.string()).default([]), anyOf: z.array(z.string()).default([]), lexicon: z.string().optional(), minStrength: z.number().int().min(2).max(4).default(2),
   kinds: z.array(z.enum(["physical", "software", "service"])).optional(), needsAudienceText: z.boolean().default(false),
 });
 export const Motivation = z.object({
   id: z.string().regex(/^[a-z_]+$/), name: z.string(), family: z.enum(MOTIVATION_FAMILIES), rational: z.boolean(), momentSeeds: z.array(z.string()).min(1),
   /** One way to pay the motivation off, or several alternatives (any one is enough). */
   payoff: z.union([Payoff, z.array(Payoff).min(1)]).transform((p) => (Array.isArray(p) ? p : [p])), open: z.boolean(), blockedWhen: z.array(z.string()).default([]), needsObjective: z.array(z.string()).optional(),
+  /** Every motivation starts as a draft; a person reviews it. Direction mode is experimental for that reason. */
+  reviewStatus: z.enum(["draft_pending_human_review", "approved", "needs_changes", "rejected"]).default("draft_pending_human_review"),
   safeForm: z.string().min(10), never: z.string().min(5), shapes: z.array(z.string()).min(1),
 });
 export type Motivation = z.infer<typeof Motivation>;
@@ -22,7 +24,7 @@ export type MotivationCtx = {
 };
 export type MotivationOffer = { m: Motivation; matched: string[]; open: boolean; weight: number };
 
-const strong = (s: Signals, k: string) => ((s[k] ?? 0) >= 2 ? s[k] : 0);
+const strong = (s: Signals, k: string, min = 2) => ((s[k] ?? 0) >= min ? s[k] : 0);
 
 /**
  * Which consumer motivations the product's own facts can honestly pay off. A motivation is about the viewer, so it is never read
@@ -39,8 +41,8 @@ export function eligibleMotivations(ctx: MotivationCtx): MotivationOffer[] {
     for (const p of m.payoff) {
       if (p.kinds && !p.kinds.includes(ctx.kind)) continue;
       if (p.needsAudienceText && (ctx.audience ?? "").trim().split(/\s+/).filter(Boolean).length < 3) continue;
-      if (p.allOf.some((k) => !strong(ctx.signals, k))) continue;
-      const any = p.anyOf.filter((k) => strong(ctx.signals, k));
+      if (p.allOf.some((k) => !strong(ctx.signals, k, p.minStrength))) continue;
+      const any = p.anyOf.filter((k) => strong(ctx.signals, k, p.minStrength));
       const lex = p.lexicon && new RegExp(`\\b(?:${p.lexicon})`, "i").test(ctx.factText) ? [`words: ${(ctx.factText.match(new RegExp(`\\b(?:${p.lexicon})\\w*`, "i")) ?? [""])[0]}`] : [];
       const hasEvidenceRule = p.anyOf.length > 0 || !!p.lexicon;
       if (hasEvidenceRule && !any.length && !lex.length) continue;

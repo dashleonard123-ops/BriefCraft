@@ -46,3 +46,7 @@ A new schema major version needs a reader change, which is deliberate: an unknow
 npm run research:check   # validate every batch, binding, review and exemplar
 npm run test:research    # library and integration tests (offline)
 ```
+
+## Preparing for research batch 002
+
+Batch 002 is expected to bring natural dialogue principles, emotional storytelling, feature-to-benefit translation, hook-to-payoff relationships, worked teaching examples and creator performance techniques. The architecture is ready; **no batch-002 content exists**. See `docs/research/BATCH_002_ARCHITECTURE.md`. In short: `categories.json` maps categories to stages; bindings have `stages`; `teaching/` holds original worked examples (origin `manual` or a named preserved excerpt); `benchmarks/` holds evaluation examples that must declare `neverShownToModels: true` and may not share text with a teaching example; a source needs a real locator and an access date.

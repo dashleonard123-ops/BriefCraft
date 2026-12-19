@@ -1,0 +1,43 @@
+{
+ "schemaVersion": "1.0.0",
+ "note": "Independent evaluation benchmarks. They are used only to measure; they are NEVER included in a prompt, and none of their lines may appear in teaching.json. Tests enforce both.",
+ "neverShownToModels": true,
+ "benchmarks": [
+  {
+   "id": "KK-1",
+   "origin": "manual",
+   "file": "docs/creative-direction/benchmarks/script-1.json",
+   "product": "Kin Kin laundry liquid"
+  },
+  {
+   "id": "KK-2",
+   "origin": "manual",
+   "file": "docs/creative-direction/benchmarks/script-2.json",
+   "product": "Kin Kin laundry liquid"
+  },
+  {
+   "id": "KK-3",
+   "origin": "manual",
+   "file": "docs/creative-direction/benchmarks/script-3.json",
+   "product": "Kin Kin laundry liquid"
+  },
+  {
+   "id": "KK-4",
+   "origin": "manual",
+   "file": "docs/creative-direction/benchmarks/script-4.json",
+   "product": "Kin Kin laundry liquid"
+  },
+  {
+   "id": "KK-5",
+   "origin": "manual",
+   "file": "docs/creative-direction/benchmarks/script-5.json",
+   "product": "Kin Kin laundry liquid"
+  },
+  {
+   "id": "EX-001",
+   "origin": "research_exemplar",
+   "file": "src/engine/research/exemplars/BC-BATCH-001.json",
+   "note": "five fictional scripts delivered with research batch 001"
+  }
+ ]
+}

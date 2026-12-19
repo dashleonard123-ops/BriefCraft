@@ -17,7 +17,7 @@ import type { RewriteTask } from "./prompts.js";
 import type { Slot } from "./timing.js";
 import { wordsIn } from "./timing.js";
 
-const FIXABLE = new Set(["unattributed_quantity", "unsupported_claim", "unsupported_performance", "unsupported_dosage", "invented_experience", "invented_testimonial", "invented_urgency", "invented_result", "unattributed_claim", "beat_over_budget", "beat_rushed", "fragment_line", "spec_list", "beat_adds_nothing", "cta_dangling", "cta_generic", "missing_cta", "critic_fail"]);
+const FIXABLE = new Set(["unattributed_quantity", "unsupported_claim", "unsupported_performance", "unsupported_dosage", "invented_experience", "invented_testimonial", "invented_urgency", "invented_result", "unattributed_claim", "beat_over_budget", "beat_rushed", "fragment_line", "spec_list", "beat_adds_nothing", "cta_dangling", "cta_generic", "missing_cta", "critic_fail", "editor_factual"]);
 // A figure is a number with a unit, or a number of two digits or more. "one" in "one cap" is a word, not a figure.
 const FIGURE = /\d+(?:\.\d+)?\s?(?:ml|l|g|kg|mg|mm|cm|nm|v|ah|rpm|%|washes|loads|hours?|days?|gsm)\b|\b\d{2,}(?:\.\d+)?\b/gi;
 

@@ -57,15 +57,22 @@ const T: Record<string, (q: string) => string> = {
   stage_missing: (q) => `The ${q} step did not finish.`,
   critic_weak: (q) => `Creative review: ${q}`,
   critic_fail: (q) => `Creative review: ${q}`,
+  editor_factual: (q) => `Factual check: ${q}`,
   derived_unqualified: (q) => `The script states a calculated figure ("${q}") without the condition it depends on.`,
   not_filmable: (q) => `The planned action may not be filmable as written: ${q}`,
   speech_note: (q) => q,
+  ai_ad_language: (q) => `uses stock advertising language ("${q}") that a person talking to a friend would not say.`,
+  forced_enthusiasm: (q) => `leans on hype ("${q}"). Let the footage carry the enthusiasm.`,
+  forced_slang: (q) => `uses slang ("${q}") that reads as put on.`,
+  flat_rhythm: (q) => `has no change of pace: ${q}. Put a short line beside a longer one.`,
+  listing_heavy: (q) => `reads like a research summary (${q}). Say fewer figures and tie each to something the creator does.`,
+  feature_without_situation: (q) => `states a figure with no situation or action around it ("${q}"). Say why it matters or what the creator is doing.`,
   observation_slot_written: (q) => `The writer put words (${q}) in a slot reserved for the creator's own observation. They were set aside, not shown as dialogue.`,
   borrowed_example: (q) => `reuses objects from a library example instead of this product's own facts (${q}).`,
   hook_no_payoff: (q) => `The hook ("${q}") is not answered before the final line.`,
 };
 
-const CREATIVE = new Set(["observation_slot_written", "borrowed_example", "timing_short", "timing_total", "beat_over_budget", "beat_rushed", "hook_no_payoff", "hook_unresolved", "not_filmable", "demo_missing", "shots_few", "shots_many", "shot_too_long", "shot_repeats", "shot_generic", "shot_off_concept", "shot_bottom_fifth", "screen_missing", "fragment_line", "doc_voice", "spec_list", "beat_adds_nothing", "cta_dangling", "cta_generic", "missing_cta", "banned_phrase", "critic_fail", "critic_weak", "speech_note", "lead_hook_failed", "hook_failed_gate", "lesson_not_visible"]);
+const CREATIVE = new Set(["ai_ad_language", "forced_enthusiasm", "forced_slang", "flat_rhythm", "listing_heavy", "feature_without_situation", "observation_slot_written", "borrowed_example", "timing_short", "timing_total", "beat_over_budget", "beat_rushed", "hook_no_payoff", "hook_unresolved", "not_filmable", "demo_missing", "shots_few", "shots_many", "shot_too_long", "shot_repeats", "shot_generic", "shot_off_concept", "shot_bottom_fifth", "screen_missing", "fragment_line", "doc_voice", "spec_list", "beat_adds_nothing", "cta_dangling", "cta_generic", "missing_cta", "banned_phrase", "critic_fail", "critic_weak", "speech_note", "lead_hook_failed", "hook_failed_gate", "lesson_not_visible"]);
 const INFO = new Set(["thin_information"]);
 const TECHNICAL = new Set(["stage_missing"]);
 export const kindOf = (code: string): Kind => (CREATIVE.has(code) ? "creative" : INFO.has(code) ? "info" : TECHNICAL.has(code) ? "technical" : "factual");

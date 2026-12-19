@@ -74,6 +74,8 @@ export const Binding = z.object({
   ctaPolicy: z.enum(["none", "continue_demo"]).default("none"),
   /** BriefCraft-specific rules added to the card's own restrictions, because the research's cross-industry examples can imply something BriefCraft must not write. */
   guardrails: strs.default([]),
+  /** Which generation stages may be offered this entry. The strategy step reads direct, the writer reads write, the editor reads edit. */
+  stages: z.array(z.enum(["direct", "write", "edit"])).default(["direct", "write"]),
   /** Why this binding was chosen. Plain words, for the person reviewing the library. */
   rationale: str.default(""),
 }).passthrough();
@@ -89,3 +91,17 @@ export const Exemplar = z.object({
   filming: z.array(z.object({ seconds: str, spoken: str, picture: str, onScreen: str })), camera: str, edit: str, verification: str, closing: str,
 }).passthrough();
 export const ExemplarFile = z.object({ schemaVersion: str, batchId: str, kind: z.literal("exemplars"), note: str, exemplars: z.array(Exemplar) }).passthrough();
+
+/**
+ * Worked TEACHING examples: original writing that shows a technique being applied, shown to the writer at most one pair at a time.
+ * Kept apart from BENCHMARKS, the independent examples used only to evaluate. A teaching example is never a benchmark and a benchmark
+ * is never shown to a model; the registry checks that no line is in both.
+ */
+export const TeachingExample = z.object({
+  id: z.string(), entryIds: z.array(z.string()).min(1), industry: str, voice: str.optional(), weak: str, improved: str, why: str,
+  /** "manual": written by hand for BriefCraft. "model_generated_excerpt": a real, unedited excerpt from a preserved file (named in `source`). Nothing else is accepted. */
+  origin: z.enum(["manual", "model_generated_excerpt"]), source: str.optional(), facts: strs.default([]),
+}).passthrough();
+export const TeachingFile = z.object({ schemaVersion: str, batchId: str, examples: z.array(TeachingExample).min(1) }).passthrough();
+export const Benchmark = z.object({ id: z.string(), entryIds: strs.default([]), origin: z.enum(["manual", "research_exemplar"]), lines: z.array(z.string()).min(1), product: str.optional() }).passthrough();
+export const BenchmarkFile = z.object({ schemaVersion: str, batchId: str, neverShownToModels: z.literal(true), benchmarks: z.array(Benchmark).min(1) }).passthrough();

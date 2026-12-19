@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Batch, BindingFile, ExemplarFile, ReviewFile, type Binding, type Entry, type ReviewStatus } from "./schema.js";
+import { BenchmarkFile, Batch, BindingFile, ExemplarFile, ReviewFile, TeachingFile, type Binding, type Entry, type ReviewStatus } from "./schema.js";
 
 export const RESEARCH_DIR = dirname(fileURLToPath(import.meta.url));
 
@@ -16,10 +16,11 @@ export type Resolved = {
 export type Registry = {
   entries: Resolved[]; byId: Map<string, Resolved>; batches: { batchId: string; file: string; sha256: string; entries: number; sources: number }[];
   exemplars: Map<string, { id: string; product: string; script: string; lineage: string[] }>;
+  teaching: Map<string, { id: string; batchId: string; entryIds: string[]; weak: string; improved: string }>; benchmarks: Map<string, { id: string; batchId: string; lines: string[] }>;
   errors: string[]; warnings: string[];
 };
 
-const DEFAULT_BINDING = (id: string): Binding => ({ id, structureFamily: "explain", role: "technique", motivations: [], kinds: ["physical", "software", "service"], anyOf: [], allOf: [], rules: [], blockedBy: [], blockedWhen: [], needsAudienceText: false, ctaPolicy: "none", guardrails: [], rationale: "default binding (none written yet)" });
+const DEFAULT_BINDING = (id: string): Binding => ({ id, structureFamily: "explain", role: "technique", motivations: [], kinds: ["physical", "software", "service"], anyOf: [], allOf: [], rules: [], blockedBy: [], blockedWhen: [], needsAudienceText: false, ctaPolicy: "none", guardrails: [], stages: ["direct", "write"], rationale: "default binding (none written yet)" });
 const order: Grade[] = ["A", "B", "C", "D"];
 const json = (file: string) => JSON.parse(readFileSync(file, "utf8")) as unknown;
 const files = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort() : []);
@@ -34,6 +35,8 @@ export function loadRegistry(dir: string = RESEARCH_DIR): Registry {
   const batches: Registry["batches"] = [];
   const exemplars: Registry["exemplars"] = new Map();
   const bindings = new Map<string, Binding>();
+  const teaching: Registry["teaching"] = new Map(); const benchmarks: Registry["benchmarks"] = new Map();
+  const categories = existsSync(join(dir, "categories.json")) ? new Set((json(join(dir, "categories.json")) as { categories: { name: string }[] }).categories.map((c) => c.name)) : undefined;
   const reviews = new Map<string, { status: ReviewStatus; reviewer?: string }>();
   const seenBatch = new Set<string>();
 
@@ -64,7 +67,14 @@ export function loadRegistry(dir: string = RESEARCH_DIR): Registry {
     seenBatch.add(b.batchId);
     const localErrors: string[] = [];
     const srcById = new Map<string, (typeof b.sources)[number]>();
-    for (const s of b.sources) { if (srcById.has(s.id)) localErrors.push(`${b.batchId}: source ${s.id} is listed twice`); srcById.set(s.id, s); }
+    for (const s of b.sources) {
+      if (srcById.has(s.id)) localErrors.push(`${b.batchId}: source ${s.id} is listed twice`);
+      srcById.set(s.id, s);
+      // A source must be a real, dated locator. Placeholder hosts are how a made-up source would look, so they are refused.
+      let host = ""; try { const u = new URL(s.url); host = u.protocol.startsWith("http") ? u.hostname : ""; } catch { /* handled below */ }
+      if (!host || /(^|\.)(example|test|invalid|localhost)(\.|$)/i.test(host) || /placeholder|lorem|todo|tbd/i.test(`${s.url} ${s.title}`)) localErrors.push(`${b.batchId}: source ${s.id} has no real locator (${s.url})`);
+      if (!s.accessedOn && !b.accessedOn) localErrors.push(`${b.batchId}: source ${s.id} has no accessedOn date`);
+    }
     const ids = new Set<string>();
     for (const e of b.entries) {
       if (ids.has(e.id) || byId.has(e.id)) localErrors.push(`${b.batchId}: entry id ${e.id} is already used`);
@@ -88,9 +98,31 @@ export function loadRegistry(dir: string = RESEARCH_DIR): Registry {
       entries.push(r); byId.set(e.id, r);
     }
   }
+  // Teaching examples and benchmarks, checked against the loaded entries.
+  for (const f of files(join(dir, "teaching"))) {
+    const p = TeachingFile.safeParse(json(join(dir, "teaching", f)));
+    if (!p.success) { errors.push(`teaching/${f}: ${p.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`); continue; }
+    for (const x of p.data.examples) {
+      if (teaching.has(x.id)) { errors.push(`teaching/${f}: ${x.id} is defined twice`); continue; }
+      for (const id of x.entryIds) if (!byId.has(id)) errors.push(`teaching/${f}: ${x.id} refers to ${id}, which is not a loaded entry`);
+      if (x.origin === "model_generated_excerpt" && !x.source) errors.push(`teaching/${f}: ${x.id} is a model excerpt and must name its preserved source file`);
+      teaching.set(x.id, { id: x.id, batchId: p.data.batchId, entryIds: x.entryIds, weak: x.weak, improved: x.improved });
+    }
+  }
+  for (const f of files(join(dir, "benchmarks"))) {
+    const raw = json(join(dir, "benchmarks", f)) as { neverShownToModels?: unknown };
+    if (raw.neverShownToModels !== true) { errors.push(`benchmarks/${f}: "neverShownToModels" must be true; benchmarks are for evaluation only`); continue; }
+    const p = BenchmarkFile.safeParse(raw);
+    if (!p.success) { errors.push(`benchmarks/${f}: ${p.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`); continue; }
+    for (const x of p.data.benchmarks) { if (benchmarks.has(x.id)) { errors.push(`benchmarks/${f}: ${x.id} is defined twice`); continue; } benchmarks.set(x.id, { id: x.id, batchId: p.data.batchId, lines: x.lines }); }
+  }
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  const teachingText = [...teaching.values()].map((t) => norm(`${t.weak} ${t.improved}`)).join(" | ");
+  for (const b of benchmarks.values()) for (const line of b.lines) if (norm(line).split(" ").length >= 5 && teachingText.includes(norm(line))) errors.push(`benchmark ${b.id} line "${line.slice(0, 50)}" also appears in a teaching example; teaching and benchmarks must not share text`);
   for (const id of bindings.keys()) if (!byId.has(id)) errors.push(`bindings: ${id} does not match any loaded entry`);
   for (const id of reviews.keys()) if (!byId.has(id)) errors.push(`reviews.json: ${id} does not match any loaded entry`);
-  return { entries, byId, batches, exemplars, errors, warnings };
+  if (categories) for (const r of entries) if (!categories.has(r.entry.libraryCategory)) warnings.push(`${r.entry.id}: category "${r.entry.libraryCategory}" is not in categories.json, so no stage is mapped to it`);
+  return { entries, byId, batches, exemplars, teaching, benchmarks, errors, warnings };
 }
 
 let cached: Registry | undefined;

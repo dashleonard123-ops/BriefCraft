@@ -1,0 +1,17 @@
+{
+ "schemaVersion": "1.0.0",
+ "note": "Library categories the engine knows how to use, and the stage each is for. A category not listed here still loads (a warning is recorded) so a new batch is never blocked, but it is not offered until a binding gives it stages. Categories for research batch 002 are listed here so the architecture is ready; no batch-002 entry exists yet.",
+ "categories": [
+  { "name": "Consumer psychology", "stages": ["direct"] },
+  { "name": "Advertising frameworks", "stages": ["direct", "write"] },
+  { "name": "Hook psychology", "stages": ["direct"] },
+  { "name": "Creative writing", "stages": ["write"] },
+  { "name": "Visual storytelling", "stages": ["write"] },
+  { "name": "Conversion psychology", "stages": ["direct", "write"] },
+  { "name": "Natural dialogue", "stages": ["write", "edit"], "reservedFor": "batch 002" },
+  { "name": "Emotional storytelling", "stages": ["direct", "write"], "reservedFor": "batch 002" },
+  { "name": "Feature-to-benefit translation", "stages": ["write"], "reservedFor": "batch 002" },
+  { "name": "Hook-to-payoff", "stages": ["direct", "edit"], "reservedFor": "batch 002" },
+  { "name": "Creator performance", "stages": ["write"], "reservedFor": "batch 002" }
+ ]
+}

@@ -15,6 +15,14 @@ export const SPEECH_KIT = `WRITE FOR THE EAR, like one person talking to their p
 - Answer the hook before the last beat. The last beat is one next step the viewer can do now, using no link, code, offer or deadline you were not given.
 - Filming directions belong in "camera", never in "says".`;
 
+/** The speech rules that hold in voice mode. The factual rules are the same as SPEECH_KIT; what is removed is the quoted attribution phrase, which became a template. */
+export const SPEECH_KIT_VOICE = `WRITE FOR THE EAR, like one person talking to their phone.
+- Each beat has the job named in its row. Do that job and nothing else.
+- Show a fact by doing something with it, then say why it matters. At most two spec items in the whole script.
+- Present-tense narration is fine ("I'm pouring"). Never claim a past, a habit or a result: no "I used to", "I always", "it works great". Anything not yet filmed is a question, a test or "let's see".
+- Answer the hook before the last beat. The last beat is one next step the viewer can do now, using no link, code, offer or deadline you were not given.
+- Filming directions belong in "camera", never in "says". Put the source of a figure on screen in your own words.`;
+
 export const readPrompt = (settings: string, page: string) => `TASK 1 of 4: READ the product page.
 
 ${settings}
@@ -73,12 +81,12 @@ ${c.direction ? `- Hooks: 10 words or fewer, a line a person says: a question, a
 
 REPLY LAYOUT (replace every <...> with your own content):
 {
-  "concepts": [{"id": "A", ${c.direction ? '"motivation_id": "<an offered motivation id>", "viewer_moment": "<a question or hypothetical>", "story_shape": "<id>", "opening_family": "<id>", "payoff_type": "<id>", ' : ""}"angle": "<an offered angle id>", "viewer": "<>", "motivation": "<>", "objection": "<>", "basis": ["<fact id>"], "interesting_because": "<>", "tension": "<>", "technique": "<>", "opening_visual": "<>", "hook_promise": "<>", "story": ["hook", "setup", "proof", "payoff", "next_step"], "product_entry": "<>", "demo": "<>", "left_open": "<>", "payoff": "<>", "cta_reason": "<>", "may_not_claim": ["<>"], "lesson_use": {"lesson": "<offered lesson id, or none>", "principle": "<the principle in your words>", "applies_as": "<what it means for THIS product, or why none fits>", "shown_in_beat": 3}}],
+  "concepts": [{"id": "A", ${c.direction ? '"title": "<four to six words>", "motivation_id": "<an offered motivation id>", "viewer_moment": "<a question or hypothetical>", "story_shape": "<id>", "opening_family": "<id>", "payoff_type": "<id>", ' : ""}"angle": "<an offered angle id>", "viewer": "<>", "motivation": "<>", "objection": "<>", "basis": ["<fact id>"], "interesting_because": "<>", "tension": "<>", "technique": "<>", "opening_visual": "<>", "hook_promise": "<>", "story": ["hook", "setup", "proof", "payoff", "next_step"], "product_entry": "<>", "demo": "<>", "left_open": "<>", "payoff": "<>", "cta_reason": "<>", "may_not_claim": ["<>"], "lesson_use": {"lesson": "<offered lesson id, or none>", "principle": "<the principle in your words>", "applies_as": "<what it means for THIS product, or why none fits>", "shown_in_beat": 3}}],
   "recommended": "<a concept id>",
   "hooks": [{${c.direction ? '"concept": "<concept id>", ' : ""}"angle": "<>", "says": "<>", "camera": "<>", "on_screen_text": "<>"}]
 }`;
 
-export type WriteCtx = { technique?: string; concept: Concept; hook: { says: string; camera: string; on_screen_text: string }; card: string; slots: Slot[]; seconds: number; settings: string; market: string; lessonCard: string; minShots: number; maxShots: number; kind: string };
+export type WriteCtx = { voice?: string; technique?: string; concept: Concept; hook: { says: string; camera: string; on_screen_text: string }; card: string; slots: Slot[]; seconds: number; settings: string; market: string; lessonCard: string; minShots: number; maxShots: number; kind: string };
 
 export const writePrompt = (c: WriteCtx) => `TASK 3 of 4: WRITE the script and shots.
 
@@ -96,8 +104,8 @@ BEATS (the clock is fixed; write the words for each row inside its range. A beat
 ${c.slots.map((s) => s.purpose === "observation" ? `${s.id} ${s.start}-${s.end}s ${s.purpose}: leave "says" empty. The creator speaks here in their own words.` : s.purpose === "hook" ? `${s.id} ${s.start}-${s.end}s hook: the exact hook above.` : `${s.id} ${s.start}-${s.end}s ${s.purpose}: ${s.min}-${s.max} words.`).join("\n")}
 Use the whole range for what the beat has to say: the specific detail, why it matters, what the viewer should watch. Never pad with filler. If the facts honestly support fewer words, write fewer; the system will recommend a shorter video.
 
-${SPEECH_KIT}
-
+${c.voice ? SPEECH_KIT_VOICE : SPEECH_KIT}
+${c.voice ? c.voice + "\n" : ""}
 SHOTS: ${c.minShots} to ${c.maxShots} phone shots for one creator, in order. Together they must show the concept's demo step by step, in the place the demo needs (${c.kind === "software" ? "mostly on screen: the app, the page, the recording" : "the product being used, not only held"}). Every shot has a different job that moves the concept on (set up, do, show the result, close), says what the hands do, and lists the beat ids it covers (every beat exactly once). Do not repeat a shot. Keep the product and text out of the bottom fifth and right edge.
 CHECKLIST: 3 to 5 things the creator needs to do or have on the day of the shoot, specific to this concept. Nothing about the script, spelling or checking the brief.
 
@@ -121,7 +129,28 @@ export const CRITERIA = [
   ["lesson_applied", "Does the beat named in lesson_use show the principle in its own words? (Answer pass if lesson_use is none.)"],
 ] as const;
 
-export type CriticCtx = { concept: Concept; hooks: string[]; beats: { id: string; purpose: string; says: string; on_screen_text: string }[]; metrics: unknown; findings: string[]; card: string; objective: string; destination: string };
+/**
+ * The creative editor's questions (experimental). One call, as before. Twelve are creative suggestions, one is a factual check;
+ * the split is made by code (see critic.ts), not by the model.
+ */
+export const EDITOR_CRITERIA = [
+  ["natural_delivery", "Natural conversational delivery: would a real person say these words to a friend, with contractions, varied sentence length and no listing voice?"],
+  ["emotional_relevance", "Emotional relevance: is there a human reason for this viewer to care beyond the product's specifications?"],
+  ["viewer_motivation", "Viewer motivation: does the script speak to the motivation the concept names, in the viewer's situation?"],
+  ["story_progression", "Story progression: does each beat add something new and lead to the next, with one train of thought?"],
+  ["hook_payoff", "Hook-to-payoff consistency: is exactly what the hook promises shown or answered before the last beat?"],
+  ["authenticity", "Authenticity: does it sound like a creator finding something out, rather than an advertisement, with no invented past, feeling or result?"],
+  ["product_integration", "Product integration: does the product arrive as part of what is happening, not as an announcement?"],
+  ["demonstration_quality", "Demonstration quality: do the shots show the concept's demonstration step by step, so the viewer can see it rather than be told?"],
+  ["feature_list", "Unnecessary feature lists: is any beat a run of specifications with no reason or action attached? Name the beat."],
+  ["originality", "Originality: is the idea or its execution distinctive, or is it the first thing anyone would write for this product?"],
+  ["cta_relevance", "CTA relevance: does the last beat give a next step that follows from what the video showed?"],
+  ["commercial_usefulness", "Commercial usefulness: would a brand be able to use this for the stated objective without rewriting it?"],
+  ["benefits_supported", "Is every benefit stated in the script supported by the FACTS below?"],
+] as const;
+export const EDITOR_FACTUAL = new Set(["benefits_supported"]);
+
+export type CriticCtx = { editor?: { shots: { id: string; text: string }[]; motivation?: string; viewerMoment?: string; shape?: string; voice?: string }; concept: Concept; hooks: string[]; beats: { id: string; purpose: string; says: string; on_screen_text: string }[]; metrics: unknown; findings: string[]; card: string; objective: string; destination: string };
 
 export const criticPrompt = (c: CriticCtx) => `TASK 4 of 4: EDIT. Read this as a skeptical editor, not the author.
 
@@ -136,12 +165,15 @@ SCRIPT (a beat marked "creator observation" is empty on purpose): ${JSON.stringi
 MEASURED: ${JSON.stringify(c.metrics)}
 ALREADY FOUND BY CODE (do not repeat): ${JSON.stringify(c.findings)}
 
-For each question give "pass", "weak" or "fail". "quote" is words copied exactly from the script or hooks (use "" for a pass). "reason" and "fix_hint" are 20 words or fewer. Do not rewrite the script.
+${c.editor ? "" : 'For each question give "pass", "weak" or "fail". "quote" is words copied exactly from the script or hooks (use "" for a pass).'}${c.editor ? `SHOTS (filming instructions, which you may also quote): ${JSON.stringify(c.editor.shots)}
+CREATIVE INTENT: ${JSON.stringify({ viewer_motivation: c.editor.motivation, viewer_moment: c.editor.viewerMoment, story_shape: c.editor.shape, writing_voice: c.editor.voice })}
+
+For each question give "pass", "weak" or "fail". EVERY weak or fail must quote at least two consecutive words copied exactly from the SCRIPT, HOOKS or SHOTS above, and say in "reason" what is wrong with those words. A criticism with no quote is discarded. Do not criticise what you cannot quote. All questions except benefits_supported are subjective suggestions, so word them as a suggestion in "fix_hint" (an action, 20 words or fewer); never invent a fact or call something unsupported unless you cite it. Do not repeat what the code already found.` : ""} "reason" and "fix_hint" are 20 words or fewer. Do not rewrite the script.
 Rules for facts: a weak or fail on "benefits_supported" must name the fact ids in "evidence" that contradict the line or leave it uncovered, or say in "missing" exactly which fact is absent from FACTS. Never say something is "not in the facts" if it is in FACTS. Never object to a link, offer or destination other than SUPPLIED NEXT STEP.
-${CRITERIA.map(([id, q]) => `- ${id}: ${q}`).join("\n")}
+${(c.editor ? EDITOR_CRITERIA : CRITERIA).map(([id, q]) => `- ${id}: ${q}`).join("\n")}
 
 REPLY LAYOUT:
-{"verdicts": [{"criterion": "hook_curiosity", "verdict": "pass", "quote": "", "reason": "", "fix_hint": "", "evidence": [], "missing": ""}]}`;
+{"verdicts": [{"criterion": "${c.editor ? "natural_delivery" : "hook_curiosity"}", "verdict": "pass", "quote": "", "reason": "", "fix_hint": "", "evidence": [], "missing": ""}]}`;
 
 export type RewriteTask = { id: string; purpose: string; seconds: number; min: number; max: number; now: number; says: string; problems: string[]; keep: string[]; canUse: string[] };
 export type RewriteCtx = { tasks: RewriteTask[]; around: { id: string; purpose: string; says: string }[]; concept: Concept; card: string };

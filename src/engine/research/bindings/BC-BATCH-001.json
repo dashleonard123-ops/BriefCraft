@@ -377,9 +377,10 @@
     "Answer the new doubt with a stated limit or a shown boundary, never with praise or a promise.",
     "Keep the remaining limit on screen through the closing step."
    ],
-   "rationale": "Research: a benefit with an obvious trade-off (speed vs control, portability vs capacity) and a real second demonstration or stated limit. Needs a constraint or condition the facts state, or a stated amount the camera can run. Blocked for health products, where answering a doubt drifts into a result or safety claim; a human reviewer could re-open it with approved claim wording.",
+   "rationale": "Research: a benefit with an obvious trade-off (speed vs control, portability vs capacity) and a real second demonstration or stated limit. Needs a constraint or condition the facts state, or a stated amount the camera can run. Blocked for health and children's products, where answering a doubt drifts into a result or safety claim; a human reviewer could re-open it with approved claim wording.",
    "blockedWhen": [
-    "health"
+    "health",
+    "children"
    ]
   },
   {
