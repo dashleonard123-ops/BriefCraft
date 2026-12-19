@@ -55,7 +55,7 @@
    "examplesLabelledBad": 0,
    "examplesUnlabelled": 0,
    "meanPromptTokens": 2896,
-   "extraTokensVsA": 429,
+   "extraTokensVsA": 430,
    "maxExtraTokensVsA": 922,
    "frameworkDistinct": 8,
    "leaks": []
@@ -116,8 +116,8 @@
    "examplesLabelledGood": 3,
    "examplesLabelledBad": 0,
    "examplesUnlabelled": 5,
-   "meanPromptTokens": 3615,
-   "extraTokensVsA": 1149,
+   "meanPromptTokens": 3612,
+   "extraTokensVsA": 1146,
    "maxExtraTokensVsA": 1928,
    "frameworkDistinct": 8,
    "leaks": []
@@ -147,8 +147,8 @@
    "examplesLabelledGood": 4,
    "examplesLabelledBad": 0,
    "examplesUnlabelled": 1,
-   "meanPromptTokens": 3636,
-   "extraTokensVsA": 1170,
+   "meanPromptTokens": 3635,
+   "extraTokensVsA": 1169,
    "maxExtraTokensVsA": 1755,
    "frameworkDistinct": 8,
    "leaks": []
@@ -1304,8 +1304,10 @@
     "BC-CV-002"
    ],
    "examples": [],
-   "lessons": [],
-   "promptTokens": 3053,
+   "lessons": [
+    "evidence_stop"
+   ],
+   "promptTokens": 3092,
    "calls": 4,
    "trimmed": []
   },
@@ -1457,7 +1459,7 @@
    ],
    "examples": [],
    "lessons": [],
-   "promptTokens": 2925,
+   "promptTokens": 2922,
    "calls": 4,
    "trimmed": []
   },
@@ -1471,7 +1473,7 @@
    ],
    "examples": [],
    "lessons": [],
-   "promptTokens": 2997,
+   "promptTokens": 2994,
    "calls": 4,
    "trimmed": []
   },
@@ -1488,7 +1490,7 @@
     "BC-TE-016"
    ],
    "lessons": [],
-   "promptTokens": 3895,
+   "promptTokens": 3892,
    "calls": 4,
    "trimmed": []
   },
@@ -1504,7 +1506,7 @@
    "lessons": [
     "evidence_stop"
    ],
-   "promptTokens": 3612,
+   "promptTokens": 3608,
    "calls": 4,
    "trimmed": []
   },
@@ -2334,7 +2336,7 @@
    ],
    "examples": [],
    "lessons": [],
-   "promptTokens": 2919,
+   "promptTokens": 2820,
    "calls": 4,
    "trimmed": []
   },
@@ -2345,8 +2347,10 @@
     "BC-CV-002"
    ],
    "examples": [],
-   "lessons": [],
-   "promptTokens": 2919,
+   "lessons": [
+    "evidence_stop"
+   ],
+   "promptTokens": 2859,
    "calls": 4,
    "trimmed": []
   }

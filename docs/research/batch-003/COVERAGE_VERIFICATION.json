@@ -3,24 +3,19 @@
  "coverage": {
   "standalone": {
    "examples": 5,
-   "lessons": 32,
-   "nothing": [
-    "h08"
-   ]
+   "lessons": 33,
+   "nothing": []
   },
   "pipeline": {
    "examples": 5,
-   "lessons": 31,
-   "nothing": [
-    "p20",
-    "h08"
-   ]
+   "lessons": 33,
+   "nothing": []
   },
   "thinProducts": {
    "p27": "declared kind physical; pipeline kind physical; signals {\"constraint\":2}; lesson evidence_stop",
    "p28": "declared kind software; pipeline kind software; signals {\"thin\":4}; lesson evidence_stop",
-   "h08": "declared kind physical; pipeline kind physical; signals {}; lesson none",
-   "p20": "declared kind service; pipeline kind physical; signals {\"measured\":1,\"rich_facts\":2}; lesson none"
+   "h08": "declared kind physical; pipeline kind physical; signals {}; lesson evidence_stop",
+   "p20": "declared kind service; pipeline kind service; signals {\"measured\":1,\"rich_facts\":2,\"service_process\":2}; lesson evidence_stop"
   }
  },
  "bindingFile": {

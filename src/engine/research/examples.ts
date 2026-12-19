@@ -179,10 +179,16 @@ export function scoreChallenge(w: WorkedExample, link: ExampleLink, q: TierQuery
 }
 /** Tier 3: the single universal technique this product can best use, as a lesson with no example attached. Empty when none applies. */
 export function generalLessons(q: TierQuery, max = 1): GeneralLesson[] {
-  return (Object.keys(PRINCIPLES) as PrincipleId[]).map((id) => ({ id, s: principleStrength(id, q) })).filter((x) => x.s >= 1).sort((a, b) => b.s - a.s || a.id.localeCompare(b.id)).slice(0, max).map((x) => ({ tier: 3 as const, principle: x.id, text: PRINCIPLES[x.id].lesson, strength: x.s }));
+  const ranked = (Object.keys(PRINCIPLES) as PrincipleId[]).map((id) => ({ id, s: principleStrength(id, q) })).filter((x) => x.s >= 1).sort((a, b) => b.s - a.s || a.id.localeCompare(b.id)).slice(0, max).map((x) => ({ tier: 3 as const, principle: x.id, text: PRINCIPLES[x.id].lesson, strength: x.s }));
+  // When no signal opens any technique, the one universal lesson that needs no product fact is still true and safe: say only what the facts support.
+  // It says nothing about the product, shows no example, and is given only when there is nothing else. The other four lessons presuppose something to demonstrate, so they are never given this way.
+  if (!ranked.length) return [{ tier: 3, principle: "evidence_stop", text: PRINCIPLES.evidence_stop.lesson, strength: 0, fallback: true }];
+  return ranked;
 }
+/** True when nothing the engine recognised about the product is specific enough to choose an example or a technique. */
+export const lowEvidence = (signals: Record<string, number>): boolean => !Object.entries(signals).some(([k, v]) => v >= 2 && !GENERIC_SIGNALS.has(k));
 export type TieredPick = { tier: 1 | 2; example: WorkedExample; link: ExampleLink; score: number; reasons: string[] };
-export type GeneralLesson = { tier: 3; principle: PrincipleId; text: string; strength: number };
+export type GeneralLesson = { tier: 3; principle: PrincipleId; text: string; strength: number; /** Given because nothing about the product opened any universal technique; only the honesty lesson, which needs no product fact, is ever given this way. */ fallback?: boolean };
 export type TieredSelection = { examples: TieredPick[]; lessons: GeneralLesson[]; considered: (ExampleCandidate & { tier?: 1 | 2 })[] };
 /** Measured offline on 38 products: at 6 the picks were all relevant; between 5 and 6 about half were not (see docs/research/batch-002/example-coverage.md). */
 export const TIER1_FLOOR = 6, TIER2_FLOOR = 5;

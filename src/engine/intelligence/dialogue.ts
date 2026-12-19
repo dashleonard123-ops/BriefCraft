@@ -29,10 +29,16 @@ export const ENTRANCES: readonly { id: string; useWhen: string; failure: string 
   { id: "comparison_first", useWhen: "two options can be compared on the same basis", failure: "unqualified superiority" },
   { id: "educational_first", useWhen: "one visible check has value alone", failure: "advice that outruns the evidence" },
 ];
-/** The compact block the writer reads. */
-export function dialogueBlock(opts: { entrance?: string; max?: number } = {}): string {
-  const lines = DIALOGUE_PRINCIPLES.slice(0, opts.max ?? 7).map((p) => `- ${p}`);
-  const ent = ENTRANCES.find((e) => e.id === opts.entrance);
+/**
+ * Principles that need no product fact: they hold when nothing is known about the product beyond a name and a line or two. The others presuppose a
+ * physical detail to point at, a feature to turn into a situation, or a technical term, and could push a writer to invent one. Indices into DIALOGUE_PRINCIPLES.
+ */
+export const SIGNAL_FREE_PRINCIPLES: readonly number[] = [4, 5, 6, 8, 9];
+/** The compact block the writer reads. With `lowEvidence`, only the principles that need no product fact. */
+export function dialogueBlock(opts: { entrance?: string; max?: number; lowEvidence?: boolean } = {}): string {
+  const picked = opts.lowEvidence ? SIGNAL_FREE_PRINCIPLES.map((i) => DIALOGUE_PRINCIPLES[i]) : DIALOGUE_PRINCIPLES.slice(0, opts.max ?? 7);
+  const lines = picked.map((p) => `- ${p}`);
+  const ent = opts.lowEvidence ? undefined : ENTRANCES.find((e) => e.id === opts.entrance);
   return ["SPOKEN-LINE PRINCIPLES (judgement, not rules):", ...lines, ...(ent ? [`- This opening is ${ent.id.replace(/_/g, "-")}: it works when ${ent.useWhen}; its usual failure is ${ent.failure}.`] : [])].join("\n");
 }
 

@@ -34,6 +34,7 @@ import { dialogueFindings } from "../intelligence/dialogue.js";
 import { payoffFlags, promiseFindings } from "../intelligence/payoff.js";
 import { chainFindings, chainFlags, spokenHypothesisFindings } from "../intelligence/translate.js";
 import { exampleContamination } from "../research/examples.js";
+import { classifyKind } from "./kind.js";
 import { selectVoice, voiceBlock } from "../voice/voice.js";
 import { voiceFlags } from "../voice/checks.js";
 import { eligibleMotivations, familiesOf, menuBlock, motivationMenu, type MotivationOffer } from "../direction/motivation.js";
@@ -197,6 +198,7 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     // ---- 2. DIRECT -----------------------------------------------------------------------------------------------
     // Research library: offered only when asked for; if it cannot be loaded the brief gets no techniques and still generates.
     const kindEarly = productKind(read.product.name, spokenFacts.join(" "), read.product.category);
+    { const kr = classifyKind(read.product.name, spokenFacts.join(" "), read.product.category); v2.product_kind = { kind: kr.kind, confidence: kr.confidence, reasons: kr.reasons.slice(0, 4) }; }
     const riskClasses = classifyRisk(`${read.product.name} ${read.product.category ?? ""} ${spokenFacts.join(" ")}`);
     // Creative direction: which consumer motivations the facts can pay off. Offered to the strategy step before any technique.
     let menu: MotivationOffer[] = [];

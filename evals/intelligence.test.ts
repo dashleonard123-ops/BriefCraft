@@ -282,8 +282,8 @@ test("TR2 a general lesson carries no product, example text, example word, numbe
   const block = tieredBlock({ examples: [], lessons: generalLessons({ signals: { observable_result: 3, visual: 3 }, entryIds: [] }), considered: [] });
   assert.match(block, /GENERAL LESSON/); assert.ok(!/Weak:|Stronger:|Problem:/.test(block));
 });
-test("TR3 tier 3 applies only when no example was chosen, gives at most one lesson, and gives none when no technique applies", () => {
-  assert.deepEqual(generalLessons({ signals: {}, entryIds: [] }), [], "nothing to go on, nothing offered");
+test("TR3 tier 3 applies only when no example was chosen, gives at most one lesson, and, with no signal at all, gives only the honesty lesson", () => {
+  const none = generalLessons({ signals: {}, entryIds: [] }); assert.equal(none.length, 1, "with no recognised signal the honesty lesson, and only that one, is given"); assert.equal(none[0].principle, "evidence_stop"); assert.equal(none[0].fallback, true);
   const t = selectTiered({ signals: { observable_result: 3, visual: 3, thin: 0 }, entryIds: [], kind: "physical" }, { tier3: true }); assert.ok(t.lessons.length <= 1 && t.examples.length === 0);
   assert.deepEqual(selectTiered({ signals: { observable_result: 3, visual: 3 }, entryIds: [], kind: "physical" }, { tier3: false }).lessons, [], "off by default");
 });

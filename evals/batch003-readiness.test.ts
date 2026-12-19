@@ -193,10 +193,10 @@ test("B3-19 the sealed script refuses to run without a stated reason", async () 
   const { spawnSync } = await import("node:child_process"); const r = spawnSync("npx", ["tsx", "evals/sealed-eval.ts"], { encoding: "utf8" });
   assert.equal(r.status, 2); assert.match(r.stderr, /not run by accident/); assert.deepEqual(JSON.parse(readFileSync("evals/fixtures/batch2/sealed-runs.json", "utf8")), []);
 });
-test("B3-20 the coverage figures in the documents are the figures the code produces", () => {
+test("B3-20 the coverage figures in the documents are the figures the code produces (after the classification and no-signal fixes)", () => {
   const c = JSON.parse(readFileSync("docs/research/batch-003/COVERAGE_VERIFICATION.json", "utf8")).coverage;
-  assert.deepEqual([c.standalone.examples, c.standalone.lessons, c.standalone.nothing], [5, 32, ["h08"]]); assert.deepEqual([c.pipeline.examples, c.pipeline.lessons, c.pipeline.nothing], [5, 31, ["p20", "h08"]]);
-  const doc = readFileSync("docs/research/batch-003/COVERAGE_VERIFICATION.md", "utf8"); assert.match(doc, /36 of 38/); assert.match(doc, /37 of 38/); assert.match(doc, /p20/); assert.match(doc, /h08/);
+  assert.deepEqual([c.standalone.examples, c.standalone.lessons, c.standalone.nothing], [5, 33, []]); assert.deepEqual([c.pipeline.examples, c.pipeline.lessons, c.pipeline.nothing], [5, 33, []]);
+  const doc = readFileSync("docs/research/batch-003/COVERAGE_VERIFICATION.md", "utf8"); assert.match(doc, /36 of 38/, "the earlier figure is kept as history"); assert.match(doc, /38 of 38/); assert.match(doc, /p20/); assert.match(doc, /h08/);
   assert.ok(!/two thin products receive nothing/i.test(readFileSync("docs/research/batch-002/EXAMPLE_COVERAGE_INVESTIGATION.md", "utf8")));
 });
 void existsSync;

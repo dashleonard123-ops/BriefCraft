@@ -22,7 +22,7 @@ export const CONFIGS: Record<ConfigId, { label: string; research?: object; intel
 };
 export type Run = {
   id: string; config: ConfigId; calls: number; prompts: Record<string, string>; promptTokens: number; offered: string[]; offeredB2: string[]; examples: string[]; lessons: string[];
-  frameworks: string[]; leaks: string[]; intelligence?: any; signals?: Record<string, number>; error?: string;
+  frameworks: string[]; leaks: string[]; intelligence?: any; signals?: Record<string, number>; productKind?: { kind: string; confidence: string; reasons: string[] }; error?: string;
 };
 function capture(p: BP, sink: Record<string, string>): Provider {
   const mock = mockProviderV2();
@@ -54,7 +54,7 @@ export async function runOne(p: BP, config: ConfigId): Promise<Run> {
     const all = Object.values(sink).join("\n");
     const ids = (b.meta.v2.research?.offered ?? []).map((o: any) => o.id) as string[];
     const leaks = [...bad.brands.filter((n) => all.includes(n)), ...bad.lines.filter((l) => all.includes(l)).map((l) => `line:${l.slice(0, 30)}`)];
-    return { id: p.id, config, calls: b.meta.v2.calls.length, prompts: sink, promptTokens: estimateTokens(sink.direct ?? "") + estimateTokens(sink.write ?? ""), offered: ids, offeredB2: ids.filter((i) => i.startsWith("BC-") && registry().byId.get(i)?.batchId === "BC-BATCH-002"), examples: b.meta.v2.research?.intelligence?.examples_supplied ?? [], lessons: b.meta.v2.research?.intelligence?.lessons_supplied ?? [], frameworks: b.meta.v2.frameworks_offered ?? [], leaks, intelligence: b.meta.v2.research?.intelligence, signals: b.meta.v2.signals };
+    return { id: p.id, config, calls: b.meta.v2.calls.length, prompts: sink, promptTokens: estimateTokens(sink.direct ?? "") + estimateTokens(sink.write ?? ""), offered: ids, offeredB2: ids.filter((i) => i.startsWith("BC-") && registry().byId.get(i)?.batchId === "BC-BATCH-002"), examples: b.meta.v2.research?.intelligence?.examples_supplied ?? [], lessons: b.meta.v2.research?.intelligence?.lessons_supplied ?? [], frameworks: b.meta.v2.frameworks_offered ?? [], leaks, intelligence: b.meta.v2.research?.intelligence, signals: b.meta.v2.signals, productKind: b.meta.v2.product_kind };
   } catch (e) { return { id: p.id, config, calls: 0, prompts: sink, promptTokens: 0, offered: [], offeredB2: [], examples: [], lessons: [], frameworks: [], leaks: [], error: String((e as Error).message ?? e).slice(0, 200) }; }
 }
 export async function runComparison(products: readonly BP[]): Promise<Run[]> {

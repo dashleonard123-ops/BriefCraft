@@ -85,3 +85,5 @@ Also balance the universal techniques: only 3 examples teach "extend the scene" 
 ## 6. What is and is not established
 
 Established offline: the current selector's gating is the dominant limit; 9 products have a knowledge gap that no retrieval can fix; signal-only cross-industry matching is unsafe; a challenge-word confirmation makes tier 1 accurate on these 38; general lessons can be given to nearly every product without carrying any example content. Not established: that any example or lesson helps a model write better, that the floors generalise beyond products I labelled myself, or that the 72% lesson agreement reflects what an independent reader would choose. The live test would need to judge examples, lessons and neither as separate arms to say.
+
+> **Later correction.** The two products that received nothing (p20 and h08) have since been fixed; see `docs/research/batch-003/KIND_AND_NO_SIGNAL_REPORT.md`. Every development product now receives guidance, 5 an example and 33 a general lesson.

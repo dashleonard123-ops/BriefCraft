@@ -30,3 +30,13 @@ The two genuinely **thin** products, **p27** (one constraint fact) and **p28** (
 
 ## What was not changed
 No threshold, floor, rule or label was changed to improve these numbers. Fixing the two causes above would be a classification fix and a rule for a product with no signals, not a loosened threshold; both are listed as recommendations, **not applied**, because the first alters which research techniques are offered and should be its own reviewed change.
+
+## Update: after the classification and no-signal fixes (this branch)
+Both causes above were then fixed (see `KIND_AND_NO_SIGNAL_REPORT.md`): the dog-walking service is now classified as a service (a general classifier that scores evidence, replacing the single-word rule for the v2 engine), and a product with no recognised signal receives the one honesty lesson that needs no product fact. No threshold or floor was changed, and no example was added for any product.
+
+| Measured through the full pipeline | Example | General lesson | Nothing | Guidance |
+|---|---|---|---|---|
+| Before the fixes | 5 | 31 | 2 (p20, h08) | **36 of 38** |
+| After the fixes | 5 | 33 | 0 | **38 of 38** |
+
+The five examples are the same five. Relevance of the examples is unchanged (4 fit, 1 weak, 0 wrong). 24 of the 33 lessons were judged applicable by my labels (73%); the two lessons that are new are the fallback "say only what the facts support" for h08 and a service lesson for p20. **"38 of 38" means every product receives guidance, not that every product receives an example: 33 of them receive a general lesson with no example and no product information.**

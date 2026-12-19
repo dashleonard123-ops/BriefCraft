@@ -1,7 +1,7 @@
 import type { ClaimRecord } from "../claims.js";
 import type { BriefInput } from "../schema.js";
 import type { Derived } from "./derive.js";
-import { inferKind } from "../techniques.js";
+import { kindOf } from "./kind.js";
 
 export type Signals = Record<string, number>;
 
@@ -41,7 +41,7 @@ export function extractSignals(ledger: readonly ClaimRecord[], derived: readonly
   put("variants", kinds.size >= 2 ? 3 : 0);
   put("placement", has(/\b(mount|clamp|desk|shelf|counter|wall|stand|bench|kitchen|bathroom|laundry|sink|drawer|machine)\b/i, text));
   // Something the camera could run end to end: an action in the facts, a consumable amount, or a physical or on-screen product with enough facts to use.
-  const kind = inferKind(`${input.product_name ?? ""} ${text}`);
+  const kind = kindOf(input.product_name ?? "", text);
   // Words that are part of the product's own name ("drill", "case") describe what it is, not something to film.
   const nameTokens = (input.product_name ?? "").toLowerCase().match(/[a-z]{3,}/g) ?? [];
   const actionText = nameTokens.reduce((t, w) => t.replace(new RegExp(`\\b${w}s?\\b`, "gi"), " "), text);

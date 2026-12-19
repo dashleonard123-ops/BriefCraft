@@ -4,6 +4,7 @@
  */
 import { contentStems, hasAction } from "../craft.js";
 import { inferKind } from "../techniques.js";
+import { classifyKind } from "./kind.js";
 import type { Concept } from "./concept.js";
 import { flag, type Flag } from "./flags.js";
 import { speechMetrics, splitSentences } from "./speech.js";
@@ -130,4 +131,4 @@ export function dialogueFlags(beats: BeatRow[], concept: Concept, factText = "")
   return out;
 }
 
-export const productKind = (name: string, facts: string, category = "") => inferKind(`${name} ${category} ${facts}`);
+export const productKind = (name: string, facts: string, category = ""): ReturnType<typeof inferKind> => classifyKind(name, facts, category).kind;

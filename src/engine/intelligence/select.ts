@@ -1,6 +1,6 @@
 import type { Signals } from "../v2/signals.js";
 import { DEFAULT_MIN_SCORE, declineReason, isClosing, isConceptTechnique, isCraft, rankTechniques, selectTechniques, techniqueBlock, type Ctx, type Offer, type ResearchOptions } from "../research/retrieve.js";
-import { examplesBlock, selectExamples, selectTiered, tieredBlock, type ExampleSelection, type GeneralLesson } from "../research/examples.js";
+import { examplesBlock, lowEvidence as isLowEvidence, selectExamples, selectTiered, tieredBlock, type ExampleSelection, type GeneralLesson } from "../research/examples.js";
 import { registry } from "../research/registry.js";
 import { dialogueBlock } from "./dialogue.js";
 
@@ -50,7 +50,7 @@ export type KnowledgeSelection = {
   dropLessons: string[];
   meta: {
     considered: number; selected: SelectionRecord[]; declined: SelectionRecord[];
-    examples_supplied: string[]; lessons_supplied: string[]; principles_applied: string[]; observable_evidence: string[];
+    examples_supplied: string[]; lessons_supplied: string[]; low_evidence: boolean; lesson_fallback: boolean; principles_applied: string[]; observable_evidence: string[];
     tokens: { techniques: number; examples: number; dialogue: number; total: number; budget: number; trimmed: string[] };
   };
 };
@@ -64,15 +64,16 @@ export function selectKnowledge(ctx: Ctx, research: ResearchOptions, io: Intelli
     const t = selectTiered({ signals: ctx.signals, entryIds, motivations: extra.motivations, vocab: ctx.vocab, recent: extra.recentExamples, kind: ctx.kind, factText: extra.factText, risk: ctx.risk, has: { offer: !!ctx.hasOffer, destination: ctx.hasDestination, customer_notes: (ctx.signals.delay_record ?? 0) >= 2 || (ctx.signals.recurring_use ?? 0) >= 2 } }, { max: io.maxExamples ?? 2, batches: research.batches, tier2: io.exampleTiers!.tier2, tier3: io.exampleTiers!.tier3 });
     lessons = t.lessons; return { chosen: t.examples, considered: t.considered };
   })() : io.examples ? selectExamples({ signals: ctx.signals, entryIds, motivations: extra.motivations, vocab: ctx.vocab, recent: extra.recentExamples }, { max: io.maxExamples ?? 2, batches: ["BC-BATCH-002"] }) : { chosen: [], considered: [] };
+  const lowEv = isLowEvidence(ctx.signals);
   let principles = io.dialogue ? 7 : 0;
   const trimmed: string[] = [];
   const tiered = () => (io.exampleTiers ? tieredBlock({ examples: examples.chosen as never, lessons, considered: [] }) : examplesBlock(examples));
   const techniques = () => (offers.some(isConceptTechnique) ? techniqueBlock(offers.filter(isConceptTechnique), ctx.vocab) : "");
-  const total = () => estimateTokens(techniques()) + estimateTokens(tiered()) + (principles ? estimateTokens(dialogueBlock({ entrance: extra.entrance, max: principles })) : 0);
+  const total = () => estimateTokens(techniques()) + estimateTokens(tiered()) + (principles ? estimateTokens(dialogueBlock({ entrance: extra.entrance, max: principles, lowEvidence: lowEv })) : 0);
   // Trim in the order of least value to the run: the weaker example, then the other example, then dialogue principles down to four.
   while (total() > budget && examples.chosen.length) { const dropped = examples.chosen.pop()!; trimmed.push(`example ${dropped.example.id} (over budget)`); const c = examples.considered.find((x) => x.id === dropped.example.id); if (c) c.declined = "dropped to stay within the context budget"; }
   while (total() > budget && principles > 4) { principles -= 1; trimmed.push("a dialogue principle (over budget)"); }
-  const blocks = { techniques: techniques(), examples: tiered(), dialogue: principles ? dialogueBlock({ entrance: extra.entrance, max: principles }) : "" };
+  const blocks = { techniques: techniques(), examples: tiered(), dialogue: principles ? dialogueBlock({ entrance: extra.entrance, max: principles, lowEvidence: lowEv }) : "" };
 
   const selected: SelectionRecord[] = []; const declined: SelectionRecord[] = [];
   const kindOf = (o: Offer): SelectionRecord["kind"] => (isClosing(o) ? "closing" : isCraft(o) ? "craft" : "technique");
@@ -91,6 +92,6 @@ export function selectKnowledge(ctx: Ctx, research: ResearchOptions, io: Intelli
   const principlesApplied = offers.filter((o) => !isClosing(o)).map((o) => `${o.r.entry.id}: ${o.r.entry.stepByStepApplication[0] ?? o.r.entry.techniqueName}`);
   const evidence = offers.map((o) => `${o.r.entry.id}: ${String(o.r.entry.requiredProductEvidence).slice(0, 110)}`);
   const t = { techniques: estimateTokens(blocks.techniques), examples: estimateTokens(blocks.examples), dialogue: estimateTokens(blocks.dialogue) };
-  return { offers, examples, lessons, blocks, dropLessons, meta: { considered: reg.entries.length + reg.worked.size, selected, declined, examples_supplied: examples.chosen.map((c) => c.example.id), lessons_supplied: lessons.map((l) => l.principle), principles_applied: principlesApplied, observable_evidence: evidence, tokens: { ...t, total: t.techniques + t.examples + t.dialogue, budget, trimmed } } };
+  return { offers, examples, lessons, blocks, dropLessons, meta: { considered: reg.entries.length + reg.worked.size, selected, declined, examples_supplied: examples.chosen.map((c) => c.example.id), lessons_supplied: lessons.map((l) => l.principle), low_evidence: lowEv, lesson_fallback: lessons.some((l) => l.fallback), principles_applied: principlesApplied, observable_evidence: evidence, tokens: { ...t, total: t.techniques + t.examples + t.dialogue, budget, trimmed } } };
 }
 export type { Signals };

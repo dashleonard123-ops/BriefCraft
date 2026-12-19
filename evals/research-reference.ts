@@ -66,7 +66,7 @@ Selection runs once per brief, in code, before the strategy call. It adds **no m
 * **Product signals**: word-based readings of the supplied facts, listed below.
 * **Offered technique ids**: the up-to-three concept techniques, up to two craft aids and one closing step the research retrieval offered for this product.
 * **Product facts text** (and category) for challenge-word matching.
-* **Product kind** (physical, software, service), **risk classes** (${RISKS.join(", ")}), and what the customer supplied (offer, destination, notes).
+* **Product kind** (physical, software or service; a digital product such as an ebook, template pack or recorded course counts as software), classified from the name, category and facts by \`src/engine/v2/kind.ts\`, **risk classes** (${RISKS.join(", ")}), and what the customer supplied (offer, destination, notes).
 
 ## The score (tier 1, refined)
 \`score = 2 x min(2, shared techniques) + 1.5 x min(2, specific signals shared) + 1.5 x min(6, shared challenge words) - 1.5 if used in a recent brief\`
@@ -85,7 +85,7 @@ Thresholds are fixed and were measured, not guessed: at 6 every pick was relevan
 
 ## Tier 2 and tier 3
 * **Tier 2** (cross-industry principle match, floor ${TIER2_FLOOR}): implemented, **disabled**; about half of its extra picks were wrong offline.
-* **Tier 3** (general lesson): used **only when no example qualified**. One of the five universal techniques, chosen by how strongly the product can use it (table below), delivered as one plain sentence with no example, product, line or number.
+* **Tier 3** (general lesson): used **only when no example qualified**. One of the five universal techniques, chosen by how strongly the product can use it (table below), delivered as one plain sentence with no example, product, line or number. **When no universal technique applies at all** (the product has no recognised specific signal), the honesty lesson alone ("say only what the facts support") is given and marked as a fallback, because it needs no product fact; the other four lessons presuppose something to demonstrate and are never given this way. In that case the writer also receives only the dialogue principles that need no product fact.
 * **Context budget**: ${DEFAULT_BUDGET_TOKENS} estimated tokens for techniques, examples and dialogue principles together; the weakest example is dropped first.
 
 ## Universal technique strength (tier 3, and what tier 2 would use)

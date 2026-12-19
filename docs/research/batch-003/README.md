@@ -9,6 +9,7 @@
 | `IMPORT_AND_SCALING.md` | Import process; why no retrieval code changes; scale to 500+ | Engineering |
 | `LINK_BINDING_INVESTIGATION.md` | Adding explicit ids to the first twenty through a separate file | Engineering |
 | `COVERAGE_VERIFICATION.md` / `.json` | The corrected coverage figures | Engineering |
+| `KIND_AND_NO_SIGNAL_REPORT.md` | Product-kind classifier (physical, software, service; digital products as software) and the no-signal fallback, with measured accuracy | Engineering |
 | `SEALED_EVAL_SET.md` | The unused, independent evaluation set | Engineering |
 
 The reference files are generated: `npm run research:reference`. A test fails if they drift from the library.

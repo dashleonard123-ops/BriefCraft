@@ -575,14 +575,14 @@
    "all": {
     "products": 38,
     "productsWithExample": 5,
-    "productsWithExampleOrLesson": 37,
+    "productsWithExampleOrLesson": 38,
     "examples": 8,
     "exFit": 4,
     "exWeak": 0,
     "exWrong": 4,
     "exForcedOnProductWithNothingToTeach": 0,
-    "lessons": 32,
-    "lessonApplicable": 23,
+    "lessons": 33,
+    "lessonApplicable": 24,
     "lessonNotLabelledApplicable": 9,
     "exPrecisionStrict": 0.5,
     "exPrecisionAcceptable": 0.5,
@@ -904,7 +904,9 @@
      },
      "h08": {
       "examples": [],
-      "lessons": [],
+      "lessons": [
+       "evidence_stop"
+      ],
       "tokens": 0,
       "tiers": []
      }
@@ -1185,14 +1187,14 @@
    "heldOut": {
     "products": 8,
     "productsWithExample": 1,
-    "productsWithExampleOrLesson": 7,
+    "productsWithExampleOrLesson": 8,
     "examples": 2,
     "exFit": 1,
     "exWeak": 0,
     "exWrong": 1,
     "exForcedOnProductWithNothingToTeach": 0,
-    "lessons": 6,
-    "lessonApplicable": 3,
+    "lessons": 7,
+    "lessonApplicable": 4,
     "lessonNotLabelledApplicable": 3,
     "exPrecisionStrict": 0.5,
     "exPrecisionAcceptable": 0.5,
@@ -1262,7 +1264,9 @@
      },
      "h08": {
       "examples": [],
-      "lessons": [],
+      "lessons": [
+       "evidence_stop"
+      ],
       "tokens": 0,
       "tiers": []
      }
@@ -1831,20 +1835,20 @@
    "all": {
     "products": 38,
     "productsWithExample": 5,
-    "productsWithExampleOrLesson": 37,
+    "productsWithExampleOrLesson": 38,
     "examples": 5,
     "exFit": 4,
     "exWeak": 1,
     "exWrong": 0,
     "exForcedOnProductWithNothingToTeach": 0,
-    "lessons": 32,
-    "lessonApplicable": 23,
+    "lessons": 33,
+    "lessonApplicable": 24,
     "lessonNotLabelledApplicable": 9,
     "exPrecisionStrict": 0.8,
     "exPrecisionAcceptable": 1,
     "recallOfProductsWithAFit": "4/24",
     "recallOfProductsWithFitOrWeak": "5/29",
-    "meanTokensPerProduct": 59,
+    "meanTokensPerProduct": 60,
     "detail": {
      "p01": {
       "examples": [],
@@ -2154,8 +2158,10 @@
      },
      "h08": {
       "examples": [],
-      "lessons": [],
-      "tokens": 0,
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
       "tiers": []
      }
     }
@@ -2431,20 +2437,20 @@
    "heldOut": {
     "products": 8,
     "productsWithExample": 1,
-    "productsWithExampleOrLesson": 7,
+    "productsWithExampleOrLesson": 8,
     "examples": 1,
     "exFit": 1,
     "exWeak": 0,
     "exWrong": 0,
     "exForcedOnProductWithNothingToTeach": 0,
-    "lessons": 6,
-    "lessonApplicable": 3,
+    "lessons": 7,
+    "lessonApplicable": 4,
     "lessonNotLabelledApplicable": 3,
     "exPrecisionStrict": 1,
     "exPrecisionAcceptable": 1,
     "recallOfProductsWithAFit": "1/4",
     "recallOfProductsWithFitOrWeak": "1/5",
-    "meanTokensPerProduct": 54,
+    "meanTokensPerProduct": 59,
     "detail": {
      "h01": {
       "examples": [
@@ -2506,8 +2512,10 @@
      },
      "h08": {
       "examples": [],
-      "lessons": [],
-      "tokens": 0,
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
       "tiers": []
      }
     }
@@ -2517,20 +2525,20 @@
    "all": {
     "products": 38,
     "productsWithExample": 15,
-    "productsWithExampleOrLesson": 37,
+    "productsWithExampleOrLesson": 38,
     "examples": 21,
     "exFit": 9,
     "exWeak": 4,
     "exWrong": 8,
     "exForcedOnProductWithNothingToTeach": 0,
-    "lessons": 22,
-    "lessonApplicable": 15,
+    "lessons": 23,
+    "lessonApplicable": 16,
     "lessonNotLabelledApplicable": 7,
     "exPrecisionStrict": 0.43,
     "exPrecisionAcceptable": 0.62,
     "recallOfProductsWithAFit": "9/24",
     "recallOfProductsWithFitOrWeak": "12/29",
-    "meanTokensPerProduct": 119,
+    "meanTokensPerProduct": 120,
     "detail": {
      "p01": {
       "examples": [
@@ -2872,8 +2880,10 @@
      },
      "h08": {
       "examples": [],
-      "lessons": [],
-      "tokens": 0,
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
       "tiers": []
      }
     }
@@ -3179,20 +3189,20 @@
    "heldOut": {
     "products": 8,
     "productsWithExample": 1,
-    "productsWithExampleOrLesson": 7,
+    "productsWithExampleOrLesson": 8,
     "examples": 2,
     "exFit": 1,
     "exWeak": 0,
     "exWrong": 1,
     "exForcedOnProductWithNothingToTeach": 0,
-    "lessons": 6,
-    "lessonApplicable": 3,
+    "lessons": 7,
+    "lessonApplicable": 4,
     "lessonNotLabelledApplicable": 3,
     "exPrecisionStrict": 0.5,
     "exPrecisionAcceptable": 0.5,
     "recallOfProductsWithAFit": "1/4",
     "recallOfProductsWithFitOrWeak": "1/5",
-    "meanTokensPerProduct": 72,
+    "meanTokensPerProduct": 77,
     "detail": {
      "h01": {
       "examples": [
@@ -3256,8 +3266,10 @@
      },
      "h08": {
       "examples": [],
-      "lessons": [],
-      "tokens": 0,
+      "lessons": [
+       "evidence_stop"
+      ],
+      "tokens": 40,
       "tiers": []
      }
     }
@@ -4380,7 +4392,9 @@
    "considered": 20,
    "selectedNow": [],
    "selectedTiered": [],
-   "lesson": [],
+   "lesson": [
+    "evidence_stop"
+   ],
    "reasons": {
     "no specific product signal in common": 20
    },
@@ -4390,7 +4404,9 @@
    "principleCouldApply": [
     "evidence_stop"
    ],
-   "engineLesson": []
+   "engineLesson": [
+    "evidence_stop"
+   ]
   }
  ],
  "entryGap": [
