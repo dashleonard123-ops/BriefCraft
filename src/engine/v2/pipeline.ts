@@ -27,7 +27,7 @@ import { deriveFacts } from "./derive.js";
 import { cleanEvidence, factCard } from "./facts.js";
 import { flag, visibleFlags, type Flag } from "./flags.js";
 import { applicationSketch, cardBlock, pickCards } from "./lessons.js";
-import { borrowedFlags, ctaGuidance, selectTechniques, techniqueBlock, writerCard, type Offer, type ResearchOptions } from "../research/retrieve.js";
+import { borrowedFlags, classifyRisk, ctaGuidance, isClosing, modeOf, selectTechniques, techniqueBlock, writerCard, type Offer, type ResearchOptions } from "../research/retrieve.js";
 import { registry } from "../research/registry.js";
 import { SYSTEM, criticPrompt, directPrompt, hookFixPrompt, readPrompt, rewritePrompt, writePrompt } from "./prompts.js";
 import { extractSignals } from "./signals.js";
@@ -182,8 +182,9 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
       try {
         const ro: ResearchOptions = options.research === true ? {} : options.research;
         const kindEarly = productKind(read.product.name, spokenFacts.join(" "), read.product.category);
-        offers = selectTechniques({ signals, kind: kindEarly, objective: input.objective, audience: input.audience, hasDestination: !/^none supplied/.test(destinationFor(input)), vocab }, ro);
-        v2.research = { offered: offers.map((o) => ({ id: o.r.entry.id, batch: o.r.batchId, status: o.r.status, evidence_best: o.r.evidence.best, score: Math.round(o.score * 100) / 100, reasons: o.reasons })), registry_errors: registry().errors.length };
+        offers = selectTechniques({ signals, kind: kindEarly, objective: input.objective, audience: input.audience, hasDestination: !/^none supplied/.test(destinationFor(input)), vocab, risk: classifyRisk(`${read.product.name} ${read.product.category ?? ""} ${spokenFacts.join(" ")}`), frameworks: offered.map((f) => f.id) }, ro);
+        if (modeOf(ro) === "experimental" && offers.length) brief.meta.warnings.push("Experimental research mode: the techniques offered to the writer include entries still awaiting human review.");
+        v2.research = { mode: modeOf(ro), offered: offers.map((o) => ({ id: o.r.entry.id, batch: o.r.batchId, status: o.r.status, evidence_best: o.r.evidence.best, score: Math.round(o.score * 100) / 100, reasons: o.reasons })), registry_errors: registry().errors.length };
       } catch (e) { v2.research = { offered: [], error: String((e as Error)?.message ?? e).slice(0, 200) }; }
     }
     onProgress("Finding creative angles");
@@ -245,7 +246,9 @@ export async function generateBriefV2(rawInput: unknown, provider: Provider, onP
     const subLedger = brief.ledger.filter((c) => basis.has(c.id) || dUsed.some((d) => d.inputs.includes(c.id)));
     const chosenTech = concept.technique_use && concept.technique_use.technique !== "none" ? offers.find((o) => o.r.entry.id === concept.technique_use!.technique) : undefined;
     if (v2.research) (v2.research as Record<string, unknown>).chosen = chosenTech?.r.entry.id ?? "none";
-    const techniqueText = chosenTech ? [writerCard(chosenTech.r, concept.technique_use!.applies_as), ctaGuidance(chosenTech.r, destinationFor(input))].filter(Boolean).join("\n  ") : undefined;
+    const closingOffer = offers.find(isClosing);
+    if (v2.research && closingOffer) (v2.research as Record<string, unknown>).closing = closingOffer.r.entry.id;
+    const techniqueText = [chosenTech ? writerCard(chosenTech.r, concept.technique_use!.applies_as) : "", closingOffer ? `CLOSING STEP (${closingOffer.r.entry.techniqueName}): ${ctaGuidance(closingOffer.r, destinationFor(input))}\n  Never: ${closingOffer.r.entry.ethicalRestrictions}${closingOffer.r.binding.guardrails.length ? `\n  BriefCraft rules: ${closingOffer.r.binding.guardrails.join(" ")}` : ""}` : ""].filter(Boolean).join("\n  ") || undefined;
     const lessonLine = concept.lesson_use.lesson !== "none" ? `${concept.lesson_use.principle}: ${concept.lesson_use.applies_as}` : "";
     const wCard = factCard(subLedger.length ? subLedger : brief.ledger, dUsed);
     const kind = productKind(read.product.name, spokenFacts.join(" "), read.product.category);

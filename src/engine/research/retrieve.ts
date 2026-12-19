@@ -5,81 +5,140 @@ import { registry, type Registry, type Resolved } from "./registry.js";
 import type { ReviewStatus } from "./schema.js";
 
 export type ResearchOptions = {
-  /** Review statuses that may be offered. Default: approved and drafts awaiting review (the library is new). Pass ["approved"] for strict use. */
+  /**
+   * Production (default) offers APPROVED entries only. Entries still awaiting human review are offered only when
+   * experimental is set explicitly, and the brief is then marked as experimental.
+   */
+  experimental?: boolean;
+  /** Override the allowed statuses (tests, tooling). Rejected and needs_changes are never allowed unless named here. */
   statuses?: ReviewStatus[];
-  /** How many techniques to offer. */
+  /** How many techniques to offer (the closing technique does not count). */
   max?: number;
+  /** Techniques below this score are not offered, so a thin match leaves a slot empty rather than filling it. */
+  minScore?: number;
   /** Technique ids used in this customer's recent briefs; offered less often. */
   recent?: string[];
 };
 export type Ctx = {
   signals: Signals; kind: "physical" | "software" | "service"; objective?: string; audience?: string;
   hasDestination: boolean; vocab?: ReadonlySet<string>;
+  /** Product risk classes (see classifyRisk). Entries whose own "inappropriate situations" cover a class are not offered. */
+  risk?: readonly string[];
+  /** Strategy frameworks already on offer for this product. A technique that overlaps one adds less, so it ranks lower. */
+  frameworks?: readonly string[];
 };
 export type Offer = { r: Resolved; score: number; reasons: string[] };
 
-const DEFAULT_STATUSES: ReviewStatus[] = ["approved", "draft_pending_human_review"];
+export const PRODUCTION_STATUSES: ReviewStatus[] = ["approved"];
+export const EXPERIMENTAL_STATUSES: ReviewStatus[] = ["approved", "draft_pending_human_review"];
+export const modeOf = (o: ResearchOptions): "production" | "experimental" => (o.statuses ? (o.statuses.some((x) => x !== "approved") ? "experimental" : "production") : o.experimental ? "experimental" : "production");
+export const allowedStatuses = (o: ResearchOptions): ReviewStatus[] => o.statuses ?? (o.experimental ? EXPERIMENTAL_STATUSES : PRODUCTION_STATUSES);
+export const DEFAULT_MIN_SCORE = 2.5;
+
+/** Product risk classes from the product's own words. They come from the research entries' "inappropriate situations": tests, stunts or comparisons that would imply a result on health, cleaning, beauty, children or food. */
+export function classifyRisk(text: string): string[] {
+  const t = text.toLowerCase(); const out: string[] = [];
+  if (/\b(supplement|vitamin|protein|probiotic|medicine|medical|therap\w*|clinical|dermatolog\w*|skin ?care|serum|moisturi[sz]er|sunscreen|spf|acne|eczema|sensitive skin|allerg\w*|weight loss|health\w*|nutrition)\b/.test(t)) out.push("health");
+  if (/\b(cleaner|cleaning|laundry|detergent|wash(?:es|ing)?|stain|disinfect\w*|sanitis\w*|sanitiz\w*|dish ?wash\w*|bleach|scrub\w*)\b/.test(t)) out.push("cleaning");
+  if (/\b(skin ?care|serum|cosmetic|makeup|eyeliner|lipstick|foundation|shampoo|conditioner|moisturi[sz]er|sunscreen|beauty)\b/.test(t)) out.push("beauty");
+  if (/\b(toy|toys|kids?|children|child|baby|babies|infant|toddler|ages? \d+)\b/.test(t)) out.push("children");
+  if (/\b(food|snack|meal|recipe|sauce|passata|spice|pasta|cereal|bread|juice|beverage|drink|tea|coffee|supplement|protein)\b/.test(t) || /\b(allerg\w*|contains (?:milk|nuts?|gluten|soy|egg)|gluten|vegan|halal|kosher)\b/.test(t)) out.push("food");
+  return out;
+}
+
 const OBJECTIVE_ALIASES: Record<string, string[]> = {
   awareness: ["awareness", "reach", "brand"], discovery: ["discovery", "discover", "browse", "product discovery", "website visit", "traffic"],
   consideration: ["consideration", "consider", "evaluation"], sales: ["sales", "sale", "conversion", "conversions", "purchase", "direct sales"],
   installs: ["installs", "install", "app download"], trials: ["trials", "trial", "sample"], engagement: ["engagement", "engage", "comments"],
   activation: ["activation"], "lead-generation": ["lead", "lead generation", "leads"],
 };
+/** Objectives that sit next to another: a trial or install campaign is a conversion step after consideration. */
+const ADJACENT: Record<string, string[]> = { trials: ["consideration", "sales"], installs: ["consideration", "sales"], "lead-generation": ["consideration"], activation: ["consideration", "trials"], discovery: ["awareness", "consideration"], engagement: ["awareness", "discovery"], sales: ["consideration"], awareness: ["discovery"] };
 export function objectiveKeys(objective?: string): string[] {
   const o = (objective ?? "").toLowerCase();
   return Object.entries(OBJECTIVE_ALIASES).filter(([, words]) => words.some((w) => o.includes(w))).map(([k]) => k);
 }
-const strength = (s: Signals, k: string) => (s[k] ?? 0) >= 2 ? s[k] : 0;
+const strength = (s: Signals, k: string, min = 2) => ((s[k] ?? 0) >= min ? s[k] : 0);
 /** What each product signal means in the research's own retrieval tags. A tag match is a small, explicit boost, never a gate. */
 const SIGNAL_TAGS: Record<string, string[]> = {
-  variants: ["choice", "variants", "comparison", "personalisation"], user_comparison: ["comparison", "axis"], observable_result: ["test", "prediction", "demonstration", "opening"],
-  steps: ["workflow", "instruction", "task", "utility"], placement: ["routine", "task", "relevance"], derivable: ["baseline", "mechanism", "result-first"],
-  condition: ["qualifier", "fit", "trade-off"], constraint: ["trade-off", "fit", "objection"], quantity: ["objection", "trade-off"], measured: ["legibility", "proof", "framing"],
-  visual: ["legibility", "framing", "matched-shot"], supplied_before_after: ["baseline", "result-first"], user_alt_use: ["occasions", "recognition"], surprising: ["curiosity"],
+  variants: ["choice", "variants", "comparison", "personalisation"], choice_options: ["choice", "personalisation", "self-expression", "variants"], user_comparison: ["comparison", "axis"],
+  observable_result: ["test", "prediction", "demonstration", "opening"], steps: ["workflow", "instruction", "task", "utility"], instruction: ["instruction", "timing", "utility"],
+  placement: ["routine", "task", "relevance"], derivable: ["baseline", "mechanism", "result-first"], condition: ["qualifier", "fit", "trade-off"],
+  constraint: ["trade-off", "fit", "objection"], quantity: ["objection", "trade-off"], measured: ["legibility", "proof", "framing"], visual: ["legibility", "framing", "matched-shot"],
+  supplied_before_after: ["baseline", "result-first"], user_alt_use: ["occasions", "recognition"], surprising: ["curiosity"],
 };
+
+/** Does the product's own information satisfy at least one of the binding's rules? Returns the strongest matched signals, or null. */
+function qualifies(b: Resolved["binding"], ctx: Ctx): { matched: [string, number][] } | null {
+  const rules = b.rules.length ? b.rules : [{ kinds: undefined, anyOf: b.anyOf, allOf: b.allOf, minStrength: 2 }];
+  let best: [string, number][] | null = null;
+  for (const r of rules) {
+    if (r.kinds && !r.kinds.includes(ctx.kind)) continue;
+    if (r.allOf.some((k) => !strength(ctx.signals, k, r.minStrength))) continue;
+    if (r.anyOf.length && !r.anyOf.some((k) => strength(ctx.signals, k, r.minStrength))) continue;
+    const matched = [...r.allOf, ...r.anyOf].map((k) => [k, strength(ctx.signals, k, r.minStrength)] as [string, number]).filter(([, n]) => n);
+    if (!best || matched.length > best.length) best = matched;
+  }
+  return best ? { matched: best } : null;
+}
 
 /** Rank every eligible technique for this product, best first. Eligibility is strict; ranking is a transparent sum. */
 export function rankTechniques(ctx: Ctx, opts: ResearchOptions = {}, reg: Registry = registry()): Offer[] {
-  const allowed = new Set(opts.statuses ?? DEFAULT_STATUSES);
+  const allowed = new Set(allowedStatuses(opts));
   const objs = objectiveKeys(ctx.objective);
   const out: Offer[] = [];
   for (const r of reg.entries) {
     if (!allowed.has(r.status)) continue;
     const b = r.binding; const reasons: string[] = [];
     if (!b.kinds.includes(ctx.kind)) continue;
-    if (b.needsAudienceText && !(ctx.audience ?? "").trim()) continue;
-    if (b.allOf.some((k) => !strength(ctx.signals, k))) continue;
-    if (b.anyOf.length && !b.anyOf.some((k) => strength(ctx.signals, k))) continue;
+    if (b.needsAudienceText && (ctx.audience ?? "").trim().split(/\s+/).filter(Boolean).length < 3) continue;
     if (b.blockedBy.some((k) => strength(ctx.signals, k))) continue;
+    if (b.blockedWhen.some((x) => ctx.risk?.includes(x))) continue;
+    const q = qualifies(b, ctx);
+    if (!q && (b.rules.length || b.anyOf.length || b.allOf.length)) continue;
     let score = 0;
-    for (const k of [...b.allOf, ...b.anyOf]) { const s = strength(ctx.signals, k); if (s) { score += s * 0.5; reasons.push(`${k} ${s}`); } }
+    for (const [k, n] of q?.matched ?? []) { score += n * 0.5; reasons.push(`${k} ${n}`); }
     const tagHits = new Set(Object.keys(ctx.signals).filter((k) => strength(ctx.signals, k)).flatMap((k) => SIGNAL_TAGS[k] ?? []).filter((t) => r.entry.retrievalTags.includes(t)));
     if (tagHits.size) { score += Math.min(2, tagHits.size * 0.4); reasons.push(`tags ${[...tagHits].slice(0, 3).join("/")}`); }
     const suit = r.entry.suitableCampaignObjectives.map((x) => x.toLowerCase());
-    if (objs.length) { if (objs.some((o) => suit.includes(o))) { score += 2; reasons.push("objective fits"); } else { score -= 1.5; reasons.push("objective not listed"); } }
+    if (objs.length) {
+      if (objs.some((o) => suit.includes(o))) { score += 2; reasons.push("objective fits"); }
+      else if (objs.some((o) => (ADJACENT[o] ?? []).some((a) => suit.includes(a)))) { score += 0.75; reasons.push("objective is adjacent"); }
+      else { score -= 1; reasons.push("objective not listed"); }
+    }
     if (r.entry.confidenceLevel === "moderate") { score += 0.5; reasons.push("recurring behaviour"); }
     if (r.evidence.unresolved) { score -= 0.25; reasons.push("a cited file match is unresolved"); }
     if (opts.recent?.includes(r.entry.id)) { score -= 1.5; reasons.push("used recently"); }
+    if (b.overlapsFramework && ctx.frameworks?.includes(b.overlapsFramework)) { score -= 1; reasons.push(`overlaps the ${b.overlapsFramework} angle already offered`); }
+    else if (!b.overlapsFramework) { score += 0.5; reasons.push("adds a shape no angle covers"); }
     if (b.ctaPolicy === "continue_demo" && !ctx.hasDestination) reasons.push("no destination supplied");
-    // A card that needs no signal is a fallback: it should not outrank one the product's own facts opened.
-    if (!b.anyOf.length && !b.allOf.length) score -= 0.5;
+    if (!(q?.matched.length)) score -= 0.5; // a card that needs no signal is a fallback and must not outrank one the facts opened
     out.push({ r, score, reasons });
   }
   return out.sort((a, c) => c.score - a.score || a.r.entry.id.localeCompare(c.r.entry.id));
 }
 
-/** Offer up to `max` techniques from different story shapes and different categories, so the offer itself is diverse. */
+/**
+ * Offer up to `max` techniques from different story shapes and different categories, so the offer itself is diverse, plus at most
+ * one closing technique that takes no slot. Below the minimum score a slot stays empty: a weak match is not offered to fill the list.
+ */
 export function selectTechniques(ctx: Ctx, opts: ResearchOptions = {}, reg: Registry = registry()): Offer[] {
-  const max = opts.max ?? 3; const picked: Offer[] = [];
-  for (const o of rankTechniques(ctx, opts, reg)) {
+  const max = opts.max ?? 3; const floor = opts.minScore ?? DEFAULT_MIN_SCORE;
+  const ranked = rankTechniques(ctx, opts, reg);
+  // The closing technique is guidance for the final step, not a concept, so it is not held to the technique score floor.
+  const all = ranked.filter((o) => o.r.binding.role === "closing" || o.score >= floor);
+  const techniques = all.filter((o) => o.r.binding.role === "technique");
+  const picked: Offer[] = [];
+  for (const o of techniques) {
     if (picked.length >= max) break;
     if (picked.some((p) => p.r.binding.structureFamily === o.r.binding.structureFamily || p.r.entry.libraryCategory === o.r.entry.libraryCategory)) continue;
     picked.push(o);
   }
-  // If the shape and category rules left slots empty, fill them with the best remaining, still never repeating a shape.
-  if (picked.length < max) for (const o of rankTechniques(ctx, opts, reg)) { if (picked.length >= max) break; if (!picked.includes(o) && !picked.some((p) => p.r.binding.structureFamily === o.r.binding.structureFamily)) picked.push(o); }
-  return picked;
+  if (picked.length < max) for (const o of techniques) { if (picked.length >= max) break; if (!picked.includes(o) && !picked.some((p) => p.r.binding.structureFamily === o.r.binding.structureFamily)) picked.push(o); }
+  const closing = all.find((o) => o.r.binding.role === "closing");
+  return closing ? [...picked, closing] : picked;
 }
+export const isClosing = (o: Offer) => o.r.binding.role === "closing";
 
 const STOP_SURFACE = new Set(["with", "that", "this", "your", "from", "have", "what", "which", "about", "there", "before", "after", "first", "again", "every", "other", "their", "these", "those", "could", "would", "should", "while", "where", "when", "then", "than", "into", "over", "same", "back", "here", "just", "like", "make", "keep", "show", "look", "take", "pick", "open", "check", "step"]);
 /** The words and objects of a card's own examples. A script for another product must not reuse them. */
@@ -96,7 +155,8 @@ export function techniqueBlock(offers: readonly Offer[], vocab: ReadonlySet<stri
   return offers.map(({ r }) => {
     const e = r.entry;
     const avoid = pickAvoid(r, vocab);
-    return `${e.id} ${e.techniqueName} (${e.libraryCategory}; ${e.confidenceLevel} confidence; ${r.status === "approved" ? "approved" : "awaiting human review"}): ${e.shortDescription}\n  Steps: ${e.stepByStepApplication.join(" → ")}.\n  Example shape only: "${e.improvedExample}" Do not borrow: ${avoid.join(", ")}.\n  Never: ${cut(e.ethicalRestrictions, 140)} Avoid: ${cut(e.commonMistakes, 100)}`;
+    const g = r.binding.guardrails.length ? `\n  BriefCraft rules: ${r.binding.guardrails.join(" ")}` : "";
+    return `${e.id} ${e.techniqueName} (${e.libraryCategory}; ${e.confidenceLevel} confidence; ${r.status === "approved" ? "approved" : "awaiting human review"}${r.binding.role === "closing" ? "; guidance for the final step, not a concept" : ""}): ${e.shortDescription}\n  Steps: ${e.stepByStepApplication.join(" → ")}.\n  Example shape only: "${e.improvedExample}" Do not borrow: ${avoid.join(", ")}.\n  Never: ${cut(e.ethicalRestrictions, 140)} Avoid: ${cut(e.commonMistakes, 100)}${g}`;
   }).join("\n");
 }
 const pickAvoid = (r: Resolved, vocab: ReadonlySet<string>) => {
@@ -107,7 +167,8 @@ const pickAvoid = (r: Resolved, vocab: ReadonlySet<string>) => {
 /** The reminder the writer sees for the chosen technique. */
 export function writerCard(r: Resolved, applies: string): string {
   const e = r.entry;
-  return `${e.techniqueName}: ${applies}\n  Steps: ${e.stepByStepApplication.join(" → ")}.\n  Never: ${e.ethicalRestrictions}\n  Common mistakes: ${e.commonMistakes}\n  Filming: ${cut(e.filmingRecommendations, 160)}`;
+  const g = r.binding.guardrails.length ? `\n  BriefCraft rules: ${r.binding.guardrails.join(" ")}` : "";
+  return `${e.techniqueName}: ${applies}\n  Steps: ${e.stepByStepApplication.join(" → ")}.\n  Never: ${e.ethicalRestrictions}\n  Common mistakes: ${e.commonMistakes}\n  Filming: ${cut(e.filmingRecommendations, 160)}${g}`;
 }
 
 /** How the closing step should work for a technique whose binding says the action should continue the demonstration. */
@@ -134,8 +195,11 @@ export function borrowedFlags(rows: readonly { id: string; says: string; on_scre
 }
 
 export const RESEARCH_ENV = "BRIEFCRAFT_RESEARCH";
-/** Research is opt-in. Environment: BRIEFCRAFT_RESEARCH=on (drafts allowed) or approved (strict). */
+/**
+ * Research is opt-in. BRIEFCRAFT_RESEARCH=on offers APPROVED entries only (production). BRIEFCRAFT_RESEARCH=experimental
+ * also offers entries still awaiting human review, and the brief is marked experimental. Anything else: off.
+ */
 export function researchFromEnv(): ResearchOptions | undefined {
   const v = (process.env[RESEARCH_ENV] ?? "").toLowerCase();
-  return v === "on" || v === "draft" ? {} : v === "approved" ? { statuses: ["approved"] } : undefined;
+  return v === "experimental" ? { experimental: true } : v === "on" || v === "approved" || v === "production" ? {} : undefined;
 }

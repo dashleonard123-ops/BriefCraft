@@ -19,7 +19,7 @@ export type Registry = {
   errors: string[]; warnings: string[];
 };
 
-const DEFAULT_BINDING = (id: string): Binding => ({ id, structureFamily: "explain", motivations: [], kinds: ["physical", "software", "service"], anyOf: [], allOf: [], blockedBy: [], needsAudienceText: false, ctaPolicy: "none", rationale: "default binding (none written yet)" });
+const DEFAULT_BINDING = (id: string): Binding => ({ id, structureFamily: "explain", role: "technique", motivations: [], kinds: ["physical", "software", "service"], anyOf: [], allOf: [], rules: [], blockedBy: [], blockedWhen: [], needsAudienceText: false, ctaPolicy: "none", guardrails: [], rationale: "default binding (none written yet)" });
 const order: Grade[] = ["A", "B", "C", "D"];
 const json = (file: string) => JSON.parse(readFileSync(file, "utf8")) as unknown;
 const files = (dir: string) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).sort() : []);

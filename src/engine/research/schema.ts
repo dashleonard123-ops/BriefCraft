@@ -40,21 +40,40 @@ export const Batch = z.object({
 export type Batch = z.infer<typeof Batch>;
 
 /** When a technique is worth offering. Written by engineering, one per entry, kept apart from the research. */
-export const SIGNALS = ["quantity", "capacity", "measured", "derivable", "price", "condition", "visual", "constraint", "steps", "variants", "placement", "observable_result", "ingredients", "surprising", "user_comparison", "supplied_before_after", "stated_myth", "user_alt_use", "rich_facts"] as const;
+export const SIGNALS = ["choice_options", "instruction", "quantity", "capacity", "measured", "derivable", "price", "condition", "visual", "constraint", "steps", "variants", "placement", "observable_result", "ingredients", "surprising", "user_comparison", "supplied_before_after", "stated_myth", "user_alt_use", "rich_facts"] as const;
 export const KINDS = ["physical", "software", "service"] as const;
+export const RISKS = ["health", "cleaning", "beauty", "children", "food"] as const;
+export const FRAMEWORK_IDS = ["curiosity_reveal", "prediction_demo", "honest_test", "everyday_inconvenience", "cost_breakdown", "comparison", "objection", "educational_discovery", "visual_transformation", "product_exploration", "unexpected_use", "myth_test", "scenario", "claim_check"] as const;
+/** One way a technique can qualify. A binding qualifies when ANY rule is satisfied. */
+export const Rule = z.object({
+  kinds: z.array(z.enum(KINDS)).optional(),
+  anyOf: z.array(z.enum(SIGNALS)).default([]),
+  allOf: z.array(z.enum(SIGNALS)).default([]),
+  /** Minimum signal strength (2 to 4). Signals are 2 for a passing but real mention, 3 for two mentions, 4 for three or more. */
+  minStrength: z.number().int().min(2).max(4).default(2),
+});
 export const Binding = z.object({
   id: str,
   /** The story shape this technique produces; used for diversity (no two offered techniques share a shape). */
   structureFamily: z.enum(["moment_first", "checklist", "guess_then_reveal", "first_impression", "objection_then_evidence", "side_by_side", "explain", "decision_helper", "visual_first", "outcome_first", "object_trace", "occasions", "next_action"]),
+  /** "technique" competes for one of the offered slots. "closing" is offered alongside, in addition to the techniques, and never takes a slot. */
+  role: z.enum(["technique", "closing"]).default("technique"),
   motivations: strs.default([]),
   kinds: z.array(z.enum(KINDS)).default(["physical", "software", "service"]),
-  /** At least one of these fact signals (strength 2+) must be present. Empty means "no signal needed". */
+  /** Legacy single rule: at least one of anyOf, all of allOf. Used when `rules` is empty. */
   anyOf: z.array(z.enum(SIGNALS)).default([]),
   allOf: z.array(z.enum(SIGNALS)).default([]),
+  rules: z.array(Rule).default([]),
   blockedBy: z.array(z.enum(SIGNALS)).default([]),
+  /** The research entry's own "inappropriate situations", as product risk classes the retrieval detects from the product text. */
+  blockedWhen: z.array(z.enum(RISKS)).default([]),
   needsAudienceText: z.boolean().default(false),
+  /** The nearest existing strategy framework. If that framework is already on offer, this technique adds less, so it ranks lower. Absent means it adds a shape no framework covers. */
+  overlapsFramework: z.enum(FRAMEWORK_IDS).optional(),
   /** "continue_demo": the closing action should carry the demonstration to a destination. Only a customer-supplied destination may be named. */
   ctaPolicy: z.enum(["none", "continue_demo"]).default("none"),
+  /** BriefCraft-specific rules added to the card's own restrictions, because the research's cross-industry examples can imply something BriefCraft must not write. */
+  guardrails: strs.default([]),
   /** Why this binding was chosen. Plain words, for the person reviewing the library. */
   rationale: str.default(""),
 }).passthrough();

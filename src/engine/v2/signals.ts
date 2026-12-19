@@ -48,10 +48,19 @@ export function extractSignals(ledger: readonly ClaimRecord[], derived: readonly
   const actions = new Set((actionText.toLowerCase().match(new RegExp(ACTION_WORD.source, "gi")) ?? []));
   put("observable_result", actions.size >= 2 || (actions.size >= 1 && content >= 3) || s.quantity ? 3 : kind !== "service" && ((s.visual ?? 0) >= 2 || s.capacity) ? 2 : 0);
   put("ingredients", ok.filter((c) => c.kinds.includes("ingredient")).length * 2);
+  // Taste or fit options a viewer could choose between (colours, fonts, widths, flavours, sizes). Unlike "variants", these are
+  // preference choices: the research's choice technique is about exactly this. Needs a count or a choose/available cue.
+  const dims = new Set((text.toLowerCase().match(/\b(colou?rs?|colou?rways?|finish(?:es)?|fonts?|widths?|lengths?|sizes?|flavou?rs?|scents?|patterns?|styles?|shades?|models?|editions?|materials?)\b/g) ?? []).map((w) => w.replace(/(?:es|s)$/, "").replace(/colou?r.*/, "color").replace(/flavou?r/, "flavor")));
+  const cue = /\b(?:choose|choice|pick|available in|comes? in|options?|select|from (?:one of )?(?:two|three|four|five|six|seven|eight|nine|ten|twelve|\d+))\b|\b(?:two|three|four|five|six|seven|eight|nine|ten|twelve|\d+)\s+(?:colou?rs?|colou?rways?|fonts?|widths?|sizes?|flavou?rs?|scents?|models?|styles?|shades?|finish(?:es)?|lengths?)\b/i.test(text);
+  const listed = /\b(?:available|comes?|choose from|choose)\s+in\s+[^.]*?(?:,|\band\b|\bor\b)/i.test(text);
+  if (listed) dims.add("option");
+  put("choice_options", (cue || listed) && dims.size >= 1 ? Math.min(4, 1 + dims.size) : 0);
+  // Directions with a quantity or time in them ("use 2 to 3 drops", "steep 12 to 18 hours"): an instruction with a dependency a viewer could follow.
+  put("instruction", has(/\b(?:use|apply|steep|brew|fill|add|mix|shake|press|hold|insert|attach|clip|fold|twist|rinse|charge|plug|pour|spray|stir|wipe|scan|expand)\b[^.]{0,40}\b(?:\d+|one|two|three|four|five|minutes?|hours?|seconds?|drops?|times|daily|morning|night|first|then|before|after|top|bottom)\b/i, text));
   put("surprising", interesting.length * 2);
   put("user_comparison", input.competitors?.trim() ? 4 : 0);
   put("supplied_before_after", /before and after|before\/after|transformation|results? photos?/i.test(input.notes ?? "") ? 4 : 0);
   put("stated_myth", /\bmyths?\b|common belief|people (?:think|say|believe)/i.test(input.notes ?? "") ? 3 : 0);
-  put("user_alt_use", /\balso (?:use|used) for|other uses?|alternative use/i.test(input.notes ?? "") ? 3 : 0);
+  put("user_alt_use", /\balso (?:use|used?) (?:it |them |this )?(?:for|to|as|on)\b|other uses?|alternative use/i.test(input.notes ?? "") ? 3 : 0);
   return s;
 }

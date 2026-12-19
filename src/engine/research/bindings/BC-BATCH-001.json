@@ -9,11 +9,26 @@
     "personal_preferences",
     "identity"
    ],
-   "anyOf": [
-    "variants",
-    "user_comparison"
+   "kinds": [
+    "physical",
+    "software"
    ],
-   "rationale": "Needs two real, separable options the customer actually supplied or the page states. Without options there is no choice to offer."
+   "rules": [
+    {
+     "anyOf": [
+      "choice_options",
+      "variants",
+      "user_comparison"
+     ]
+    }
+   ],
+   "overlapsFramework": "comparison",
+   "guardrails": [
+    "State any price difference between the options, and availability only if it was supplied.",
+    "For sizing or fit options give the measurement; never claim a fit.",
+    "Never imply the viewer has already ordered."
+   ],
+   "rationale": "Research: two real, orderable configurations with visible taste or fit differences. Fires on a real option dimension (colours, fonts, widths, sizes, flavours) or stated variants. Overlaps the comparison angle, so ranks lower when that angle is already on offer."
   },
   {
    "id": "BC-CP-002",
@@ -23,14 +38,25 @@
     "identity",
     "problem_solving"
    ],
-   "anyOf": [
-    "placement",
-    "constraint",
-    "steps",
-    "observable_result"
+   "rules": [
+    {
+     "anyOf": [
+      "placement",
+      "steps",
+      "instruction"
+     ]
+    }
    ],
    "needsAudienceText": true,
-   "rationale": "Needs a recurring task or place the facts speak to and an audience statement to anchor the cue. Never offered on a bare product name."
+   "blockedWhen": [
+    "health"
+   ],
+   "overlapsFramework": "scenario",
+   "guardrails": [
+    "The recognisable cue must come from the product facts or the customer's own audience wording.",
+    "Never imply a job, credential or personal history the creator lacks, and never call out a group or stereotype."
+   ],
+   "rationale": "Research: a recurring task or setting that carries the audience. Needs a place or routine in the facts and an audience statement of at least three words. Blocked for health products (sensitive attributes)."
   },
   {
    "id": "BC-AF-001",
@@ -39,12 +65,40 @@
     "problem_solving",
     "simplicity"
    ],
-   "anyOf": [
-    "steps",
-    "observable_result",
-    "placement"
+   "kinds": [
+    "physical",
+    "software"
    ],
-   "rationale": "Needs a real multi-step task with a traceable item. Offered only when the facts include steps or a visible use."
+   "rules": [
+    {
+     "kinds": [
+      "physical"
+     ],
+     "anyOf": [
+      "steps"
+     ],
+     "allOf": [
+      "observable_result"
+     ],
+     "minStrength": 2
+    },
+    {
+     "kinds": [
+      "software"
+     ],
+     "anyOf": [
+      "observable_result",
+      "steps"
+     ],
+     "allOf": [],
+     "minStrength": 3
+    }
+   ],
+   "guardrails": [
+    "Show the hardest step in one uninterrupted take; never swap in a smaller load or skip an inconvenient step.",
+    "Do not demonstrate anything unsafe."
+   ],
+   "rationale": "Research: a real task with a traceable item and an uninterrupted difficult step. Needs both something the camera can run and stated steps, not just a visible product. Excluded when the facts describe a long process (for example a 12 to 18 hour steep), which the research marks as inappropriate because continuity cannot be shown honestly."
   },
   {
    "id": "BC-AF-002",
@@ -53,10 +107,22 @@
     "convenience",
     "personal_preferences"
    ],
-   "anyOf": [
-    "user_alt_use"
+   "kinds": [
+    "physical",
+    "software"
    ],
-   "rationale": "The card requires evidence for every depicted use, so it is offered only when the customer stated more than one use."
+   "rules": [
+    {
+     "allOf": [
+      "user_alt_use"
+     ]
+    }
+   ],
+   "guardrails": [
+    "Every shown use must be one the customer stated or the facts support.",
+    "Never imply approval for a use the maker excludes."
+   ],
+   "rationale": "Research: evidence for each depicted use. Offered only when the customer stated more than one use. Rare by design."
   },
   {
    "id": "BC-HP-001",
@@ -65,11 +131,62 @@
     "curiosity",
     "purchase_uncertainty"
    ],
-   "anyOf": [
-    "observable_result",
-    "constraint"
+   "kinds": [
+    "physical",
+    "software"
    ],
-   "rationale": "Needs a safe, visible test with a legible failure state; the facts must show something the camera can run."
+   "rules": [
+    {
+     "kinds": [
+      "physical"
+     ],
+     "anyOf": [
+      "constraint",
+      "measured"
+     ],
+     "allOf": [
+      "observable_result"
+     ],
+     "minStrength": 2
+    },
+    {
+     "kinds": [
+      "physical"
+     ],
+     "anyOf": [],
+     "allOf": [
+      "observable_result",
+      "visual"
+     ],
+     "minStrength": 3
+    },
+    {
+     "kinds": [
+      "software"
+     ],
+     "anyOf": [
+      "steps",
+      "instruction"
+     ],
+     "allOf": [
+      "observable_result"
+     ],
+     "minStrength": 2
+    }
+   ],
+   "blockedWhen": [
+    "health",
+    "children",
+    "cleaning",
+    "beauty",
+    "food"
+   ],
+   "overlapsFramework": "prediction_demo",
+   "guardrails": [
+    "Test fit, size or interface state, never a product benefit or result.",
+    "A failed attempt is shown and reported as it happened; never stage a result, damage or a stunt."
+   ],
+   "rationale": "Research: a safe, reversible test with a legible failure state; inappropriate for health promises, stunts and tests with no visible outcome. Needs a visible action plus a dimension or interface to test, and is blocked for health, children, cleaning, beauty and food products. A visible material behaviour (strength 3 action plus strength 3 visual detail) also qualifies, because the research lists material behaviour as a test."
   },
   {
    "id": "BC-HP-002",
@@ -78,11 +195,35 @@
     "curiosity",
     "saving_time"
    ],
-   "anyOf": [
-    "derivable",
-    "supplied_before_after"
+   "kinds": [
+    "physical",
+    "software"
    ],
-   "rationale": "Needs a baseline and a traceable input and output. Offered only with a code-derived figure or a customer-supplied before and after, never a bare result."
+   "rules": [
+    {
+     "allOf": [
+      "supplied_before_after"
+     ]
+    },
+    {
+     "allOf": [
+      "derivable",
+      "price"
+     ]
+    }
+   ],
+   "blockedWhen": [
+    "health",
+    "beauty",
+    "cleaning",
+    "children"
+   ],
+   "overlapsFramework": "cost_breakdown",
+   "guardrails": [
+    "Show the source numbers and the baseline; never attribute an existing discount or earlier work to the product.",
+    "Never claim a time saved or a typical result; a derived figure carries its qualifications."
+   ],
+   "rationale": "Research: source data, a valid baseline, conditions and matching identifiers. Only a customer-supplied before and after, or a code-derived price figure, provides that. Rare by design; blocked where a before-and-after would imply a result."
   },
   {
    "id": "BC-CW-001",
@@ -91,10 +232,25 @@
     "simplicity",
     "confidence"
    ],
-   "anyOf": [
-    "steps"
+   "rules": [
+    {
+     "anyOf": [
+      "instruction"
+     ]
+    },
+    {
+     "anyOf": [
+      "steps"
+     ],
+     "minStrength": 3
+    }
    ],
-   "rationale": "Needs verified directions with a dependency between steps."
+   "overlapsFramework": "educational_discovery",
+   "guardrails": [
+    "Directions exactly as the listing gives them; no timing, tolerance, dose or schedule the listing does not state.",
+    "Never medical advice or a result."
+   ],
+   "rationale": "Research: verified directions with a dependency between steps. Needs an instruction with a quantity or time, or three or more steps."
   },
   {
    "id": "BC-CW-002",
@@ -103,8 +259,28 @@
     "identity",
     "frustration_avoidance"
    ],
+   "rules": [
+    {
+     "anyOf": [
+      "placement",
+      "steps",
+      "instruction"
+     ],
+     "allOf": [],
+     "minStrength": 2
+    }
+   ],
    "needsAudienceText": true,
-   "rationale": "Replaces an audience label with a task. Needs the customer's audience text; the task must come from the facts, never invented."
+   "blockedWhen": [
+    "health",
+    "children"
+   ],
+   "overlapsFramework": "scenario",
+   "guardrails": [
+    "The task comes from the facts or the customer's own audience wording.",
+    "Never write a confession, a feeling or a history for the creator or the viewer."
+   ],
+   "rationale": "Research: replace an audience label with a task. Needs the customer's audience wording and a task in the facts; inappropriate for sensitive targeting, so blocked for health and children."
   },
   {
    "id": "BC-VS-001",
@@ -117,11 +293,32 @@
     "software",
     "physical"
    ],
-   "anyOf": [
-    "measured",
-    "visual"
+   "rules": [
+    {
+     "kinds": [
+      "software"
+     ],
+     "anyOf": [
+      "observable_result",
+      "steps"
+     ]
+    },
+    {
+     "kinds": [
+      "physical"
+     ],
+     "anyOf": [
+      "measured",
+      "visual"
+     ],
+     "minStrength": 3
+    }
    ],
-   "rationale": "Helps when a detail must be inspected on a phone screen (an amount, an edge, a control)."
+   "guardrails": [
+    "Clear the face or hands before the amount, edge or control that matters, and keep qualifications readable.",
+    "For cleaning or beauty products show an amount or a control, never a cleaned or changed surface as proof."
+   ],
+   "rationale": "Research: a detail the viewer must inspect on a phone. Software qualifies on a visible action; a physical product needs a strong measured or visual detail (strength 3, two or more mentions)."
   },
   {
    "id": "BC-VS-002",
@@ -130,11 +327,25 @@
     "personal_preferences",
     "purchase_uncertainty"
    ],
-   "anyOf": [
-    "variants",
-    "user_comparison"
+   "rules": [
+    {
+     "anyOf": [
+      "variants",
+      "user_comparison",
+      "choice_options"
+     ],
+     "minStrength": 3
+    }
    ],
-   "rationale": "Needs actual variants or customer-supplied options under matched conditions."
+   "blockedWhen": [
+    "health"
+   ],
+   "overlapsFramework": "comparison",
+   "guardrails": [
+    "Change one named variable and say which.",
+    "Compare what the product states differs (size, shade, finish), never a performance result or a rival brand the customer did not supply."
+   ],
+   "rationale": "Research: actual variants under matched conditions with a named variable. Needs a strong option signal (two or more kinds of option, or a customer-supplied comparison)."
   },
   {
    "id": "BC-CV-001",
@@ -143,13 +354,33 @@
     "purchase_uncertainty",
     "confidence"
    ],
-   "anyOf": [
-    "quantity",
-    "condition",
-    "constraint",
-    "variants"
+   "rules": [
+    {
+     "anyOf": [
+      "constraint",
+      "condition"
+     ],
+     "allOf": [],
+     "minStrength": 2
+    },
+    {
+     "anyOf": [],
+     "allOf": [
+      "quantity",
+      "observable_result"
+     ],
+     "minStrength": 2
+    }
    ],
-   "rationale": "Needs a benefit with an obvious trade-off and a real second demonstration or stated limit."
+   "overlapsFramework": "objection",
+   "guardrails": [
+    "Answer the new doubt with a stated limit or a shown boundary, never with praise or a promise.",
+    "Keep the remaining limit on screen through the closing step."
+   ],
+   "rationale": "Research: a benefit with an obvious trade-off (speed vs control, portability vs capacity) and a real second demonstration or stated limit. Needs a constraint or condition the facts state, or a stated amount the camera can run. Blocked for health products, where answering a doubt drifts into a result or safety claim; a human reviewer could re-open it with approved claim wording.",
+   "blockedWhen": [
+    "health"
+   ]
   },
   {
    "id": "BC-CV-002",
@@ -158,8 +389,13 @@
     "convenience",
     "purchase_uncertainty"
    ],
+   "role": "closing",
    "ctaPolicy": "continue_demo",
-   "rationale": "Applies to any closing step. It never authorises a link, code, offer or deadline: only a customer-supplied destination may be named."
+   "guardrails": [
+    "Name only a destination the customer supplied.",
+    "No urgency, scarcity, hidden renewal or false free claim."
+   ],
+   "rationale": "Research: choose an action that continues the demonstration. Offered as guidance for the final step alongside the technique, never competing for a slot; it never authorises a link, code, offer or deadline."
   }
  ]
 }

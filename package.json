@@ -17,7 +17,8 @@
     "test:v2": "tsx --test evals/v2.test.ts evals/v2-products.test.ts evals/v2-fixes.test.ts evals/v2-live-replay.test.ts",
     "v2:matrix": "tsx evals/v2-matrix.ts",
     "test:research": "tsx --test evals/research-library.test.ts",
-    "research:check": "tsx evals/research-check.ts"
+    "research:check": "tsx evals/research-check.ts",
+    "research:audit": "tsx evals/research-binding-audit.ts"
   },
   "repository": {
     "type": "git",

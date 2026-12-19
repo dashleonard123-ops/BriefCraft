@@ -1,0 +1,611 @@
+{
+ "products": 29,
+ "eligible": {
+  "BC-CP-001": 11,
+  "BC-CP-002": 3,
+  "BC-AF-001": 4,
+  "BC-AF-002": 1,
+  "BC-HP-001": 11,
+  "BC-HP-002": 2,
+  "BC-CW-001": 5,
+  "BC-CW-002": 3,
+  "BC-VS-001": 9,
+  "BC-VS-002": 6,
+  "BC-CV-001": 12,
+  "BC-CV-002": 29
+ },
+ "offered": {
+  "BC-CP-001": 10,
+  "BC-CP-002": 1,
+  "BC-AF-001": 4,
+  "BC-AF-002": 1,
+  "BC-HP-001": 10,
+  "BC-HP-002": 2,
+  "BC-CW-001": 2,
+  "BC-CW-002": 0,
+  "BC-VS-001": 8,
+  "BC-VS-002": 4,
+  "BC-CV-001": 7,
+  "BC-CV-002": 29
+ },
+ "withNoTechnique": [
+  "feeder",
+  "candle",
+  "bikelight",
+  "mealkit",
+  "cleaner",
+  "sunscreen",
+  "tea"
+ ],
+ "meanTechniquesPerProduct": 1.69,
+ "distinctOfferSets": 19,
+ "mostCommonSet": [
+  "",
+  7
+ ],
+ "meanDistinctShapesPerProduct": 1.69,
+ "shareOfOffersAddingANewShape": 0.27,
+ "maxShareOfProductsOneTechniqueIsOffered": 0.3448275862068966,
+ "rows": [
+  {
+   "id": "laundry",
+   "kind": "physical",
+   "risk": [
+    "cleaning"
+   ],
+   "eligible": [
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CV-001"
+   ]
+  },
+  {
+   "id": "lure",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-HP-001",
+    "BC-CP-001",
+    "BC-VS-001",
+    "BC-VS-002",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-HP-001",
+    "BC-CP-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-HP-001",
+    "BC-CP-001",
+    "BC-VS-001"
+   ]
+  },
+  {
+   "id": "planner",
+   "kind": "software",
+   "risk": [],
+   "eligible": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-AF-001",
+    "BC-VS-001"
+   ]
+  },
+  {
+   "id": "serum",
+   "kind": "physical",
+   "risk": [
+    "health",
+    "beauty"
+   ],
+   "eligible": [
+    "BC-CW-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CW-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CW-001"
+   ]
+  },
+  {
+   "id": "drill",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-VS-002",
+    "BC-CP-001",
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-VS-002",
+    "BC-CP-001",
+    "BC-HP-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-VS-002",
+    "BC-CP-001",
+    "BC-HP-001"
+   ]
+  },
+  {
+   "id": "headphones",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-VS-001",
+    "BC-HP-001"
+   ]
+  },
+  {
+   "id": "suitcase",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-VS-001",
+    "BC-HP-001",
+    "BC-CV-001"
+   ]
+  },
+  {
+   "id": "dogcollar",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-CP-001",
+    "BC-VS-002",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CP-001",
+    "BC-VS-002",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CP-001",
+    "BC-VS-002",
+    "BC-VS-001"
+   ]
+  },
+  {
+   "id": "coldbrew",
+   "kind": "physical",
+   "risk": [
+    "food"
+   ],
+   "eligible": [
+    "BC-CP-002",
+    "BC-CW-001",
+    "BC-CW-002",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CP-002",
+    "BC-CW-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CP-002",
+    "BC-CW-001"
+   ]
+  },
+  {
+   "id": "protein",
+   "kind": "physical",
+   "risk": [
+    "health",
+    "food"
+   ],
+   "eligible": [
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CP-001"
+   ]
+  },
+  {
+   "id": "shoes",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-VS-002",
+    "BC-CP-001",
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-VS-002",
+    "BC-CP-001",
+    "BC-HP-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-VS-002",
+    "BC-CP-001",
+    "BC-HP-001"
+   ]
+  },
+  {
+   "id": "backpack",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-001"
+   ]
+  },
+  {
+   "id": "cableorg",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-CP-001",
+    "BC-AF-002",
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CP-001",
+    "BC-AF-002",
+    "BC-HP-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CP-001",
+    "BC-AF-002",
+    "BC-HP-001"
+   ]
+  },
+  {
+   "id": "toy",
+   "kind": "physical",
+   "risk": [
+    "children"
+   ],
+   "eligible": [
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CV-001"
+   ]
+  },
+  {
+   "id": "feeder",
+   "kind": "physical",
+   "risk": [
+    "food"
+   ],
+   "eligible": [
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-002"
+   ],
+   "techniques": []
+  },
+  {
+   "id": "candle",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-002"
+   ],
+   "techniques": []
+  },
+  {
+   "id": "bottle",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CP-001",
+    "BC-VS-002",
+    "BC-CP-002",
+    "BC-CW-002",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-HP-001",
+    "BC-CV-001",
+    "BC-CP-001"
+   ]
+  },
+  {
+   "id": "bikelight",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-002"
+   ],
+   "techniques": []
+  },
+  {
+   "id": "phonecase",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-CV-001",
+    "BC-VS-002",
+    "BC-CP-001",
+    "BC-HP-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-001",
+    "BC-VS-002",
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CV-001",
+    "BC-VS-002",
+    "BC-CP-001"
+   ]
+  },
+  {
+   "id": "mealkit",
+   "kind": "software",
+   "risk": [
+    "food"
+   ],
+   "eligible": [
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-002"
+   ],
+   "techniques": []
+  },
+  {
+   "id": "invoicing",
+   "kind": "software",
+   "risk": [],
+   "eligible": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-AF-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-AF-001",
+    "BC-VS-001"
+   ]
+  },
+  {
+   "id": "cleaner",
+   "kind": "service",
+   "risk": [
+    "cleaning"
+   ],
+   "eligible": [
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-002"
+   ],
+   "techniques": []
+  },
+  {
+   "id": "mattress",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CP-001"
+   ]
+  },
+  {
+   "id": "sunscreen",
+   "kind": "physical",
+   "risk": [
+    "health",
+    "beauty"
+   ],
+   "eligible": [
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-002"
+   ],
+   "techniques": []
+  },
+  {
+   "id": "plantpot",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-AF-001",
+    "BC-HP-001",
+    "BC-CP-001",
+    "BC-CW-002",
+    "BC-CV-001",
+    "BC-CP-002",
+    "BC-CW-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-AF-001",
+    "BC-HP-001",
+    "BC-CP-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-AF-001",
+    "BC-HP-001",
+    "BC-CP-001"
+   ]
+  },
+  {
+   "id": "camstrap",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-AF-001",
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CP-001",
+    "BC-CV-001",
+    "BC-CW-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-AF-001",
+    "BC-HP-001",
+    "BC-VS-001",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-AF-001",
+    "BC-HP-001",
+    "BC-VS-001"
+   ]
+  },
+  {
+   "id": "dividers",
+   "kind": "physical",
+   "risk": [],
+   "eligible": [
+    "BC-HP-002",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-HP-002",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-HP-002"
+   ]
+  },
+  {
+   "id": "passata",
+   "kind": "physical",
+   "risk": [
+    "food"
+   ],
+   "eligible": [
+    "BC-CV-001",
+    "BC-HP-002",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-001",
+    "BC-HP-002",
+    "BC-CV-002"
+   ],
+   "techniques": [
+    "BC-CV-001",
+    "BC-HP-002"
+   ]
+  },
+  {
+   "id": "tea",
+   "kind": "physical",
+   "risk": [
+    "food"
+   ],
+   "eligible": [
+    "BC-CW-001",
+    "BC-CV-002"
+   ],
+   "offered": [
+    "BC-CV-002"
+   ],
+   "techniques": []
+  }
+ ]
+}
