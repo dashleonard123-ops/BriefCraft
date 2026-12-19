@@ -113,3 +113,7 @@ Added prompt tokens per brief (strategy + writer prompts, estimate = characters 
 ## 12. Proposed live experiment (not run)
 
 See `LIVE_EXPERIMENT_PLAN.md`.
+
+## 13. Updates since this report
+* `EXAMPLE_COVERAGE_INVESTIGATION.md`: why most products received no worked example, and the three-tier retrieval trial.
+* `../batch-003/`: Batch 003 preparation. The live treatment is now refined tier 1 plus tier 3 general lessons (tier 2 off); technique-id reference, example schema, researcher specification, retrieval specification, import process, scale measurements, coverage verification (the correct headline is **36 of 38** products receiving guidance through the full pipeline, 37 of 38 on fixture signals; the earlier "two thin products receive nothing" was wrong) and a sealed evaluation set.

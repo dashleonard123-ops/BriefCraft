@@ -27,7 +27,7 @@ export type ExampleSelection = { chosen: { example: WorkedExample; link: Example
 export const EXAMPLE_MIN_SCORE = 4;
 
 /** Signals nearly every product has. Sharing one says nothing about a shared creative challenge, so they never count. */
-export const GENERIC_SIGNALS: ReadonlySet<string> = new Set(["visual", "observable_result", "rich_facts", "price", "steps", "instruction", "thin"]);
+export const GENERIC_SIGNALS: ReadonlySet<string> = new Set(["visual", "observable_result", "rich_facts", "price", "steps", "instruction"]);
 export function scoreExample(link: ExampleLink, q: ExampleQuery): { score: number; reasons: string[]; specific: number } {
   const reasons: string[] = []; let score = 0;
   const shared = link.entryIds.filter((e) => q.entryIds.includes(e));
@@ -134,9 +134,10 @@ export const PRINCIPLES: Record<PrincipleId, { technique: string; lesson: string
   evidence_stop: { technique: "Stop at the last decision the evidence supports.", lesson: "Go as far as the facts and the footage allow and stop there; say what is still unknown." },
 };
 const PRINCIPLE_OF = new Map(Object.entries(PRINCIPLES).map(([id, p]) => [p.technique, id as PrincipleId]));
-export const principleOf = (w: WorkedExample): PrincipleId | undefined => PRINCIPLE_OF.get(w.appliedStorytellingTechnique);
+/** The universal technique an example uses: the researcher's explicit declaration when there is one, otherwise the sentence the original twenty carry. */
+export const principleOf = (w: WorkedExample, link?: ExampleLink): PrincipleId | undefined => link?.principleId ?? w.retrieval?.principleId ?? PRINCIPLE_OF.get(w.appliedStorytellingTechnique);
 
-export type TierQuery = ExampleQuery & { kind?: "physical" | "software" | "service"; /** The product's own facts and category, as text. Used to confirm that a challenge is really shared. */ factText?: string };
+export type TierQuery = ExampleQuery & { kind?: "physical" | "software" | "service"; /** Product risk classes (see classifyRisk). An example whose notFor names one is never offered. */ risk?: readonly string[]; /** What the customer supplied. An example that assumes an offer, destination or notes needs them. */ has?: { offer?: boolean; destination?: boolean; customer_notes?: boolean }; /** Reserved: challenge tags a future READ step may emit. Inactive while absent. */ challengeTags?: readonly string[]; /** The product's own facts and category, as text. Used to confirm that a challenge is really shared. */ factText?: string };
 const has = (q: ExampleQuery, ...k: string[]) => k.filter((x) => (q.signals[x] ?? 0) >= 2).length;
 /**
  * How strongly a product can use each universal technique, from its own signals (0 = cannot). Generic signals alone never open one
@@ -186,19 +187,38 @@ export type TieredSelection = { examples: TieredPick[]; lessons: GeneralLesson[]
 /** Measured offline on 38 products: at 6 the picks were all relevant; between 5 and 6 about half were not (see docs/research/batch-002/example-coverage.md). */
 export const TIER1_FLOOR = 6, TIER2_FLOOR = 5;
 
-export function selectTiered(q: TierQuery, opts: ExampleOptions & { tier2?: boolean; tier3?: boolean; tier1Floor?: number; tier2Floor?: number } = {}): TieredSelection {
+/**
+ * An index over the worked-example library so selection touches only the examples that could qualify, however many there are.
+ * An example can qualify only through a specific (non-generic) product signal it declares, so the candidates are exactly the examples
+ * indexed under a specific signal the product has. Built once per registry.
+ */
+export type ExampleIndex = { bySignal: Map<string, string[]>; size: number };
+const indexes = new WeakMap<Registry, ExampleIndex>();
+export function exampleIndex(reg: Registry): ExampleIndex {
+  let ix = indexes.get(reg); if (ix && ix.size === reg.worked.size) return ix;
+  ix = { bySignal: new Map(), size: reg.worked.size };
+  for (const w of reg.worked.values()) for (const s of w.link?.signals ?? []) if (!GENERIC_SIGNALS.has(s)) { const a = ix.bySignal.get(s) ?? []; a.push(w.example.id); ix.bySignal.set(s, a); }
+  indexes.set(reg, ix); return ix;
+}
+/** Hard gates an explicit declaration can carry. They only ever remove an example; none of them can add one. The first twenty declare none. */
+function gate(link: ExampleLink, q: TierQuery): string | undefined {
+  if (link.kinds.length && q.kind && !link.kinds.includes(q.kind)) return `not for ${q.kind} products`;
+  const risk = link.notFor.find((r) => q.risk?.includes(r)); if (risk) return `never offered for ${risk} products`;
+  const need = link.needs.find((n) => q.has && !q.has[n]); if (need) return `assumes a customer-supplied ${need.replace("_", " ")} that was not supplied`;
+  return undefined;
+}
+export function selectTiered(q: TierQuery, opts: ExampleOptions & { tier2?: boolean; tier3?: boolean; tier1Floor?: number; tier2Floor?: number; explainAll?: boolean } = {}): TieredSelection {
   const reg = opts.reg ?? registry(); const max = opts.max ?? 2; const f1 = opts.tier1Floor ?? TIER1_FLOOR, f2 = opts.tier2Floor ?? TIER2_FLOOR;
   const considered: TieredSelection["considered"] = []; const picks: TieredPick[] = []; const patterns = new Set<string>();
-  const cands = [...reg.worked.values()].filter((w) => w.link && (!opts.batches || opts.batches.includes(w.batchId))).map((w) => ({ w, s: scoreChallenge(w.example, w.link!, q) })).sort((a, b) => b.s.score - a.s.score || a.w.example.id.localeCompare(b.w.example.id));
-  for (const { w, s } of cands) {
+  const ix = exampleIndex(reg); const explainAll = opts.explainAll ?? reg.worked.size <= 200;
+  const cand = new Set<string>(); for (const [s, ids] of ix.bySignal) if ((q.signals[s] ?? 0) >= 2) for (const id of ids) cand.add(id);
+  const pool = [...reg.worked.values()].filter((w) => w.link && (!opts.batches || opts.batches.includes(w.batchId)) && (explainAll || cand.has(w.example.id)));
+  const ranked = pool.map((w) => ({ w, s: scoreChallenge(w.example, w.link!, q), g: gate(w.link!, q) })).sort((a, b) => b.s.score - a.s.score || a.w.example.id.localeCompare(b.w.example.id));
+  for (const { w, s, g } of ranked) {
     const base: ExampleCandidate & { tier?: 1 | 2 } = { id: w.example.id, pattern: w.link!.pattern, score: s.score, reasons: s.reasons };
     const confirmed = s.spec >= 1 && (s.tech > 0 || s.lex >= 2);
-    let why: string | undefined;
-    if (s.spec < 1) why = "no specific product signal in common (generic signals do not count)";
-    else if (!(s.tech > 0 || s.lex >= 2)) why = "neither a shared technique nor two shared challenge words in the product's facts";
-    else if (s.score < (opts.tier2 ? f2 : f1)) why = `below the relevance floor (${s.score.toFixed(1)} < ${opts.tier2 ? f2 : f1})`;
-    else if (patterns.has(w.link!.pattern)) why = "same pattern as a chosen example";
-    else if (picks.length >= max) why = "example limit reached";
+    let why: string | undefined = g;
+    if (!why) { if (s.spec < 1) why = "no specific product signal in common (generic signals do not count)"; else if (!(s.tech > 0 || s.lex >= 2)) why = "neither a shared technique nor two shared challenge words in the product's facts"; else if (s.score < (opts.tier2 ? f2 : f1)) why = `below the relevance floor (${s.score.toFixed(1)} < ${opts.tier2 ? f2 : f1})`; else if (patterns.has(w.link!.pattern)) why = "same pattern as a chosen example"; else if (picks.length >= max) why = "example limit reached"; }
     if (!why && confirmed) { const tier: 1 | 2 = s.score >= f1 ? 1 : 2; picks.push({ tier, example: w.example, link: w.link!, score: s.score, reasons: s.reasons }); patterns.add(w.link!.pattern); base.tier = tier; } else base.declined = why;
     considered.push(base);
   }

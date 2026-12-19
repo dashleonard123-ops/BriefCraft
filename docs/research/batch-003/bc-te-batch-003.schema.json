@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://briefcraft.invalid/schema/bc-te-batch-003.json",
+  "title": "BriefCraft worked teaching example file (Batch 003 and later)",
+  "description": "One file per batch, saved as teaching/BC-BATCH-NNN.json. Validated by the importer (npm run research:import-examples), which also applies the rules in EXAMPLE_SCHEMA.md that JSON Schema cannot express.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "batchId",
+    "purpose",
+    "examples"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "batchId": {
+      "type": "string",
+      "pattern": "^BC-BATCH-\\d{3}$"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/example"
+      }
+    }
+  },
+  "$defs": {
+    "example": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "id",
+        "product",
+        "productFacts",
+        "creativeChallenge",
+        "targetViewer",
+        "consumerMotivation",
+        "weakScript",
+        "improvedScript",
+        "explanationOfImprovements",
+        "appliedPsychologicalPrinciple",
+        "appliedStorytellingTechnique",
+        "appliedVisualTechnique",
+        "requiredEvidence",
+        "transferRestrictions",
+        "featureToBenefit",
+        "reviewStatus",
+        "retrieval"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^BC-TE-\\d{3,}$",
+          "description": "Batch 003 uses BC-TE-021 to BC-TE-070."
+        },
+        "product": {
+          "type": "string",
+          "minLength": 1
+        },
+        "productFacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "description": "The invented product's facts, one fact per entry. Fictional product; no real brand."
+        },
+        "creativeChallenge": {
+          "type": "string",
+          "minLength": 1
+        },
+        "targetViewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consumerMotivation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "weakScript": {
+          "type": "string",
+          "minLength": 1
+        },
+        "improvedScript": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanationOfImprovements": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "appliedPsychologicalPrinciple": {
+          "type": "string",
+          "minLength": 1
+        },
+        "appliedStorytellingTechnique": {
+          "type": "string",
+          "minLength": 1
+        },
+        "appliedVisualTechnique": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requiredEvidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transferRestrictions": {
+          "type": "string",
+          "minLength": 1
+        },
+        "featureToBenefit": {
+          "type": "object",
+          "required": [
+            "feature",
+            "functionalConsequence",
+            "relevantCustomerSituation",
+            "potentialCustomerBenefit",
+            "emotionalRelevance",
+            "observableDemonstration"
+          ],
+          "properties": {
+            "feature": {
+              "type": "string",
+              "minLength": 1
+            },
+            "functionalConsequence": {
+              "type": "string",
+              "minLength": 1
+            },
+            "relevantCustomerSituation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "potentialCustomerBenefit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "emotionalRelevance": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observableDemonstration": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "reviewStatus": {
+          "const": "draft_pending_human_review"
+        },
+        "retrieval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "techniqueIds",
+            "principleId",
+            "challengeTags",
+            "pattern",
+            "productSignals",
+            "kinds",
+            "ownWords"
+          ],
+          "properties": {
+            "techniqueIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "pattern": "^BC-[A-Z]{2}-\\d{3,}$"
+              },
+              "description": "Only ids in technique-ids.json."
+            },
+            "principleId": {
+              "enum": [
+                "reference_state",
+                "prediction_reveal",
+                "words_direct",
+                "extend_scene",
+                "evidence_stop"
+              ]
+            },
+            "challengeTags": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              }
+            },
+            "pattern": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "productSignals": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "enum": [
+                  "sensory",
+                  "reset_work",
+                  "finite_count",
+                  "small_visible",
+                  "audible",
+                  "moving_path",
+                  "modes",
+                  "beginner",
+                  "delay_record",
+                  "recurring_use",
+                  "choice_options",
+                  "instruction",
+                  "quantity",
+                  "capacity",
+                  "measured",
+                  "derivable",
+                  "price",
+                  "condition",
+                  "visual",
+                  "constraint",
+                  "steps",
+                  "variants",
+                  "placement",
+                  "observable_result",
+                  "ingredients",
+                  "surprising",
+                  "user_comparison",
+                  "supplied_before_after",
+                  "stated_myth",
+                  "user_alt_use",
+                  "rich_facts",
+                  "thin",
+                  "offer_terms",
+                  "sizing",
+                  "service_process",
+                  "spec_dense"
+                ]
+              }
+            },
+            "kinds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "physical",
+                  "software",
+                  "service"
+                ]
+              }
+            },
+            "motivations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ownWords": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 12,
+              "items": {
+                "type": "string",
+                "minLength": 2
+              }
+            },
+            "notFor": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "health",
+                  "cleaning",
+                  "beauty",
+                  "children",
+                  "food",
+                  "security",
+                  "safety"
+                ]
+              }
+            },
+            "needs": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "offer",
+                  "destination",
+                  "customer_notes"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -3,8 +3,8 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import type { ExampleLink, HookPayoffRule, HookPayoffScenario, WorkedExample } from "./schema.js";
-import { BenchmarkFile, Batch, BindingFile, ExampleLinkFile, ExemplarFile, HookPayoffFile, ReviewFile, TeachingFile, WorkedExampleFile, type Binding, type Entry, type ReviewStatus } from "./schema.js";
+import type { ChallengeTag, ExampleLink, HookPayoffRule, HookPayoffScenario, WorkedExample } from "./schema.js";
+import { ChallengeTagFile, BenchmarkFile, Batch, BindingFile, ExampleLinkFile, ExemplarFile, HookPayoffFile, ReviewFile, TeachingFile, WorkedExampleFile, type Binding, type Entry, type ReviewStatus } from "./schema.js";
 
 export const RESEARCH_DIR = dirname(fileURLToPath(import.meta.url));
 
@@ -21,6 +21,8 @@ export type Registry = {
   worked: Map<string, { example: WorkedExample; batchId: string; link?: ExampleLink }>;
   hookPayoff: { rules: Map<string, HookPayoffRule>; scenarios: Map<string, HookPayoffScenario>; status: Map<string, string> };
   teaching: Map<string, { id: string; batchId: string; entryIds: string[]; weak: string; improved: string }>; benchmarks: Map<string, { id: string; batchId: string; lines: string[] }>;
+  /** Controlled vocabulary of creative-challenge tags (vocab/), and the names a worked example must never contain. */
+  vocab: Map<string, ChallengeTag>; forbiddenNames: string[];
   errors: string[]; warnings: string[];
 };
 
@@ -104,11 +106,25 @@ export function loadRegistry(dir: string = RESEARCH_DIR): Registry {
       entries.push(r); byId.set(e.id, r);
     }
   }
+  // The controlled vocabulary of creative-challenge tags.
+  const vocab: Registry["vocab"] = new Map(); let forbiddenNames: string[] = [];
+  for (const f of files(join(dir, "vocab"))) {
+    const p = ChallengeTagFile.safeParse(json(join(dir, "vocab", f)));
+    if (!p.success) { errors.push(`vocab/${f}: ${p.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`); continue; }
+    for (const t of p.data.tags) { if (vocab.has(t.id)) errors.push(`vocab/${f}: tag ${t.id} is defined twice`); vocab.set(t.id, t); }
+    forbiddenNames = [...new Set([...forbiddenNames, ...p.data.forbiddenNames])];
+  }
   // Teaching examples and benchmarks, checked against the loaded entries.
   for (const f of files(join(dir, "links"))) {
     const p = ExampleLinkFile.safeParse(json(join(dir, "links", f)));
     if (!p.success) { errors.push(`links/${f}: ${p.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`); continue; }
-    for (const l of p.data.links) { if (links.has(l.id)) errors.push(`links/${f}: ${l.id} is linked twice`); links.set(l.id, l); }
+    for (const l of p.data.links) {
+      const old = links.get(l.id);
+      // A researcher-declared binding replaces an engineering-inferred one for the same example; nothing else may be linked twice.
+      if (old && old.techniqueSource === "researcher_declared" && l.techniqueSource === "engineering_inferred") continue; // the declared binding wins whichever file loads first
+      if (old && !(l.techniqueSource === "researcher_declared" && old.techniqueSource === "engineering_inferred")) { errors.push(`links/${f}: ${l.id} is linked twice`); continue; }
+      links.set(l.id, l);
+    }
   }
   for (const f of files(join(dir, "hookpayoff"))) {
     const p = HookPayoffFile.safeParse(json(join(dir, "hookpayoff", f)));
@@ -141,7 +157,36 @@ export function loadRegistry(dir: string = RESEARCH_DIR): Registry {
     if (!p.success) { errors.push(`benchmarks/${f}: ${p.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`); continue; }
     for (const x of p.data.benchmarks) { if (benchmarks.has(x.id)) { errors.push(`benchmarks/${f}: ${x.id} is defined twice`); continue; } benchmarks.set(x.id, { id: x.id, batchId: p.data.batchId, lines: x.lines }); }
   }
-  for (const [id, l] of links) { const w = worked.get(id); if (!w) errors.push(`links: ${id} is not a loaded worked example`); else { w.link = l; for (const e of l.entryIds) if (!byId.has(e)) errors.push(`links: ${id} refers to ${e}, which is not a loaded entry`); } }
+  for (const [id, l] of links) { const w = worked.get(id); if (!w) errors.push(`links: ${id} is not a loaded worked example`); else if (w.example.retrieval) errors.push(`links: ${id} declares its own retrieval block and must not also be linked in links/`); else { w.link = l; for (const e of l.entryIds) if (!byId.has(e)) errors.push(`links: ${id} refers to ${e}, which is not a loaded entry`); for (const t of l.challengeTags) if (!vocab.has(t)) errors.push(`links: ${id} uses the challenge tag "${t}", which is not in vocab/`); } }
+  // Examples that carry their own explicit retrieval declaration (Batch 003 onwards): validate every claim, then derive the link. Nothing is inferred.
+  const normW = (s: string) => s.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  const grams = (s: string, n = 6) => { const w = normW(s); const o = new Set<string>(); for (let i = 0; i + n <= w.length; i++) o.add(w.slice(i, i + n).join(" ")); return o; };
+  const corpus: { from: string; g: Set<string> }[] = [];
+  for (const r of entries) corpus.push({ from: r.entry.id, g: grams([r.entry.originalExample, r.entry.badExample, r.entry.improvedExample, ...r.entry.crossIndustryExamples.map((x) => x.example)].join(" ")) });
+  for (const x of exemplars.values()) corpus.push({ from: x.id, g: grams(x.script) });
+  for (const x of benchmarks.values()) corpus.push({ from: x.id, g: grams(x.lines.join(" ")) });
+  for (const w of worked.values()) corpus.push({ from: w.example.id, g: grams(`${w.example.weakScript} ${w.example.improvedScript}`) });
+  for (const w of worked.values()) {
+    const x = w.example, r = x.retrieval; if (!r) continue; const E = (m: string) => errors.push(`teaching: ${x.id} ${m}`);
+    if (x.reviewStatus !== "draft_pending_human_review") E(`has reviewStatus "${x.reviewStatus}"; an imported example is always draft_pending_human_review`);
+    if (!/^BC-BATCH-\d{3}$/.test(w.batchId)) E(`is in a file whose batchId "${w.batchId}" is not BC-BATCH-NNN`);
+    if (w.batchId === "BC-BATCH-003" && !(Number(x.id.slice(6)) >= 21 && Number(x.id.slice(6)) <= 70)) E("is in Batch 003, whose ids are BC-TE-021 to BC-TE-070");
+    for (const t of r.techniqueIds) if (!byId.has(t)) E(`names technique ${t}, which is not a loaded entry`);
+    for (const t of r.challengeTags) if (!vocab.has(t)) E(`uses the challenge tag "${t}", which is not in vocab/challenge-tags.json`);
+    if (!r.productSignals.some((s) => !["visual", "observable_result", "rich_facts", "price", "steps", "instruction"].includes(s))) E("declares only generic product signals; at least one specific signal is required (see RETRIEVAL_SPEC.md)");
+    const taught = r.techniqueIds.map((t) => byId.get(t)).filter((t): t is Resolved => !!t);
+    if (taught.length && !taught.some((t) => t.binding.kinds.some((k) => r.kinds.includes(k)))) E(`transfers to ${r.kinds.join("/")} products but none of its techniques is bound for them`);
+    for (const t of taught) for (const n of t.binding.needs) if (!r.needs.includes(n)) E(`teaches ${t.entry.id}, which needs a customer-supplied ${n}; the example must declare needs: ["${n}"]`);
+    if (x.weakScript.trim() === x.improvedScript.trim() || x.improvedScript.trim().split(/\s+/).length < 6 || x.weakScript.trim().split(/\s+/).length < 3) E("needs a weak script of at least 3 words and a different improved script of at least 6 words");
+    const text = [x.product, x.weakScript, x.improvedScript, ...x.productFacts, ...x.explanationOfImprovements, x.creativeChallenge].join(" ").toLowerCase();
+    for (const n of forbiddenNames) if (new RegExp(`\\b${n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(text)) E(`names "${n}"; a worked example uses a fictional product and never a real brand`);
+    if (!r.ownWords.some((o) => text.includes(o.toLowerCase()))) E("lists ownWords, but none of them appears in the example, so they cannot be what makes it distinctive");
+    const mine = grams(`${x.weakScript} ${x.improvedScript}`);
+    for (const c of corpus) if (c.from !== x.id) { const hit = [...mine].find((g) => c.g.has(g)); if (hit) E(`shares the six-word run "${hit}" with ${c.from}; worked examples must be original`); }
+    const risk = [...new Set([...r.notFor, ...taught.flatMap((t) => t.binding.blockedWhen)])] as ExampleLink["notFor"];
+    for (const t of taught) for (const b of t.binding.blockedWhen) if (!r.notFor.includes(b)) warnings.push(`${x.id}: ${t.entry.id} is blocked for ${b} products, so this example is too; add "${b}" to notFor (it is enforced either way)`);
+    w.link = { id: x.id, pattern: r.pattern, entryIds: r.techniqueIds, shapes: [], motivations: r.motivations, signals: r.productSignals, ownWords: r.ownWords, techniqueSource: "researcher_declared", challengeTags: r.challengeTags, principleId: r.principleId, kinds: r.kinds, notFor: risk, needs: r.needs, rationale: "Declared by the researcher in the example's own retrieval block." };
+  }
   for (const w of worked.values()) if (!w.link) warnings.push(`${w.example.id}: no link yet, so it cannot be selected`);
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
   const teachingText = [...teaching.values()].map((t) => norm(`${t.weak} ${t.improved}`)).join(" | ");
@@ -149,7 +194,7 @@ export function loadRegistry(dir: string = RESEARCH_DIR): Registry {
   for (const id of bindings.keys()) if (!byId.has(id)) errors.push(`bindings: ${id} does not match any loaded entry`);
   for (const id of reviews.keys()) if (!byId.has(id)) errors.push(`reviews.json: ${id} does not match any loaded entry`);
   if (categories) for (const r of entries) if (!categories.has(r.entry.libraryCategory)) warnings.push(`${r.entry.id}: category "${r.entry.libraryCategory}" is not in categories.json, so no stage is mapped to it`);
-  return { entries, byId, batches, exemplars, worked, hookPayoff, teaching, benchmarks, errors, warnings };
+  return { entries, byId, batches, exemplars, worked, hookPayoff, teaching, benchmarks, vocab, forbiddenNames, errors, warnings };
 }
 
 let cached: Registry | undefined;

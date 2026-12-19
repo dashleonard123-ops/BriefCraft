@@ -40,7 +40,7 @@ export const Batch = z.object({
 export type Batch = z.infer<typeof Batch>;
 
 /** When a technique is worth offering. Written by engineering, one per entry, kept apart from the research. */
-export const SIGNALS = ["sensory", "reset_work", "finite_count", "small_visible", "audible", "moving_path", "modes", "beginner", "delay_record", "recurring_use", "choice_options", "instruction", "quantity", "capacity", "measured", "derivable", "price", "condition", "visual", "constraint", "steps", "variants", "placement", "observable_result", "ingredients", "surprising", "user_comparison", "supplied_before_after", "stated_myth", "user_alt_use", "rich_facts"] as const;
+export const SIGNALS = ["sensory", "reset_work", "finite_count", "small_visible", "audible", "moving_path", "modes", "beginner", "delay_record", "recurring_use", "choice_options", "instruction", "quantity", "capacity", "measured", "derivable", "price", "condition", "visual", "constraint", "steps", "variants", "placement", "observable_result", "ingredients", "surprising", "user_comparison", "supplied_before_after", "stated_myth", "user_alt_use", "rich_facts", "thin", "offer_terms", "sizing", "service_process", "spec_dense"] as const;
 export const KINDS = ["physical", "software", "service"] as const;
 export const RISKS = ["health", "cleaning", "beauty", "children", "food", "security", "safety"] as const;
 export const FRAMEWORK_IDS = ["curiosity_reveal", "prediction_demo", "honest_test", "everyday_inconvenience", "cost_breakdown", "comparison", "objection", "educational_discovery", "visual_transformation", "product_exploration", "unexpected_use", "myth_test", "scenario", "claim_check"] as const;
@@ -114,12 +114,43 @@ export const BenchmarkFile = z.object({ schemaVersion: str, batchId: str, neverS
  * Batch 002 worked teaching examples, in the shape delivered by the researcher. They are stored unchanged under teaching/ and read
  * through this schema. They carry no technique ids, so engineering adds links (links/) saying which creative challenge each one teaches.
  */
+/**
+ * The explicit retrieval declaration every Batch 003 (and later) worked example carries. Nothing here is inferred: the researcher states which
+ * knowledge entries the example teaches, which of the five universal techniques it uses, which creative challenge it handles, and which product
+ * facts make it relevant. Retrieval reads these fields and never guesses.
+ */
+export const PRINCIPLE_IDS = ["reference_state", "prediction_reveal", "words_direct", "extend_scene", "evidence_stop"] as const;
+export const RetrievalBlock = z.object({
+  /** Knowledge-entry ids (any batch) this example teaches the application of. At least one. Every id must exist in the library. */
+  techniqueIds: z.array(z.string().regex(/^BC-[A-Z]{2}-\d{3,}$/)).min(1).max(4),
+  /** Which of the five universal storytelling techniques the example uses. */
+  principleId: z.enum(PRINCIPLE_IDS),
+  /** Creative-challenge tags from the controlled vocabulary (vocab/challenge-tags.json). At least one. */
+  challengeTags: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).min(1).max(3),
+  /** A snake_case id for this example's specific challenge. Two examples with the same pattern are never offered together. */
+  pattern: z.string().regex(/^[a-z][a-z0-9_]*$/),
+  /** The product facts that make the example relevant, as retrieval signals. At least one must be a specific (non-generic) signal. */
+  productSignals: z.array(z.enum(SIGNALS)).min(1).max(6),
+  /** The kinds of product the lesson transfers to. */
+  kinds: z.array(z.enum(KINDS)).min(1),
+  /** Consumer-motivation ids the lesson serves. May be empty. */
+  motivations: z.array(z.string()).default([]),
+  /** Words naming this example's own product and setting. A script for another product must not use them. At least three. */
+  ownWords: z.array(z.string().min(2)).min(3).max(12),
+  /** Product risk classes for which the example must never be offered. */
+  notFor: z.array(z.enum(RISKS)).default([]),
+  /** Material only the customer can supply that the example assumes (an offer, a destination, a record). */
+  needs: z.array(z.enum(["offer", "destination", "customer_notes"])).default([]),
+}).strict();
+export type RetrievalBlock = z.infer<typeof RetrievalBlock>;
 export const WorkedExample = z.object({
   id: z.string().regex(/^BC-TE-\d{3,}$/), product: str, productFacts: strs.min(1), creativeChallenge: str, targetViewer: str, consumerMotivation: str,
   weakScript: str, improvedScript: str, explanationOfImprovements: strs.min(1), appliedPsychologicalPrinciple: str, appliedStorytellingTechnique: str, appliedVisualTechnique: str,
   requiredEvidence: str, transferRestrictions: str,
   featureToBenefit: z.object({ feature: str, functionalConsequence: str, relevantCustomerSituation: str, potentialCustomerBenefit: str, emotionalRelevance: str, observableDemonstration: str }).passthrough(),
   reviewStatus: ReviewStatus,
+  /** Present on Batch 003 and later examples. Absent on the first twenty, whose links live in links/. */
+  retrieval: RetrievalBlock.optional(),
 }).passthrough();
 export type WorkedExample = z.infer<typeof WorkedExample>;
 export const WorkedExampleFile = z.object({ schemaVersion: str, batchId: str, purpose: str, evidenceByStep: z.record(z.string(), z.string()).optional(), examples: z.array(WorkedExample).min(1) }).passthrough();
@@ -131,12 +162,20 @@ export const ExampleLink = z.object({
   shapes: strs.default([]), motivations: strs.default([]),
   /** Product signals this challenge shows up with (any of). Used with the shared technique ids; never the industry. */
   signals: z.array(z.enum(SIGNALS)).default([]),
+  /** Where the technique ids came from: the researcher (explicit, in the example) or engineering (inferred, for the first twenty, which carry none). */
+  techniqueSource: z.enum(["researcher_declared", "engineering_inferred"]).default("engineering_inferred"),
+  challengeTags: strs.default([]), principleId: z.enum(PRINCIPLE_IDS).optional(),
+  kinds: z.array(z.enum(KINDS)).default([]), notFor: z.array(z.enum(RISKS)).default([]), needs: z.array(z.enum(["offer", "destination", "customer_notes"])).default([]),
   /** Words that name this example's own product and setting. They are never to appear in a script for another product. */
   ownWords: strs.default([]),
   rationale: str.default(""),
 }).passthrough();
 export const ExampleLinkFile = z.object({ schemaVersion: str, batchId: str, links: z.array(ExampleLink).min(1) }).passthrough();
 
+export const ChallengeTag = z.object({ id: z.string().regex(/^[a-z][a-z0-9_]*$/), label: str, origin: z.enum(["batch_003_target", "batch_002_existing", "later"]), definition: str, plannedExamples: z.number().int().optional(), exampleIds: strs.optional(),
+  recommendedTechniques: z.object({ primary: strs, supporting: strs }).optional(), recommendedSignals: strs.optional(), recommendedKinds: strs.optional(), knowledgeGap: str.optional(), notFor: z.array(z.enum(RISKS)).optional(), closesEntryGap: strs.optional() }).passthrough();
+export const ChallengeTagFile = z.object({ schemaVersion: str, note: str, tags: z.array(ChallengeTag).min(1), forbiddenNames: strs.default([]), forbiddenNamesNote: str.optional() }).passthrough();
+export type ChallengeTag = z.infer<typeof ChallengeTag>;
 export const HookPayoffRule = z.object({ id: z.string().regex(/^BC-HR-\d{3}$/), name: str, check: str, failWhen: str, action: str }).passthrough();
 export const HookPayoffScenario = z.object({ id: z.string().regex(/^BC-HX-\d{3}$/), classification: z.enum(["weak", "unrelated", "satisfying", "unknown", "failed"]), hook: str, proposedPayoff: str, assessment: str, direction: str }).passthrough();
 export const HookPayoffFile = z.object({

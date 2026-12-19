@@ -1,0 +1,41 @@
+{
+  "_readme": "A BLANK TEMPLATE. Not research, not an example of good writing, and deliberately invalid until every FILL value is replaced. Copy the object inside examples[] once per example. Delete this _readme key in the real file.",
+  "schemaVersion": "1.0.0",
+  "batchId": "BC-BATCH-003",
+  "purpose": "FILL: one sentence",
+  "examples": [
+    {
+      "id": "BC-TE-0NN",
+      "product": "FILL: fictional product, by type",
+      "productFacts": ["FILL: one supplied fact"],
+      "creativeChallenge": "FILL: Show X without relying on this unsupported shortcut: Y.",
+      "targetViewer": "FILL",
+      "consumerMotivation": "FILL: what they want. Possible emotional reward: FILL.",
+      "weakScript": "FILL",
+      "improvedScript": "FILL",
+      "explanationOfImprovements": ["FILL"],
+      "appliedPsychologicalPrinciple": "FILL",
+      "appliedStorytellingTechnique": "FILL",
+      "appliedVisualTechnique": "FILL",
+      "requiredEvidence": "FILL",
+      "transferRestrictions": "FILL",
+      "featureToBenefit": {
+        "feature": "FILL", "functionalConsequence": "FILL", "relevantCustomerSituation": "FILL",
+        "potentialCustomerBenefit": "FILL", "emotionalRelevance": "FILL", "observableDemonstration": "FILL"
+      },
+      "reviewStatus": "draft_pending_human_review",
+      "retrieval": {
+        "techniqueIds": ["FILL: BC-XX-000, from TECHNIQUE_ID_REFERENCE.md"],
+        "principleId": "FILL: reference_state | prediction_reveal | words_direct | extend_scene | evidence_stop",
+        "challengeTags": ["FILL: one of the nine Batch 003 tags first"],
+        "pattern": "fill_snake_case",
+        "productSignals": ["FILL: at least one specific signal"],
+        "kinds": ["FILL: physical | software | service"],
+        "motivations": [],
+        "ownWords": ["FILL", "FILL", "FILL"],
+        "notFor": [],
+        "needs": []
+      }
+    }
+  ]
+}

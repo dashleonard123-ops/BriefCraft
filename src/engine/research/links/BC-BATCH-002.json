@@ -23,7 +23,12 @@
     "drills",
     "chuck"
    ],
-   "rationale": "Teaches the creative challenge 'show working weight'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show working weight'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "reference_state_change"
+   ],
+   "principleId": "reference_state"
   },
   {
    "id": "BC-TE-002",
@@ -47,7 +52,12 @@
     "cap",
     "concentrate"
    ],
-   "rationale": "Teaches the creative challenge 'show dose uncertainty'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show dose uncertainty'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "dose_uncertainty"
+   ],
+   "principleId": "words_direct"
   },
   {
    "id": "BC-TE-003",
@@ -69,7 +79,12 @@
     "packing cube",
     "jumper"
    ],
-   "rationale": "Teaches the creative challenge 'show packing trade-off'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show packing trade-off'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "tradeoff_visible"
+   ],
+   "principleId": "reference_state"
   },
   {
    "id": "BC-TE-004",
@@ -92,7 +107,12 @@
     "cable ties",
     "charger"
    ],
-   "rationale": "Teaches the creative challenge 'show recognition'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show recognition'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "recognition_prediction"
+   ],
+   "principleId": "prediction_reveal"
   },
   {
    "id": "BC-TE-005",
@@ -116,7 +136,12 @@
     "lures",
     "tray"
    ],
-   "rationale": "Teaches the creative challenge 'show fit uncertainty'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show fit uncertainty'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "clearance_check"
+   ],
+   "principleId": "extend_scene"
   },
   {
    "id": "BC-TE-006",
@@ -138,7 +163,12 @@
     "note app",
     "deadline"
    ],
-   "rationale": "Teaches the creative challenge 'show recovery'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show recovery'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "recovery_inspection"
+   ],
+   "principleId": "words_direct"
   },
   {
    "id": "BC-TE-007",
@@ -160,7 +190,12 @@
     "drawer",
     "cups"
    ],
-   "rationale": "Teaches the creative challenge 'show interruption'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show interruption'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "interruption_sequence"
+   ],
+   "principleId": "prediction_reveal"
   },
   {
    "id": "BC-TE-008",
@@ -182,7 +217,12 @@
     "snack box",
     "lunch"
    ],
-   "rationale": "Teaches the creative challenge 'show small ritual'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show small ritual'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "small_ritual_choice"
+   ],
+   "principleId": "extend_scene"
   },
   {
    "id": "BC-TE-009",
@@ -204,7 +244,12 @@
     "socks",
     "sock"
    ],
-   "rationale": "Teaches the creative challenge 'show matching'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show matching'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "matching_prediction"
+   ],
+   "principleId": "prediction_reveal"
   },
   {
    "id": "BC-TE-010",
@@ -225,7 +270,12 @@
    "ownWords": [
     "toothbrush"
    ],
-   "rationale": "Teaches the creative challenge 'show aftermath'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show aftermath'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "aftermath_residue"
+   ],
+   "principleId": "reference_state"
   },
   {
    "id": "BC-TE-011",
@@ -248,7 +298,12 @@
     "walk",
     "pouch"
    ],
-   "rationale": "Teaches the creative challenge 'show access'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show access'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "access_prediction"
+   ],
+   "principleId": "prediction_reveal"
   },
   {
    "id": "BC-TE-012",
@@ -270,7 +325,12 @@
     "coffee",
     "scoop"
    ],
-   "rationale": "Teaches the creative challenge 'show future self'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show future self'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "future_self_find"
+   ],
+   "principleId": "extend_scene"
   },
   {
    "id": "BC-TE-013",
@@ -292,7 +352,12 @@
     "running belt",
     "keys"
    ],
-   "rationale": "Teaches the creative challenge 'show control'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show control'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "small_movement_control"
+   ],
+   "principleId": "words_direct"
   },
   {
    "id": "BC-TE-014",
@@ -314,7 +379,12 @@
     "recipe",
     "dinner"
    ],
-   "rationale": "Teaches the creative challenge 'show constraint'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show constraint'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "constraint_inspection"
+   ],
+   "principleId": "prediction_reveal"
   },
   {
    "id": "BC-TE-015",
@@ -336,7 +406,12 @@
     "notebook",
     "sheet"
    ],
-   "rationale": "Teaches the creative challenge 'show care for remainder'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show care for remainder'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "remainder_care"
+   ],
+   "principleId": "reference_state"
   },
   {
    "id": "BC-TE-016",
@@ -358,7 +433,12 @@
     "speaker",
     "connector"
    ],
-   "rationale": "Teaches the creative challenge 'show preparation'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show preparation'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "preparation_fit_stop"
+   ],
+   "principleId": "evidence_stop"
   },
   {
    "id": "BC-TE-017",
@@ -380,7 +460,12 @@
     "soap",
     "dispenser"
    ],
-   "rationale": "Teaches the creative challenge 'show overlooked detail'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show overlooked detail'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "overlooked_level_check"
+   ],
+   "principleId": "reference_state"
   },
   {
    "id": "BC-TE-018",
@@ -404,7 +489,12 @@
     "prints",
     "frame"
    ],
-   "rationale": "Teaches the creative challenge 'show decision aid'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show decision aid'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "decision_aid_stop"
+   ],
+   "principleId": "evidence_stop"
   },
   {
    "id": "BC-TE-019",
@@ -426,7 +516,12 @@
     "hose",
     "reel"
    ],
-   "rationale": "Teaches the creative challenge 'show trajectory'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show trajectory'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "winding_trajectory"
+   ],
+   "principleId": "reference_state"
   },
   {
    "id": "BC-TE-020",
@@ -448,7 +543,13 @@
    "ownWords": [
     "invoice"
    ],
-   "rationale": "Teaches the creative challenge 'show handoff'; selected by the technique and product signals it shares with a concept, never by industry."
+   "rationale": "Teaches the creative challenge 'show handoff'; selected by the technique and product signals it shares with a concept, never by industry.",
+   "techniqueSource": "engineering_inferred",
+   "challengeTags": [
+    "handoff_check"
+   ],
+   "principleId": "words_direct"
   }
- ]
+ ],
+ "note": "Engineering binding file for the twenty Batch 002 worked examples, kept apart from the researcher's teaching file, which is unchanged. The researcher gave these examples no technique ids, so every entryIds list here is an engineering inference (techniqueSource: engineering_inferred). A researcher-declared binding replaces it by naming ids in the example's own retrieval block (Batch 003 onwards) or in a later links file."
 }

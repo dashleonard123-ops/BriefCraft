@@ -1,0 +1,1248 @@
+{
+ "note": "Authoritative list of the knowledge-entry ids a worked teaching example may name in retrieval.techniqueIds. Generated from the loaded library. A new entry becomes valid the moment its batch is imported.",
+ "idPattern": "^BC-[A-Z]{2}-\\d{3,}$",
+ "count": 37,
+ "techniques": [
+  {
+   "id": "BC-CP-001",
+   "name": "A choice the viewer can make",
+   "category": "Consumer psychology",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "decision_helper",
+   "kinds": [
+    "physical",
+    "software"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Earn a considered preference",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CP-002",
+   "name": "Recognise the job through its setting",
+   "category": "Consumer psychology",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "moment_first",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Make a useful audience self-select",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-AF-001",
+   "name": "Carry one object through the whole task",
+   "category": "Advertising frameworks",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "object_trace",
+   "kinds": [
+    "physical",
+    "software"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Show end-to-end usefulness",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-AF-002",
+   "name": "One use across different occasions",
+   "category": "Advertising frameworks",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "occasions",
+   "kinds": [
+    "physical",
+    "software"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Expand the number of plausible occasions",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-HP-001",
+   "name": "Start with a visible test condition",
+   "category": "Hook psychology",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "guess_then_reveal",
+   "kinds": [
+    "physical",
+    "software"
+   ],
+   "blockedFor": [
+    "health",
+    "children",
+    "cleaning",
+    "beauty",
+    "food"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Create anticipation tied to useful proof",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-HP-002",
+   "name": "Open on the outcome and trace its origin",
+   "category": "Hook psychology",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "outcome_first",
+   "kinds": [
+    "physical",
+    "software"
+   ],
+   "blockedFor": [
+    "health",
+    "beauty",
+    "cleaning",
+    "children"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Make a hard-to-see process worth watching",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CW-001",
+   "name": "Pair the instruction with its constraint",
+   "category": "Creative writing",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "explain",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Make a benefit reproducible",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CW-002",
+   "name": "Replace a broad audience claim with a task",
+   "category": "Creative writing",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "moment_first",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "children"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Sound conversational while qualifying the audience",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-VS-001",
+   "name": "Move the presenter out of the evidence",
+   "category": "Visual storytelling",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "visual_first",
+   "kinds": [
+    "software",
+    "physical"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Make proof readable on a phone",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-VS-002",
+   "name": "Hold one comparison axis steady",
+   "category": "Visual storytelling",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "side_by_side",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Support an informed comparison",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CV-001",
+   "name": "Resolve the next objection after the reveal",
+   "category": "Conversion psychology",
+   "batch": "BC-BATCH-001",
+   "role": "technique",
+   "storyShape": "objection_then_evidence",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "children"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Support a qualified next step",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CV-002",
+   "name": "Make the next action continue the demonstration",
+   "category": "Conversion psychology",
+   "batch": "BC-BATCH-001",
+   "role": "closing",
+   "storyShape": "next_action",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Increase qualified actions and reduce mismatch",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CP-003",
+   "name": "Put a duration on the inconvenience",
+   "category": "Consumer psychology",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "delay_story",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "safety",
+    "security"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Make the cost of waiting concrete",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-006"
+   ]
+  },
+  {
+   "id": "BC-CP-004",
+   "name": "Leave room for a beginner",
+   "category": "Consumer psychology",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "beginner_attempt",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "children",
+    "safety",
+    "security"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Lower the social stakes of a first attempt",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-002"
+   ]
+  },
+  {
+   "id": "BC-CP-005",
+   "name": "Make repetition a clue",
+   "category": "Consumer psychology",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "repetition_clue",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "children"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Turn a habitual reach into a question",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-012"
+   ]
+  },
+  {
+   "id": "BC-CP-006",
+   "name": "Let taste enter after utility",
+   "category": "Consumer psychology",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "taste_after_utility",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "safety"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Add personal relevance to a functional object",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-003",
+    "BC-TE-008",
+    "BC-TE-014"
+   ]
+  },
+  {
+   "id": "BC-AF-003",
+   "name": "Tell the aftermath",
+   "category": "Advertising frameworks",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "aftermath",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "cleaning",
+    "children"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Build a second act around restoring the space",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-003",
+    "BC-TE-007",
+    "BC-TE-010",
+    "BC-TE-015",
+    "BC-TE-017"
+   ]
+  },
+  {
+   "id": "BC-AF-004",
+   "name": "Build a comic reversal in three beats",
+   "category": "Advertising frameworks",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "comic_reversal",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "security",
+    "children",
+    "safety",
+    "cleaning"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Make a harmless feature visible through contradiction",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-AF-005",
+   "name": "Separate the label answer from the lived question",
+   "category": "Advertising frameworks",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "label_then_feel",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "food"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Handle two different standards of judgement",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-AF-006",
+   "name": "Change scale at the end of a list",
+   "category": "Advertising frameworks",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "list_scale",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "children"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Give the last item an event of its own",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-008"
+   ]
+  },
+  {
+   "id": "BC-HP-003",
+   "name": "Withhold the members of a known count",
+   "category": "Hook psychology",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "count_reveal",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Give curiosity an exact finish line",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-004",
+    "BC-TE-009"
+   ]
+  },
+  {
+   "id": "BC-HP-004",
+   "name": "Ask about a behaviour people recognise",
+   "category": "Hook psychology",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "pivot",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "children"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Let the right audience opt in quickly",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-011"
+   ]
+  },
+  {
+   "id": "BC-HP-005",
+   "name": "Invite a search within the scene",
+   "category": "Hook psychology",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "search_scene",
+   "kinds": [
+    "physical"
+   ],
+   "blockedFor": [
+    "health",
+    "cleaning"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Make the viewer locate a small detail",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-004",
+    "BC-TE-005",
+    "BC-TE-009"
+   ]
+  },
+  {
+   "id": "BC-HP-006",
+   "name": "Earn a second question",
+   "category": "Hook psychology",
+   "batch": "BC-BATCH-002",
+   "role": "technique",
+   "storyShape": "second_question",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "children",
+    "beauty"
+   ],
+   "needs": [],
+   "stages": [
+    "direct",
+    "write"
+   ],
+   "objective": "Renew attention by switching to a consequence",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-007",
+    "BC-TE-012"
+   ]
+  },
+  {
+   "id": "BC-CW-003",
+   "name": "Use a spoken pivot to rank two thoughts",
+   "category": "Creative writing",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "pivot",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Replace the string of equal benefits with a priority",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-014",
+    "BC-TE-016"
+   ]
+  },
+  {
+   "id": "BC-CW-004",
+   "name": "Change sentence length when the hands take over",
+   "category": "Creative writing",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "rhythm_shift",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health"
+   ],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Separate explanation from dexterity",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-015",
+    "BC-TE-019"
+   ]
+  },
+  {
+   "id": "BC-CW-005",
+   "name": "Allow an unscripted response slot",
+   "category": "Creative writing",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "response_slot",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [
+    "health",
+    "food"
+   ],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Make space for genuine judgement",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-013"
+   ]
+  },
+  {
+   "id": "BC-CW-006",
+   "name": "Interrupt a specification with a short aside",
+   "category": "Creative writing",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "aside",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Give one technical term a human reference",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CW-007",
+   "name": "Hand the sentence to a prop",
+   "category": "Creative writing",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "prop_handoff",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Use a sound or object to mark a change of thought",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CW-008",
+   "name": "Keep voice and picture on one question",
+   "category": "Creative writing",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "voice_picture",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Prevent a second sales argument stealing the demonstration",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-001",
+    "BC-TE-002",
+    "BC-TE-006",
+    "BC-TE-018",
+    "BC-TE-020"
+   ]
+  },
+  {
+   "id": "BC-VS-003",
+   "name": "Reconnect detail to working distance",
+   "category": "Visual storytelling",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "working_distance",
+   "kinds": [
+    "physical"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Distinguish seeing a feature from using it",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-001",
+    "BC-TE-005",
+    "BC-TE-013"
+   ]
+  },
+  {
+   "id": "BC-VS-004",
+   "name": "Use the body to motivate a cut",
+   "category": "Visual storytelling",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "body_cut",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Keep orientation through a wardrobe or prop change",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-011"
+   ]
+  },
+  {
+   "id": "BC-VS-005",
+   "name": "Inspect the trace left after use",
+   "category": "Visual storytelling",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "trace_inspection",
+   "kinds": [
+    "physical"
+   ],
+   "blockedFor": [
+    "health",
+    "beauty",
+    "cleaning"
+   ],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Expose an overlooked condition without diagnosing it",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-010",
+    "BC-TE-017"
+   ]
+  },
+  {
+   "id": "BC-VS-006",
+   "name": "Give movement a clear background",
+   "category": "Visual storytelling",
+   "batch": "BC-BATCH-002",
+   "role": "craft",
+   "storyShape": "clear_motion",
+   "kinds": [
+    "physical"
+   ],
+   "blockedFor": [],
+   "needs": [],
+   "stages": [
+    "write"
+   ],
+   "objective": "Make a small trajectory readable on a phone",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-019"
+   ]
+  },
+  {
+   "id": "BC-CV-003",
+   "name": "Deliver the CTA over fresh evidence",
+   "category": "Conversion psychology",
+   "batch": "BC-BATCH-002",
+   "role": "closing",
+   "storyShape": "cta_evidence",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [
+    "destination"
+   ],
+   "stages": [
+    "write"
+   ],
+   "objective": "Keep the ending useful during the action request",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CV-004",
+   "name": "Separate offer eligibility from value",
+   "category": "Conversion psychology",
+   "batch": "BC-BATCH-002",
+   "role": "closing",
+   "storyShape": "offer_terms",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [
+    "offer"
+   ],
+   "stages": [
+    "write"
+   ],
+   "objective": "Stop conditions collapsing into a blanket bargain",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": []
+  },
+  {
+   "id": "BC-CV-005",
+   "name": "Match the ask to the evidence ceiling",
+   "category": "Conversion psychology",
+   "batch": "BC-BATCH-002",
+   "role": "closing",
+   "storyShape": "evidence_ceiling",
+   "kinds": [
+    "physical",
+    "software",
+    "service"
+   ],
+   "blockedFor": [],
+   "needs": [
+    "destination"
+   ],
+   "stages": [
+    "write"
+   ],
+   "objective": "Keep purchase pressure proportional to what was established",
+   "status": "draft_pending_human_review",
+   "examplesDeclaredByResearcher": [],
+   "examplesLinkedByEngineering": [
+    "BC-TE-016",
+    "BC-TE-018",
+    "BC-TE-020"
+   ]
+  }
+ ],
+ "universalTechniques": [
+  {
+   "principleId": "reference_state",
+   "sentence": "Place a visible reference, change one state and inspect what moved."
+  },
+  {
+   "principleId": "prediction_reveal",
+   "sentence": "Ask for a prediction and reveal the detail needed to judge it."
+  },
+  {
+   "principleId": "words_direct",
+   "sentence": "Let the words direct attention to the next inspection."
+  },
+  {
+   "principleId": "extend_scene",
+   "sentence": "Extend the scene until the next practical question has an answer."
+  },
+  {
+   "principleId": "evidence_stop",
+   "sentence": "Stop at the last decision the evidence supports."
+  }
+ ],
+ "challengeTags": [
+  {
+   "id": "beginner_first_attempt",
+   "origin": "batch_003_target",
+   "label": "Beginner's first attempt",
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CP-004"
+    ],
+    "supporting": [
+     "BC-CW-005",
+     "BC-HP-006"
+    ]
+   }
+  },
+  {
+   "id": "break_up_specifications",
+   "origin": "batch_003_target",
+   "label": "Breaking up specification-heavy dialogue",
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CW-006"
+    ],
+    "supporting": [
+     "BC-CW-003",
+     "BC-CW-004",
+     "BC-CW-008"
+    ]
+   }
+  },
+  {
+   "id": "sensory_description",
+   "origin": "batch_003_target",
+   "label": "Sensory product descriptions",
+   "recommendedTechniques": {
+    "primary": [
+     "BC-AF-005"
+    ],
+    "supporting": [
+     "BC-CW-005",
+     "BC-CP-006"
+    ]
+   }
+  },
+  {
+   "id": "service_demonstration",
+   "origin": "batch_003_target",
+   "label": "Demonstrating services",
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CP-003",
+     "BC-CV-005"
+    ],
+    "supporting": [
+     "BC-CV-003",
+     "BC-HP-004",
+     "BC-VS-001",
+     "BC-AF-001"
+    ]
+   }
+  },
+  {
+   "id": "minimal_information",
+   "origin": "batch_003_target",
+   "label": "Products with minimal information",
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CV-005"
+    ],
+    "supporting": [
+     "BC-CW-002",
+     "BC-CW-008",
+     "BC-AF-001"
+    ]
+   }
+  },
+  {
+   "id": "offer_and_pricing",
+   "origin": "batch_003_target",
+   "label": "Natural offer and pricing explanations",
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CV-004"
+    ],
+    "supporting": [
+     "BC-HP-002",
+     "BC-CV-001",
+     "BC-CV-003"
+    ]
+   }
+  },
+  {
+   "id": "sound_demonstration",
+   "origin": "batch_003_target",
+   "label": "Sound-based demonstrations",
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CW-007"
+    ],
+    "supporting": [
+     "BC-CW-008",
+     "BC-VS-006"
+    ]
+   }
+  },
+  {
+   "id": "variation_choice",
+   "origin": "batch_003_target",
+   "label": "Choosing between product variations",
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CP-006",
+     "BC-VS-004"
+    ],
+    "supporting": [
+     "BC-CP-001",
+     "BC-VS-002",
+     "BC-AF-006"
+    ]
+   }
+  },
+  {
+   "id": "clothing_fit_sizing",
+   "origin": "batch_003_target",
+   "label": "Clothing fit and sizing",
+   "recommendedTechniques": {
+    "primary": [
+     "BC-AF-005",
+     "BC-VS-004"
+    ],
+    "supporting": [
+     "BC-CP-001",
+     "BC-VS-003",
+     "BC-VS-002"
+    ]
+   }
+  },
+  {
+   "id": "reference_state_change",
+   "origin": "batch_002_existing",
+   "label": "Reference state change",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "dose_uncertainty",
+   "origin": "batch_002_existing",
+   "label": "Dose uncertainty",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "tradeoff_visible",
+   "origin": "batch_002_existing",
+   "label": "Tradeoff visible",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "recognition_prediction",
+   "origin": "batch_002_existing",
+   "label": "Recognition prediction",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "clearance_check",
+   "origin": "batch_002_existing",
+   "label": "Clearance check",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "recovery_inspection",
+   "origin": "batch_002_existing",
+   "label": "Recovery inspection",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "interruption_sequence",
+   "origin": "batch_002_existing",
+   "label": "Interruption sequence",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "small_ritual_choice",
+   "origin": "batch_002_existing",
+   "label": "Small ritual choice",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "matching_prediction",
+   "origin": "batch_002_existing",
+   "label": "Matching prediction",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "aftermath_residue",
+   "origin": "batch_002_existing",
+   "label": "Aftermath residue",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "access_prediction",
+   "origin": "batch_002_existing",
+   "label": "Access prediction",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "future_self_find",
+   "origin": "batch_002_existing",
+   "label": "Future self find",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "small_movement_control",
+   "origin": "batch_002_existing",
+   "label": "Small movement control",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "constraint_inspection",
+   "origin": "batch_002_existing",
+   "label": "Constraint inspection",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "remainder_care",
+   "origin": "batch_002_existing",
+   "label": "Remainder care",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "preparation_fit_stop",
+   "origin": "batch_002_existing",
+   "label": "Preparation fit stop",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "overlooked_level_check",
+   "origin": "batch_002_existing",
+   "label": "Overlooked level check",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "decision_aid_stop",
+   "origin": "batch_002_existing",
+   "label": "Decision aid stop",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "winding_trajectory",
+   "origin": "batch_002_existing",
+   "label": "Winding trajectory",
+   "recommendedTechniques": null
+  },
+  {
+   "id": "handoff_check",
+   "origin": "batch_002_existing",
+   "label": "Handoff check",
+   "recommendedTechniques": null
+  }
+ ]
+}

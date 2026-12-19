@@ -14,7 +14,7 @@ const ACTION_WORD = /\b(pour|fold|fit|hold|holds|stick|attach|measure|drive|dril
 const has = (re: RegExp, t: string) => { const n = (t.match(new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g")) ?? []).length; return n ? n + 1 : 0; };
 
 /** What the product's own verified facts make possible. Deterministic. Strength 0-4. */
-export function extractSignals(ledger: readonly ClaimRecord[], derived: readonly Derived[], input: Pick<BriefInput, "competitors" | "notes" | "url" | "price"> & { product_name?: string }, interesting: readonly string[] = []): Signals {
+export function extractSignals(ledger: readonly ClaimRecord[], derived: readonly Derived[], input: Pick<BriefInput, "competitors" | "notes" | "url" | "price"> & { product_name?: string; offer?: string }, interesting: readonly string[] = []): Signals {
   const ok = ledger.filter(supported);
   // One wording per fact: the quote when there is one. The statement and its quote say the same thing and must not count twice.
   const text = ok.map((c) => c.evidence.quote || c.statement).join(" ");
@@ -59,6 +59,12 @@ export function extractSignals(ledger: readonly ClaimRecord[], derived: readonly
   put("modes", (() => { const kinds2 = new Set((text.toLowerCase().match(/\b(modes?|settings?|levels?|speeds?|presets?|profiles?|programmes?|programs?)\b/g) ?? []).map((w) => w.replace(/s$/, ""))); const counted = /\b(?:two|three|four|five|six|seven|eight|\d+)\s+(?:\w+\s+)?(?:modes?|settings?|levels?|speeds?|presets?|programmes?|programs?)\b|\b(?:presets?|modes?|settings?) (?:for|of) (?:two|three|four|five|six|seven|eight|\d+)\b/i.test(text); return counted ? 3 : kinds2.size >= 1 && /\b(?:high|low|medium|eco|auto|pulse|mode)\b/i.test(text) ? 2 : 0; })());
   put("beginner", has(/\b(beginners?|starter|first[- ]time|learn\w*|practice|trainer|intro\w*|novices?)\b/i, text));
   // Customer-supplied history: only what the customer wrote in the notes counts. A product page cannot supply a delay or a routine.
+  // Signals read for Batch 003. Each is a plain lexical reading of the supplied facts or the customer's own offer; none is a claim, and none is used by any
+  // binding or by the first twenty worked examples, so they change nothing that was selected before.
+  put("offer_terms", input.offer?.trim() ? 3 : 0);
+  put("sizing", has(/\b(size chart|sizes?\b[^.]{0,30}\d|one size|waist|inseam|chest|head circumference|cuff|xs|xxl|petite|oversized)\b/i, text));
+  put("service_process", has(/\b(book(?:ing|ed)?|appointments?|quotes?|technicians?|crew|visits?|sessions?|lessons?|consultations?|monthly report|subscription|call-out|bookkeeper|tutors?|walkers?|rounds)\b/i, text));
+  put("spec_dense", factTexts.filter((t) => ANY_MEASURE.test(t)).length >= 4 ? 3 : 0);
   put("delay_record", /\b(waited|a wait of|days? without|out of action|downtime|repair took|delay)\b/i.test(input.notes ?? "") ? 3 : 0);
   put("recurring_use", /\b(every (?:day|morning|evening|night|weekend|week)|daily|each (?:morning|evening|night)|weekly|regularly|routine|every time)\b/i.test(input.notes ?? "") ? 3 : 0);
   // Taste or fit options a viewer could choose between (colours, fonts, widths, flavours, sizes). Unlike "variants", these are

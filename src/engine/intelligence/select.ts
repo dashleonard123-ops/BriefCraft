@@ -27,8 +27,13 @@ export type IntelligenceOptions = {
 };
 export const INTELLIGENCE_ENV = "BRIEFCRAFT_INTELLIGENCE";
 export const ALL_ON: IntelligenceOptions = { examples: true, payoff: true, translation: true, dialogue: true };
-/** BRIEFCRAFT_INTELLIGENCE=experimental turns every part on. Anything else: off. */
-export function intelligenceFromEnv(): IntelligenceOptions | undefined { return (process.env[INTELLIGENCE_ENV] ?? "").toLowerCase() === "experimental" ? { ...ALL_ON } : undefined; }
+/**
+ * The treatment for the live comparison: refined tier 1 (challenge-confirmed worked example, floor 6) plus the tier 3 general lesson when no example
+ * qualifies, with dialogue, payoff and translation as before. Tier 2 is off. ALL_ON is kept unchanged as configuration D, the original retrieval, for comparison.
+ */
+export const TREATMENT: IntelligenceOptions = { exampleTiers: { tier3: true }, payoff: true, translation: true, dialogue: true };
+/** BRIEFCRAFT_INTELLIGENCE=experimental turns every part on with the original example retrieval (configuration D). =experimental-tiered is the treatment (refined tier 1 + tier 3). Anything else: off. */
+export function intelligenceFromEnv(): IntelligenceOptions | undefined { const v = (process.env[INTELLIGENCE_ENV] ?? "").toLowerCase(); return v === "experimental" ? { ...ALL_ON } : v === "experimental-tiered" ? { ...TREATMENT, exampleTiers: { tier3: true } } : undefined; }
 
 export const DEFAULT_BUDGET_TOKENS = 1400;
 /** The same rough estimate the rest of the repository uses: about 3.9 characters a token for English prompt text. */
@@ -56,9 +61,9 @@ export function selectKnowledge(ctx: Ctx, research: ResearchOptions, io: Intelli
   const entryIds = offers.map((o) => o.r.entry.id);
   let lessons: GeneralLesson[] = [];
   let examples: ExampleSelection = io.exampleTiers ? (() => {
-    const t = selectTiered({ signals: ctx.signals, entryIds, motivations: extra.motivations, vocab: ctx.vocab, recent: extra.recentExamples, kind: ctx.kind, factText: extra.factText }, { max: io.maxExamples ?? 2, batches: research.batches, tier2: io.exampleTiers!.tier2, tier3: io.exampleTiers!.tier3 });
+    const t = selectTiered({ signals: ctx.signals, entryIds, motivations: extra.motivations, vocab: ctx.vocab, recent: extra.recentExamples, kind: ctx.kind, factText: extra.factText, risk: ctx.risk, has: { offer: !!ctx.hasOffer, destination: ctx.hasDestination, customer_notes: (ctx.signals.delay_record ?? 0) >= 2 || (ctx.signals.recurring_use ?? 0) >= 2 } }, { max: io.maxExamples ?? 2, batches: research.batches, tier2: io.exampleTiers!.tier2, tier3: io.exampleTiers!.tier3 });
     lessons = t.lessons; return { chosen: t.examples, considered: t.considered };
-  })() : io.examples ? selectExamples({ signals: ctx.signals, entryIds, motivations: extra.motivations, vocab: ctx.vocab, recent: extra.recentExamples }, { max: io.maxExamples ?? 2, batches: research.batches }) : { chosen: [], considered: [] };
+  })() : io.examples ? selectExamples({ signals: ctx.signals, entryIds, motivations: extra.motivations, vocab: ctx.vocab, recent: extra.recentExamples }, { max: io.maxExamples ?? 2, batches: ["BC-BATCH-002"] }) : { chosen: [], considered: [] };
   let principles = io.dialogue ? 7 : 0;
   const trimmed: string[] = [];
   const tiered = () => (io.exampleTiers ? tieredBlock({ examples: examples.chosen as never, lessons, considered: [] }) : examplesBlock(examples));

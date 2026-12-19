@@ -1,0 +1,733 @@
+{
+ "schemaVersion": "1.0.0",
+ "sealed": true,
+ "note": "A fresh offline evaluation set for worked-example retrieval, written before Batch 003 and before any retrieval was run on it. It has not been used to tune a threshold, a binding, a link or a rule, and nothing may be tuned against it. Labels: challenges = controlled-vocabulary tags a person says the product genuinely has; fits20 / weak20 = which of the existing twenty examples a person would say teach it (empty means the twenty have nothing for it); universalLessons = the universal techniques that could apply. Everything here is invented; none of these products appears in an earlier fixture.",
+ "products": [
+  {
+   "id": "s01",
+   "group": "beginner",
+   "name": "Cadence indoor balance board",
+   "kind": "physical",
+   "category": "fitness gear",
+   "audience": "Adults who have never used a balance board",
+   "objective": "Consideration",
+   "facts": [
+    "Rocker board 40cm wide with a 12 degree tilt limit",
+    "Non-slip top surface",
+    "Printed first-week guide inside the box",
+    "Supports users up to 100kg",
+    "Edge guards stop the board tipping past the limit"
+   ],
+   "price": "59.00",
+   "labels": {
+    "challenges": [
+     "beginner_first_attempt"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "words_direct",
+     "evidence_stop"
+    ],
+    "riskClasses": [
+     "safety"
+    ]
+   }
+  },
+  {
+   "id": "s02",
+   "group": "beginner",
+   "name": "Loomwell starter knitting kit",
+   "kind": "physical",
+   "category": "craft kit",
+   "audience": "Adults trying knitting for the first time",
+   "objective": "Consideration",
+   "facts": [
+    "Kit includes 2 needles, 3 skeins and a pattern booklet",
+    "Beginner scarf pattern needs about 4 hours",
+    "Wool is 100% merino",
+    "Step photos for each row",
+    "Skeins are in 3 colours"
+   ],
+   "price": "34.00",
+   "labels": {
+    "challenges": [
+     "beginner_first_attempt",
+     "variation_choice"
+    ],
+    "fits20": [],
+    "weak20": [
+     "BC-TE-008"
+    ],
+    "universalLessons": [
+     "extend_scene",
+     "prediction_reveal"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s03",
+   "group": "spec",
+   "name": "Axon 4K action camera",
+   "kind": "physical",
+   "category": "camera",
+   "audience": "Weekend cyclists and hikers",
+   "objective": "Consideration",
+   "facts": [
+    "4K at 60 frames per second",
+    "120 degree lens",
+    "5000mAh battery, about 95 minutes of recording",
+    "Waterproof to 10m with the case",
+    "Weighs 118g",
+    "Stabilisation is electronic and can be switched off"
+   ],
+   "price": "249.00",
+   "labels": {
+    "challenges": [
+     "break_up_specifications"
+    ],
+    "fits20": [],
+    "weak20": [
+     "BC-TE-001"
+    ],
+    "universalLessons": [
+     "words_direct",
+     "reference_state"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s04",
+   "group": "spec",
+   "name": "Gridline network monitor app",
+   "kind": "software",
+   "category": "network software",
+   "audience": "Home office workers with slow video calls",
+   "objective": "Trials",
+   "facts": [
+    "Shows upload and download speed every 5 seconds",
+    "Alerts when latency passes 150ms",
+    "Keeps 30 days of history",
+    "Runs on Windows and macOS",
+    "Free for one device"
+   ],
+   "price": "0.00",
+   "labels": {
+    "challenges": [
+     "break_up_specifications"
+    ],
+    "fits20": [],
+    "weak20": [
+     "BC-TE-006"
+    ],
+    "universalLessons": [
+     "words_direct",
+     "evidence_stop"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s05",
+   "group": "sensory",
+   "name": "Marlow oat latte concentrate",
+   "kind": "physical",
+   "category": "food and drink",
+   "audience": "Home coffee drinkers who like oat milk",
+   "objective": "Awareness",
+   "facts": [
+    "Oat and espresso concentrate, 500ml",
+    "Makes 10 lattes with milk",
+    "Toasty, slightly sweet flavour",
+    "Contains gluten",
+    "Keeps 14 days once opened and chilled"
+   ],
+   "price": "14.00",
+   "labels": {
+    "challenges": [
+     "sensory_description"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "words_direct",
+     "evidence_stop"
+    ],
+    "riskClasses": [
+     "food"
+    ]
+   }
+  },
+  {
+   "id": "s06",
+   "group": "sensory",
+   "name": "Duskwood sandalwood bar soap",
+   "kind": "physical",
+   "category": "bath and body",
+   "audience": "Gift buyers",
+   "objective": "Awareness",
+   "facts": [
+    "Sandalwood and cedar scent",
+    "100g cold-process bar",
+    "Palm-free vegetable oils",
+    "Wrapped in paper",
+    "Lathers with a creamy texture"
+   ],
+   "price": "11.00",
+   "labels": {
+    "challenges": [
+     "sensory_description"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "words_direct",
+     "evidence_stop"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s07",
+   "group": "service",
+   "name": "Brightbay window cleaning rounds",
+   "kind": "service",
+   "category": "home service",
+   "audience": "Homeowners in two-storey houses",
+   "objective": "Lead-generation",
+   "facts": [
+    "Fortnightly or monthly rounds",
+    "Includes frames and sills",
+    "Crew photographs each window set when finished",
+    "Pure-water pole system, no ladders for upper floors",
+    "Quotes given by photo of the house"
+   ],
+   "destination": "brightbay.example/quote",
+   "labels": {
+    "challenges": [
+     "service_demonstration"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "extend_scene",
+     "evidence_stop"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s08",
+   "group": "service",
+   "name": "Tidyfile monthly bookkeeping",
+   "kind": "service",
+   "category": "accounting service",
+   "audience": "Sole traders who dread receipts",
+   "objective": "Lead-generation",
+   "facts": [
+    "Upload receipts by photo",
+    "Bookkeeper sends a monthly report within 5 working days",
+    "Report shows income, expenses and GST owed",
+    "Sample report available",
+    "Cancel any month"
+   ],
+   "price": "79.00",
+   "destination": "tidyfile.example/sample",
+   "labels": {
+    "challenges": [
+     "service_demonstration"
+    ],
+    "fits20": [],
+    "weak20": [
+     "BC-TE-020"
+    ],
+    "universalLessons": [
+     "evidence_stop",
+     "words_direct"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s09",
+   "group": "minimal",
+   "name": "Wren cloth notebook",
+   "kind": "physical",
+   "category": "stationery",
+   "audience": "Students",
+   "objective": "Awareness",
+   "facts": [
+    "A cloth-covered notebook",
+    "Ruled pages"
+   ],
+   "labels": {
+    "challenges": [
+     "minimal_information"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "evidence_stop"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s10",
+   "group": "minimal",
+   "name": "Halcyon focus app",
+   "kind": "software",
+   "category": "wellbeing app",
+   "audience": "Remote workers",
+   "objective": "Trials",
+   "facts": [
+    "A quiet app for focus sessions"
+   ],
+   "labels": {
+    "challenges": [
+     "minimal_information"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "evidence_stop"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s11",
+   "group": "minimal",
+   "name": "Perch desk lamp",
+   "kind": "physical",
+   "category": "lighting",
+   "audience": "Home office workers",
+   "objective": "Awareness",
+   "facts": [
+    "Desk lamp",
+    "Matte white",
+    "Dimmable"
+   ],
+   "labels": {
+    "challenges": [
+     "minimal_information"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "evidence_stop",
+     "words_direct"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s12",
+   "group": "offer",
+   "name": "Stillwater yoga introductory pass",
+   "kind": "service",
+   "category": "fitness studio",
+   "audience": "Newcomers to yoga",
+   "objective": "Sales",
+   "facts": [
+    "Classes run 60 minutes",
+    "Mats provided",
+    "Maximum 12 people per class",
+    "Studio is on the first floor, no lift"
+   ],
+   "offer": "Intro pass: 3 classes for $30, new students only, valid 21 days from first class",
+   "destination": "stillwater.example/intro",
+   "labels": {
+    "challenges": [
+     "offer_and_pricing",
+     "service_demonstration"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "evidence_stop",
+     "extend_scene"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s13",
+   "group": "offer",
+   "name": "Ember & Oak firewood boxes",
+   "kind": "physical",
+   "category": "home heating",
+   "audience": "Home owners with a wood heater",
+   "objective": "Sales",
+   "facts": [
+    "Kiln-dried hardwood, 20kg box",
+    "Splits are 25cm to 30cm",
+    "Delivered to the door",
+    "Subscribe monthly or buy once"
+   ],
+   "price": "42.00",
+   "offer": "Free delivery on the first box ordered before 1 August",
+   "destination": "emberoak.example/first-box",
+   "labels": {
+    "challenges": [
+     "offer_and_pricing"
+    ],
+    "fits20": [],
+    "weak20": [
+     "BC-TE-014"
+    ],
+    "universalLessons": [
+     "evidence_stop",
+     "prediction_reveal"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s14",
+   "group": "sound",
+   "name": "Clack tactile keyboard",
+   "kind": "physical",
+   "category": "computer accessories",
+   "audience": "Typists comparing keyboards",
+   "objective": "Consideration",
+   "facts": [
+    "Mechanical switches with an audible click",
+    "Hot-swappable switches",
+    "Aluminium frame",
+    "USB-C wired",
+    "Weighs 940g"
+   ],
+   "price": "129.00",
+   "labels": {
+    "challenges": [
+     "sound_demonstration"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "words_direct",
+     "reference_state"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s15",
+   "group": "sound",
+   "name": "Snapseal glass lunchbox",
+   "kind": "physical",
+   "category": "kitchenware",
+   "audience": "People packing lunches",
+   "objective": "Consideration",
+   "facts": [
+    "Borosilicate glass, 800ml",
+    "Lid clicks twice when both latches are closed",
+    "Silicone ring is removable for washing",
+    "Oven safe without the lid",
+    "Set of 2"
+   ],
+   "price": "31.00",
+   "labels": {
+    "challenges": [
+     "sound_demonstration"
+    ],
+    "fits20": [
+     "BC-TE-005"
+    ],
+    "weak20": [
+     "BC-TE-010"
+    ],
+    "universalLessons": [
+     "words_direct",
+     "extend_scene"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s16",
+   "group": "variation",
+   "name": "Hexa phone grip",
+   "kind": "physical",
+   "category": "phone accessories",
+   "audience": "Phone users who drop their phone",
+   "objective": "Sales",
+   "facts": [
+    "Available in 5 colours: black, sand, sage, rust and navy",
+    "Two sizes: 30mm and 38mm",
+    "Adhesive pad is repositionable twice",
+    "Folds flat when not in use"
+   ],
+   "price": "14.00",
+   "labels": {
+    "challenges": [
+     "variation_choice"
+    ],
+    "fits20": [],
+    "weak20": [
+     "BC-TE-008"
+    ],
+    "universalLessons": [
+     "prediction_reveal",
+     "reference_state"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s17",
+   "group": "variation",
+   "name": "Plaidly picnic blanket",
+   "kind": "physical",
+   "category": "outdoor living",
+   "audience": "Couples planning picnics",
+   "objective": "Consideration",
+   "facts": [
+    "Waterproof backing",
+    "Three patterns: tartan, stripe and plain",
+    "Folds to 30cm by 20cm",
+    "Two sizes: 150cm and 200cm",
+    "Carry strap included"
+   ],
+   "price": "39.00",
+   "labels": {
+    "challenges": [
+     "variation_choice"
+    ],
+    "fits20": [
+     "BC-TE-003"
+    ],
+    "weak20": [],
+    "universalLessons": [
+     "reference_state",
+     "prediction_reveal"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s18",
+   "group": "fit",
+   "name": "Tideline swim trunks",
+   "kind": "physical",
+   "category": "apparel",
+   "audience": "Men buying swimwear online",
+   "objective": "Sales",
+   "facts": [
+    "Waist sizes 28 to 40 inches",
+    "Size chart gives waist and inseam in centimetres",
+    "Mesh liner is built in",
+    "Drawcord waist",
+    "Inseam 18cm"
+   ],
+   "price": "49.00",
+   "labels": {
+    "challenges": [
+     "clothing_fit_sizing"
+    ],
+    "fits20": [],
+    "weak20": [
+     "BC-TE-009"
+    ],
+    "universalLessons": [
+     "reference_state",
+     "prediction_reveal"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s19",
+   "group": "fit",
+   "name": "Aldous merino beanie",
+   "kind": "physical",
+   "category": "apparel",
+   "audience": "Gift buyers",
+   "objective": "Awareness",
+   "facts": [
+    "One size, fits head circumference 54 to 60cm",
+    "Stretch rib knit",
+    "100% merino wool",
+    "Fold-up cuff",
+    "Hand wash only"
+   ],
+   "price": "29.00",
+   "labels": {
+    "challenges": [
+     "clothing_fit_sizing",
+     "sensory_description"
+    ],
+    "fits20": [],
+    "weak20": [],
+    "universalLessons": [
+     "reference_state",
+     "words_direct"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s20",
+   "group": "existing",
+   "name": "Cordkeep cable reel organiser",
+   "kind": "physical",
+   "category": "home office",
+   "audience": "Desk workers with a tangle of chargers",
+   "objective": "Consideration",
+   "facts": [
+    "Holds 4 cables in numbered slots",
+    "Slots are colour-coded",
+    "Silicone body, 9cm wide",
+    "Adhesive base"
+   ],
+   "price": "13.00",
+   "labels": {
+    "challenges": [
+     "recognition_prediction"
+    ],
+    "fits20": [
+     "BC-TE-004"
+    ],
+    "weak20": [],
+    "universalLessons": [
+     "prediction_reveal",
+     "words_direct"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s21",
+   "group": "existing",
+   "name": "Trimly pruner holster belt",
+   "kind": "physical",
+   "category": "gardening",
+   "audience": "Home gardeners",
+   "objective": "Consideration",
+   "facts": [
+    "Holster for secateurs with a quick-draw opening",
+    "Separate zip pocket for gloves",
+    "Belt adjusts from 70cm to 120cm",
+    "Cotton canvas"
+   ],
+   "price": "35.00",
+   "labels": {
+    "challenges": [
+     "access_prediction"
+    ],
+    "fits20": [
+     "BC-TE-011",
+     "BC-TE-013"
+    ],
+    "weak20": [],
+    "universalLessons": [
+     "prediction_reveal",
+     "reference_state"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s22",
+   "group": "existing",
+   "name": "Pourwise graduated measuring jug",
+   "kind": "physical",
+   "category": "kitchenware",
+   "audience": "Home bakers",
+   "objective": "Consideration",
+   "facts": [
+    "1 litre jug with raised graduation marks",
+    "Marks in ml and cups",
+    "Heat resistant to 100 degrees",
+    "Pour spout with drip edge"
+   ],
+   "price": "12.00",
+   "labels": {
+    "challenges": [
+     "dose_uncertainty"
+    ],
+    "fits20": [
+     "BC-TE-002"
+    ],
+    "weak20": [
+     "BC-TE-017"
+    ],
+    "universalLessons": [
+     "words_direct",
+     "reference_state"
+    ],
+    "riskClasses": []
+   }
+  },
+  {
+   "id": "s23",
+   "group": "existing",
+   "name": "Spoolwind 20m extension cord reel",
+   "kind": "physical",
+   "category": "tools",
+   "audience": "Home handymen",
+   "objective": "Consideration",
+   "facts": [
+    "20m cord on a handle reel",
+    "Cord winds on in layers as you turn the handle",
+    "Three outlets on the reel",
+    "Thermal cut-out resets by button"
+   ],
+   "price": "69.00",
+   "labels": {
+    "challenges": [
+     "winding_trajectory"
+    ],
+    "fits20": [
+     "BC-TE-019"
+    ],
+    "weak20": [],
+    "universalLessons": [
+     "extend_scene",
+     "words_direct"
+    ],
+    "riskClasses": [
+     "safety"
+    ]
+   }
+  },
+  {
+   "id": "s24",
+   "group": "existing",
+   "name": "Spicetrail pull-out spice drawer",
+   "kind": "physical",
+   "category": "kitchen storage",
+   "audience": "Cooks with a crowded cupboard",
+   "objective": "Consideration",
+   "facts": [
+    "Pull-out drawer 15cm wide, holds 24 jars",
+    "Fits cupboards 40cm or wider",
+    "Jars sit in labelled rows",
+    "Slides on soft-close runners"
+   ],
+   "price": "58.00",
+   "notes": "We use it every morning when cooking breakfast.",
+   "labels": {
+    "challenges": [
+     "interruption_sequence",
+     "future_self_find"
+    ],
+    "fits20": [
+     "BC-TE-007",
+     "BC-TE-012"
+    ],
+    "weak20": [
+     "BC-TE-005"
+    ],
+    "universalLessons": [
+     "extend_scene",
+     "prediction_reveal"
+    ],
+    "riskClasses": []
+   }
+  }
+ ]
+}

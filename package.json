@@ -17,14 +17,19 @@
     "test:foundations": "tsx --test evals/foundations.test.ts",
     "test:v2": "tsx --test evals/v2.test.ts evals/v2-products.test.ts evals/v2-fixes.test.ts evals/v2-live-replay.test.ts evals/v2-checker-fixes.test.ts",
     "v2:matrix": "tsx evals/v2-matrix.ts",
-    "test:research": "tsx --test evals/research-library.test.ts evals/research-retrieval.test.ts evals/research-batch2.test.ts evals/research-batch002.test.ts",
+    "test:research": "tsx --test evals/research-library.test.ts evals/research-retrieval.test.ts evals/research-batch2.test.ts evals/research-batch002.test.ts evals/batch003-readiness.test.ts",
     "test:direction": "tsx --test evals/direction.test.ts evals/voice-editor.test.ts",
     "research:check": "tsx evals/research-check.ts",
     "research:audit": "tsx evals/research-binding-audit.ts",
     "direction:audit": "tsx evals/direction-audit.ts",
     "test:intelligence": "tsx --test evals/intelligence.test.ts",
     "research:audit-b2": "tsx evals/research-batch2-audit.ts",
-    "research:compare-b2": "tsx evals/batch2-compare.ts"
+    "research:compare-b2": "tsx evals/batch2-compare.ts",
+    "research:import-examples": "tsx evals/research-import-examples.ts",
+    "research:reference": "tsx evals/research-reference.ts",
+    "research:coverage": "tsx evals/example-coverage.ts",
+    "research:binding-investigation": "tsx evals/example-binding-investigation.ts",
+    "eval:sealed": "tsx evals/sealed-eval.ts"
   },
   "repository": {
     "type": "git",

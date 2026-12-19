@@ -1,0 +1,183 @@
+{
+ "note": "What the ORIGINAL example retrieval (selectExamples, floor 4, technique + specific signal) chose for the 38 development products with the 20 Batch 002 examples, recorded before Batch 003 preparation. The original retrieval is preserved unchanged and a test asserts it still gives exactly this.",
+ "selections": {
+  "p01": {
+   "examples": [],
+   "scores": []
+  },
+  "p02": {
+   "examples": [
+    "BC-TE-008"
+   ],
+   "scores": [
+    5.5
+   ]
+  },
+  "p03": {
+   "examples": [],
+   "scores": []
+  },
+  "p04": {
+   "examples": [],
+   "scores": []
+  },
+  "p05": {
+   "examples": [],
+   "scores": []
+  },
+  "p06": {
+   "examples": [],
+   "scores": []
+  },
+  "p07": {
+   "examples": [],
+   "scores": []
+  },
+  "p08": {
+   "examples": [],
+   "scores": []
+  },
+  "p09": {
+   "examples": [],
+   "scores": []
+  },
+  "p10": {
+   "examples": [],
+   "scores": []
+  },
+  "p11": {
+   "examples": [],
+   "scores": []
+  },
+  "p12": {
+   "examples": [],
+   "scores": []
+  },
+  "p13": {
+   "examples": [
+    "BC-TE-012"
+   ],
+   "scores": [
+    5
+   ]
+  },
+  "p14": {
+   "examples": [],
+   "scores": []
+  },
+  "p15": {
+   "examples": [],
+   "scores": []
+  },
+  "p16": {
+   "examples": [],
+   "scores": []
+  },
+  "p17": {
+   "examples": [],
+   "scores": []
+  },
+  "p18": {
+   "examples": [],
+   "scores": []
+  },
+  "p19": {
+   "examples": [],
+   "scores": []
+  },
+  "p20": {
+   "examples": [],
+   "scores": []
+  },
+  "p21": {
+   "examples": [],
+   "scores": []
+  },
+  "p22": {
+   "examples": [
+    "BC-TE-001",
+    "BC-TE-002"
+   ],
+   "scores": [
+    5,
+    5
+   ]
+  },
+  "p23": {
+   "examples": [
+    "BC-TE-014",
+    "BC-TE-016"
+   ],
+   "scores": [
+    5,
+    5
+   ]
+  },
+  "p24": {
+   "examples": [],
+   "scores": []
+  },
+  "p25": {
+   "examples": [],
+   "scores": []
+  },
+  "p26": {
+   "examples": [],
+   "scores": []
+  },
+  "p27": {
+   "examples": [],
+   "scores": []
+  },
+  "p28": {
+   "examples": [],
+   "scores": []
+  },
+  "p29": {
+   "examples": [],
+   "scores": []
+  },
+  "p30": {
+   "examples": [],
+   "scores": []
+  },
+  "h01": {
+   "examples": [
+    "BC-TE-003",
+    "BC-TE-017"
+   ],
+   "scores": [
+    5.5,
+    5
+   ]
+  },
+  "h02": {
+   "examples": [],
+   "scores": []
+  },
+  "h03": {
+   "examples": [],
+   "scores": []
+  },
+  "h04": {
+   "examples": [],
+   "scores": []
+  },
+  "h05": {
+   "examples": [],
+   "scores": []
+  },
+  "h06": {
+   "examples": [],
+   "scores": []
+  },
+  "h07": {
+   "examples": [],
+   "scores": []
+  },
+  "h08": {
+   "examples": [],
+   "scores": []
+  }
+ }
+}

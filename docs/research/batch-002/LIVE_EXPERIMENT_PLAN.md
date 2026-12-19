@@ -2,6 +2,8 @@
 
 **Question.** Does the same model write better briefs when it is given the Batch 002 libraries (configuration D) than when it is given none (configuration A)? Offline tests cannot answer this.
 
+**Arms.** Two, and only two. **Control (A):** the existing engine with no research and no intelligence options, unchanged. **Treatment (E):** experimental research with every Batch 001 and 002 entry, plus `intelligence = TREATMENT`: **refined tier 1** worked examples (challenge-confirmed, floor 6) with the **tier 3 general lesson** when none qualifies, the compact dialogue principles, and the payoff and feature-to-benefit checks. **Tier 2 is disabled.** The original example retrieval (configuration D) is preserved in the code and the tests for comparison, and is not an arm. Replaces the earlier proposal of configuration D as the treatment; the request budget below is unchanged.
+
 **What stays fixed.** One model (the project's existing NVIDIA model, unchanged), one temperature setting per stage as the engine already sets them, the same product information, platform, duration, market, objective and audience for both arms, the same engine code. The only difference is `research` + `intelligence` on or off. Experimental research mode, so every brief carries the pending-review warning. No approvals are granted.
 
 **Products.** Five products the engine has never seen and that appear in no fixture, chosen so the libraries have something to work with *and* so some should get nothing (the fair test of "does it do no harm"): one physical product with a visible demonstration, one with sensory/subjective appeal, one software product, one service, and one thin-information product. Product information is written once, in advance, from the customer's side only (no output from either arm is used to write it).
@@ -15,5 +17,3 @@
 **Also recorded.** Which entries and examples were offered and which the model actually used; examples borrowed (the contamination flag); extra input tokens per generation; the promise-record and feature-to-benefit completion rate (does the model fill them at all); wall time.
 
 **Not in scope.** Other models, other prompts, approval of any entry, production use, pricing. Firecrawl is not used: product information is supplied directly.
-
-**Update after the example-coverage investigation (still not run).** `EXAMPLE_COVERAGE_INVESTIGATION.md` recommends configuration E (refined tier 1 plus a general lesson, tier 2 off) over configuration D for the treatment arm. The comparison above stays A versus one treatment; if you want D and E as separate arms, that is 5 × 3 × 4 = 60 requests and the hard stop would rise to 72, which needs a separate approval.

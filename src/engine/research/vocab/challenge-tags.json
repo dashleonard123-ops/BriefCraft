@@ -1,0 +1,467 @@
+{
+ "schemaVersion": "1.0.0",
+ "note": "Controlled vocabulary of creative-challenge tags. A teaching example names the tags it teaches; retrieval and validation read them from here, so a new tag is a one-line change to this file and no code. Tags marked batch_003_target are the nine challenges planned for Batch 003; batch_002_existing tags name the challenge each of the first 20 examples teaches.",
+ "tags": [
+  {
+   "id": "beginner_first_attempt",
+   "label": "Beginner's first attempt",
+   "origin": "batch_003_target",
+   "definition": "A person new to the product tries it for the first time, unrehearsed, on camera, and the film shows what really happened (including an ordinary or imperfect result) without implying the viewer will succeed.",
+   "plannedExamples": 5,
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CP-004"
+    ],
+    "supporting": [
+     "BC-CW-005",
+     "BC-HP-006"
+    ]
+   },
+   "notFor": [
+    "health",
+    "children",
+    "safety",
+    "security"
+   ],
+   "recommendedSignals": [
+    "beginner"
+   ],
+   "recommendedKinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "break_up_specifications",
+   "label": "Breaking up specification-heavy dialogue",
+   "origin": "batch_003_target",
+   "definition": "A run of figures or technical terms is broken into spoken thoughts: one figure at a time, tied to something the creator does or sees, ranked, or relieved by a short human aside.",
+   "plannedExamples": 5,
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CW-006"
+    ],
+    "supporting": [
+     "BC-CW-003",
+     "BC-CW-004",
+     "BC-CW-008"
+    ]
+   },
+   "closesEntryGap": [
+    "BC-CW-006"
+   ],
+   "recommendedSignals": [
+    "spec_dense",
+    "measured",
+    "modes"
+   ],
+   "recommendedKinds": [
+    "physical",
+    "software"
+   ]
+  },
+  {
+   "id": "sensory_description",
+   "label": "Sensory product descriptions",
+   "origin": "batch_003_target",
+   "definition": "A product whose appeal is felt, tasted, smelled or heard is described through what the creator notices, with no result, health or performance claim, and with the checkable fact kept apart from the felt impression.",
+   "plannedExamples": 5,
+   "recommendedTechniques": {
+    "primary": [
+     "BC-AF-005"
+    ],
+    "supporting": [
+     "BC-CW-005",
+     "BC-CP-006"
+    ]
+   },
+   "notFor": [
+    "health"
+   ],
+   "closesEntryGap": [
+    "BC-AF-005"
+   ],
+   "recommendedSignals": [
+    "sensory"
+   ],
+   "recommendedKinds": [
+    "physical"
+   ]
+  },
+  {
+   "id": "service_demonstration",
+   "label": "Demonstrating services",
+   "origin": "batch_003_target",
+   "definition": "A service that has no object to hold is shown through something observable: a booking step, a record, a completed visit, a returned file, a before/after the customer supplied. The film never shows a result the customer did not document.",
+   "plannedExamples": 5,
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CP-003",
+     "BC-CV-005"
+    ],
+    "supporting": [
+     "BC-CV-003",
+     "BC-HP-004",
+     "BC-VS-001",
+     "BC-AF-001"
+    ]
+   },
+   "knowledgeGap": "No existing entry is about proving that a service happened. Batch 003 should either supply one or more knowledge entries for it, or each example must name the closest existing ids and say what it relies on that is not yet in the library.",
+   "closesEntryGap": [
+    "BC-CV-003"
+   ],
+   "recommendedSignals": [
+    "service_process",
+    "delay_record",
+    "recurring_use",
+    "condition"
+   ],
+   "recommendedKinds": [
+    "service"
+   ]
+  },
+  {
+   "id": "minimal_information",
+   "label": "Products with minimal information",
+   "origin": "batch_003_target",
+   "definition": "Very few facts are supplied. The film says only what the facts support, uses the creator's honest uncertainty, and stops at the last decision the evidence supports; it does not pad the gap with generic claims.",
+   "plannedExamples": 10,
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CV-005"
+    ],
+    "supporting": [
+     "BC-CW-002",
+     "BC-CW-008",
+     "BC-AF-001"
+    ]
+   },
+   "knowledgeGap": "BC-CV-005 matches the closing step only. No entry teaches the opening and middle of a brief written from very few facts; Batch 003 should say whether it wants a new entry.",
+   "recommendedSignals": [
+    "thin"
+   ],
+   "recommendedKinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "offer_and_pricing",
+   "label": "Natural offer and pricing explanations",
+   "origin": "batch_003_target",
+   "definition": "A customer-supplied offer or price is explained in plain speech: who is eligible, what is included, the dates and terms, and the value kept separate from the condition. Nothing is invented, estimated or rounded.",
+   "plannedExamples": 5,
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CV-004"
+    ],
+    "supporting": [
+     "BC-HP-002",
+     "BC-CV-001",
+     "BC-CV-003"
+    ]
+   },
+   "notFor": [
+    "health",
+    "children"
+   ],
+   "closesEntryGap": [
+    "BC-CV-004"
+   ],
+   "recommendedSignals": [
+    "offer_terms"
+   ],
+   "recommendedKinds": [
+    "physical",
+    "software",
+    "service"
+   ]
+  },
+  {
+   "id": "sound_demonstration",
+   "label": "Sound-based demonstrations",
+   "origin": "batch_003_target",
+   "definition": "The thing worth showing can be heard: a click, a beep, a seal, a hum. The creator hands the sentence to the real sound, recorded as it is, and says nothing the sound does not show.",
+   "plannedExamples": 5,
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CW-007"
+    ],
+    "supporting": [
+     "BC-CW-008",
+     "BC-VS-006"
+    ]
+   },
+   "notFor": [
+    "safety"
+   ],
+   "closesEntryGap": [
+    "BC-CW-007"
+   ],
+   "recommendedSignals": [
+    "audible"
+   ],
+   "recommendedKinds": [
+    "physical",
+    "software"
+   ]
+  },
+  {
+   "id": "variation_choice",
+   "label": "Choosing between product variations",
+   "origin": "batch_003_target",
+   "definition": "Two or more real variants (colour, size, finish, mode) are laid out on one axis so a viewer can choose, after the practical case is made. Every option named is supplied; price differences are stated.",
+   "plannedExamples": 5,
+   "recommendedTechniques": {
+    "primary": [
+     "BC-CP-006",
+     "BC-VS-004"
+    ],
+    "supporting": [
+     "BC-CP-001",
+     "BC-VS-002",
+     "BC-AF-006"
+    ]
+   },
+   "recommendedSignals": [
+    "choice_options",
+    "variants",
+    "modes"
+   ],
+   "recommendedKinds": [
+    "physical",
+    "software"
+   ]
+  },
+  {
+   "id": "clothing_fit_sizing",
+   "label": "Clothing fit and sizing",
+   "origin": "batch_003_target",
+   "definition": "Fit is shown as a measurement or a visible position on a body, kept apart from how it feels, using the supplied size information. No claim that it will fit the viewer, flatter, or suit a body type.",
+   "plannedExamples": 5,
+   "recommendedTechniques": {
+    "primary": [
+     "BC-AF-005",
+     "BC-VS-004"
+    ],
+    "supporting": [
+     "BC-CP-001",
+     "BC-VS-003",
+     "BC-VS-002"
+    ]
+   },
+   "recommendedSignals": [
+    "sizing"
+   ],
+   "recommendedKinds": [
+    "physical"
+   ]
+  },
+  {
+   "id": "reference_state_change",
+   "label": "Reference state change",
+   "origin": "batch_002_existing",
+   "definition": "Show working weight",
+   "exampleIds": [
+    "BC-TE-001"
+   ]
+  },
+  {
+   "id": "dose_uncertainty",
+   "label": "Dose uncertainty",
+   "origin": "batch_002_existing",
+   "definition": "Show dose uncertainty",
+   "exampleIds": [
+    "BC-TE-002"
+   ]
+  },
+  {
+   "id": "tradeoff_visible",
+   "label": "Tradeoff visible",
+   "origin": "batch_002_existing",
+   "definition": "Show packing trade-off",
+   "exampleIds": [
+    "BC-TE-003"
+   ]
+  },
+  {
+   "id": "recognition_prediction",
+   "label": "Recognition prediction",
+   "origin": "batch_002_existing",
+   "definition": "Show recognition",
+   "exampleIds": [
+    "BC-TE-004"
+   ]
+  },
+  {
+   "id": "clearance_check",
+   "label": "Clearance check",
+   "origin": "batch_002_existing",
+   "definition": "Show fit uncertainty",
+   "exampleIds": [
+    "BC-TE-005"
+   ]
+  },
+  {
+   "id": "recovery_inspection",
+   "label": "Recovery inspection",
+   "origin": "batch_002_existing",
+   "definition": "Show recovery",
+   "exampleIds": [
+    "BC-TE-006"
+   ]
+  },
+  {
+   "id": "interruption_sequence",
+   "label": "Interruption sequence",
+   "origin": "batch_002_existing",
+   "definition": "Show interruption",
+   "exampleIds": [
+    "BC-TE-007"
+   ]
+  },
+  {
+   "id": "small_ritual_choice",
+   "label": "Small ritual choice",
+   "origin": "batch_002_existing",
+   "definition": "Show small ritual",
+   "exampleIds": [
+    "BC-TE-008"
+   ]
+  },
+  {
+   "id": "matching_prediction",
+   "label": "Matching prediction",
+   "origin": "batch_002_existing",
+   "definition": "Show matching",
+   "exampleIds": [
+    "BC-TE-009"
+   ]
+  },
+  {
+   "id": "aftermath_residue",
+   "label": "Aftermath residue",
+   "origin": "batch_002_existing",
+   "definition": "Show aftermath",
+   "exampleIds": [
+    "BC-TE-010"
+   ]
+  },
+  {
+   "id": "access_prediction",
+   "label": "Access prediction",
+   "origin": "batch_002_existing",
+   "definition": "Show access",
+   "exampleIds": [
+    "BC-TE-011"
+   ]
+  },
+  {
+   "id": "future_self_find",
+   "label": "Future self find",
+   "origin": "batch_002_existing",
+   "definition": "Show future self",
+   "exampleIds": [
+    "BC-TE-012"
+   ]
+  },
+  {
+   "id": "small_movement_control",
+   "label": "Small movement control",
+   "origin": "batch_002_existing",
+   "definition": "Show control",
+   "exampleIds": [
+    "BC-TE-013"
+   ]
+  },
+  {
+   "id": "constraint_inspection",
+   "label": "Constraint inspection",
+   "origin": "batch_002_existing",
+   "definition": "Show constraint",
+   "exampleIds": [
+    "BC-TE-014"
+   ]
+  },
+  {
+   "id": "remainder_care",
+   "label": "Remainder care",
+   "origin": "batch_002_existing",
+   "definition": "Show care for remainder",
+   "exampleIds": [
+    "BC-TE-015"
+   ]
+  },
+  {
+   "id": "preparation_fit_stop",
+   "label": "Preparation fit stop",
+   "origin": "batch_002_existing",
+   "definition": "Show preparation",
+   "exampleIds": [
+    "BC-TE-016"
+   ]
+  },
+  {
+   "id": "overlooked_level_check",
+   "label": "Overlooked level check",
+   "origin": "batch_002_existing",
+   "definition": "Show overlooked detail",
+   "exampleIds": [
+    "BC-TE-017"
+   ]
+  },
+  {
+   "id": "decision_aid_stop",
+   "label": "Decision aid stop",
+   "origin": "batch_002_existing",
+   "definition": "Show decision aid",
+   "exampleIds": [
+    "BC-TE-018"
+   ]
+  },
+  {
+   "id": "winding_trajectory",
+   "label": "Winding trajectory",
+   "origin": "batch_002_existing",
+   "definition": "Show trajectory",
+   "exampleIds": [
+    "BC-TE-019"
+   ]
+  },
+  {
+   "id": "handoff_check",
+   "label": "Handoff check",
+   "origin": "batch_002_existing",
+   "definition": "Show handoff",
+   "exampleIds": [
+    "BC-TE-020"
+   ]
+  }
+ ],
+ "forbiddenNames": [
+  "Bickster",
+  "Filterbuy",
+  "Fresh Clean Threads",
+  "Dr. Beckmann",
+  "Beckmann",
+  "Decathlon",
+  "BlendJet",
+  "Mozo",
+  "Pacha",
+  "Nite Ize",
+  "Nature's Innovation",
+  "Railmark",
+  "Tidefold",
+  "FolioRun",
+  "Nestline",
+  "Foldnote",
+  "Kin Kin",
+  "TikTok",
+  "Amazon",
+  "Nike",
+  "Apple"
+ ],
+ "forbiddenNamesNote": "Real brands that appear in the research sources, the fictional brands in the exemplars, and the customer in the Kin Kin benchmarks. A worked example uses a fictional product and never names a real one."
+}

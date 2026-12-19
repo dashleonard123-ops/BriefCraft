@@ -1,0 +1,303 @@
+{
+ "note": "Offline. Labels are the author's. The oracle ids are chosen BECAUSE they cover the products labelled as fits, so they are a ceiling for what better technique links could do, not an estimate of what a researcher's ids would do.",
+ "coverage": {
+  "standalone": {
+   "examples": 5,
+   "lessons": 32,
+   "nothing": [
+    "h08"
+   ]
+  },
+  "pipeline": {
+   "examples": 5,
+   "lessons": 31,
+   "nothing": [
+    "p20",
+    "h08"
+   ]
+  },
+  "thinProducts": {
+   "p27": "declared kind physical; pipeline kind physical; signals {\"constraint\":2}; lesson evidence_stop",
+   "p28": "declared kind software; pipeline kind software; signals {\"thin\":4}; lesson evidence_stop",
+   "h08": "declared kind physical; pipeline kind physical; signals {}; lesson none",
+   "p20": "declared kind service; pipeline kind physical; signals {\"measured\":1,\"rich_facts\":2}; lesson none"
+  }
+ },
+ "bindingFile": {
+  "currentLinks": {
+   "productsWithExample": 5,
+   "picks": 5,
+   "fit": 4,
+   "weak": 1,
+   "wrong": 0,
+   "productsWithAFitGettingOne": "4/24"
+  },
+  "withOracleTechniqueIds": {
+   "productsWithExample": 9,
+   "picks": 9,
+   "fit": 6,
+   "weak": 1,
+   "wrong": 2,
+   "productsWithAFitGettingOne": "6/24"
+  },
+  "legacyOriginalRetrieval": {
+   "productsWithExample": 5,
+   "picks": 8,
+   "fit": 4,
+   "weak": 0,
+   "wrong": 4
+  }
+ },
+ "oraclePerExample": {
+  "BC-TE-001": {
+   "fitProducts": 2,
+   "currentIds": [
+    "BC-VS-003",
+    "BC-CW-008"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-CW-008"
+   ],
+   "oracleIds": [
+    "BC-HP-001"
+   ],
+   "fitProductsCoveredByOracle": 2
+  },
+  "BC-TE-002": {
+   "fitProducts": 1,
+   "currentIds": [
+    "BC-CW-008",
+    "BC-CP-004"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-CW-008"
+   ],
+   "oracleIds": [
+    "BC-AF-001"
+   ],
+   "fitProductsCoveredByOracle": 1
+  },
+  "BC-TE-003": {
+   "fitProducts": 4,
+   "currentIds": [
+    "BC-CP-006",
+    "BC-AF-003"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-CP-006",
+    "BC-AF-003"
+   ],
+   "oracleIds": [
+    "BC-CV-002"
+   ],
+   "fitProductsCoveredByOracle": 4
+  },
+  "BC-TE-004": {
+   "fitProducts": 0,
+   "currentIds": [
+    "BC-HP-003",
+    "BC-HP-005"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [],
+   "fitProductsCoveredByOracle": 0
+  },
+  "BC-TE-005": {
+   "fitProducts": 5,
+   "currentIds": [
+    "BC-HP-005",
+    "BC-VS-003"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-VS-003"
+   ],
+   "oracleIds": [
+    "BC-CV-002"
+   ],
+   "fitProductsCoveredByOracle": 5
+  },
+  "BC-TE-006": {
+   "fitProducts": 1,
+   "currentIds": [
+    "BC-CW-008",
+    "BC-CP-003"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-CW-008"
+   ],
+   "oracleIds": [
+    "BC-AF-001"
+   ],
+   "fitProductsCoveredByOracle": 1
+  },
+  "BC-TE-007": {
+   "fitProducts": 0,
+   "currentIds": [
+    "BC-AF-003",
+    "BC-HP-006"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [],
+   "fitProductsCoveredByOracle": 0
+  },
+  "BC-TE-008": {
+   "fitProducts": 0,
+   "currentIds": [
+    "BC-CP-006",
+    "BC-AF-006"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [],
+   "fitProductsCoveredByOracle": 0
+  },
+  "BC-TE-009": {
+   "fitProducts": 2,
+   "currentIds": [
+    "BC-HP-003",
+    "BC-HP-005"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [
+    "BC-CV-002"
+   ],
+   "fitProductsCoveredByOracle": 2
+  },
+  "BC-TE-010": {
+   "fitProducts": 3,
+   "currentIds": [
+    "BC-AF-003",
+    "BC-VS-005"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-AF-003",
+    "BC-VS-005"
+   ],
+   "oracleIds": [
+    "BC-CV-002"
+   ],
+   "fitProductsCoveredByOracle": 3
+  },
+  "BC-TE-011": {
+   "fitProducts": 0,
+   "currentIds": [
+    "BC-HP-004",
+    "BC-VS-004"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [],
+   "fitProductsCoveredByOracle": 0
+  },
+  "BC-TE-012": {
+   "fitProducts": 2,
+   "currentIds": [
+    "BC-CP-005",
+    "BC-HP-006"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-CP-005"
+   ],
+   "oracleIds": [
+    "BC-CP-005"
+   ],
+   "fitProductsCoveredByOracle": 2
+  },
+  "BC-TE-013": {
+   "fitProducts": 0,
+   "currentIds": [
+    "BC-CW-005",
+    "BC-VS-003"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [],
+   "fitProductsCoveredByOracle": 0
+  },
+  "BC-TE-014": {
+   "fitProducts": 1,
+   "currentIds": [
+    "BC-CP-006",
+    "BC-CW-003"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [
+    "BC-AF-006"
+   ],
+   "fitProductsCoveredByOracle": 1
+  },
+  "BC-TE-015": {
+   "fitProducts": 1,
+   "currentIds": [
+    "BC-AF-003",
+    "BC-CW-004"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [
+    "BC-HP-001"
+   ],
+   "fitProductsCoveredByOracle": 1
+  },
+  "BC-TE-016": {
+   "fitProducts": 2,
+   "currentIds": [
+    "BC-CW-003",
+    "BC-CV-005"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-CW-003"
+   ],
+   "oracleIds": [
+    "BC-CV-002"
+   ],
+   "fitProductsCoveredByOracle": 2
+  },
+  "BC-TE-017": {
+   "fitProducts": 0,
+   "currentIds": [
+    "BC-VS-005",
+    "BC-AF-003"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [],
+   "fitProductsCoveredByOracle": 0
+  },
+  "BC-TE-018": {
+   "fitProducts": 2,
+   "currentIds": [
+    "BC-CW-008",
+    "BC-CV-005"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-CW-008"
+   ],
+   "oracleIds": [
+    "BC-CV-002"
+   ],
+   "fitProductsCoveredByOracle": 2
+  },
+  "BC-TE-019": {
+   "fitProducts": 2,
+   "currentIds": [
+    "BC-VS-006",
+    "BC-CW-004"
+   ],
+   "offeredToAnyFitProduct": [
+    "BC-VS-006"
+   ],
+   "oracleIds": [
+    "BC-CV-002"
+   ],
+   "fitProductsCoveredByOracle": 2
+  },
+  "BC-TE-020": {
+   "fitProducts": 1,
+   "currentIds": [
+    "BC-CW-008",
+    "BC-CV-005"
+   ],
+   "offeredToAnyFitProduct": [],
+   "oracleIds": [
+    "BC-CV-002"
+   ],
+   "fitProductsCoveredByOracle": 1
+  }
+ }
+}
