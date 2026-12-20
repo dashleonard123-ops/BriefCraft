@@ -11,7 +11,7 @@ import { replayProvider } from "../src/engine/v2/replay.js";
 import { CASES } from "./v2-harness.js";
 
 const reg = registry();
-const clone = () => { const d = mkdtempSync(join(tmpdir(), "research-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.ts$/.test(s) && !/BC-BATCH-002\.json$/.test(s) }); return d; };
+const clone = () => { const d = mkdtempSync(join(tmpdir(), "research-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.ts$/.test(s) && !/BC-BATCH-00[23]\.json$/.test(s) }); return d; };
 const sig = (o: Record<string, number>): Ctx["signals"] => o;
 const base = (o: Partial<Ctx> = {}): Ctx => ({ signals: sig({}), kind: "physical", objective: "Consideration", audience: "Anglers choosing a lure", hasDestination: false, ...o });
 

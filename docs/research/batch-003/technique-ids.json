@@ -22,7 +22,11 @@
    ],
    "objective": "Earn a considered preference",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-062",
+    "BC-TE-063",
+    "BC-TE-064"
+   ],
    "examplesLinkedByEngineering": []
   },
   {
@@ -195,7 +199,12 @@
    ],
    "objective": "Sound conversational while qualifying the audience",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-042",
+    "BC-TE-045",
+    "BC-TE-048",
+    "BC-TE-049"
+   ],
    "examplesLinkedByEngineering": []
   },
   {
@@ -242,7 +251,14 @@
    ],
    "objective": "Support an informed comparison",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-061",
+    "BC-TE-062",
+    "BC-TE-063",
+    "BC-TE-064",
+    "BC-TE-066",
+    "BC-TE-067"
+   ],
    "examplesLinkedByEngineering": []
   },
   {
@@ -318,7 +334,9 @@
    ],
    "objective": "Make the cost of waiting concrete",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-038"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-006"
    ]
@@ -348,7 +366,13 @@
    ],
    "objective": "Lower the social stakes of a first attempt",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-021",
+    "BC-TE-022",
+    "BC-TE-023",
+    "BC-TE-024",
+    "BC-TE-025"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-002"
    ]
@@ -403,7 +427,13 @@
    ],
    "objective": "Add personal relevance to a functional object",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-061",
+    "BC-TE-062",
+    "BC-TE-063",
+    "BC-TE-064",
+    "BC-TE-065"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-003",
     "BC-TE-008",
@@ -469,7 +499,9 @@
    ],
    "objective": "Make a harmless feature visible through contradiction",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-065"
+   ],
    "examplesLinkedByEngineering": []
   },
   {
@@ -495,7 +527,18 @@
    ],
    "objective": "Handle two different standards of judgement",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-031",
+    "BC-TE-032",
+    "BC-TE-033",
+    "BC-TE-034",
+    "BC-TE-035",
+    "BC-TE-066",
+    "BC-TE-067",
+    "BC-TE-068",
+    "BC-TE-069",
+    "BC-TE-070"
+   ],
    "examplesLinkedByEngineering": []
   },
   {
@@ -659,7 +702,11 @@
    ],
    "objective": "Replace the string of equal benefits with a priority",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-026",
+    "BC-TE-028",
+    "BC-TE-030"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-014",
     "BC-TE-016"
@@ -714,7 +761,16 @@
    ],
    "objective": "Make space for genuine judgement",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-021",
+    "BC-TE-023",
+    "BC-TE-024",
+    "BC-TE-031",
+    "BC-TE-032",
+    "BC-TE-033",
+    "BC-TE-034",
+    "BC-TE-035"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-013"
    ]
@@ -738,7 +794,13 @@
    ],
    "objective": "Give one technical term a human reference",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-026",
+    "BC-TE-027",
+    "BC-TE-028",
+    "BC-TE-029",
+    "BC-TE-030"
+   ],
    "examplesLinkedByEngineering": []
   },
   {
@@ -760,7 +822,13 @@
    ],
    "objective": "Use a sound or object to mark a change of thought",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-056",
+    "BC-TE-057",
+    "BC-TE-058",
+    "BC-TE-059",
+    "BC-TE-060"
+   ],
    "examplesLinkedByEngineering": []
   },
   {
@@ -782,7 +850,18 @@
    ],
    "objective": "Prevent a second sales argument stealing the demonstration",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-027",
+    "BC-TE-028",
+    "BC-TE-029",
+    "BC-TE-041",
+    "BC-TE-046",
+    "BC-TE-047",
+    "BC-TE-056",
+    "BC-TE-057",
+    "BC-TE-059",
+    "BC-TE-060"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-001",
     "BC-TE-002",
@@ -808,7 +887,12 @@
    ],
    "objective": "Distinguish seeing a feature from using it",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-066",
+    "BC-TE-068",
+    "BC-TE-069",
+    "BC-TE-070"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-001",
     "BC-TE-005",
@@ -834,7 +918,9 @@
    ],
    "objective": "Keep orientation through a wardrobe or prop change",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-065"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-011"
    ]
@@ -883,7 +969,9 @@
    ],
    "objective": "Make a small trajectory readable on a phone",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-058"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-019"
    ]
@@ -909,7 +997,15 @@
    ],
    "objective": "Keep the ending useful during the action request",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-036",
+    "BC-TE-037",
+    "BC-TE-039",
+    "BC-TE-040",
+    "BC-TE-051",
+    "BC-TE-052",
+    "BC-TE-055"
+   ],
    "examplesLinkedByEngineering": []
   },
   {
@@ -933,7 +1029,13 @@
    ],
    "objective": "Stop conditions collapsing into a blanket bargain",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-051",
+    "BC-TE-052",
+    "BC-TE-053",
+    "BC-TE-054",
+    "BC-TE-055"
+   ],
    "examplesLinkedByEngineering": []
   },
   {
@@ -957,7 +1059,22 @@
    ],
    "objective": "Keep purchase pressure proportional to what was established",
    "status": "draft_pending_human_review",
-   "examplesDeclaredByResearcher": [],
+   "examplesDeclaredByResearcher": [
+    "BC-TE-036",
+    "BC-TE-037",
+    "BC-TE-039",
+    "BC-TE-040",
+    "BC-TE-041",
+    "BC-TE-042",
+    "BC-TE-043",
+    "BC-TE-044",
+    "BC-TE-045",
+    "BC-TE-046",
+    "BC-TE-047",
+    "BC-TE-048",
+    "BC-TE-049",
+    "BC-TE-050"
+   ],
    "examplesLinkedByEngineering": [
     "BC-TE-016",
     "BC-TE-018",

@@ -157,15 +157,15 @@ export function principleStrength(id: PrincipleId, q: TierQuery): number {
 
 /** Words that appear in most worked examples and say nothing about which challenge one teaches. */
 const CHALLENGE_STOP = new Set(["show", "check", "one", "use", "see", "product", "result", "detail", "make", "visible", "full", "place", "hold", "inspect", "read", "compar", "exact", "variant", "claim", "guarante", "promis", "fit"]);
-const stemCache = new Map<string, Set<string>>();
+const stemCache = new WeakMap<WorkedExample, Set<string>>();
 /** The words that describe an example's own challenge: its facts, feature chain and evidence, minus its own product words. Taken from the researcher's text, not written by hand. */
 export function challengeStems(w: WorkedExample, link: ExampleLink): Set<string> {
-  const hit = stemCache.get(w.id); if (hit) return hit;
+  const hit = stemCache.get(w); if (hit) return hit;
   const own = new Set(link.ownWords.flatMap((x) => [...contentStems(x)]));
   const f = w.featureToBenefit;
   const text = [w.productFacts.join(" "), f.feature, f.functionalConsequence, f.relevantCustomerSituation, f.observableDemonstration, w.requiredEvidence, w.appliedVisualTechnique].join(" ");
   const out = new Set([...contentStems(text)].filter((x) => !own.has(x) && !CHALLENGE_STOP.has(x) && x.length > 3));
-  stemCache.set(w.id, out); return out;
+  stemCache.set(w, out); return out;
 }
 /** Direct challenge match. Three kinds of agreement, each measured: a shared technique, a specific product signal, and shared challenge words in the facts. */
 export function scoreChallenge(w: WorkedExample, link: ExampleLink, q: TierQuery): { score: number; tech: number; spec: number; lex: number; reasons: string[] } {

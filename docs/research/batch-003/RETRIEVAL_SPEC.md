@@ -88,6 +88,56 @@ These links are an **engineering inference** (the researcher gave the twenty exa
 | BC-TE-018 | `decision_aid_stop` | BC-CW-008, BC-CV-005 | engineering | condition, small_visible, finite_count | purchase_uncertainty, confidence | print, prints, frame | `evidence_stop` |
 | BC-TE-019 | `winding_trajectory` | BC-VS-006, BC-CW-004 | engineering | moving_path, steps | organisation, enjoyment | hose, reel | `reference_state` |
 | BC-TE-020 | `handoff_check` | BC-CW-008, BC-CV-005 | engineering | condition, derivable, choice_options | confidence, simplicity | invoice | `words_direct` |
+| BC-TE-021 | `tent_colour_pair` | BC-CP-004, BC-CW-005 | researcher | beginner | confidence | tent, sleeve, pole, blue | `words_direct` |
+| BC-TE-022 | `towel_target` | BC-CP-004 | researcher | beginner | curiosity | towel, cast, plug, rod | `prediction_reveal` |
+| BC-TE-023 | `order_replay` | BC-CP-004, BC-CW-005 | researcher | beginner | confidence | sandwich, learner, replay, syllable | `extend_scene` |
+| BC-TE-024 | `contour_pause` | BC-CP-004, BC-CW-005 | researcher | beginner | enjoyment | drawing, contour, cup, rim, handle | `words_direct` |
+| BC-TE-025 | `dry_assembly` | BC-CP-004 | researcher | beginner | frustration_avoidance | table, panels, screws, arrows | `prediction_reveal` |
+| BC-TE-026 | `upload_direction` | BC-CW-006, BC-CW-003 | researcher | spec_dense, measured | frustration_avoidance | fps, clip, upload, export | `evidence_stop` |
+| BC-TE-027 | `indicator_check` | BC-CW-006, BC-CW-008 | researcher | spec_dense, modes | confidence | ambient, quiet, headphones, commuter | `words_direct` |
+| BC-TE-028 | `plug_before_capacity` | BC-CW-006, BC-CW-003, BC-CW-008 | researcher | spec_dense, capacity | convenience | battery, socket, usb, cable | `reference_state` |
+| BC-TE-029 | `individual_ceiling` | BC-CW-006, BC-CW-008 | researcher | spec_dense, measured | organisation | cupboard, podcast, recording, interview | `evidence_stop` |
+| BC-TE-030 | `ground_level_view` | BC-CW-006, BC-CW-003 | researcher | spec_dense, measured | convenience | dog, viewfinder, megapixels, camera | `reference_state` |
+| BC-TE-031 | `blind_descriptor` | BC-AF-005, BC-CW-005 | researcher | sensory | curiosity | pear, cedar, perfume, blotter | `prediction_reveal` |
+| BC-TE-032 | `seated_distance` | BC-AF-005, BC-CW-005 | researcher | sensory | personal_preferences | pine, ribbon, ornament, chair | `words_direct` |
+| BC-TE-033 | `surface_or_touch` | BC-AF-005, BC-CW-005 | researcher | sensory | comfort | knuckles, gel, surface, moisturiser | `words_direct` |
+| BC-TE-034 | `dry_towel_preference` | BC-AF-005, BC-CW-005 | researcher | sensory | social_connection | rinse, citrus, towel, laundry | `extend_scene` |
+| BC-TE-035 | `base_and_tint` | BC-AF-005, BC-CW-005 | researcher | sensory | identity | tint, rose, balm, lips | `reference_state` |
+| BC-TE-036 | `mat_exclusion` | BC-CV-005, BC-CV-003 | researcher | service_process | purchase_uncertainty | mat, vacuum, grit, sand | `evidence_stop` |
+| BC-TE-037 | `booking_to_surface` | BC-CV-005, BC-CV-003 | researcher | service_process | confidence | hob, oven, surfaces, cleaning | `extend_scene` |
+| BC-TE-038 | `delay_endpoints` | BC-CP-003 | researcher | delay_record, service_process | frustration_avoidance | cupboard, diary, tenant, repair | `extend_scene` |
+| BC-TE-039 | `trial_recording` | BC-CV-005, BC-CV-003 | researcher | service_process | confidence | lesson, trial, tutor, invitation | `evidence_stop` |
+| BC-TE-040 | `photograph_match` | BC-CV-005, BC-CV-003 | researcher | service_process, recurring_use | confidence | walker, cat, rounds, visit | `extend_scene` |
+| BC-TE-041 | `room_for_bowl` | BC-CV-005, BC-CW-008 | researcher | thin | organisation | bamboo, board, bowl, bench | `evidence_stop` |
+| BC-TE-042 | `reverse_view` | BC-CV-005, BC-CW-002 | researcher | thin | curiosity | charm, zip, orange | `evidence_stop` |
+| BC-TE-043 | `run_vs_width` | BC-CV-005 | researcher | thin | purchase_uncertainty | maker, handmade, vase, ledge | `evidence_stop` |
+| BC-TE-044 | `receiver_request` | BC-CV-005 | researcher | thin | problem_solving | mouse, receiver, pairing, utility | `evidence_stop` |
+| BC-TE-045 | `status_timestamp` | BC-CV-005, BC-CW-002 | researcher | thin | saving_time | parcel, dispatch, dashboard | `evidence_stop` |
+| BC-TE-046 | `glass_scope` | BC-CV-005, BC-CW-008 | researcher | thin | purchase_uncertainty | window, glass, washing | `evidence_stop` |
+| BC-TE-047 | `handle_drop` | BC-CV-005, BC-CW-008 | researcher | thin | comfort | canvas, tote, strap, coat | `evidence_stop` |
+| BC-TE-048 | `fitting_preparation` | BC-CV-005, BC-CW-002 | researcher | thin | saving_time | trousers, alterations, shoes | `evidence_stop` |
+| BC-TE-049 | `remote_input` | BC-CV-005, BC-CW-002 | researcher | thin | simplicity | sofa, swatch, consultant | `evidence_stop` |
+| BC-TE-050 | `lock_screen_question` | BC-CV-005 | researcher | thin | frustration_avoidance | timer, phone, locked, developer | `evidence_stop` |
+| BC-TE-051 | `billing_interval` | BC-CV-004, BC-CV-003 | researcher | offer_terms | saving_money | editor, renewal, layout, solo | `evidence_stop` |
+| BC-TE-052 | `first_visit_zone` | BC-CV-004, BC-CV-003 | researcher | offer_terms, service_process | purchase_uncertainty | suburb, vacuum, detailing, zone | `evidence_stop` |
+| BC-TE-053 | `sample_unit` | BC-CV-004 | researcher | offer_terms | saving_money | tiles, showroom, ceramic, pair | `evidence_stop` |
+| BC-TE-054 | `custom_exclusion` | BC-CV-004 | researcher | offer_terms | purchase_uncertainty | trimming, uncut, roll, mat | `evidence_stop` |
+| BC-TE-055 | `weekday_access` | BC-CV-004, BC-CV-003 | researcher | offer_terms | convenience | studio, membership, weekdays, weekends | `evidence_stop` |
+| BC-TE-056 | `key_contrast` | BC-CW-007, BC-CW-008 | researcher | audible | personal_preferences | keyboard, letters, thumb, space | `words_direct` |
+| BC-TE-057 | `first_rotation` | BC-CW-007, BC-CW-008 | researcher | audible | curiosity | coffee, grinder, bean, crank | `words_direct` |
+| BC-TE-058 | `bail_gesture` | BC-CW-007, BC-VS-006 | researcher | audible, moving_path | curiosity | bail, reel, wire, angler | `words_direct` |
+| BC-TE-059 | `second_latch` | BC-CW-007, BC-CW-008 | researcher | audible | organisation | tabs, bin, craft, tapping | `words_direct` |
+| BC-TE-060 | `live_beat` | BC-CW-007, BC-CW-008 | researcher | audible | enjoyment | metronome, beat, dot, musician | `words_direct` |
+| BC-TE-061 | `lid_clearance` | BC-CP-006, BC-VS-002 | researcher | choice_options, variants | organisation | jars, hinged, pantry, litre | `reference_state` |
+| BC-TE-062 | `grade_corner` | BC-CP-006, BC-VS-002, BC-CP-001 | researcher | choice_options, variants | comfort | quilt, grade, bedding, corner | `prediction_reveal` |
+| BC-TE-063 | `calendar_gap` | BC-CP-006, BC-CP-001, BC-VS-002 | researcher | modes, variants | simplicity | agenda, calendar, lunch, bookings | `words_direct` |
+| BC-TE-064 | `parking_finish` | BC-CP-006, BC-VS-002, BC-CP-001 | researcher | choice_options, variants | identity | trolley, gap, desk, cart | `reference_state` |
+| BC-TE-065 | `brush_reversal` | BC-VS-004, BC-CP-006, BC-AF-004 | researcher | choice_options, variants | enjoyment | apron, brush, dots, stripes | `reference_state` |
+| BC-TE-066 | `garment_reference` | BC-AF-005, BC-VS-002, BC-VS-003 | researcher | sizing | confidence | chest, seam, tee, shoulder | `reference_state` |
+| BC-TE-067 | `working_hem` | BC-AF-005, BC-VS-002 | researcher | sizing | comfort | waist, hem, boot, kneel | `reference_state` |
+| BC-TE-068 | `heel_motion` | BC-AF-005, BC-VS-003 | researcher | sizing | comfort | heel, shoe, runner, centimetres | `reference_state` |
+| BC-TE-069 | `torso_setting` | BC-AF-005, BC-VS-003 | researcher | sizing | purchase_uncertainty | torso, harness, pack, straps | `reference_state` |
+| BC-TE-070 | `cuff_reach` | BC-AF-005, BC-VS-003 | researcher | sizing | personal_preferences | cuff, bars, sleeve, linen | `reference_state` |
 
 ## Reserved
 `challengeTags` are validated and stored on every example, but retrieval does not yet use them. A future READ step may emit them for the product; the hook is in place (`TierQuery.challengeTags`) and inactive.

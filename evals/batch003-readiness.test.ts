@@ -19,7 +19,8 @@ import { CONFIGS, runOne } from "./fixtures/batch2/compare.js";
 import { LABELS } from "./fixtures/batch2/example-labels.js";
 
 const reg = registry();
-const clone = () => { const d = mkdtempSync(join(tmpdir(), "b3-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.ts$/.test(s) }); return d; };
+// A copy of the library WITHOUT the real Batch 003, because these tests install synthetic files under that name.
+const clone = () => { const d = mkdtempSync(join(tmpdir(), "b3-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.ts$/.test(s) && !/teaching[\\/]BC-BATCH-003\.json$/.test(s) }); return d; };
 const tmpFile = (name: string, body: unknown) => { const d = mkdtempSync(join(tmpdir(), "b3f-")); const f = join(d, name); writeFileSync(f, JSON.stringify(body)); return f; };
 /** A synthetic, valid example. Its words are invented so nothing in it overlaps any real text. */
 const sample = (n: number, over: Record<string, unknown> = {}, retrieval: Record<string, unknown> = {}) => ({
@@ -60,9 +61,11 @@ test("B3-3 the authoritative technique list is the whole library: 37 ids, every 
   }
 });
 test("B3-4 the six entries without an example are exactly the ones the plan names, and each has a group that can teach it", () => {
-  const linked = new Set([...reg.worked.values()].flatMap((w) => w.link!.entryIds));
-  const none = reg.entries.filter((e) => e.batchId === "BC-BATCH-002" && !linked.has(e.entry.id)).map((e) => e.entry.id).sort();
-  assert.deepEqual(none, [...ENTRIES_NEEDING_EXAMPLES].sort());
+  // Before Batch 003 exactly these six had no example; with Batch 003 installed every one has at least one (Batch 003 names BC-AF-004 once, in example 065).
+  const linkedBefore = new Set([...reg.worked.values()].filter((w) => w.batchId === "BC-BATCH-002").flatMap((w) => w.link!.entryIds));
+  assert.deepEqual(reg.entries.filter((e) => e.batchId === "BC-BATCH-002" && !linkedBefore.has(e.entry.id)).map((e) => e.entry.id).sort(), [...ENTRIES_NEEDING_EXAMPLES].sort());
+  const linkedNow = new Set([...reg.worked.values()].flatMap((w) => w.link!.entryIds));
+  assert.deepEqual(ENTRIES_NEEDING_EXAMPLES.filter((e) => !linkedNow.has(e)), [], "Batch 003 closes the gap");
   const rec = new Map<string, string[]>(); for (const t of reg.vocab.values()) for (const id of [...(t.recommendedTechniques?.primary ?? []), ...(t.recommendedTechniques?.supporting ?? [])]) rec.set(id, [...(rec.get(id) ?? []), t.id]);
   for (const id of ENTRIES_NEEDING_EXAMPLES.filter((x) => x !== "BC-AF-004")) assert.ok(rec.get(id)?.length, `${id} is recommended for some group`);
   assert.ok(!rec.get("BC-AF-004"), "AF-004 is deliberately outside the nine groups");

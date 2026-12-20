@@ -21,7 +21,7 @@ const raw = JSON.parse(readFileSync(join(RESEARCH_DIR, "batches", "BC-BATCH-002.
 
 test("I1 batch 002 imports with the delivered counts and no errors or warnings", () => {
   assert.deepEqual(reg.errors, []); assert.deepEqual(reg.warnings, []);
-  assert.equal(b2.length, 25); assert.equal(reg.worked.size, 20); assert.equal(reg.hookPayoff.rules.size, 8); assert.equal(reg.hookPayoff.scenarios.size, 5);
+  assert.equal(b2.length, 25); assert.equal([...reg.worked.values()].filter((w) => w.batchId === "BC-BATCH-002").length, 20, "Batch 002's twenty worked examples"); assert.equal(reg.worked.size, 70, "plus Batch 003's fifty"); assert.equal(reg.hookPayoff.rules.size, 8); assert.equal(reg.hookPayoff.scenarios.size, 5);
   assert.equal(b2.reduce((a, e) => a + e.entry.crossIndustryExamples.length, 0), 75, "75 cross-industry applications");
   assert.equal([...reg.exemplars.keys()].filter((k) => /^BC-UGC-0(0[6-9]|1[0-5])$/.test(k)).length, 10, "ten creator handoffs");
   assert.equal(reg.batches.find((b) => b.batchId === "BC-BATCH-002")!.sources, raw.sources.length);

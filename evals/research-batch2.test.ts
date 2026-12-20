@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { loadRegistry, registry, RESEARCH_DIR } from "../src/engine/research/registry.js";
 import { rankTechniques } from "../src/engine/research/retrieve.js";
 
-const clone = () => { const d = mkdtempSync(join(tmpdir(), "research-b2-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.ts$/.test(s) && !/BC-BATCH-002\.json$/.test(s) }); return d; };
+const clone = () => { const d = mkdtempSync(join(tmpdir(), "research-b2-")); cpSync(RESEARCH_DIR, d, { recursive: true, filter: (s) => !/\.ts$/.test(s) && !/BC-BATCH-00[23]\.json$/.test(s) }); return d; };
 const b1 = JSON.parse(readFileSync(join(RESEARCH_DIR, "batches", "BC-BATCH-001.json"), "utf8"));
 const batch = (over: Record<string, unknown> = {}, entry: Record<string, unknown> = {}, source: Record<string, unknown> = {}) => ({
   schemaVersion: "1.1.0", batchId: "BC-BATCH-002", accessedOn: "2026-12-30",

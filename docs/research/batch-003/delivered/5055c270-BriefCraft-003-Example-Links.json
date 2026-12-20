@@ -1,0 +1,1114 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "BC-BATCH-003",
+  "links": [
+    {
+      "id": "BC-TE-021",
+      "pattern": "tent_colour_pair",
+      "entryIds": [
+        "BC-CP-004",
+        "BC-CW-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "confidence"
+      ],
+      "signals": [
+        "beginner"
+      ],
+      "ownWords": [
+        "tent",
+        "sleeve",
+        "pole",
+        "blue"
+      ],
+      "rationale": "Leave room for a beginner. An obvious match lets a beginner name exactly where confidence ends."
+    },
+    {
+      "id": "BC-TE-022",
+      "pattern": "towel_target",
+      "entryIds": [
+        "BC-CP-004"
+      ],
+      "shapes": [],
+      "motivations": [
+        "curiosity"
+      ],
+      "signals": [
+        "beginner"
+      ],
+      "ownWords": [
+        "towel",
+        "cast",
+        "plug",
+        "rod"
+      ],
+      "rationale": "Leave room for a beginner. A modest target makes even a miss interpretable and gives the next attempt a purpose."
+    },
+    {
+      "id": "BC-TE-023",
+      "pattern": "order_replay",
+      "entryIds": [
+        "BC-CP-004",
+        "BC-CW-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "confidence"
+      ],
+      "signals": [
+        "beginner"
+      ],
+      "ownWords": [
+        "sandwich",
+        "learner",
+        "replay",
+        "syllable"
+      ],
+      "rationale": "Leave room for a beginner. A familiar order sets a small goal. The learner can hear something unexpected or choose to stop."
+    },
+    {
+      "id": "BC-TE-024",
+      "pattern": "contour_pause",
+      "entryIds": [
+        "BC-CP-004",
+        "BC-CW-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "enjoyment"
+      ],
+      "signals": [
+        "beginner"
+      ],
+      "ownWords": [
+        "drawing",
+        "contour",
+        "cup",
+        "rim",
+        "handle"
+      ],
+      "rationale": "Leave room for a beginner. An everyday outline gives the learner one hard corner to discuss."
+    },
+    {
+      "id": "BC-TE-025",
+      "pattern": "dry_assembly",
+      "entryIds": [
+        "BC-CP-004"
+      ],
+      "shapes": [],
+      "motivations": [
+        "frustration_avoidance"
+      ],
+      "signals": [
+        "beginner"
+      ],
+      "ownWords": [
+        "table",
+        "panels",
+        "screws",
+        "arrows"
+      ],
+      "rationale": "Leave room for a beginner. An unopened fastener bag locates the last cheap moment to change a decision."
+    },
+    {
+      "id": "BC-TE-026",
+      "pattern": "upload_direction",
+      "entryIds": [
+        "BC-CW-006",
+        "BC-CW-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "frustration_avoidance"
+      ],
+      "signals": [
+        "spec_dense",
+        "measured"
+      ],
+      "ownWords": [
+        "fps",
+        "clip",
+        "upload",
+        "export"
+      ],
+      "rationale": "Interrupt a specification with a short aside. An aside gives a number a direction. An export setting cannot resolve an upload limit."
+    },
+    {
+      "id": "BC-TE-027",
+      "pattern": "indicator_check",
+      "entryIds": [
+        "BC-CW-006",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "confidence"
+      ],
+      "signals": [
+        "spec_dense",
+        "modes"
+      ],
+      "ownWords": [
+        "ambient",
+        "quiet",
+        "headphones",
+        "commuter"
+      ],
+      "rationale": "Interrupt a specification with a short aside. The aside turns names into a finger movement. A display can answer a question the microphone cannot."
+    },
+    {
+      "id": "BC-TE-028",
+      "pattern": "plug_before_capacity",
+      "entryIds": [
+        "BC-CW-006",
+        "BC-CW-003",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "convenience"
+      ],
+      "signals": [
+        "spec_dense",
+        "capacity"
+      ],
+      "ownWords": [
+        "battery",
+        "socket",
+        "usb",
+        "cable"
+      ],
+      "rationale": "Interrupt a specification with a short aside. Connector shape may decide a trip before battery capacity does. The aside gives a packing task."
+    },
+    {
+      "id": "BC-TE-029",
+      "pattern": "individual_ceiling",
+      "entryIds": [
+        "BC-CW-006",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "organisation"
+      ],
+      "signals": [
+        "spec_dense",
+        "measured"
+      ],
+      "ownWords": [
+        "cupboard",
+        "podcast",
+        "recording",
+        "interview"
+      ],
+      "rationale": "Interrupt a specification with a short aside. Different everyday objects give similar units different jobs."
+    },
+    {
+      "id": "BC-TE-030",
+      "pattern": "ground_level_view",
+      "entryIds": [
+        "BC-CW-006",
+        "BC-CW-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "convenience"
+      ],
+      "signals": [
+        "spec_dense",
+        "measured"
+      ],
+      "ownWords": [
+        "dog",
+        "viewfinder",
+        "megapixels",
+        "camera"
+      ],
+      "rationale": "Interrupt a specification with a short aside. Changing camera height makes the display question visible before quality claims creep in."
+    },
+    {
+      "id": "BC-TE-031",
+      "pattern": "blind_descriptor",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-CW-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "curiosity"
+      ],
+      "signals": [
+        "sensory"
+      ],
+      "ownWords": [
+        "pear",
+        "cedar",
+        "perfume",
+        "blotter"
+      ],
+      "rationale": "Separate the label answer from the lived question. A covered label makes disagreement interesting while limiting the verdict to one person."
+    },
+    {
+      "id": "BC-TE-032",
+      "pattern": "seated_distance",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-CW-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "personal_preferences"
+      ],
+      "signals": [
+        "sensory"
+      ],
+      "ownWords": [
+        "pine",
+        "ribbon",
+        "ornament",
+        "chair"
+      ],
+      "rationale": "Separate the label answer from the lived question. A chair defines distance without claiming projection."
+    },
+    {
+      "id": "BC-TE-033",
+      "pattern": "surface_or_touch",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-CW-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "comfort"
+      ],
+      "signals": [
+        "sensory"
+      ],
+      "ownWords": [
+        "knuckles",
+        "gel",
+        "surface",
+        "moisturiser"
+      ],
+      "rationale": "Separate the label answer from the lived question. The lens can show residue. The wearer alone supplies the judgement about touch."
+    },
+    {
+      "id": "BC-TE-034",
+      "pattern": "dry_towel_preference",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-CW-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "social_connection"
+      ],
+      "signals": [
+        "sensory"
+      ],
+      "ownWords": [
+        "rinse",
+        "citrus",
+        "towel",
+        "laundry"
+      ],
+      "rationale": "Separate the label answer from the lived question. Moving the question to the cupboard puts the decision where the household actually encounters it."
+    },
+    {
+      "id": "BC-TE-035",
+      "pattern": "base_and_tint",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-CW-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "identity"
+      ],
+      "signals": [
+        "sensory"
+      ],
+      "ownWords": [
+        "tint",
+        "rose",
+        "balm",
+        "lips"
+      ],
+      "rationale": "Separate the label answer from the lived question. The initial lip colour gives the tint context. Comfort belongs to the wearer."
+    },
+    {
+      "id": "BC-TE-036",
+      "pattern": "mat_exclusion",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CV-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "purchase_uncertainty"
+      ],
+      "signals": [
+        "service_process"
+      ],
+      "ownWords": [
+        "mat",
+        "vacuum",
+        "grit",
+        "sand"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. Loose sand and a fixed mark ask different questions about the paid task."
+    },
+    {
+      "id": "BC-TE-037",
+      "pattern": "booking_to_surface",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CV-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "confidence"
+      ],
+      "signals": [
+        "service_process"
+      ],
+      "ownWords": [
+        "hob",
+        "oven",
+        "surfaces",
+        "cleaning"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. A redacted line directs the camera to a named surface rather than a spotless room."
+    },
+    {
+      "id": "BC-TE-038",
+      "pattern": "delay_endpoints",
+      "entryIds": [
+        "BC-CP-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "frustration_avoidance"
+      ],
+      "signals": [
+        "delay_record",
+        "service_process"
+      ],
+      "ownWords": [
+        "cupboard",
+        "diary",
+        "tenant",
+        "repair"
+      ],
+      "rationale": "Put a duration on the inconvenience. Choosing both endpoints prevents confusing an acknowledgement with a visit."
+    },
+    {
+      "id": "BC-TE-039",
+      "pattern": "trial_recording",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CV-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "confidence"
+      ],
+      "signals": [
+        "service_process"
+      ],
+      "ownWords": [
+        "lesson",
+        "trial",
+        "tutor",
+        "invitation"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. An invitation alone is weak evidence. A permitted replay answers a narrower question than progress."
+    },
+    {
+      "id": "BC-TE-040",
+      "pattern": "photograph_match",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CV-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "confidence"
+      ],
+      "signals": [
+        "service_process",
+        "recurring_use"
+      ],
+      "ownWords": [
+        "walker",
+        "cat",
+        "rounds",
+        "visit"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. Pairing the date with a photo leaves duration and care quality open."
+    },
+    {
+      "id": "BC-TE-041",
+      "pattern": "room_for_bowl",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "organisation"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "bamboo",
+        "board",
+        "bowl",
+        "bench"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. A bowl creates a scale question the material cannot answer."
+    },
+    {
+      "id": "BC-TE-042",
+      "pattern": "reverse_view",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CW-002"
+      ],
+      "shapes": [],
+      "motivations": [
+        "curiosity"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "charm",
+        "zip",
+        "orange"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. A colour cannot prove a fastening mechanism. Requesting the missing angle gives a useful next step."
+    },
+    {
+      "id": "BC-TE-043",
+      "pattern": "run_vs_width",
+      "entryIds": [
+        "BC-CV-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "purchase_uncertainty"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "maker",
+        "handmade",
+        "vase",
+        "ledge"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. Redirect scarce-stock language towards a practical decision."
+    },
+    {
+      "id": "BC-TE-044",
+      "pattern": "receiver_request",
+      "entryIds": [
+        "BC-CV-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "problem_solving"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "mouse",
+        "receiver",
+        "pairing",
+        "utility"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. Naming the missing hardware dependency stops a software pitch drifting into a made-up setup sequence."
+    },
+    {
+      "id": "BC-TE-045",
+      "pattern": "status_timestamp",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CW-002"
+      ],
+      "shapes": [],
+      "motivations": [
+        "saving_time"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "parcel",
+        "dispatch",
+        "dashboard"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. The difference between state and history becomes a real service question."
+    },
+    {
+      "id": "BC-TE-046",
+      "pattern": "glass_scope",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "purchase_uncertainty"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "window",
+        "glass",
+        "washing"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. An omitted side turns a mobile listing into a real question."
+    },
+    {
+      "id": "BC-TE-047",
+      "pattern": "handle_drop",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "comfort"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "canvas",
+        "tote",
+        "strap",
+        "coat"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. A finger span shows exactly which dimension a coat wearer should ask for."
+    },
+    {
+      "id": "BC-TE-048",
+      "pattern": "fitting_preparation",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CW-002"
+      ],
+      "shapes": [],
+      "motivations": [
+        "saving_time"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "trousers",
+        "alterations",
+        "shoes"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. A preparation question replaces an unsupported rule."
+    },
+    {
+      "id": "BC-TE-049",
+      "pattern": "remote_input",
+      "entryIds": [
+        "BC-CV-005",
+        "BC-CW-002"
+      ],
+      "shapes": [],
+      "motivations": [
+        "simplicity"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "sofa",
+        "swatch",
+        "consultant"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. One fixed object gives a reason to ask about remote inputs without promising a result."
+    },
+    {
+      "id": "BC-TE-050",
+      "pattern": "lock_screen_question",
+      "entryIds": [
+        "BC-CV-005"
+      ],
+      "shapes": [],
+      "motivations": [
+        "frustration_avoidance"
+      ],
+      "signals": [
+        "thin"
+      ],
+      "ownWords": [
+        "timer",
+        "phone",
+        "locked",
+        "developer"
+      ],
+      "rationale": "Match the ask to the evidence ceiling. Phone compatibility and background behaviour are separate facts."
+    },
+    {
+      "id": "BC-TE-051",
+      "pattern": "billing_interval",
+      "entryIds": [
+        "BC-CV-004",
+        "BC-CV-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "saving_money"
+      ],
+      "signals": [
+        "offer_terms"
+      ],
+      "ownWords": [
+        "editor",
+        "renewal",
+        "layout",
+        "solo"
+      ],
+      "rationale": "Separate offer eligibility from value. The interruption makes commitment distinct from the charge. Bringing the renewal field into view earns the click."
+    },
+    {
+      "id": "BC-TE-052",
+      "pattern": "first_visit_zone",
+      "entryIds": [
+        "BC-CV-004",
+        "BC-CV-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "purchase_uncertainty"
+      ],
+      "signals": [
+        "offer_terms",
+        "service_process"
+      ],
+      "ownWords": [
+        "suburb",
+        "vacuum",
+        "detailing",
+        "zone"
+      ],
+      "rationale": "Separate offer eligibility from value. The visit date controls eligibility. A new map at the close makes the viewer’s next task specific."
+    },
+    {
+      "id": "BC-TE-053",
+      "pattern": "sample_unit",
+      "entryIds": [
+        "BC-CV-004"
+      ],
+      "shapes": [],
+      "motivations": [
+        "saving_money"
+      ],
+      "signals": [
+        "offer_terms"
+      ],
+      "ownWords": [
+        "tiles",
+        "showroom",
+        "ceramic",
+        "pair"
+      ],
+      "rationale": "Separate offer eligibility from value. Hands count the samples after the travel constraint. The price has an unmistakable unit."
+    },
+    {
+      "id": "BC-TE-054",
+      "pattern": "custom_exclusion",
+      "entryIds": [
+        "BC-CV-004"
+      ],
+      "shapes": [],
+      "motivations": [
+        "purchase_uncertainty"
+      ],
+      "signals": [
+        "offer_terms"
+      ],
+      "ownWords": [
+        "trimming",
+        "uncut",
+        "roll",
+        "mat"
+      ],
+      "rationale": "Separate offer eligibility from value. The practical question comes before the amount. A visible uncut edge gives the exclusion a physical meaning."
+    },
+    {
+      "id": "BC-TE-055",
+      "pattern": "weekday_access",
+      "entryIds": [
+        "BC-CV-004",
+        "BC-CV-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "convenience"
+      ],
+      "signals": [
+        "offer_terms"
+      ],
+      "ownWords": [
+        "studio",
+        "membership",
+        "weekdays",
+        "weekends"
+      ],
+      "rationale": "Separate offer eligibility from value. A likely disqualifier gets airtime first. The grid gives a reason to check before subscribing."
+    },
+    {
+      "id": "BC-TE-056",
+      "pattern": "key_contrast",
+      "entryIds": [
+        "BC-CW-007",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "personal_preferences"
+      ],
+      "signals": [
+        "audible"
+      ],
+      "ownWords": [
+        "keyboard",
+        "letters",
+        "thumb",
+        "space"
+      ],
+      "rationale": "Hand the sentence to a prop. Two keys give listeners a reason to listen twice without ranking loudness."
+    },
+    {
+      "id": "BC-TE-057",
+      "pattern": "first_rotation",
+      "entryIds": [
+        "BC-CW-007",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "curiosity"
+      ],
+      "signals": [
+        "audible"
+      ],
+      "ownWords": [
+        "coffee",
+        "grinder",
+        "bean",
+        "crank"
+      ],
+      "rationale": "Hand the sentence to a prop. A transition from pouring to turning gives the sound a precise entrance."
+    },
+    {
+      "id": "BC-TE-058",
+      "pattern": "bail_gesture",
+      "entryIds": [
+        "BC-CW-007",
+        "BC-VS-006"
+      ],
+      "shapes": [],
+      "motivations": [
+        "curiosity"
+      ],
+      "signals": [
+        "audible",
+        "moving_path"
+      ],
+      "ownWords": [
+        "bail",
+        "reel",
+        "wire",
+        "angler"
+      ],
+      "rationale": "Hand the sentence to a prop. A named moving part makes a faint sound locatable."
+    },
+    {
+      "id": "BC-TE-059",
+      "pattern": "second_latch",
+      "entryIds": [
+        "BC-CW-007",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "organisation"
+      ],
+      "signals": [
+        "audible"
+      ],
+      "ownWords": [
+        "tabs",
+        "bin",
+        "craft",
+        "tapping"
+      ],
+      "rationale": "Hand the sentence to a prop. The pause lets listeners match the contact to its source even when the two taps sound alike."
+    },
+    {
+      "id": "BC-TE-060",
+      "pattern": "live_beat",
+      "entryIds": [
+        "BC-CW-007",
+        "BC-CW-008"
+      ],
+      "shapes": [],
+      "motivations": [
+        "enjoyment"
+      ],
+      "signals": [
+        "audible"
+      ],
+      "ownWords": [
+        "metronome",
+        "beat",
+        "dot",
+        "musician"
+      ],
+      "rationale": "Hand the sentence to a prop. The final question arrives after the live sound, so the listener has a real decision. The dot preserves a silent path."
+    },
+    {
+      "id": "BC-TE-061",
+      "pattern": "lid_clearance",
+      "entryIds": [
+        "BC-CP-006",
+        "BC-VS-002"
+      ],
+      "shapes": [],
+      "motivations": [
+        "organisation"
+      ],
+      "signals": [
+        "choice_options",
+        "variants"
+      ],
+      "ownWords": [
+        "jars",
+        "hinged",
+        "pantry",
+        "litre"
+      ],
+      "rationale": "Let taste enter after utility. A fixed shelf makes lid clearance matter before appearance."
+    },
+    {
+      "id": "BC-TE-062",
+      "pattern": "grade_corner",
+      "entryIds": [
+        "BC-CP-006",
+        "BC-VS-002",
+        "BC-CP-001"
+      ],
+      "shapes": [],
+      "motivations": [
+        "comfort"
+      ],
+      "signals": [
+        "choice_options",
+        "variants"
+      ],
+      "ownWords": [
+        "quilt",
+        "grade",
+        "bedding",
+        "corner"
+      ],
+      "rationale": "Let taste enter after utility. The job is identifying two otherwise similar items. The price pair supports a choice without pretending the lens captures warmth."
+    },
+    {
+      "id": "BC-TE-063",
+      "pattern": "calendar_gap",
+      "entryIds": [
+        "BC-CP-006",
+        "BC-CP-001",
+        "BC-VS-002"
+      ],
+      "shapes": [],
+      "motivations": [
+        "simplicity"
+      ],
+      "signals": [
+        "modes",
+        "variants"
+      ],
+      "ownWords": [
+        "agenda",
+        "calendar",
+        "lunch",
+        "bookings"
+      ],
+      "rationale": "Let taste enter after utility. A task makes the layouts comparable. Let the viewer find a gap before the preference vote."
+    },
+    {
+      "id": "BC-TE-064",
+      "pattern": "parking_finish",
+      "entryIds": [
+        "BC-CP-006",
+        "BC-VS-002",
+        "BC-CP-001"
+      ],
+      "shapes": [],
+      "motivations": [
+        "identity"
+      ],
+      "signals": [
+        "choice_options",
+        "variants"
+      ],
+      "ownWords": [
+        "trolley",
+        "gap",
+        "desk",
+        "cart"
+      ],
+      "rationale": "Let taste enter after utility. The parking spot makes a decorative choice meaningful after checking utility."
+    },
+    {
+      "id": "BC-TE-065",
+      "pattern": "brush_reversal",
+      "entryIds": [
+        "BC-VS-004",
+        "BC-CP-006",
+        "BC-AF-004"
+      ],
+      "shapes": [],
+      "motivations": [
+        "enjoyment"
+      ],
+      "signals": [
+        "choice_options",
+        "variants"
+      ],
+      "ownWords": [
+        "apron",
+        "brush",
+        "dots",
+        "stripes"
+      ],
+      "rationale": "Use the body to motivate a cut. The joke blames an excuse. A visible pocket resolves it literally before a pattern choice."
+    },
+    {
+      "id": "BC-TE-066",
+      "pattern": "garment_reference",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-VS-002",
+        "BC-VS-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "confidence"
+      ],
+      "signals": [
+        "sizing"
+      ],
+      "ownWords": [
+        "chest",
+        "seam",
+        "tee",
+        "shoulder"
+      ],
+      "rationale": "Separate the label answer from the lived question. Matching a familiar garment separates laid-flat width from body measurement."
+    },
+    {
+      "id": "BC-TE-067",
+      "pattern": "working_hem",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-VS-002"
+      ],
+      "shapes": [],
+      "motivations": [
+        "comfort"
+      ],
+      "signals": [
+        "sizing"
+      ],
+      "ownWords": [
+        "waist",
+        "hem",
+        "boot",
+        "kneel"
+      ],
+      "rationale": "Separate the label answer from the lived question. Holding waist constant makes hem movement relevant to work."
+    },
+    {
+      "id": "BC-TE-068",
+      "pattern": "heel_motion",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-VS-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "comfort"
+      ],
+      "signals": [
+        "sizing"
+      ],
+      "ownWords": [
+        "heel",
+        "shoe",
+        "runner",
+        "centimetres"
+      ],
+      "rationale": "Separate the label answer from the lived question. A heel close-up shows movement while the wearer owns the comfort judgement."
+    },
+    {
+      "id": "BC-TE-069",
+      "pattern": "torso_setting",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-VS-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "purchase_uncertainty"
+      ],
+      "signals": [
+        "sizing"
+      ],
+      "ownWords": [
+        "torso",
+        "harness",
+        "pack",
+        "straps"
+      ],
+      "rationale": "Separate the label answer from the lived question. Showing the measurement path replaces an abstract category. A side view tests placement."
+    },
+    {
+      "id": "BC-TE-070",
+      "pattern": "cuff_reach",
+      "entryIds": [
+        "BC-AF-005",
+        "BC-VS-003"
+      ],
+      "shapes": [],
+      "motivations": [
+        "personal_preferences"
+      ],
+      "signals": [
+        "sizing"
+      ],
+      "ownWords": [
+        "cuff",
+        "bars",
+        "sleeve",
+        "linen"
+      ],
+      "rationale": "Separate the label answer from the lived question. An actual reach gives a chart endpoint a job."
+    }
+  ]
+}
