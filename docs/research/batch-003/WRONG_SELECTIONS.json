@@ -1,0 +1,259 @@
+{
+ "note": "Exploratory; variants are not adopted.",
+ "decomposition": [
+  {
+   "product": "p01",
+   "name": "Tilly self-draining herb planter",
+   "example": "BC-TE-065",
+   "group": "variation_choice",
+   "pattern": "brush_reversal",
+   "score": 8.5,
+   "sharedTechniques": [
+    "BC-VS-004",
+    "BC-CP-006"
+   ],
+   "specificSignals": [
+    "choice_options"
+   ],
+   "challengeWords": "availabl, stay"
+  },
+  {
+   "product": "p01",
+   "name": "Tilly self-draining herb planter",
+   "example": "BC-TE-062",
+   "group": "variation_choice",
+   "pattern": "grade_corner",
+   "score": 7,
+   "sharedTechniques": [
+    "BC-CP-006",
+    "BC-CP-001"
+   ],
+   "specificSignals": [
+    "choice_options"
+   ],
+   "challengeWords": "stay"
+  },
+  {
+   "product": "p02",
+   "name": "Stackwell stacking pantry tubs",
+   "example": "BC-TE-065",
+   "group": "variation_choice",
+   "pattern": "brush_reversal",
+   "score": 8.5,
+   "sharedTechniques": [
+    "BC-VS-004",
+    "BC-CP-006"
+   ],
+   "specificSignals": [
+    "choice_options"
+   ],
+   "challengeWords": "storag, each"
+  },
+  {
+   "product": "p02",
+   "name": "Stackwell stacking pantry tubs",
+   "example": "BC-TE-064",
+   "group": "variation_choice",
+   "pattern": "parking_finish",
+   "score": 7,
+   "sharedTechniques": [
+    "BC-CP-006",
+    "BC-CP-001"
+   ],
+   "specificSignals": [
+    "choice_options"
+   ],
+   "challengeWords": "each"
+  },
+  {
+   "product": "p21",
+   "name": "Torq 12V cordless screwdriver set",
+   "example": "BC-TE-027",
+   "group": "break_up_specifications",
+   "pattern": "indicator_check",
+   "score": 8.5,
+   "sharedTechniques": [
+    "BC-CW-006",
+    "BC-CW-008"
+   ],
+   "specificSignals": [
+    "modes"
+   ],
+   "challengeWords": "case, charg"
+  },
+  {
+   "product": "p26",
+   "name": "Everhem linen shirt",
+   "example": "BC-TE-061",
+   "group": "variation_choice",
+   "pattern": "lid_clearance",
+   "score": 7,
+   "sharedTechniques": [
+    "BC-CP-006",
+    "BC-VS-002"
+   ],
+   "specificSignals": [
+    "choice_options"
+   ],
+   "challengeWords": "availabl"
+  },
+  {
+   "product": "p30",
+   "name": "Coilmate 15m hose reel",
+   "example": "BC-TE-058",
+   "group": "sound_demonstration",
+   "pattern": "bail_gesture",
+   "score": 6.5,
+   "sharedTechniques": [
+    "BC-VS-006"
+   ],
+   "specificSignals": [
+    "moving_path"
+   ],
+   "challengeWords": "guid, move"
+  },
+  {
+   "product": "h01",
+   "name": "Sieveo fold-flat colander",
+   "example": "BC-TE-065",
+   "group": "variation_choice",
+   "pattern": "brush_reversal",
+   "score": 8.5,
+   "sharedTechniques": [
+    "BC-VS-004",
+    "BC-CP-006"
+   ],
+   "specificSignals": [
+    "choice_options"
+   ],
+   "challengeWords": "availabl, stay"
+  },
+  {
+   "product": "h03",
+   "name": "Rollup mobile car wash",
+   "example": "BC-TE-036",
+   "group": "service_demonstration",
+   "pattern": "mat_exclusion",
+   "score": 6,
+   "sharedTechniques": [],
+   "specificSignals": [
+    "service_process"
+   ],
+   "challengeWords": "book, first, servic"
+  },
+  {
+   "product": "h07",
+   "name": "Slidecart three-tier rolling cart",
+   "example": "BC-TE-028",
+   "group": "break_up_specifications",
+   "pattern": "plug_before_capacity",
+   "score": 6,
+   "sharedTechniques": [],
+   "specificSignals": [
+    "spec_dense",
+    "capacity"
+   ],
+   "challengeWords": "stay, each"
+  }
+ ],
+ "variants": [
+  {
+   "rule": "V0 as built (floor 6)",
+   "productsWithAnExample": 13,
+   "productsWithARelevantExample": 10,
+   "examples": 21,
+   "fit": 8,
+   "weak": 3,
+   "wrong": 10,
+   "precisionStrict": 0.52,
+   "sameGroupAsALabelledExample": 18,
+   "wrongList": [
+    "p01:065",
+    "p01:062",
+    "p02:065",
+    "p02:064",
+    "p21:027",
+    "p26:061",
+    "p30:058",
+    "h01:065",
+    "h03:036",
+    "h07:028"
+   ]
+  },
+  {
+   "rule": "V1 require 2 challenge words",
+   "productsWithAnExample": 13,
+   "productsWithARelevantExample": 11,
+   "examples": 20,
+   "fit": 9,
+   "weak": 4,
+   "wrong": 7,
+   "precisionStrict": 0.65,
+   "sameGroupAsALabelledExample": 17,
+   "wrongList": [
+    "p01:065",
+    "p02:065",
+    "p21:027",
+    "p30:058",
+    "h01:065",
+    "h03:036",
+    "h07:028"
+   ]
+  },
+  {
+   "rule": "V2 floor 7.5",
+   "productsWithAnExample": 9,
+   "productsWithARelevantExample": 6,
+   "examples": 10,
+   "fit": 5,
+   "weak": 1,
+   "wrong": 4,
+   "precisionStrict": 0.6,
+   "sameGroupAsALabelledExample": 10,
+   "wrongList": [
+    "p01:065",
+    "p02:065",
+    "p21:027",
+    "h01:065"
+   ]
+  },
+  {
+   "rule": "V3 two words and floor 7",
+   "productsWithAnExample": 9,
+   "productsWithARelevantExample": 6,
+   "examples": 10,
+   "fit": 5,
+   "weak": 1,
+   "wrong": 4,
+   "precisionStrict": 0.6,
+   "sameGroupAsALabelledExample": 10,
+   "wrongList": [
+    "p01:065",
+    "p02:065",
+    "p21:027",
+    "h01:065"
+   ]
+  },
+  {
+   "rule": "V4 at most one example per challenge group",
+   "productsWithAnExample": 13,
+   "productsWithARelevantExample": 10,
+   "examples": 18,
+   "fit": 8,
+   "weak": 2,
+   "wrong": 8,
+   "precisionStrict": 0.56,
+   "sameGroupAsALabelledExample": 15,
+   "wrongList": [
+    "p01:065",
+    "p02:065",
+    "p21:027",
+    "p26:061",
+    "p30:058",
+    "h01:065",
+    "h03:036",
+    "h07:028"
+   ]
+  }
+ ]
+}

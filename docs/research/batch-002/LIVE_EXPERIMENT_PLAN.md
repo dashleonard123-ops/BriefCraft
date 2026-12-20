@@ -17,3 +17,5 @@
 **Also recorded.** Which entries and examples were offered and which the model actually used; examples borrowed (the contamination flag); extra input tokens per generation; the promise-record and feature-to-benefit completion rate (does the model fill them at all); wall time.
 
 **Not in scope.** Other models, other prompts, approval of any entry, production use, pricing. Firecrawl is not used: product information is supplied directly.
+
+**Update after Batch 003 integration (still not run, not approved here).** The code default for the treatment now draws on all 70 worked examples. The development comparison (`docs/research/batch-003/COMPARISON_SUMMARY.md`) shows that at the unchanged thresholds this selects more examples but about half are not relevant. The design above was approved with the original twenty; **until the selector question is settled, the live treatment should be pinned to Batch 002** (`research.batches = ["BC-BATCH-001", "BC-BATCH-002"]`). The arms, request budget (40, hard stop 48) and everything else are unchanged.

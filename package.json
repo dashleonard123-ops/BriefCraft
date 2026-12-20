@@ -11,7 +11,7 @@
     "library:check": "tsx --test evals/library.test.ts evals/techniques.test.ts",
     "test:brief": "tsx --test evals/brief.test.ts evals/craft.test.ts evals/reliability.test.ts evals/creative.test.ts evals/rewrite.test.ts evals/writing.test.ts evals/library.test.ts evals/techniques.test.ts",
     "typecheck": "tsc --noEmit",
-    "test:all": "npm run typecheck && npm run test:brief && npm run library:check && npm run test:app && npm run test:foundations && npm run test:v2 && npm run test:research && npm run test:direction && npm run test:intelligence && npm run test:classification",
+    "test:all": "npm run typecheck && npm run test:brief && npm run library:check && npm run test:app && npm run test:foundations && npm run test:v2 && npm run test:research && npm run test:direction && npm run test:intelligence && npm run test:classification && npm run test:batch003",
     "app": "tsx src/server/index.ts",
     "test:app": "tsx --test evals/app.test.ts",
     "test:foundations": "tsx --test evals/foundations.test.ts",
@@ -31,7 +31,11 @@
     "research:binding-investigation": "tsx evals/example-binding-investigation.ts",
     "eval:sealed": "tsx evals/sealed-eval.ts",
     "test:classification": "tsx --test evals/classification.test.ts",
-    "classification:eval": "tsx evals/classification-eval.ts"
+    "classification:eval": "tsx evals/classification-eval.ts",
+    "test:batch003": "tsx --test evals/batch003-integration.test.ts",
+    "batch003:compare": "tsx evals/batch003-compare.ts",
+    "batch003:audit": "tsx evals/batch003-audit.ts",
+    "batch003:freeze": "tsx evals/freeze-manifest.ts"
   },
   "repository": {
     "type": "git",

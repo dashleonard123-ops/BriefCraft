@@ -13,3 +13,13 @@
 | `SEALED_EVAL_SET.md` | The unused, independent evaluation set | Engineering |
 
 The reference files are generated: `npm run research:reference`. A test fails if they drift from the library.
+
+## Batch 003 integration (this branch)
+| File | What |
+|---|---|
+| `BATCH_003_INTEGRATION_REPORT.md` | The full report: import, library, creative review, before/after, wrong selections, gaps, tokens, readiness |
+| `IMPORT_VALIDATION_REPORT.md` | Phase 1: the official dry run, the requirements, the links cross-check |
+| `CREATIVE_QUALITY_AUDIT.md` / `creative-audit.json` | Phase 2: all 50 examples, status, question-ending analysis, proposed changes |
+| `COMPARISON_SUMMARY.md`, `COMPARISON_20_VS_70.md/.json`, `COMPARISON_20_VS_70_INITIAL.*`, `WRONG_SELECTIONS.json` | Phase 4: the 38-product before/after, per product |
+| `SEALED_EVAL_PREPARATION.md`, `FREEZE_MANIFEST.json` | Phase 5: frozen configurations, label suitability, how to run |
+| `delivered/` | The delivered Batch 003 files, byte-for-byte, with checksums |

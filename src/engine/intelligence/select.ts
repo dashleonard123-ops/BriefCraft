@@ -67,7 +67,7 @@ export function selectKnowledge(ctx: Ctx, research: ResearchOptions, io: Intelli
   const lowEv = isLowEvidence(ctx.signals);
   let principles = io.dialogue ? 7 : 0;
   const trimmed: string[] = [];
-  const tiered = () => (io.exampleTiers ? tieredBlock({ examples: examples.chosen as never, lessons, considered: [] }) : examplesBlock(examples));
+  const tiered = () => (io.exampleTiers ? tieredBlock({ examples: examples.chosen as never, lessons, considered: [] }, ctx.vocab) : examplesBlock(examples, ctx.vocab));
   const techniques = () => (offers.some(isConceptTechnique) ? techniqueBlock(offers.filter(isConceptTechnique), ctx.vocab) : "");
   const total = () => estimateTokens(techniques()) + estimateTokens(tiered()) + (principles ? estimateTokens(dialogueBlock({ entrance: extra.entrance, max: principles, lowEvidence: lowEv })) : 0);
   // Trim in the order of least value to the run: the weaker example, then the other example, then dialogue principles down to four.
@@ -86,7 +86,7 @@ export function selectKnowledge(ctx: Ctx, research: ResearchOptions, io: Intelli
     const reason = base ?? (o && o.r.binding.role !== "closing" && o.score < floor ? `eligible but below the score floor (${o.score.toFixed(2)} < ${floor})` : "eligible, but a technique with the same story shape or category ranked higher, or the offer limit was reached");
     declined.push({ id: r.entry.id, kind: r.binding.role === "closing" ? "closing" : r.binding.role === "craft" ? "craft" : "technique", batch: r.batchId, decision: "declined", reason, ...(o ? { score: Math.round(o.score * 100) / 100 } : {}) });
   }
-  for (const c of examples.considered) { const rec: SelectionRecord = { id: c.id, kind: "example", batch: "BC-BATCH-002", decision: c.declined ? "declined" : "selected", reason: c.declined ?? c.reasons.join("; "), score: Math.round(c.score * 100) / 100 }; (c.declined ? declined : selected).push(rec); }
+  for (const c of examples.considered) { const rec: SelectionRecord = { id: c.id, kind: "example", batch: reg.worked.get(c.id)?.batchId, decision: c.declined ? "declined" : "selected", reason: c.declined ?? c.reasons.join("; "), score: Math.round(c.score * 100) / 100 }; (c.declined ? declined : selected).push(rec); }
   const dropLessons = [...new Set(offers.filter(isConceptTechnique).flatMap((o) => o.r.binding.lessonOverlap))].filter((id) => !extra.lessonIds || extra.lessonIds.includes(id));
   for (const id of dropLessons) declined.push({ id, kind: "lesson", decision: "declined", reason: "a selected research technique already carries this idea" });
   const principlesApplied = offers.filter((o) => !isClosing(o)).map((o) => `${o.r.entry.id}: ${o.r.entry.stepByStepApplication[0] ?? o.r.entry.techniqueName}`);

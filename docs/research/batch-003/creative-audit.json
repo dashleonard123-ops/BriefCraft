@@ -1,0 +1,1117 @@
+{
+ "measures": {
+  "byGroup": {
+   "beginner_first_attempt": {
+    "question": 3,
+    "check-or-ask": 0,
+    "statement": 2
+   },
+   "break_up_specifications": {
+    "question": 4,
+    "check-or-ask": 1,
+    "statement": 0
+   },
+   "sensory_description": {
+    "question": 5,
+    "check-or-ask": 0,
+    "statement": 0
+   },
+   "service_demonstration": {
+    "question": 1,
+    "check-or-ask": 4,
+    "statement": 0
+   },
+   "minimal_information": {
+    "question": 0,
+    "check-or-ask": 10,
+    "statement": 0
+   },
+   "offer_and_pricing": {
+    "question": 0,
+    "check-or-ask": 4,
+    "statement": 1
+   },
+   "sound_demonstration": {
+    "question": 3,
+    "check-or-ask": 0,
+    "statement": 2
+   },
+   "variation_choice": {
+    "question": 5,
+    "check-or-ask": 0,
+    "statement": 0
+   },
+   "clothing_fit_sizing": {
+    "question": 5,
+    "check-or-ask": 0,
+    "statement": 0
+   }
+  },
+  "endsWithQuestion": 26,
+  "endsWithCheckOrAsk": 19,
+  "endsWithStatement": 5,
+  "containsQuestion": 47,
+  "exactlyOneQuestionMark": 40,
+  "shortFragmentOpeners": 26,
+  "meanImprovedWords": 18.8,
+  "maxImprovedWords": 32
+ },
+ "table": [
+  {
+   "id": "BC-TE-021",
+   "product": "Model tent kit",
+   "group": "beginner_first_attempt",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Honest uncertainty after an obvious match; the question is real only if the novice is."
+  },
+  {
+   "id": "BC-TE-022",
+   "product": "Tabletop casting game",
+   "group": "beginner_first_attempt",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "A modest target makes a miss interpretable. Needs a real novice and real tackle."
+  },
+  {
+   "id": "BC-TE-023",
+   "product": "Beginner language app",
+   "group": "beginner_first_attempt",
+   "ending": "statement",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "A small spoken goal and a replay. The learner can stop. No fluency promise."
+  },
+  {
+   "id": "BC-TE-024",
+   "product": "Drawing lesson",
+   "group": "beginner_first_attempt",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "One hard corner named aloud; very natural."
+  },
+  {
+   "id": "BC-TE-025",
+   "product": "Flat-pack bedside table",
+   "group": "beginner_first_attempt",
+   "ending": "statement",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Checks before the screws go in: a real decision point."
+  },
+  {
+   "id": "BC-TE-026",
+   "product": "Clip export editor",
+   "group": "break_up_specifications",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Turns five figures into one direction ('the file going in'); the weak line really is a spec dump."
+  },
+  {
+   "id": "BC-TE-027",
+   "product": "Wireless headphones",
+   "group": "break_up_specifications",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Turns two names into a finger movement and a display."
+  },
+  {
+   "id": "BC-TE-028",
+   "product": "Travel battery",
+   "group": "break_up_specifications",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Connector before capacity is a genuine reorder of priorities."
+  },
+  {
+   "id": "BC-TE-029",
+   "product": "Podcast archive console",
+   "group": "break_up_specifications",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Two metaphors in four sentences ('the cupboard', 'a door') and 'Little catch' are cute rather than clear. Keep the limit, simplify the images."
+  },
+  {
+   "id": "BC-TE-030",
+   "product": "Digital camera",
+   "group": "break_up_specifications",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Long for one breath; 'needs your eye' and 'dog height' make the viewfinder point harder to follow than it needs to be."
+  },
+  {
+   "id": "BC-TE-031",
+   "product": "Pear perfume",
+   "group": "sensory_description",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "'Would you have picked it blind?' is a good invitation but belongs to a template shared by all five sensory examples."
+  },
+  {
+   "id": "BC-TE-032",
+   "product": "Scented ceramic ornament",
+   "group": "sensory_description",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Honest 'anything at all?'. Same template as 031."
+  },
+  {
+   "id": "BC-TE-033",
+   "product": "Gel moisturiser",
+   "group": "sensory_description",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Keeps touch with the wearer; no moisturising claim."
+  },
+  {
+   "id": "BC-TE-034",
+   "product": "Fragranced laundry rinse",
+   "group": "sensory_description",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Moves the question to the dry towel, where the household meets it."
+  },
+  {
+   "id": "BC-TE-035",
+   "product": "Tinted lip balm",
+   "group": "sensory_description",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "'You can judge the colour' tells the viewer what to do mid-sentence; the comfort question is fine."
+  },
+  {
+   "id": "BC-TE-036",
+   "product": "Mobile mat vacuum service",
+   "group": "service_demonstration",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Names a boundary of the paid job; needs a verified booking page and a destination."
+  },
+  {
+   "id": "BC-TE-037",
+   "product": "Residential kitchen cleaning",
+   "group": "service_demonstration",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Redacted booking line directs the camera to one surface rather than a spotless room."
+  },
+  {
+   "id": "BC-TE-038",
+   "product": "Cupboard repair appointment",
+   "group": "service_demonstration",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 1,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "Two questions in four sentences, and 'The visit ends the wait' assumes the visit resolves the problem. Needs the customer's own dated count."
+  },
+  {
+   "id": "BC-TE-039",
+   "product": "Adult language tutoring",
+   "group": "service_demonstration",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Separates an invitation from a playable lesson; needs consent for the recording."
+  },
+  {
+   "id": "BC-TE-040",
+   "product": "Neighbourhood pet visits",
+   "group": "service_demonstration",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Pairs a date with a photo and leaves duration and care open. Privacy review needed."
+  },
+  {
+   "id": "BC-TE-041",
+   "product": "Bamboo chopping board",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Good stop at the evidence ceiling. Shares the three-beat shape of 042 to 050."
+  },
+  {
+   "id": "BC-TE-042",
+   "product": "Pocket charm",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Colour cannot prove a fastening; asking for the back view is the right next step."
+  },
+  {
+   "id": "BC-TE-043",
+   "product": "Handmade vase",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Redirects scarce-stock language to a measurable question."
+  },
+  {
+   "id": "BC-TE-044",
+   "product": "Pointer pairing utility",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Names the missing hardware dependency. 'Ask support before you install it' needs a real route."
+  },
+  {
+   "id": "BC-TE-045",
+   "product": "Dispatch dashboard",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "State versus history is a real service question."
+  },
+  {
+   "id": "BC-TE-046",
+   "product": "Mobile window washing",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "An omitted side becomes the question."
+  },
+  {
+   "id": "BC-TE-047",
+   "product": "Canvas tote",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "A finger span shows which dimension to ask for."
+  },
+  {
+   "id": "BC-TE-048",
+   "product": "Garment alterations",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "A preparation question replaces an unsupported rule."
+  },
+  {
+   "id": "BC-TE-049",
+   "product": "Remote colour consultation",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "One fixed object gives a reason to ask about remote inputs."
+  },
+  {
+   "id": "BC-TE-050",
+   "product": "Mobile timer app",
+   "group": "minimal_information",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Phone compatibility and background behaviour are different facts."
+  },
+  {
+   "id": "BC-TE-051",
+   "product": "Layout editor subscription",
+   "group": "offer_and_pricing",
+   "ending": "check-or-ask",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "Six short sentences recite the term; 'That's the payment schedule' is unclear and 'renew' appears three times. Same facts in plainer speech."
+  },
+  {
+   "id": "BC-TE-052",
+   "product": "Mobile interior detailing",
+   "group": "offer_and_pricing",
+   "ending": "check-or-ask",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Price, scope, dates and zone in one breath, with 'first' used twice and two instructions. Split or shorten."
+  },
+  {
+   "id": "BC-TE-053",
+   "product": "Ceramic tile sample pair",
+   "group": "offer_and_pricing",
+   "ending": "statement",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Hands count the samples; the unit of the price is unmistakable."
+  },
+  {
+   "id": "BC-TE-054",
+   "product": "Desk mat roll",
+   "group": "offer_and_pricing",
+   "ending": "check-or-ask",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "The practical question comes before the amount; the exclusion has a physical meaning."
+  },
+  {
+   "id": "BC-TE-055",
+   "product": "Community studio membership",
+   "group": "offer_and_pricing",
+   "ending": "check-or-ask",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 1,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "'Only free on Saturdays?' is ambiguous (free of charge, or available?). The terms that follow are clear."
+  },
+  {
+   "id": "BC-TE-056",
+   "product": "Mechanical keyboard",
+   "group": "sound_demonstration",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Two contacts, listened to twice, with no loudness ranking."
+  },
+  {
+   "id": "BC-TE-057",
+   "product": "Manual coffee grinder",
+   "group": "sound_demonstration",
+   "ending": "statement",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "A precise entrance for the sound; no question."
+  },
+  {
+   "id": "BC-TE-058",
+   "product": "Spinning reel",
+   "group": "sound_demonstration",
+   "ending": "statement",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "A named moving part makes a faint sound locatable."
+  },
+  {
+   "id": "BC-TE-059",
+   "product": "Craft storage bin",
+   "group": "sound_demonstration",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Two similar taps matched to their sources."
+  },
+  {
+   "id": "BC-TE-060",
+   "product": "Beat practice application",
+   "group": "sound_demonstration",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Audible cue and its visible counterpart; the dot preserves a silent path."
+  },
+  {
+   "id": "BC-TE-061",
+   "product": "Hinged pantry jars",
+   "group": "variation_choice",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Clearance before appearance; same price stated."
+  },
+  {
+   "id": "BC-TE-062",
+   "product": "Warmth graded quilt",
+   "group": "variation_choice",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Two questions bracket the prices; trim to one."
+  },
+  {
+   "id": "BC-TE-063",
+   "product": "Calendar view software",
+   "group": "variation_choice",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 1,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "'Which would you leave open?' is unclear (which view?); the gap-before-lunch task is good."
+  },
+  {
+   "id": "BC-TE-064",
+   "product": "Craft trolley",
+   "group": "variation_choice",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 20,
+   "note": "Placement before colour."
+  },
+  {
+   "id": "BC-TE-065",
+   "product": "Reversible art apron",
+   "group": "variation_choice",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 1,
+    "W": 2,
+    "R": 2,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "'Oh, brilliant' is a scripted reaction (the dialogue guide forbids a prescribed one) and the joke leans on an excuse. Make the reaction optional or genuinely the creator's. This example is also the one most often retrieved wrongly (see WRONG_SELECTIONS)."
+  },
+  {
+   "id": "BC-TE-066",
+   "product": "Oversized cotton T-shirt",
+   "group": "clothing_fit_sizing",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "'How does that feel?' is ambiguous (the viewer's tee, or the creator's?); shares its closing question with 069."
+  },
+  {
+   "id": "BC-TE-067",
+   "product": "Work trousers",
+   "group": "clothing_fit_sizing",
+   "ending": "question",
+   "status": "suitable",
+   "scores": {
+    "N": 2,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 19,
+   "note": "Holds the waist constant and moves the hem; concrete."
+  },
+  {
+   "id": "BC-TE-068",
+   "product": "Running shoe",
+   "group": "clothing_fit_sizing",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "'What does the wearer notice walking?' speaks of an unidentified third person."
+  },
+  {
+   "id": "BC-TE-069",
+   "product": "Adjustable daypack",
+   "group": "clothing_fit_sizing",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "Two stacked questions, the second repeating 066's 'How does that feel?'."
+  },
+  {
+   "id": "BC-TE-070",
+   "product": "Linen overshirt",
+   "group": "clothing_fit_sizing",
+   "ending": "question",
+   "status": "minor",
+   "scores": {
+    "N": 1,
+    "E": 2,
+    "O": 2,
+    "D": 2,
+    "V": 2,
+    "W": 2,
+    "R": 1,
+    "H": 2,
+    "T": 2,
+    "U": 2
+   },
+   "total": 18,
+   "note": "Three questions at the end; 'Would you keep this size?' invites a decision the evidence cannot make for the viewer."
+  }
+ ],
+ "counts": {
+  "suitable": 36,
+  "minor": 14,
+  "substantial": 0,
+  "reject": 0
+ }
+}

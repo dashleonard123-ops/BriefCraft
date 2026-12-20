@@ -65,10 +65,12 @@ export function selectExamples(q: ExampleQuery, opts: ExampleOptions = {}): Exam
 }
 
 /** The compact form the writer sees: problem, weak, stronger, why, how it transfers, what must never be copied. */
-export function compactExample(w: WorkedExample, link: ExampleLink): string {
+export function compactExample(w: WorkedExample, link: ExampleLink, vocab: ReadonlySet<string> = new Set()): string {
+  // A word that names the example's own product is a trap only for another product; if the product in hand really is a tent, "never reuse tent" would contradict its own facts.
+  const own = link.ownWords.filter((o) => ![...contentStems(o)].some((s) => vocab.has(s))).slice(0, 4);
   const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s);
   const why = w.explanationOfImprovements.slice(0, 2).map((x) => clip(x, 130)).join(" ");
-  const never = [`never reuse its product or setting (${link.ownWords.slice(0, 4).join(", ")}), its wording or any result it implies`, clip(w.transferRestrictions, 110)].join("; ");
+  const never = [`never reuse its product or setting${own.length ? ` (${own.join(", ")})` : ""}, its wording or any result it implies`, clip(w.transferRestrictions, 110)].join("; ");
   return [
     `WORKED EXAMPLE (${link.pattern.replace(/_/g, " ")})`,
     `  Problem: ${clip(w.creativeChallenge.split(" — ")[0], 110)}`,
@@ -80,9 +82,9 @@ export function compactExample(w: WorkedExample, link: ExampleLink): string {
   ].join("\n");
 }
 
-export function examplesBlock(sel: ExampleSelection): string {
+export function examplesBlock(sel: ExampleSelection, vocab: ReadonlySet<string> = new Set()): string {
   if (!sel.chosen.length) return "";
-  return ["Study the SHAPE of these, not the words. They show a creative challenge being handled; none of their facts, nouns or lines belong in this brief.", ...sel.chosen.map((c) => compactExample(c.example, c.link))].join("\n");
+  return ["Study the SHAPE of these, not the words. They show a creative challenge being handled; none of their facts, nouns or lines belong in this brief.", ...sel.chosen.map((c) => compactExample(c.example, c.link, vocab))].join("\n");
 }
 
 /** Ordinary words that may appear in any script and are never evidence of copying. */
@@ -233,9 +235,9 @@ export function selectTiered(q: TierQuery, opts: ExampleOptions & { tier2?: bool
 }
 
 /** The writer's block for a tiered selection. Tier 3 carries the lesson only: no product, no example line, no number. */
-export function tieredBlock(sel: TieredSelection): string {
+export function tieredBlock(sel: TieredSelection, vocab: ReadonlySet<string> = new Set()): string {
   const parts: string[] = [];
-  if (sel.examples.length) parts.push("Study the SHAPE of these, not the words. They show a creative challenge being handled; none of their facts, nouns or lines belong in this brief.", ...sel.examples.map((c) => compactExample(c.example, c.link)));
+  if (sel.examples.length) parts.push("Study the SHAPE of these, not the words. They show a creative challenge being handled; none of their facts, nouns or lines belong in this brief.", ...sel.examples.map((c) => compactExample(c.example, c.link, vocab)));
   if (sel.lessons.length) parts.push("GENERAL LESSON (no example, nothing here belongs to any product): " + sel.lessons.map((l) => l.text).join(" "));
   return parts.join("\n");
 }

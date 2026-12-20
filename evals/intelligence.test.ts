@@ -27,15 +27,16 @@ test("E1 every worked example has a link naming the challenge it teaches, real e
     assert.ok(link, example.id); assert.match(link!.pattern, /^[a-z_]+$/); assert.ok(link!.ownWords.length >= 1, example.id);
     assert.ok(link!.entryIds.every((e) => reg.byId.has(e)), example.id); assert.ok(link!.signals.length >= 1, example.id);
   }
-  assert.equal(new Set([...reg.worked.values()].map((w) => w.link!.pattern)).size, 20, "twenty distinct challenge patterns");
+  assert.equal(new Set([...reg.worked.values()].filter((w) => w.batchId === "BC-BATCH-002").map((w) => w.link!.pattern)).size, 20, "twenty distinct challenge patterns in Batch 002");
+  assert.equal(new Set([...reg.worked.values()].map((w) => w.link!.pattern)).size, 70, "seventy distinct patterns across both batches");
 });
 test("E2 selection is by shared technique and specific signals, never by industry: the same product text in another industry picks the same example", () => {
   const q = { signals: { measured: 2, capacity: 2 }, entryIds: ["BC-CW-008"] };
-  const a = selectExamples(q); assert.ok(a.chosen.some((c) => c.example.id === "BC-TE-001" || c.example.id === "BC-TE-002"));
+  const a = selectExamples(q, { batches: ["BC-BATCH-002"] }); assert.ok(a.chosen.some((c) => c.example.id === "BC-TE-001" || c.example.id === "BC-TE-002"));
   const industries = [...reg.worked.values()].map((w) => w.example.product.toLowerCase());
   // an industry word in the query changes nothing, because industry is not an input
-  assert.deepEqual(selectExamples({ ...q, vocab: new Set(["drill", "fishing", "laundry"]) }).chosen.map((c) => c.example.id), a.chosen.map((c) => c.example.id));
-  assert.ok(industries.length === 20);
+  assert.deepEqual(selectExamples({ ...q, vocab: new Set(["drill", "fishing", "laundry"]) }, { batches: ["BC-BATCH-002"] }).chosen.map((c) => c.example.id), a.chosen.map((c) => c.example.id));
+  assert.ok(industries.length === 70);
 });
 test("E3 zero is a normal outcome: no shared technique means no example, and signals alone are not enough", () => {
   assert.deepEqual(selectExamples({ signals: { measured: 3, capacity: 3, reset_work: 3 }, entryIds: [] }).chosen, []);
@@ -268,9 +269,10 @@ const qFor = async (p: (typeof ALLP)[number]) => { const r = await runOne(p, "D"
 
 test("TR1 every worked example teaches one of five universal techniques, and each lesson is the researcher's own sentence", () => {
   const counts: Record<string, number> = {};
-  for (const w of reg.worked.values()) { const id = principleOf(w.example); assert.ok(id, w.example.id); counts[id!] = (counts[id!] ?? 0) + 1; }
+  for (const w of reg.worked.values()) { const id = principleOf(w.example, w.link); assert.ok(id, w.example.id); if (w.batchId === "BC-BATCH-002") counts[id!] = (counts[id!] ?? 0) + 1; }
   assert.equal(Object.values(counts).reduce((a, b) => a + b, 0), 20); assert.equal(Object.keys(counts).length, 5);
-  for (const [id, p] of Object.entries(PRINCIPLES)) assert.ok([...reg.worked.values()].some((w) => w.example.appliedStorytellingTechnique === p.technique), id);
+  for (const [id, p] of Object.entries(PRINCIPLES)) assert.ok([...reg.worked.values()].some((w) => w.batchId === "BC-BATCH-002" && w.example.appliedStorytellingTechnique === p.technique), id);
+  for (const w of reg.worked.values()) if (w.batchId === "BC-BATCH-003") assert.equal(w.link!.techniqueSource, "researcher_declared", w.example.id);
 });
 test("TR2 a general lesson carries no product, example text, example word, number or id", () => {
   const own = [...reg.worked.values()].flatMap((w) => w.link!.ownWords);
@@ -292,7 +294,7 @@ test("TR4 tier 1 (refined) never forces an example on a product the library has 
   assert.ok(nothing.length >= 8);
   let picks = 0;
   for (const p of ALLP) {
-    const sel = selectTiered(await qFor(p)); const L = LABELS[p.id];
+    const sel = selectTiered(await qFor(p), { batches: ["BC-BATCH-002"] }); const L = LABELS[p.id]; // the baseline library: the original twenty
     if (nothing.includes(p)) assert.deepEqual(sel.examples, [], `${p.id} has nothing to be taught`);
     for (const e of sel.examples) { picks++; assert.ok(L.fits.includes(e.example.id) || L.weak.includes(e.example.id), `${p.id} was given ${e.example.id}, which is not labelled a fit`); assert.ok(e.score >= TIER1_FLOOR && e.tier === 1); }
     assert.ok(sel.examples.length <= 2); assert.equal(new Set(sel.examples.map((e) => e.link.pattern)).size, sel.examples.length);

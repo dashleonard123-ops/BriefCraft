@@ -47,15 +47,15 @@ export function forbiddenText(): { brands: string[]; lines: string[] } {
   for (const b of JSON.parse(readFileSync("src/engine/voice/benchmarks.json", "utf8")).benchmarks) { try { for (const l of strings(JSON.parse(readFileSync(b.file, "utf8")))) if (/\s/.test(l) && l.length >= 30 && l.length <= 200) lines.push(l); } catch { /* a missing benchmark file is reported by the voice tests */ } }
   return { brands, lines: lines.filter((l) => l.length >= 24) };
 }
-export async function runOne(p: BP, config: ConfigId): Promise<Run> {
-  const sink: Record<string, string> = {}; const c = CONFIGS[config]; const bad = forbiddenText();
+export async function runOne(p: BP, config: ConfigId | { label?: string; research?: object; intelligence?: object; withDestination?: boolean }): Promise<Run> {
+  const sink: Record<string, string> = {}; const c = typeof config === "string" ? CONFIGS[config] : config; const bad = forbiddenText(); const cid = (typeof config === "string" ? config : "A") as ConfigId;
   try {
-    const b: any = await generateBriefV2({ product_name: p.name, product_info: p.facts.join(". ") + ".", audience: p.audience, objective: p.objective, platform: "TikTok", duration_s: 30, creator_style: "Natural and conversational", market: "AU", price: p.price, offer: p.offer, notes: p.notes, ...(p.destination ? { must_say: undefined } : {}) } as never, capture(p, sink), () => {}, { research: c.research as never, intelligence: c.intelligence as never });
+    const b: any = await generateBriefV2({ product_name: p.name, product_info: p.facts.join(". ") + ".", audience: p.audience, objective: p.objective, platform: "TikTok", duration_s: 30, creator_style: "Natural and conversational", market: "AU", price: p.price, offer: p.offer, notes: p.notes, ...((typeof config === "object" && config.withDestination && p.destination) ? { must_say: `Send viewers to ${p.destination}` } : {}) } as never, capture(p, sink), () => {}, { research: c.research as never, intelligence: c.intelligence as never });
     const all = Object.values(sink).join("\n");
     const ids = (b.meta.v2.research?.offered ?? []).map((o: any) => o.id) as string[];
     const leaks = [...bad.brands.filter((n) => all.includes(n)), ...bad.lines.filter((l) => all.includes(l)).map((l) => `line:${l.slice(0, 30)}`)];
-    return { id: p.id, config, calls: b.meta.v2.calls.length, prompts: sink, promptTokens: estimateTokens(sink.direct ?? "") + estimateTokens(sink.write ?? ""), offered: ids, offeredB2: ids.filter((i) => i.startsWith("BC-") && registry().byId.get(i)?.batchId === "BC-BATCH-002"), examples: b.meta.v2.research?.intelligence?.examples_supplied ?? [], lessons: b.meta.v2.research?.intelligence?.lessons_supplied ?? [], frameworks: b.meta.v2.frameworks_offered ?? [], leaks, intelligence: b.meta.v2.research?.intelligence, signals: b.meta.v2.signals, productKind: b.meta.v2.product_kind };
-  } catch (e) { return { id: p.id, config, calls: 0, prompts: sink, promptTokens: 0, offered: [], offeredB2: [], examples: [], lessons: [], frameworks: [], leaks: [], error: String((e as Error).message ?? e).slice(0, 200) }; }
+    return { id: p.id, config: cid, calls: b.meta.v2.calls.length, prompts: sink, promptTokens: estimateTokens(sink.direct ?? "") + estimateTokens(sink.write ?? ""), offered: ids, offeredB2: ids.filter((i) => i.startsWith("BC-") && registry().byId.get(i)?.batchId === "BC-BATCH-002"), examples: b.meta.v2.research?.intelligence?.examples_supplied ?? [], lessons: b.meta.v2.research?.intelligence?.lessons_supplied ?? [], frameworks: b.meta.v2.frameworks_offered ?? [], leaks, intelligence: b.meta.v2.research?.intelligence, signals: b.meta.v2.signals, productKind: b.meta.v2.product_kind };
+  } catch (e) { return { id: p.id, config: cid, calls: 0, prompts: sink, promptTokens: 0, offered: [], offeredB2: [], examples: [], lessons: [], frameworks: [], leaks: [], error: String((e as Error).message ?? e).slice(0, 200) }; }
 }
 export async function runComparison(products: readonly BP[]): Promise<Run[]> {
   const out: Run[] = [];

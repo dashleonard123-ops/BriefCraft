@@ -1,0 +1,2782 @@
+{
+ "withDestinationSupplementary": [
+  {
+   "id": "p17",
+   "name": "Weeknight Box three-meal kit",
+   "A": {
+    "examples": [],
+    "lessons": [
+     "prediction_reveal"
+    ],
+    "relevant": [],
+    "wrong": []
+   },
+   "B": {
+    "examples": [],
+    "lessons": [
+     "prediction_reveal"
+    ],
+    "relevant": [],
+    "wrong": []
+   },
+   "labelledFits": [
+    "BC-TE-014"
+   ]
+  },
+  {
+   "id": "p20",
+   "name": "Pawloop neighbourhood dog walking",
+   "A": {
+    "examples": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "relevant": [],
+    "wrong": []
+   },
+   "B": {
+    "examples": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "relevant": [],
+    "wrong": []
+   },
+   "labelledFits": [
+    "BC-TE-040"
+   ]
+  },
+  {
+   "id": "h03",
+   "name": "Rollup mobile car wash",
+   "A": {
+    "examples": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "relevant": [],
+    "wrong": []
+   },
+   "B": {
+    "examples": [
+     "BC-TE-052",
+     "BC-TE-036"
+    ],
+    "lessons": [],
+    "relevant": [
+     "BC-TE-052"
+    ],
+    "wrong": [
+     "BC-TE-036"
+    ]
+   },
+   "labelledFits": [
+    "BC-TE-052"
+   ]
+  }
+ ],
+ "note": "Offline. Same 38 products, engine, settings and thresholds; only the worked-example library differs. Relevance labels are the author's, written before the Batch 003 retrieval was run.",
+ "summary": {
+  "A": {
+   "products": 38,
+   "productsWithAnExample": 5,
+   "productsWithARelevantExample": 5,
+   "productsWithGeneralGuidanceOnly": 33,
+   "productsWithNoGuidance": 0,
+   "examplesSelected": 5,
+   "relevantExamples": 5,
+   "wrongExamples": 0,
+   "wrongList": [],
+   "productsWithALabelledFit": 24,
+   "ofWhichGotAFit": 4,
+   "missedFits": 25,
+   "missedLegitimatelyGated": 0,
+   "missedByRetrieval": 25,
+   "missedByRetrievalList": [
+    "p01:003 (below the relevance floor)",
+    "p02:003 (no specific product signal in common)",
+    "p02:009 (neither a shared technique nor two shared challenge words in the product's facts)",
+    "p02:005 (no specific product signal in common)",
+    "p03:010 (below the relevance floor)",
+    "p04:009 (below the relevance floor)",
+    "p07:001 (below the relevance floor)",
+    "p07:005 (no specific product signal in common)",
+    "p08:010 (below the relevance floor)",
+    "p10:019 (below the relevance floor)",
+    "p11:006 (no specific product signal in common)",
+    "p12:018 (no specific product signal in common)",
+    "p13:012 (below the relevance floor)",
+    "p14:020 (no specific product signal in common)",
+    "p16:018 (no specific product signal in common)",
+    "p17:014 (no specific product signal in common)",
+    "p22:002 (below the relevance floor)",
+    "p23:016 (below the relevance floor)",
+    "p24:005 (below the relevance floor)",
+    "p29:005 (no specific product signal in common)",
+    "p29:003 (no specific product signal in common)",
+    "h01:010 (below the relevance floor)",
+    "h02:012 (below the relevance floor)",
+    "h05:016 (no specific product signal in common)",
+    "h07:005 (neither a shared technique nor two shared challenge words in the product's facts)"
+   ],
+   "distinctExamplesUsed": 5,
+   "mostRepeated": [
+    "007x1",
+    "015x1",
+    "001x1"
+   ],
+   "byChallenge": {
+    "interruption_sequence": 1,
+    "remainder_care": 1,
+    "reference_state_change": 1,
+    "winding_trajectory": 1,
+    "tradeoff_visible": 1
+   },
+   "meanPromptTokens": 3635,
+   "maxPromptTokens": 4515,
+   "maxCalls": 5,
+   "leaks": [],
+   "pipelineMatchesStandalone": true,
+   "techniquesIdenticalAcrossArms": true
+  },
+  "B": {
+   "products": 38,
+   "productsWithAnExample": 13,
+   "productsWithARelevantExample": 10,
+   "productsWithGeneralGuidanceOnly": 25,
+   "productsWithNoGuidance": 0,
+   "examplesSelected": 21,
+   "relevantExamples": 11,
+   "wrongExamples": 10,
+   "wrongList": [
+    "p01:065",
+    "p01:062",
+    "p02:065",
+    "p02:064",
+    "p21:027",
+    "p26:061",
+    "p30:058",
+    "h01:065",
+    "h03:036",
+    "h07:028"
+   ],
+   "productsWithALabelledFit": 34,
+   "ofWhichGotAFit": 8,
+   "missedFits": 37,
+   "missedLegitimatelyGated": 5,
+   "missedByRetrieval": 32,
+   "missedByRetrievalList": [
+    "p01:003 (below the relevance floor)",
+    "p02:003 (no specific product signal in common)",
+    "p02:009 (neither a shared technique nor two shared challenge words in the product's facts)",
+    "p02:005 (no specific product signal in common)",
+    "p02:061 (below the relevance floor)",
+    "p03:010 (below the relevance floor)",
+    "p04:009 (below the relevance floor)",
+    "p05:062 (no specific product signal in common)",
+    "p07:001 (below the relevance floor)",
+    "p07:005 (no specific product signal in common)",
+    "p08:010 (below the relevance floor)",
+    "p10:019 (below the relevance floor)",
+    "p11:006 (no specific product signal in common)",
+    "p12:018 (no specific product signal in common)",
+    "p13:012 (below the relevance floor)",
+    "p14:020 (no specific product signal in common)",
+    "p15:023 (neither a shared technique nor two shared challenge words in the product's facts)",
+    "p16:018 (no specific product signal in common)",
+    "p17:014 (no specific product signal in common)",
+    "p21:028 (no specific product signal in common)",
+    "p22:002 (below the relevance floor)",
+    "p23:016 (below the relevance floor)",
+    "p24:005 (below the relevance floor)",
+    "p25:031 (below the relevance floor)",
+    "p25:032 (below the relevance floor)",
+    "p26:066 (example limit reached)",
+    "p29:005 (no specific product signal in common)",
+    "p29:003 (no specific product signal in common)",
+    "h01:010 (below the relevance floor)",
+    "h02:012 (below the relevance floor)",
+    "h05:016 (no specific product signal in common)",
+    "h07:005 (neither a shared technique nor two shared challenge words in the product's facts)"
+   ],
+   "distinctExamplesUsed": 18,
+   "mostRepeated": [
+    "065x3",
+    "021x2",
+    "062x1"
+   ],
+   "byChallenge": {
+    "variation_choice": 6,
+    "interruption_sequence": 1,
+    "remainder_care": 1,
+    "beginner_first_attempt": 3,
+    "service_demonstration": 2,
+    "break_up_specifications": 2,
+    "reference_state_change": 1,
+    "clothing_fit_sizing": 1,
+    "winding_trajectory": 1,
+    "sound_demonstration": 1,
+    "tradeoff_visible": 1,
+    "offer_and_pricing": 1
+   },
+   "meanPromptTokens": 3722,
+   "maxPromptTokens": 4719,
+   "maxCalls": 5,
+   "leaks": [],
+   "pipelineMatchesStandalone": true,
+   "techniquesIdenticalAcrossArms": true
+  },
+  "speed": {
+   "A_msPerProduct": 0.126,
+   "B_msPerProduct": 0.429
+  },
+  "tokenDeltaMean": 87,
+  "tokenDeltaMax": 443,
+  "thresholds": {
+   "tier1": 6,
+   "tier2": 5,
+   "tier2Enabled": false
+  }
+ },
+ "products": [
+  {
+   "id": "p01",
+   "name": "Tilly self-draining herb planter",
+   "group": "household",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "prediction_reveal"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-003"
+    ],
+    "labelledWeak": [
+     "BC-TE-008"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-003",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3963,
+    "offered": [
+     "BC-CP-001",
+     "BC-CP-006",
+     "BC-CV-002",
+     "BC-VS-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-065",
+     "BC-TE-062"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [
+     "BC-TE-065",
+     "BC-TE-062"
+    ],
+    "labelledFits": [
+     "BC-TE-003"
+    ],
+    "labelledWeak": [
+     "BC-TE-008",
+     "BC-TE-064",
+     "BC-TE-061"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-003",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4406,
+    "offered": [
+     "BC-CP-001",
+     "BC-CP-006",
+     "BC-CV-002",
+     "BC-VS-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p02",
+   "name": "Stackwell stacking pantry tubs",
+   "group": "household",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "prediction_reveal"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-003",
+     "BC-TE-009",
+     "BC-TE-005"
+    ],
+    "labelledWeak": [
+     "BC-TE-004",
+     "BC-TE-007"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-003",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-009",
+      "why": "neither a shared technique nor two shared challenge words in the product's facts",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-005",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3966,
+    "offered": [
+     "BC-AF-006",
+     "BC-CP-006",
+     "BC-CP-001",
+     "BC-CV-002",
+     "BC-VS-005",
+     "BC-VS-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-065",
+     "BC-TE-064"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [
+     "BC-TE-065",
+     "BC-TE-064"
+    ],
+    "labelledFits": [
+     "BC-TE-003",
+     "BC-TE-009",
+     "BC-TE-005",
+     "BC-TE-061"
+    ],
+    "labelledWeak": [
+     "BC-TE-004",
+     "BC-TE-007",
+     "BC-TE-059"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-003",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-009",
+      "why": "neither a shared technique nor two shared challenge words in the product's facts",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-005",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-061",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4391,
+    "offered": [
+     "BC-AF-006",
+     "BC-CP-006",
+     "BC-CP-001",
+     "BC-CV-002",
+     "BC-VS-005",
+     "BC-VS-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p03",
+   "name": "Dripaway wall-mounted toothbrush holder",
+   "group": "household",
+   "kind": "physical",
+   "A": {
+    "picks": [
+     "BC-TE-007"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-007"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-010"
+    ],
+    "labelledWeak": [
+     "BC-TE-007"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-010",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3768,
+    "offered": [
+     "BC-AF-003",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-007"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-007"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-010"
+    ],
+    "labelledWeak": [
+     "BC-TE-007"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-010",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3768,
+    "offered": [
+     "BC-AF-003",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p04",
+   "name": "Pairup mesh sock bags",
+   "group": "household",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "extend_scene"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-009"
+    ],
+    "labelledWeak": [
+     "BC-TE-004"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-009",
+      "why": "below the relevance floor (4.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3943,
+    "offered": [
+     "BC-CV-001",
+     "BC-CP-002",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "extend_scene"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-009"
+    ],
+    "labelledWeak": [
+     "BC-TE-004"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-009",
+      "why": "below the relevance floor (4.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3943,
+    "offered": [
+     "BC-CV-001",
+     "BC-CP-002",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p05",
+   "name": "Cloudline washable duvet",
+   "group": "household",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [
+     "BC-TE-014"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3512,
+    "offered": [
+     "BC-CV-001",
+     "BC-CV-002",
+     "BC-CW-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-062"
+    ],
+    "labelledWeak": [
+     "BC-TE-014"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-062",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3512,
+    "offered": [
+     "BC-CV-001",
+     "BC-CV-002",
+     "BC-CW-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p06",
+   "name": "Margin lay-flat sketchbook",
+   "group": "physical",
+   "kind": "physical",
+   "A": {
+    "picks": [
+     "BC-TE-015"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-015"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-015"
+    ],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3805,
+    "offered": [
+     "BC-HP-001",
+     "BC-CV-001",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-015"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-015"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-015"
+    ],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3805,
+    "offered": [
+     "BC-HP-001",
+     "BC-CV-001",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p07",
+   "name": "Ridgeback two-person tent",
+   "group": "physical",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-001",
+     "BC-TE-005"
+    ],
+    "labelledWeak": [
+     "BC-TE-003"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-001",
+      "why": "below the relevance floor (4.5 < 6)",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-005",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4087,
+    "offered": [
+     "BC-HP-001",
+     "BC-CV-001",
+     "BC-CP-004",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-021"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-021"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-001",
+     "BC-TE-005",
+     "BC-TE-021"
+    ],
+    "labelledWeak": [
+     "BC-TE-003",
+     "BC-TE-025",
+     "BC-TE-022"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-001",
+      "why": "below the relevance floor (4.5 < 6)",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-005",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4274,
+    "offered": [
+     "BC-HP-001",
+     "BC-CV-001",
+     "BC-CP-004",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p08",
+   "name": "Whirl manual salad spinner",
+   "group": "physical",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "extend_scene"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-010"
+    ],
+    "labelledWeak": [
+     "BC-TE-002",
+     "BC-TE-017"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-010",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4343,
+    "offered": [
+     "BC-AF-001",
+     "BC-HP-001",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-008",
+     "BC-VS-005"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "extend_scene"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-010"
+    ],
+    "labelledWeak": [
+     "BC-TE-002",
+     "BC-TE-017"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-010",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4343,
+    "offered": [
+     "BC-AF-001",
+     "BC-HP-001",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-008",
+     "BC-VS-005"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p09",
+   "name": "Pebble Pals wooden stacking toy",
+   "group": "physical",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "prediction_reveal"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [
+     "BC-TE-009",
+     "BC-TE-004"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3404,
+    "offered": [
+     "BC-HP-003",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "prediction_reveal"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [
+     "BC-TE-009",
+     "BC-TE-004"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3404,
+    "offered": [
+     "BC-HP-003",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p10",
+   "name": "Skipwise weighted skipping rope",
+   "group": "physical",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "words_direct"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-019"
+    ],
+    "labelledWeak": [
+     "BC-TE-001"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-019",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3732,
+    "offered": [
+     "BC-CP-004",
+     "BC-CV-002",
+     "BC-VS-006",
+     "BC-CW-005"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-021",
+     "BC-TE-022"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-021",
+     "BC-TE-022"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-019"
+    ],
+    "labelledWeak": [
+     "BC-TE-001",
+     "BC-TE-022",
+     "BC-TE-021"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-019",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4122,
+    "offered": [
+     "BC-CP-004",
+     "BC-CV-002",
+     "BC-VS-006",
+     "BC-CW-005"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p11",
+   "name": "Quill markdown notes app",
+   "group": "digital",
+   "kind": "software",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-006"
+    ],
+    "labelledWeak": [
+     "BC-TE-020"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-006",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4015,
+    "offered": [
+     "BC-AF-001",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-008"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-006"
+    ],
+    "labelledWeak": [
+     "BC-TE-020"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-006",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4015,
+    "offered": [
+     "BC-AF-001",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-008"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p12",
+   "name": "Snapfold batch photo resizer",
+   "group": "digital",
+   "kind": "software",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "words_direct"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-018"
+    ],
+    "labelledWeak": [
+     "BC-TE-020"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-018",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3968,
+    "offered": [
+     "BC-AF-001",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-006",
+     "BC-CW-008"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "words_direct"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-018"
+    ],
+    "labelledWeak": [
+     "BC-TE-020",
+     "BC-TE-026",
+     "BC-TE-063"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-018",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3968,
+    "offered": [
+     "BC-AF-001",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-006",
+     "BC-CW-008"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p13",
+   "name": "Pennywise envelope budgeting app",
+   "group": "digital",
+   "kind": "software",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "extend_scene"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-012"
+    ],
+    "labelledWeak": [
+     "BC-TE-020",
+     "BC-TE-006"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-012",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4156,
+    "offered": [
+     "BC-AF-001",
+     "BC-CP-005",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-008"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "extend_scene"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-012"
+    ],
+    "labelledWeak": [
+     "BC-TE-020",
+     "BC-TE-006"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-012",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4156,
+    "offered": [
+     "BC-AF-001",
+     "BC-CP-005",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-008"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p14",
+   "name": "Billwise quick quotes tool",
+   "group": "digital",
+   "kind": "software",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-020"
+    ],
+    "labelledWeak": [
+     "BC-TE-006",
+     "BC-TE-018"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-020",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3156,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-020"
+    ],
+    "labelledWeak": [
+     "BC-TE-006",
+     "BC-TE-018"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-020",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3156,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p15",
+   "name": "Parlo beginner Spanish practice app",
+   "group": "digital",
+   "kind": "software",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [
+     "BC-TE-006"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3171,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-023"
+    ],
+    "labelledWeak": [
+     "BC-TE-006",
+     "BC-TE-021",
+     "BC-TE-022"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-023",
+      "why": "neither a shared technique nor two shared challenge words in the product's facts",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3171,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p16",
+   "name": "Framed Lane custom print service",
+   "group": "service",
+   "kind": "service",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-018"
+    ],
+    "labelledWeak": [
+     "BC-TE-014"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-018",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3699,
+    "offered": [
+     "BC-VS-002",
+     "BC-CP-006",
+     "BC-CV-002",
+     "BC-VS-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-018"
+    ],
+    "labelledWeak": [
+     "BC-TE-014",
+     "BC-TE-064"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-018",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3699,
+    "offered": [
+     "BC-VS-002",
+     "BC-CP-006",
+     "BC-CV-002",
+     "BC-VS-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p17",
+   "name": "Weeknight Box three-meal kit",
+   "group": "service",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "prediction_reveal"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-014"
+    ],
+    "labelledWeak": [],
+    "missed": [
+     {
+      "id": "BC-TE-014",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3463,
+    "offered": [
+     "BC-AF-006",
+     "BC-CV-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "prediction_reveal"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-014"
+    ],
+    "labelledWeak": [
+     "BC-TE-051",
+     "BC-TE-052",
+     "BC-TE-055"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-014",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3463,
+    "offered": [
+     "BC-AF-006",
+     "BC-CV-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p18",
+   "name": "Mendly appliance repair booking",
+   "group": "service",
+   "kind": "service",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3898,
+    "offered": [
+     "BC-CV-001",
+     "BC-CP-003",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-038"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-038"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-038"
+    ],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 4106,
+    "offered": [
+     "BC-CV-001",
+     "BC-CP-003",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p19",
+   "name": "Numberbridge online maths tutoring",
+   "group": "service",
+   "kind": "service",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3134,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-039"
+    ],
+    "labelledWeak": [],
+    "missed": [
+     {
+      "id": "BC-TE-039",
+      "why": "assumes a customer-supplied destination that was not supplied",
+      "gated": true
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3134,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p20",
+   "name": "Pawloop neighbourhood dog walking",
+   "group": "service",
+   "kind": "service",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3092,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-040"
+    ],
+    "labelledWeak": [],
+    "missed": [
+     {
+      "id": "BC-TE-040",
+      "why": "assumes a customer-supplied customer notes that was not supplied",
+      "gated": true
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3092,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p21",
+   "name": "Torq 12V cordless screwdriver set",
+   "group": "technical",
+   "kind": "physical",
+   "A": {
+    "picks": [
+     "BC-TE-001"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-001"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-001"
+    ],
+    "labelledWeak": [
+     "BC-TE-005"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 4515,
+    "offered": [
+     "BC-AF-006",
+     "BC-VS-001",
+     "BC-HP-001",
+     "BC-CV-002",
+     "BC-CW-008",
+     "BC-CW-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-027",
+     "BC-TE-001"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-001"
+    ],
+    "wrong": [
+     "BC-TE-027"
+    ],
+    "labelledFits": [
+     "BC-TE-001",
+     "BC-TE-028"
+    ],
+    "labelledWeak": [
+     "BC-TE-005",
+     "BC-TE-026",
+     "BC-TE-030"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-028",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4719,
+    "offered": [
+     "BC-AF-006",
+     "BC-VS-001",
+     "BC-HP-001",
+     "BC-CV-002",
+     "BC-CW-008",
+     "BC-CW-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p22",
+   "name": "Brewhaus 4-cup pour over kettle",
+   "group": "technical",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-002"
+    ],
+    "labelledWeak": [
+     "BC-TE-017"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-002",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4335,
+    "offered": [
+     "BC-AF-001",
+     "BC-VS-001",
+     "BC-HP-001",
+     "BC-CV-002",
+     "BC-CW-008",
+     "BC-CW-007"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-002",
+     "BC-TE-060"
+    ],
+    "labelledWeak": [
+     "BC-TE-017",
+     "BC-TE-057",
+     "BC-TE-056"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-002",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-060",
+      "why": "not for physical products",
+      "gated": true
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4335,
+    "offered": [
+     "BC-AF-001",
+     "BC-VS-001",
+     "BC-HP-001",
+     "BC-CV-002",
+     "BC-CW-008",
+     "BC-CW-007"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p23",
+   "name": "Glowpoint 3-pack smart plugs",
+   "group": "technical",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-016"
+    ],
+    "labelledWeak": [
+     "BC-TE-004"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-016",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3608,
+    "offered": [
+     "BC-CV-001",
+     "BC-CV-002",
+     "BC-CW-003"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-016"
+    ],
+    "labelledWeak": [
+     "BC-TE-004"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-016",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3608,
+    "offered": [
+     "BC-CV-001",
+     "BC-CV-002",
+     "BC-CW-003"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p24",
+   "name": "Halo clip-on bike light set",
+   "group": "technical",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-005"
+    ],
+    "labelledWeak": [
+     "BC-TE-013",
+     "BC-TE-016"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-005",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4129,
+    "offered": [
+     "BC-HP-001",
+     "BC-CV-001",
+     "BC-CP-002",
+     "BC-CV-002",
+     "BC-CW-006",
+     "BC-VS-003"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-005"
+    ],
+    "labelledWeak": [
+     "BC-TE-013",
+     "BC-TE-016",
+     "BC-TE-027"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-005",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4129,
+    "offered": [
+     "BC-HP-001",
+     "BC-CV-001",
+     "BC-CP-002",
+     "BC-CV-002",
+     "BC-CW-006",
+     "BC-VS-003"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p25",
+   "name": "Hearth & Hush cedar and fig candle",
+   "group": "subjective",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 1829,
+    "offered": [
+     "BC-AF-005",
+     "BC-CV-002"
+    ],
+    "calls": 3,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-031",
+     "BC-TE-032"
+    ],
+    "labelledWeak": [],
+    "missed": [
+     {
+      "id": "BC-TE-031",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-032",
+      "why": "below the relevance floor (5.0 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 1829,
+    "offered": [
+     "BC-AF-005",
+     "BC-CV-002"
+    ],
+    "calls": 3,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p26",
+   "name": "Everhem linen shirt",
+   "group": "subjective",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "extend_scene"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [
+     "BC-TE-014",
+     "BC-TE-018"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 4298,
+    "offered": [
+     "BC-CP-006",
+     "BC-VS-002",
+     "BC-CV-001",
+     "BC-CV-002",
+     "BC-VS-004",
+     "BC-VS-005"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-070",
+     "BC-TE-061"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-070"
+    ],
+    "wrong": [
+     "BC-TE-061"
+    ],
+    "labelledFits": [
+     "BC-TE-066",
+     "BC-TE-070"
+    ],
+    "labelledWeak": [
+     "BC-TE-014",
+     "BC-TE-018",
+     "BC-TE-064"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-066",
+      "why": "example limit reached",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4688,
+    "offered": [
+     "BC-CP-006",
+     "BC-VS-002",
+     "BC-CV-001",
+     "BC-CV-002",
+     "BC-VS-004",
+     "BC-VS-005"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p27",
+   "name": "Zephyr carry pouch",
+   "group": "limited",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 2966,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [
+     "BC-TE-041",
+     "BC-TE-042",
+     "BC-TE-047"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 2966,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p28",
+   "name": "Cobalt dashboard",
+   "group": "limited",
+   "kind": "software",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 2956,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-045"
+    ],
+    "labelledWeak": [],
+    "missed": [
+     {
+      "id": "BC-TE-045",
+      "why": "assumes a customer-supplied destination that was not supplied",
+      "gated": true
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 2956,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p29",
+   "name": "Gaplock under-bed storage boxes",
+   "group": "demonstration",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "extend_scene"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-005",
+     "BC-TE-003"
+    ],
+    "labelledWeak": [],
+    "missed": [
+     {
+      "id": "BC-TE-005",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-003",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3907,
+    "offered": [
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-008",
+     "BC-VS-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "extend_scene"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-005",
+     "BC-TE-003"
+    ],
+    "labelledWeak": [],
+    "missed": [
+     {
+      "id": "BC-TE-005",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     },
+     {
+      "id": "BC-TE-003",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3907,
+    "offered": [
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-CW-008",
+     "BC-VS-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "p30",
+   "name": "Coilmate 15m hose reel",
+   "group": "demonstration",
+   "kind": "physical",
+   "A": {
+    "picks": [
+     "BC-TE-019"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-019"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-019"
+    ],
+    "labelledWeak": [
+     "BC-TE-013"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3669,
+    "offered": [
+     "BC-CP-002",
+     "BC-CV-002",
+     "BC-VS-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-019",
+     "BC-TE-058"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-019"
+    ],
+    "wrong": [
+     "BC-TE-058"
+    ],
+    "labelledFits": [
+     "BC-TE-019"
+    ],
+    "labelledWeak": [
+     "BC-TE-013"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3865,
+    "offered": [
+     "BC-CP-002",
+     "BC-CV-002",
+     "BC-VS-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "h01",
+   "name": "Sieveo fold-flat colander",
+   "group": "household",
+   "kind": "physical",
+   "A": {
+    "picks": [
+     "BC-TE-003"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-003"
+    ],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-003",
+     "BC-TE-010"
+    ],
+    "labelledWeak": [
+     "BC-TE-007"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-010",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4183,
+    "offered": [
+     "BC-CP-006",
+     "BC-HP-001",
+     "BC-AF-003",
+     "BC-CV-002",
+     "BC-VS-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-003",
+     "BC-TE-065"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-003"
+    ],
+    "wrong": [
+     "BC-TE-065"
+    ],
+    "labelledFits": [
+     "BC-TE-003",
+     "BC-TE-010"
+    ],
+    "labelledWeak": [
+     "BC-TE-007",
+     "BC-TE-064"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-010",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4399,
+    "offered": [
+     "BC-CP-006",
+     "BC-HP-001",
+     "BC-AF-003",
+     "BC-CV-002",
+     "BC-VS-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "h02",
+   "name": "Streakly daily habit tracker",
+   "group": "digital",
+   "kind": "software",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-012"
+    ],
+    "labelledWeak": [
+     "BC-TE-006"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-012",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3443,
+    "offered": [
+     "BC-CP-005",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-012"
+    ],
+    "labelledWeak": [
+     "BC-TE-006"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-012",
+      "why": "below the relevance floor (3.5 < 6)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3443,
+    "offered": [
+     "BC-CP-005",
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "h03",
+   "name": "Rollup mobile car wash",
+   "group": "service",
+   "kind": "service",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3108,
+    "offered": [
+     "BC-CV-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-052",
+     "BC-TE-036"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [
+     "BC-TE-052"
+    ],
+    "wrong": [
+     "BC-TE-036"
+    ],
+    "labelledFits": [
+     "BC-TE-052"
+    ],
+    "labelledWeak": [
+     "BC-TE-055"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3544,
+    "offered": [
+     "BC-CV-004"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "h04",
+   "name": "Crayon Cove 24 colour crayon tin",
+   "group": "physical",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [
+     "BC-TE-009"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3190,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 5,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [
+     "BC-TE-009"
+    ],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3190,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 5,
+    "leaks": []
+   }
+  },
+  {
+   "id": "h05",
+   "name": "Pebblebeat clip speaker",
+   "group": "technical",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "words_direct"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-016"
+    ],
+    "labelledWeak": [
+     "BC-TE-013",
+     "BC-TE-005"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-016",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3600,
+    "offered": [
+     "BC-HP-001",
+     "BC-CV-002",
+     "BC-CW-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "words_direct"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-016"
+    ],
+    "labelledWeak": [
+     "BC-TE-013",
+     "BC-TE-005",
+     "BC-TE-027"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-016",
+      "why": "no specific product signal in common (generic signals do not count)",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3600,
+    "offered": [
+     "BC-HP-001",
+     "BC-CV-002",
+     "BC-CW-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "h06",
+   "name": "Marrow & Moss roasted barley tea",
+   "group": "subjective",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "words_direct"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3291,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 5,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "words_direct"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 3291,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 5,
+    "leaks": []
+   }
+  },
+  {
+   "id": "h07",
+   "name": "Slidecart three-tier rolling cart",
+   "group": "demonstration",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "reference_state"
+    ],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-005"
+    ],
+    "labelledWeak": [
+     "BC-TE-007"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-005",
+      "why": "neither a shared technique nor two shared challenge words in the product's facts",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 3980,
+    "offered": [
+     "BC-HP-001",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-VS-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [
+     "BC-TE-028"
+    ],
+    "lessons": [],
+    "fallback": false,
+    "relevant": [],
+    "wrong": [
+     "BC-TE-028"
+    ],
+    "labelledFits": [
+     "BC-TE-005"
+    ],
+    "labelledWeak": [
+     "BC-TE-007"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-005",
+      "why": "neither a shared technique nor two shared challenge words in the product's facts",
+      "gated": false
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 4182,
+    "offered": [
+     "BC-HP-001",
+     "BC-VS-001",
+     "BC-CV-002",
+     "BC-VS-006"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  },
+  {
+   "id": "h08",
+   "name": "Nimbus",
+   "group": "limited",
+   "kind": "physical",
+   "A": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": true,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [],
+    "labelledWeak": [],
+    "missed": [],
+    "pipelineAgrees": true,
+    "tokens": 2859,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   },
+   "B": {
+    "picks": [],
+    "lessons": [
+     "evidence_stop"
+    ],
+    "fallback": true,
+    "relevant": [],
+    "wrong": [],
+    "labelledFits": [
+     "BC-TE-043"
+    ],
+    "labelledWeak": [
+     "BC-TE-041",
+     "BC-TE-042"
+    ],
+    "missed": [
+     {
+      "id": "BC-TE-043",
+      "why": "assumes a customer-supplied destination that was not supplied",
+      "gated": true
+     }
+    ],
+    "pipelineAgrees": true,
+    "tokens": 2859,
+    "offered": [
+     "BC-CV-002"
+    ],
+    "calls": 4,
+    "leaks": []
+   }
+  }
+ ]
+}

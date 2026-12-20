@@ -1,0 +1,79 @@
+{
+ "note": "Frozen before the sealed evaluation. Two arms, identical products, settings, thresholds and classifier; only the worked-example library differs.",
+ "baseline": {
+  "branch": "claude/research-batch-002",
+  "commit": "52ba0fa5a13c761a5b4bae9baaa692343f7a1ca8"
+ },
+ "arms": {
+  "A": {
+   "label": "original 20 worked examples",
+   "research": {
+    "experimental": true,
+    "batches": [
+     "BC-BATCH-001",
+     "BC-BATCH-002"
+    ]
+   },
+   "intelligence": {
+    "exampleTiers": {
+     "tier3": true
+    },
+    "payoff": true,
+    "translation": true,
+    "dialogue": true
+   }
+  },
+  "B": {
+   "label": "expanded 70 worked examples",
+   "research": {
+    "experimental": true
+   },
+   "intelligence": {
+    "exampleTiers": {
+     "tier3": true
+    },
+    "payoff": true,
+    "translation": true,
+    "dialogue": true
+   }
+  }
+ },
+ "thresholds": {
+  "tier1Floor": 6,
+  "tier2Floor": 5,
+  "tier2Enabled": false,
+  "examplesMax": 2,
+  "contextBudgetTokens": 1400
+ },
+ "sealedSetSha256": "ed85fd07c4b993ea175955b282cf21b716809471292d7d5422e4fbd9125cd830",
+ "files": {
+  "src/engine/intelligence/dialogue.ts": "0f99468e7acdc021b8ea57a30b15598eab51f9803ebb28b948d48b6871428d7d",
+  "src/engine/intelligence/payoff.ts": "5ca9f13dc30949fc7cf240fd6f80fc713ef4bad6d5b1b31bed5733b8a1fe59a7",
+  "src/engine/intelligence/select.ts": "28edb49fc19f19e3532d66c2ef844c84212ba6de810f0129a28738ae4e883052",
+  "src/engine/intelligence/translate.ts": "2d92763e8b0c10e05ceda4c82754bf08de1c86b9f2eb6e72b08d44af26932142",
+  "src/engine/library/product-kind-lexicon.json": "f1a20d06ebf42a7e09b814a293348d65867123a206a5d5b1e32230c74d4bfd15",
+  "src/engine/research/batches/BC-BATCH-001.json": "293856a478065ef03727ad60d0fd985e70b6ae3ce4e56458d669e69f1837f68c",
+  "src/engine/research/batches/BC-BATCH-002.json": "1264054f4cd898b8502af36d295e71fb810babb3fb327d7c6684a3ecf56b0d17",
+  "src/engine/research/bindings/BC-BATCH-001.json": "7622492f20db5bb6e62db7429f518618f207badb1e02cc13ddc61aeb0d2bb013",
+  "src/engine/research/bindings/BC-BATCH-002.json": "33e3fc015be66e6664a3684343a4fc496b2ee35d0c6e96175c2f40ccc9727607",
+  "src/engine/research/examples.ts": "18f6afd9941ad919b293f1f98838ecc6dfa42eba351fada6b8c38b7f1d9c48ee",
+  "src/engine/research/exemplars/BC-BATCH-001.json": "e727548c405bf0de1c42398969abcb3037576726e7bd27dbf9f6d77803b04506",
+  "src/engine/research/exemplars/BC-BATCH-002.json": "4359f80d78e61e9bc559230140b06dcae5628080facb417baf46b3c4a5b6b6c9",
+  "src/engine/research/hookpayoff/BC-BATCH-002.json": "3e31c991f627690cf128444689d9f4b810a74fb03871cbbefaccf662858e56be",
+  "src/engine/research/import.ts": "7a170b14bd8e4ac684f1bf89c4fdb838fa4b80c181f647a98a1444c3061dfa11",
+  "src/engine/research/links/BC-BATCH-002.json": "6c2212d7184250babd252addafcc5e998668d3d9384cc0f91ece8455de3c23f3",
+  "src/engine/research/registry.ts": "e13cf3843e4d9fd7fca77bcd435a51c28504acfa800851ec76a3a8233e84a4a0",
+  "src/engine/research/retrieve.ts": "e78a9cb9d8c6fa946383b60c51812eebb2ee63a0fe9f6238c5e86ac8570c1e8e",
+  "src/engine/research/schema.ts": "57e29793345c85f33d7f19b5484af090f6606a18deef47f4651963cf897f67a2",
+  "src/engine/research/teaching/BC-BATCH-002.json": "33f2f711bfa743d36185bb5e9130839433b70a7aba1777212d488c6512ea7c9e",
+  "src/engine/research/teaching/BC-BATCH-003.json": "92da5d249b4de3af5717743743269a0908f80723681397eb883905e41e118711",
+  "src/engine/research/vocab/challenge-tags.json": "f38e1cd164a6123e38471a1a0a79ea3a44346714dc73b256b818a1a7bfc360b2",
+  "src/engine/v2/concept.ts": "a901f655a005bea8dba1accb630669c99ca77488a787362cfed99532b9941422",
+  "src/engine/v2/creative.ts": "6fa9177f8aa9f2ec07b524206f8e84205ff61f998c5f72ca33c11efd318b7f77",
+  "src/engine/v2/flags.ts": "348031b31bcc86fa0a8d0f7c224126604dd4db7a960187f6a2e4b9008300c1bf",
+  "src/engine/v2/kind.ts": "606a0329aca75cb6381e8f457793791ec76932fa32e1d600555b5ea9c71657bd",
+  "src/engine/v2/pipeline.ts": "e5f59566b80245b88a591c7b6a51fa599b442343d45a9d5809702193fe835182",
+  "src/engine/v2/prompts.ts": "891926101cf59f83dbe8f3493f29f7f052ae3f79474f8eeed06539d1af1edb1f",
+  "src/engine/v2/signals.ts": "176d58faa6734c40ae3a247660fdd0e53f8f5d8c5940a28c85a52c7286965760"
+ }
+}

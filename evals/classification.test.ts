@@ -80,7 +80,8 @@ test("N3 for a low-evidence product the writer sees only dialogue principles tha
 });
 test("N4 every one of the 38 development products receives guidance through the pipeline; examples are never forced on the ones with no evidence", async () => {
   let ex = 0, les = 0; const none: string[] = [];
-  for (const p of [...BPRODUCTS, ...B2_HELD]) { const r = await runOne(p, "E"); assert.equal(r.error, undefined); if (r.examples.length) ex++; else if (r.lessons.length) les++; else none.push(p.id); if (p.id === "h08") { assert.deepEqual(r.examples, []); assert.deepEqual(r.lessons, ["evidence_stop"]); assert.equal(r.intelligence.low_evidence, true); assert.equal(r.intelligence.lesson_fallback, true); } assert.ok(r.calls <= 6); }
+  for (const p of [...BPRODUCTS, ...B2_HELD]) { const r = await runOne(p, { research: { experimental: true, batches: ["BC-BATCH-001", "BC-BATCH-002"] }, intelligence: TREATMENT }); // the baseline library (original twenty examples)
+     assert.equal(r.error, undefined); if (r.examples.length) ex++; else if (r.lessons.length) les++; else none.push(p.id); if (p.id === "h08") { assert.deepEqual(r.examples, []); assert.deepEqual(r.lessons, ["evidence_stop"]); assert.equal(r.intelligence.low_evidence, true); assert.equal(r.intelligence.lesson_fallback, true); } assert.ok(r.calls <= 6); }
   assert.deepEqual(none, []); assert.equal(ex, 5); assert.equal(les, 33);
 });
 test("N5 tier 2 stays disabled and the treatment is unchanged", () => {

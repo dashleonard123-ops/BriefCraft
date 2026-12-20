@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { registry } from "../src/engine/research/registry.js";
 import { selectTiered, selectExamples, TIER1_FLOOR, TIER2_FLOOR } from "../src/engine/research/examples.js";
 import { runOne } from "./fixtures/batch2/compare.js";
+import { ARM_A, ARM_B } from "./batch003-compare.js";
 
 const DIR = "evals/fixtures/batch2/";
 const i = process.argv.indexOf("--run");
@@ -18,14 +19,17 @@ const reason = process.argv[i + 1];
 const raw = readFileSync(DIR + "sealed-products.json"); const sum = createHash("sha256").update(raw).digest("hex");
 if (!readFileSync(DIR + "SEALED.sha256", "utf8").startsWith(sum)) { console.error("The sealed set has been edited since it was sealed. Restore it."); process.exit(3); }
 const reg = registry(); const set = JSON.parse(raw.toString()).products as any[];
-const rows = [];
+// Two frozen arms on the SAME products and settings: A = the original twenty worked examples, B = all seventy. Thresholds, tier 2 (off) and the classifier are as frozen in FREEZE_MANIFEST.json.
+// Optional overlay labels for the Batch 003 examples (written blind to retrieval, in a SEPARATE file; the sealed file itself is never edited):  --labels-b3 path.json  ->  { "s01": { "fits": [...], "weak": [...] }, ... }
+const li = process.argv.indexOf("--labels-b3"); const overlay: Record<string, { fits: string[]; weak: string[] }> = li > 0 ? JSON.parse(readFileSync(process.argv[li + 1], "utf8")) : {};
+const rows: any[] = [];
 for (const p of set) {
-  const r = await runOne({ ...p, must: [], mustNot: [], goodEx: [], badEx: [] }, "E"); const q = { signals: r.signals ?? {}, entryIds: r.offered, kind: p.kind, factText: `${p.facts.join(" ")} ${p.category}` };
-  const t = selectTiered(q, { tier3: true }); const legacy = selectExamples({ signals: q.signals, entryIds: q.entryIds }, { batches: ["BC-BATCH-002"] });
-  const L = p.labels, fit = (id: string) => (L.fits20.includes(id) ? "fit" : L.weak20.includes(id) ? "weak" : "not labelled relevant");
-  rows.push({ id: p.id, name: p.name, challenges: L.challenges, treatment: { examples: t.examples.map((e) => ({ id: e.example.id, tier: e.tier, label: fit(e.example.id) })), lessons: t.lessons.map((l) => l.principle), lessonLabelled: t.lessons.map((l) => L.universalLessons.includes(l.principle)) }, legacy: legacy.chosen.map((e) => ({ id: e.example.id, label: fit(e.example.id) })), labelledFits20: L.fits20 });
+  const prod = { ...p, must: [], mustNot: [], goodEx: [], badEx: [] }; const L = p.labels; const O = overlay[p.id] ?? { fits: [], weak: [] };
+  const label = (id: string) => (L.fits20.includes(id) || O.fits.includes(id) ? "fit" : L.weak20.includes(id) || O.weak.includes(id) ? "weak" : "not labelled relevant");
+  const arm = async (cfg: { label?: string; research?: object; intelligence?: object }) => { const r = await runOne(prod, cfg); return { examples: r.examples.map((id) => ({ id, label: label(id), group: reg.worked.get(id)?.link?.challengeTags[0] })), lessons: r.lessons, lessonLabelled: r.lessons.map((l) => L.universalLessons.includes(l)), kind: r.productKind?.kind, groupMatches: r.examples.map((id) => L.challenges.includes(reg.worked.get(id)?.link?.challengeTags[0] ?? "")) }; };
+  rows.push({ id: p.id, name: p.name, challenges: L.challenges, A: await arm(ARM_A), B: await arm(ARM_B), labelledFits20: L.fits20, overlayLabelled: !!overlay[p.id] });
 }
 const log = JSON.parse(readFileSync(DIR + "sealed-runs.json", "utf8")); log.push({ at: new Date().toISOString(), reason, sealedSha256: sum, workedExamplesInLibrary: reg.worked.size, tier1Floor: TIER1_FLOOR, tier2Floor: TIER2_FLOOR });
 writeFileSync(DIR + "sealed-runs.json", JSON.stringify(log, null, 1));
-const wrong = rows.flatMap((r) => r.treatment.examples).filter((e) => e.label === "not labelled relevant").length;
-console.log(JSON.stringify({ products: rows.length, treatmentExamples: rows.flatMap((r) => r.treatment.examples).length, treatmentNotLabelledRelevant: wrong, treatmentLessons: rows.filter((r) => r.treatment.lessons.length).length, rows }, null, 1));
+const tally = (k: "A" | "B") => { const ex = rows.flatMap((r) => r[k].examples); return { productsWithAnExample: rows.filter((r) => r[k].examples.length).length, examples: ex.length, fit: ex.filter((e: any) => e.label === "fit").length, weak: ex.filter((e: any) => e.label === "weak").length, notLabelledRelevant: ex.filter((e: any) => e.label === "not labelled relevant").length, sameGroupAsAChallengeLabel: rows.flatMap((r) => r[k].groupMatches).filter(Boolean).length, lessonOnly: rows.filter((r) => !r[k].examples.length && r[k].lessons.length).length, nothing: rows.filter((r) => !r[k].examples.length && !r[k].lessons.length).length }; };
+console.log(JSON.stringify({ products: rows.length, overlayLabelsUsed: Object.keys(overlay).length, A: tally("A"), B: tally("B"), rows }, null, 1));

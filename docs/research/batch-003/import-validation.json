@@ -1,0 +1,146 @@
+{
+ "importerOk": true,
+ "importerErrors": [],
+ "importerPlanProblems": [],
+ "importerWarnings": [
+  "BC-BATCH-003 is already installed; this check replaced it in a throwaway copy"
+ ],
+ "examples": 50,
+ "ids": "BC-TE-021..BC-TE-070",
+ "idsContiguous": true,
+ "groupCounts": {
+  "beginner_first_attempt": 5,
+  "break_up_specifications": 5,
+  "sensory_description": 5,
+  "service_demonstration": 5,
+  "minimal_information": 10,
+  "offer_and_pricing": 5,
+  "sound_demonstration": 5,
+  "variation_choice": 5,
+  "clothing_fit_sizing": 5
+ },
+ "kinds": {
+  "physical": 30,
+  "software": 9,
+  "service": 11
+ },
+ "principles": {
+  "words_direct": 11,
+  "prediction_reveal": 4,
+  "extend_scene": 5,
+  "evidence_stop": 19,
+  "reference_state": 11
+ },
+ "techniqueUse": {
+  "BC-CP-004": 5,
+  "BC-CW-005": 8,
+  "BC-CW-006": 5,
+  "BC-CW-003": 3,
+  "BC-CW-008": 10,
+  "BC-AF-005": 10,
+  "BC-CV-005": 14,
+  "BC-CV-003": 7,
+  "BC-CP-003": 1,
+  "BC-CW-002": 4,
+  "BC-CV-004": 5,
+  "BC-CW-007": 5,
+  "BC-VS-006": 1,
+  "BC-CP-006": 5,
+  "BC-VS-002": 6,
+  "BC-CP-001": 3,
+  "BC-VS-004": 1,
+  "BC-AF-004": 1,
+  "BC-VS-003": 4
+ },
+ "signalUse": {
+  "beginner": 5,
+  "spec_dense": 5,
+  "measured": 3,
+  "modes": 2,
+  "capacity": 1,
+  "sensory": 5,
+  "service_process": 6,
+  "delay_record": 1,
+  "recurring_use": 1,
+  "thin": 10,
+  "offer_terms": 5,
+  "audible": 5,
+  "moving_path": 1,
+  "choice_options": 4,
+  "variants": 5,
+  "sizing": 5
+ },
+ "reviewStatuses": [
+  "draft_pending_human_review"
+ ],
+ "approvedBySomeoneElse": 0,
+ "linksVsEmbeddedDifferences": [],
+ "topLevelVsRetrievalInconsistencies": [],
+ "linksProjectionInstalledInLibrary": false,
+ "gates": {
+  "needsDestination": [
+   "036",
+   "037",
+   "039",
+   "040",
+   "041",
+   "042",
+   "043",
+   "044",
+   "045",
+   "046",
+   "047",
+   "048",
+   "049",
+   "050",
+   "051",
+   "052",
+   "055"
+  ],
+  "needsOffer": [
+   "051",
+   "052",
+   "053",
+   "054",
+   "055"
+  ],
+  "needsCustomerNotes": [
+   "038",
+   "040"
+  ],
+  "withNotFor": 35,
+  "effectiveNotForIncludesTechniqueRestrictions": true
+ },
+ "everyExampleHas": {
+  "exclusionConditions": true,
+  "requiredEvidence": true,
+  "evidenceLimitations": true,
+  "failedTestDirection": true,
+  "expectedPayoff": true,
+  "transferRestrictions": true
+ },
+ "formerlyUnlinkedTechniques": {
+  "BC-CW-006": 5,
+  "BC-CV-003": 7,
+  "BC-CV-004": 5,
+  "BC-AF-004": 1,
+  "BC-AF-005": 10,
+  "BC-CW-007": 5
+ },
+ "delivered": {
+  "file": "92da5d249b4de3af5717743743269a0908f80723681397eb883905e41e118711",
+  "links": "e83353f6f7127682f443e3d4c99df8362811343219fd8915188cc3713d38dd68",
+  "installedMatchesDelivered": true,
+  "validationDocQuotesSameHash": true
+ },
+ "library": {
+  "knowledgeEntries": 37,
+  "workedExamples": 70,
+  "hookPayoffRules": 8,
+  "hookPayoffScenarios": 5,
+  "categories": 6,
+  "registryErrors": 0,
+  "registryWarnings": 0,
+  "allDraft": true
+ }
+}
